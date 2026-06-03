@@ -1,0 +1,35 @@
+
+=== Journal Entry 2026-06-03T01:13:23.392872+00:00 ===
+2026-06-03-01-13-22-aigovops-foundation-site-dev.txt
+[Full-stack web development session for AiGovOps Foundation site (aigovops-foundation.com). Covers site redesign, feature additions, CI/CD, testing, branding, and GitHub org migration. Contains all decisions, file paths, credentials references, and task status.]
+
+
+
+
+=== Journal Entry 2026-06-03T01:37:52.009560+00:00 ===
+2026-06-03-01-37-51-aigovops-foundation-site-rewrite-june-2026.txt
+[Full-stack web development session for AiGovOps Foundation site (aigovops-foundation.com). Complete site redesign, feature development, CI/CD, testing, branding, GitHub org migration, and ongoing improvement PRs. Contains all decisions, file paths, credentials, and current status.]
+
+
+
+
+=== Journal Entry 2026-06-03T02:27:21.066698+00:00 ===
+2026-06-03-02-27-20-aigovops-foundation-site-rewrite-june-2026.txt
+[Full-stack web development session for AiGovOps Foundation site (aigovops-foundation.com). Complete site redesign from scratch, 6 PRs merged, Cloud-Mary test suite, GitHub org migration, documentation suite, fact-check/HIBT log, and ongoing improvements. Contains all file paths, repo credentials, decisions, and current status.]
+
+
+
+
+=== Journal Entry 2026-06-03T02:47:45.324599+00:00 ===
+2026-06-03-02-47-44-aigovops-foundation-site-rewrite-june-2026.txt
+[Full-stack web development session for AiGovOps Foundation site (aigovops-foundation.com). Complete site redesign from scratch, 8 PRs merged, Cloud-Mary test suite, GitHub org migration, full documentation suite, fact-check/HIBT immutable log, and closing all open items. Contains all file paths, repo credentials, decisions, fact-check results, and current status.]
+
+
+
+
+=== Journal Entry 2026-06-03T03:38:17.447385+00:00 ===
+2026-06-03-03-38-16-aigovops-site-build-june2026.txt
+[Full-stack web development session for the AiGovOps Foundation website (aigovops-foundation.com). Covers 9 merged PRs, a Cloud-Mary test suite, GitHub org migration, full documentation suite, an immutable HIBT fact-check log, accessibility/mobile/voice work, Wix→canonical blog migration, a production health check that uncovered an apex-domain/WordPress problem, the GitHub Pages apex custom-domain change (HTTPS provisioning in progress), a local-folder rename, and three reusable skills currently being authored. Contains all file paths, repo/token, decisions, fact-check results, DNS values, and the exact in-progress task. Marblism backend integration is pending endpoint details.]
+
+
+
