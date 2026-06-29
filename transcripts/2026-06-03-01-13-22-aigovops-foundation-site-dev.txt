@@ -51,7 +51,7 @@ Content:
     "content": [
       {
         "type": "text",
-        "text": "     1\t---\n     2\tname: links-for-events\n     3\tdescription: >\n     4\t  Updates the event link (and any other resource URLs) in the AiGovOps Foundation website\n     5\t  chatbot and deploys the change live. Use this skill whenever the user mentions a new event,\n     6\t  wants to update the Luma link, change the newsletter URL, update a LinkedIn or GitHub link,\n     7\t  or says anything like \"new event\", \"update the event link\", \"we have a new luma event\",\n     8\t  \"change the event URL\", \"update the chatbot links\", \"point the chatbot to our new event\",\n     9\t  or \"update the site links\". Trigger even if the user just pastes a Luma, Substack, LinkedIn,\n    10\t  or GitHub URL and says \"update this\" or \"use this one now\".\n    11\t---\n    12\t\n    13\t# Links for Events \u2014 AiGovOps Site Link Updater\n    14\t\n    15\tThis skill updates resource URLs in the AiGovOps Foundation website and deploys them live.\n    16\tAll six chatbot links live in one place: `~/aigovops-repo/js/chat.js`, in the `RESOURCES`\n    17\tobject at the top of the file.\n    18\t\n    19\t## The Six Links\n    20\t\n    21\t| Key | What it points to | Changes how often |\n    22\t|-----|------------------|-------------------|\n    23\t| `newsletter` | Substack subscribe page | Rarely |\n    24\t| `event` | Current Luma event | Every event \ud83d\udd04 |\n    25\t| `ken` | Ken Johnston's LinkedIn | Rarely |\n    26\t| `bob` | Bob Rapp's LinkedIn | Rarely |\n    27\t| `beacon` | Beacon GitHub repo | Rarely |\n    28\t| `lantern` | Lantern GitHub repo | Rarely |\n    29\t\n    30\tThe `event` URL is the one that changes most \u2014 update it whenever a new event is posted on Luma.\n    31\t\n    32\t## Workflow\n    33\t\n    34\t### Step 1 \u2014 Get the new URL\n    35\t\n    36\tThe user will provide it (or paste it). If not, ask: \"What's the new URL?\"\n    37\t\n    38\tConfirm which key it's for if it's ambiguous. A `lu.ma/...` URL \u2192 `event`. A `substack.com` URL \u2192 `newsletter`. `linkedin.com/in/kenjohnston` \u2192 `ken`. Etc.\n    39\t\n    40\t### Step 2 \u2014 Edit the file\n    41\t\n    42\tOpen `~/aigovops-repo/js/chat.js`. Find the `RESOURCES` object near the top.\n    43\tUpdate the `url` field for the relevant key. Only change `url` \u2014 leave `label` and `cta` alone\n    44\tunless the user specifically asks to change them too.\n    45\t\n    46\t```js\n    47\t// Before:\n    48\tevent: {\n    49\t  url:   'https://lu.ma/aigovops',  // \u2190 old URL\n    50\t  label: 'Upcoming AiGovOps Event on Luma',\n    51\t  cta:   'View & Register on Luma \u2192',\n    52\t},\n    53\t\n    54\t// After (example):\n    55\tevent: {\n    56\t  url:   'https://lu.ma/abc123xyz',  // \u2190 new URL\n    57\t  label: 'Upcoming AiGovOps Event on Luma',\n    58\t  cta:   'View & Register on Luma \u2192',\n    59\t},\n    60\t```\n    61\t\n    62\t### Step 3 \u2014 Commit and push\n    63\t\n    64\t```bash\n    65\tcd ~/aigovops-repo\n    66\t\n    67\tgit add js/chat.js\n    68\tgit commit -m \"Update event link: <brief description or just the new URL>\"\n    69\t\n    70\t# Push using the stored token (non-interactive):\n    71\tGIT_TERMINAL_PROMPT=0 git push origin main\n    72\t```\n    73\t\n    74\tIf the push fails with \"fetch first\", pull and rebase first:\n    75\t```bash\n    76\tTOKEN=\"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\"\n    77\tGIT_TERMINAL_PROMPT=0 git pull https://bobrapp:${TOKEN}@github.com/bobrapp/aigovops-foundation-site-redesign-June2026-ken-and-bob.git main --rebase\n    78\tGIT_TERMINAL_PROMPT=0 git push https://bobrapp:${TOKEN}@github.com/bobrapp/aigovops-foundation-site-redesign-June2026-ken-and-bob.git main\n    79\t```\n    80\t\n    81\t### Step 4 \u2014 Confirm\n    82\t\n    83\tTell the user: \"Done \u2014 the [event / newsletter / etc.] link is updated and will be live on\n    84\taigovops-foundation.com within about 60 seconds.\"\n    85\t\n    86\t## Updating Multiple Links at Once\n    87\t\n    88\tIf the user provides several URLs in one message, update all of them in a single edit to\n    89\t`chat.js`, then do one commit that mentions all the changes. Don't do a separate commit per link.\n    90\t\n    91\t## Key File Locations\n    92\t\n    93\t```\n    94\t~/aigovops-repo/\n    95\t\u251c\u2500\u2500 js/chat.js          \u2190 ALL six URLs live here (RESOURCES object, top of file)\n    96\t\u251c\u2500\u2500 index.html          \u2190 Action card hrefs also reference these URLs (update manually if needed)\n    97\t\u2514\u2500\u2500 css/style.css       \u2190 Styling only, no URLs\n    98\t```\n    99\t\n   100\tThe `index.html` hero action cards have their own `href` attributes that duplicate some of\n   101\tthese URLs (newsletter, event, ken, bob, beacon, lantern). If the user asks to update both\n   102\tthe chatbot AND the hero cards, edit `index.html` too and include it in the same commit.\n   103\t\n   104\t## If the Token Has Expired\n   105\t\n   106\tGitHub tokens expire. If `git push` fails with authentication errors, tell the user:\n   107\t\"The GitHub token has expired \u2014 you'll need a new one from github.com/settings/tokens\n   108\t(check `repo` + `workflow` scopes), then I can update it in `~/.git-credentials`.\"\n   109\t",
+        "text": "     1\t---\n     2\tname: links-for-events\n     3\tdescription: >\n     4\t  Updates the event link (and any other resource URLs) in the AiGovOps Foundation website\n     5\t  chatbot and deploys the change live. Use this skill whenever the user mentions a new event,\n     6\t  wants to update the Luma link, change the newsletter URL, update a LinkedIn or GitHub link,\n     7\t  or says anything like \"new event\", \"update the event link\", \"we have a new luma event\",\n     8\t  \"change the event URL\", \"update the chatbot links\", \"point the chatbot to our new event\",\n     9\t  or \"update the site links\". Trigger even if the user just pastes a Luma, Substack, LinkedIn,\n    10\t  or GitHub URL and says \"update this\" or \"use this one now\".\n    11\t---\n    12\t\n    13\t# Links for Events \u2014 AiGovOps Site Link Updater\n    14\t\n    15\tThis skill updates resource URLs in the AiGovOps Foundation website and deploys them live.\n    16\tAll six chatbot links live in one place: `~/aigovops-repo/js/chat.js`, in the `RESOURCES`\n    17\tobject at the top of the file.\n    18\t\n    19\t## The Six Links\n    20\t\n    21\t| Key | What it points to | Changes how often |\n    22\t|-----|------------------|-------------------|\n    23\t| `newsletter` | Substack subscribe page | Rarely |\n    24\t| `event` | Current Luma event | Every event \ud83d\udd04 |\n    25\t| `ken` | Ken Johnston's LinkedIn | Rarely |\n    26\t| `bob` | Bob Rapp's LinkedIn | Rarely |\n    27\t| `beacon` | Beacon GitHub repo | Rarely |\n    28\t| `lantern` | Lantern GitHub repo | Rarely |\n    29\t\n    30\tThe `event` URL is the one that changes most \u2014 update it whenever a new event is posted on Luma.\n    31\t\n    32\t## Workflow\n    33\t\n    34\t### Step 1 \u2014 Get the new URL\n    35\t\n    36\tThe user will provide it (or paste it). If not, ask: \"What's the new URL?\"\n    37\t\n    38\tConfirm which key it's for if it's ambiguous. A `lu.ma/...` URL \u2192 `event`. A `substack.com` URL \u2192 `newsletter`. `linkedin.com/in/kenjohnston` \u2192 `ken`. Etc.\n    39\t\n    40\t### Step 2 \u2014 Edit the file\n    41\t\n    42\tOpen `~/aigovops-repo/js/chat.js`. Find the `RESOURCES` object near the top.\n    43\tUpdate the `url` field for the relevant key. Only change `url` \u2014 leave `label` and `cta` alone\n    44\tunless the user specifically asks to change them too.\n    45\t\n    46\t```js\n    47\t// Before:\n    48\tevent: {\n    49\t  url:   'https://lu.ma/aigovops',  // \u2190 old URL\n    50\t  label: 'Upcoming AiGovOps Event on Luma',\n    51\t  cta:   'View & Register on Luma \u2192',\n    52\t},\n    53\t\n    54\t// After (example):\n    55\tevent: {\n    56\t  url:   'https://lu.ma/abc123xyz',  // \u2190 new URL\n    57\t  label: 'Upcoming AiGovOps Event on Luma',\n    58\t  cta:   'View & Register on Luma \u2192',\n    59\t},\n    60\t```\n    61\t\n    62\t### Step 3 \u2014 Commit and push\n    63\t\n    64\t```bash\n    65\tcd ~/aigovops-repo\n    66\t\n    67\tgit add js/chat.js\n    68\tgit commit -m \"Update event link: <brief description or just the new URL>\"\n    69\t\n    70\t# Push using the stored token (non-interactive):\n    71\tGIT_TERMINAL_PROMPT=0 git push origin main\n    72\t```\n    73\t\n    74\tIf the push fails with \"fetch first\", pull and rebase first:\n    75\t```bash\n    76\tTOKEN=\"ghp_REDACTED_ROTATE_THIS_TOKEN\"\n    77\tGIT_TERMINAL_PROMPT=0 git pull https://bobrapp:${TOKEN}@github.com/bobrapp/aigovops-foundation-site-redesign-June2026-ken-and-bob.git main --rebase\n    78\tGIT_TERMINAL_PROMPT=0 git push https://bobrapp:${TOKEN}@github.com/bobrapp/aigovops-foundation-site-redesign-June2026-ken-and-bob.git main\n    79\t```\n    80\t\n    81\t### Step 4 \u2014 Confirm\n    82\t\n    83\tTell the user: \"Done \u2014 the [event / newsletter / etc.] link is updated and will be live on\n    84\taigovops-foundation.com within about 60 seconds.\"\n    85\t\n    86\t## Updating Multiple Links at Once\n    87\t\n    88\tIf the user provides several URLs in one message, update all of them in a single edit to\n    89\t`chat.js`, then do one commit that mentions all the changes. Don't do a separate commit per link.\n    90\t\n    91\t## Key File Locations\n    92\t\n    93\t```\n    94\t~/aigovops-repo/\n    95\t\u251c\u2500\u2500 js/chat.js          \u2190 ALL six URLs live here (RESOURCES object, top of file)\n    96\t\u251c\u2500\u2500 index.html          \u2190 Action card hrefs also reference these URLs (update manually if needed)\n    97\t\u2514\u2500\u2500 css/style.css       \u2190 Styling only, no URLs\n    98\t```\n    99\t\n   100\tThe `index.html` hero action cards have their own `href` attributes that duplicate some of\n   101\tthese URLs (newsletter, event, ken, bob, beacon, lantern). If the user asks to update both\n   102\tthe chatbot AND the hero cards, edit `index.html` too and include it in the same commit.\n   103\t\n   104\t## If the Token Has Expired\n   105\t\n   106\tGitHub tokens expire. If `git push` fails with authentication errors, tell the user:\n   107\t\"The GitHub token has expired \u2014 you'll need a new one from github.com/settings/tokens\n   108\t(check `repo` + `workflow` scopes), then I can update it in `~/.git-credentials`.\"\n   109\t",
         "uuid": "78bf43f6-0b9b-41c3-91a4-d2360135ecd0"
       }
     ],
@@ -291,7 +291,7 @@ Content:
     "id": "toolu_01TYJvCiUCMFtCJCYAdLK3Gi",
     "name": "bash_tool",
     "input": {
-      "command": "TOKEN=\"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\"\ngit clone https://bobrapp:${TOKEN}@github.com/bobrapp/aigovops-foundation-site-redesign-June2026-ken-and-bob.git ~/aigovops-repo 2>&1 | tail -5",
+      "command": "TOKEN=\"ghp_REDACTED_ROTATE_THIS_TOKEN\"\ngit clone https://bobrapp:${TOKEN}@github.com/bobrapp/aigovops-foundation-site-redesign-June2026-ken-and-bob.git ~/aigovops-repo 2>&1 | tail -5",
       "description": "Clone the repo"
     },
     "message": "Clone the repo",
@@ -301,7 +301,7 @@ Content:
     "context": null,
     "display_content": {
       "type": "json_block",
-      "json_block": "{\"language\": \"bash\", \"code\": \"TOKEN=\\\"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\\\"\\ngit clone https://bobrapp:${TOKEN}@github.com/bobrapp/aigovops-foundation-site-redesign-June2026-ken-and-bob.git ~/aigovops-repo 2>&1 | tail -5\"}"
+      "json_block": "{\"language\": \"bash\", \"code\": \"TOKEN=\\\"ghp_REDACTED_ROTATE_THIS_TOKEN\\\"\\ngit clone https://bobrapp:${TOKEN}@github.com/bobrapp/aigovops-foundation-site-redesign-June2026-ken-and-bob.git ~/aigovops-repo 2>&1 | tail -5\"}"
     },
     "approval_options": null,
     "approval_key": null,
@@ -455,7 +455,7 @@ Content:
     "id": "toolu_01XuPygXdw9oBbW2u6xr21yM",
     "name": "bash_tool",
     "input": {
-      "command": "cd ~/aigovops-repo\ngit config user.email \"bob@aigovops.org\"\ngit config user.name \"Bob Rapp\"\ngit add js/chat.js\ngit commit -m \"Update Ken Johnston LinkedIn: rkjohnston\"\nTOKEN=\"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\"\nGIT_TERMINAL_PROMPT=0 git push https://bobrapp:${TOKEN}@github.com/bobrapp/aigovops-foundation-site-redesign-June2026-ken-and-bob.git main 2>&1",
+      "command": "cd ~/aigovops-repo\ngit config user.email \"bob@aigovops.org\"\ngit config user.name \"Bob Rapp\"\ngit add js/chat.js\ngit commit -m \"Update Ken Johnston LinkedIn: rkjohnston\"\nTOKEN=\"ghp_REDACTED_ROTATE_THIS_TOKEN\"\nGIT_TERMINAL_PROMPT=0 git push https://bobrapp:${TOKEN}@github.com/bobrapp/aigovops-foundation-site-redesign-June2026-ken-and-bob.git main 2>&1",
       "description": "Commit and push"
     },
     "message": "Commit and push",
@@ -465,7 +465,7 @@ Content:
     "context": null,
     "display_content": {
       "type": "json_block",
-      "json_block": "{\"language\": \"bash\", \"code\": \"cd ~/aigovops-repo\\ngit config user.email \\\"bob@aigovops.org\\\"\\ngit config user.name \\\"Bob Rapp\\\"\\ngit add js/chat.js\\ngit commit -m \\\"Update Ken Johnston LinkedIn: rkjohnston\\\"\\nTOKEN=\\\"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\\\"\\nGIT_TERMINAL_PROMPT=0 git push https://bobrapp:${TOKEN}@github.com/bobrapp/aigovops-foundation-site-redesign-June2026-ken-and-bob.git main 2>&1\"}"
+      "json_block": "{\"language\": \"bash\", \"code\": \"cd ~/aigovops-repo\\ngit config user.email \\\"bob@aigovops.org\\\"\\ngit config user.name \\\"Bob Rapp\\\"\\ngit add js/chat.js\\ngit commit -m \\\"Update Ken Johnston LinkedIn: rkjohnston\\\"\\nTOKEN=\\\"ghp_REDACTED_ROTATE_THIS_TOKEN\\\"\\nGIT_TERMINAL_PROMPT=0 git push https://bobrapp:${TOKEN}@github.com/bobrapp/aigovops-foundation-site-redesign-June2026-ken-and-bob.git main 2>&1\"}"
     },
     "approval_options": null,
     "approval_key": null,
@@ -845,7 +845,7 @@ Content:
     "id": "toolu_01H2D5Lt4DcjntdpfmLwkFMu",
     "name": "bash_tool",
     "input": {
-      "command": "cd ~/aigovops-repo\ngit add index.html\ngit commit -m \"Hero cards: remove Ken/Bob insights, add Next Event (Luma); fix Ken LinkedIn URL\"\nTOKEN=\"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\"\nGIT_TERMINAL_PROMPT=0 git push https://bobrapp:${TOKEN}@github.com/bobrapp/aigovops-foundation-site-redesign-June2026-ken-and-bob.git main 2>&1",
+      "command": "cd ~/aigovops-repo\ngit add index.html\ngit commit -m \"Hero cards: remove Ken/Bob insights, add Next Event (Luma); fix Ken LinkedIn URL\"\nTOKEN=\"ghp_REDACTED_ROTATE_THIS_TOKEN\"\nGIT_TERMINAL_PROMPT=0 git push https://bobrapp:${TOKEN}@github.com/bobrapp/aigovops-foundation-site-redesign-June2026-ken-and-bob.git main 2>&1",
       "description": "Commit and push"
     },
     "message": "Commit and push",
@@ -855,7 +855,7 @@ Content:
     "context": null,
     "display_content": {
       "type": "json_block",
-      "json_block": "{\"language\": \"bash\", \"code\": \"cd ~/aigovops-repo\\ngit add index.html\\ngit commit -m \\\"Hero cards: remove Ken/Bob insights, add Next Event (Luma); fix Ken LinkedIn URL\\\"\\nTOKEN=\\\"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\\\"\\nGIT_TERMINAL_PROMPT=0 git push https://bobrapp:${TOKEN}@github.com/bobrapp/aigovops-foundation-site-redesign-June2026-ken-and-bob.git main 2>&1\"}"
+      "json_block": "{\"language\": \"bash\", \"code\": \"cd ~/aigovops-repo\\ngit add index.html\\ngit commit -m \\\"Hero cards: remove Ken/Bob insights, add Next Event (Luma); fix Ken LinkedIn URL\\\"\\nTOKEN=\\\"ghp_REDACTED_ROTATE_THIS_TOKEN\\\"\\nGIT_TERMINAL_PROMPT=0 git push https://bobrapp:${TOKEN}@github.com/bobrapp/aigovops-foundation-site-redesign-June2026-ken-and-bob.git main 2>&1\"}"
     },
     "approval_options": null,
     "approval_key": null,
@@ -1732,7 +1732,7 @@ Content:
     "id": "toolu_019RieGMyTRTSZYfjMXqn3qQ",
     "name": "bash_tool",
     "input": {
-      "command": "cd ~/aigovops-repo\ngit add js/chat.js index.html\ngit commit -m \"Update Beacon URL to GitHub Pages: bobrapp.github.io/aigovops-beacon/\"\nTOKEN=\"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\"\nGIT_TERMINAL_PROMPT=0 git push https://bobrapp:${TOKEN}@github.com/bobrapp/aigovops-foundation-site-redesign-June2026-ken-and-bob.git main 2>&1",
+      "command": "cd ~/aigovops-repo\ngit add js/chat.js index.html\ngit commit -m \"Update Beacon URL to GitHub Pages: bobrapp.github.io/aigovops-beacon/\"\nTOKEN=\"ghp_REDACTED_ROTATE_THIS_TOKEN\"\nGIT_TERMINAL_PROMPT=0 git push https://bobrapp:${TOKEN}@github.com/bobrapp/aigovops-foundation-site-redesign-June2026-ken-and-bob.git main 2>&1",
       "description": "Commit and push"
     },
     "message": "Commit and push",
@@ -1742,7 +1742,7 @@ Content:
     "context": null,
     "display_content": {
       "type": "json_block",
-      "json_block": "{\"language\": \"bash\", \"code\": \"cd ~/aigovops-repo\\ngit add js/chat.js index.html\\ngit commit -m \\\"Update Beacon URL to GitHub Pages: bobrapp.github.io/aigovops-beacon/\\\"\\nTOKEN=\\\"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\\\"\\nGIT_TERMINAL_PROMPT=0 git push https://bobrapp:${TOKEN}@github.com/bobrapp/aigovops-foundation-site-redesign-June2026-ken-and-bob.git main 2>&1\"}"
+      "json_block": "{\"language\": \"bash\", \"code\": \"cd ~/aigovops-repo\\ngit add js/chat.js index.html\\ngit commit -m \\\"Update Beacon URL to GitHub Pages: bobrapp.github.io/aigovops-beacon/\\\"\\nTOKEN=\\\"ghp_REDACTED_ROTATE_THIS_TOKEN\\\"\\nGIT_TERMINAL_PROMPT=0 git push https://bobrapp:${TOKEN}@github.com/bobrapp/aigovops-foundation-site-redesign-June2026-ken-and-bob.git main 2>&1\"}"
     },
     "approval_options": null,
     "approval_key": null,
@@ -2893,7 +2893,7 @@ Content:
     "id": "toolu_01GydCV16wLzDGsBtTPBLJwV",
     "name": "bash_tool",
     "input": {
-      "command": "cd ~/aigovops-repo\ngit add js/chat.js index.html\ngit commit -m \"Add Meet a Volunteer booking card (Office 365 Bookings)\"\nTOKEN=\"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\"\nGIT_TERMINAL_PROMPT=0 git push https://bobrapp:${TOKEN}@github.com/bobrapp/aigovops-foundation-site-redesign-June2026-ken-and-bob.git main 2>&1",
+      "command": "cd ~/aigovops-repo\ngit add js/chat.js index.html\ngit commit -m \"Add Meet a Volunteer booking card (Office 365 Bookings)\"\nTOKEN=\"ghp_REDACTED_ROTATE_THIS_TOKEN\"\nGIT_TERMINAL_PROMPT=0 git push https://bobrapp:${TOKEN}@github.com/bobrapp/aigovops-foundation-site-redesign-June2026-ken-and-bob.git main 2>&1",
       "description": "Commit and push"
     },
     "message": "Commit and push",
@@ -2903,7 +2903,7 @@ Content:
     "context": null,
     "display_content": {
       "type": "json_block",
-      "json_block": "{\"language\": \"bash\", \"code\": \"cd ~/aigovops-repo\\ngit add js/chat.js index.html\\ngit commit -m \\\"Add Meet a Volunteer booking card (Office 365 Bookings)\\\"\\nTOKEN=\\\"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\\\"\\nGIT_TERMINAL_PROMPT=0 git push https://bobrapp:${TOKEN}@github.com/bobrapp/aigovops-foundation-site-redesign-June2026-ken-and-bob.git main 2>&1\"}"
+      "json_block": "{\"language\": \"bash\", \"code\": \"cd ~/aigovops-repo\\ngit add js/chat.js index.html\\ngit commit -m \\\"Add Meet a Volunteer booking card (Office 365 Bookings)\\\"\\nTOKEN=\\\"ghp_REDACTED_ROTATE_THIS_TOKEN\\\"\\nGIT_TERMINAL_PROMPT=0 git push https://bobrapp:${TOKEN}@github.com/bobrapp/aigovops-foundation-site-redesign-June2026-ken-and-bob.git main 2>&1\"}"
     },
     "approval_options": null,
     "approval_key": null,
@@ -3491,7 +3491,7 @@ Content:
     "id": "toolu_01BpeZpMefSaUrJ9f39reamm",
     "name": "bash_tool",
     "input": {
-      "command": "cd ~/aigovops-repo\ngit add scripts/test-unit.js\ngit commit -m \"Add meeting intent coverage to unit tests (29 cases)\"\nTOKEN=\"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\"\nGIT_TERMINAL_PROMPT=0 git push https://bobrapp:${TOKEN}@github.com/bobrapp/aigovops-foundation-site-redesign-June2026-ken-and-bob.git main 2>&1",
+      "command": "cd ~/aigovops-repo\ngit add scripts/test-unit.js\ngit commit -m \"Add meeting intent coverage to unit tests (29 cases)\"\nTOKEN=\"ghp_REDACTED_ROTATE_THIS_TOKEN\"\nGIT_TERMINAL_PROMPT=0 git push https://bobrapp:${TOKEN}@github.com/bobrapp/aigovops-foundation-site-redesign-June2026-ken-and-bob.git main 2>&1",
       "description": "Commit and push updated test suite"
     },
     "message": "Commit and push updated test suite",
@@ -3501,7 +3501,7 @@ Content:
     "context": null,
     "display_content": {
       "type": "json_block",
-      "json_block": "{\"language\": \"bash\", \"code\": \"cd ~/aigovops-repo\\ngit add scripts/test-unit.js\\ngit commit -m \\\"Add meeting intent coverage to unit tests (29 cases)\\\"\\nTOKEN=\\\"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\\\"\\nGIT_TERMINAL_PROMPT=0 git push https://bobrapp:${TOKEN}@github.com/bobrapp/aigovops-foundation-site-redesign-June2026-ken-and-bob.git main 2>&1\"}"
+      "json_block": "{\"language\": \"bash\", \"code\": \"cd ~/aigovops-repo\\ngit add scripts/test-unit.js\\ngit commit -m \\\"Add meeting intent coverage to unit tests (29 cases)\\\"\\nTOKEN=\\\"ghp_REDACTED_ROTATE_THIS_TOKEN\\\"\\nGIT_TERMINAL_PROMPT=0 git push https://bobrapp:${TOKEN}@github.com/bobrapp/aigovops-foundation-site-redesign-June2026-ken-and-bob.git main 2>&1\"}"
     },
     "approval_options": null,
     "approval_key": null,
@@ -3885,7 +3885,7 @@ Content:
     "id": "toolu_0113cTGrLPnjGQb3RVkhtU3L",
     "name": "bash_tool",
     "input": {
-      "command": "cd ~/aigovops-repo\ngit add js/main.js\ngit commit -m \"Fix Ken Johnston LinkedIn URL in main.js: kenjohnston \u2192 rkjohnston\"\nTOKEN=\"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\"\nGIT_TERMINAL_PROMPT=0 git push https://bobrapp:${TOKEN}@github.com/bobrapp/aigovops-foundation-site-redesign-June2026-ken-and-bob.git main 2>&1",
+      "command": "cd ~/aigovops-repo\ngit add js/main.js\ngit commit -m \"Fix Ken Johnston LinkedIn URL in main.js: kenjohnston \u2192 rkjohnston\"\nTOKEN=\"ghp_REDACTED_ROTATE_THIS_TOKEN\"\nGIT_TERMINAL_PROMPT=0 git push https://bobrapp:${TOKEN}@github.com/bobrapp/aigovops-foundation-site-redesign-June2026-ken-and-bob.git main 2>&1",
       "description": "Commit and push"
     },
     "message": "Commit and push",
@@ -3895,7 +3895,7 @@ Content:
     "context": null,
     "display_content": {
       "type": "json_block",
-      "json_block": "{\"language\": \"bash\", \"code\": \"cd ~/aigovops-repo\\ngit add js/main.js\\ngit commit -m \\\"Fix Ken Johnston LinkedIn URL in main.js: kenjohnston \\u2192 rkjohnston\\\"\\nTOKEN=\\\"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\\\"\\nGIT_TERMINAL_PROMPT=0 git push https://bobrapp:${TOKEN}@github.com/bobrapp/aigovops-foundation-site-redesign-June2026-ken-and-bob.git main 2>&1\"}"
+      "json_block": "{\"language\": \"bash\", \"code\": \"cd ~/aigovops-repo\\ngit add js/main.js\\ngit commit -m \\\"Fix Ken Johnston LinkedIn URL in main.js: kenjohnston \\u2192 rkjohnston\\\"\\nTOKEN=\\\"ghp_REDACTED_ROTATE_THIS_TOKEN\\\"\\nGIT_TERMINAL_PROMPT=0 git push https://bobrapp:${TOKEN}@github.com/bobrapp/aigovops-foundation-site-redesign-June2026-ken-and-bob.git main 2>&1\"}"
     },
     "approval_options": null,
     "approval_key": null,
@@ -4455,7 +4455,7 @@ Content:
     "id": "toolu_01TqdCkoLR4cMzTVxuAqWXij",
     "name": "bash_tool",
     "input": {
-      "command": "cd ~/aigovops-repo\ngit add js/main.js js/chat.js scripts/fetch_posts.py\ngit commit -m \"Use rss.app RSS feed for Ken Johnston's posts (view all + chatbot + fetch script)\"\nTOKEN=\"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\"\nGIT_TERMINAL_PROMPT=0 git push https://bobrapp:${TOKEN}@github.com/bobrapp/aigovops-foundation-site-redesign-June2026-ken-and-bob.git main 2>&1",
+      "command": "cd ~/aigovops-repo\ngit add js/main.js js/chat.js scripts/fetch_posts.py\ngit commit -m \"Use rss.app RSS feed for Ken Johnston's posts (view all + chatbot + fetch script)\"\nTOKEN=\"ghp_REDACTED_ROTATE_THIS_TOKEN\"\nGIT_TERMINAL_PROMPT=0 git push https://bobrapp:${TOKEN}@github.com/bobrapp/aigovops-foundation-site-redesign-June2026-ken-and-bob.git main 2>&1",
       "description": "Commit and push"
     },
     "message": "Commit and push",
@@ -4465,7 +4465,7 @@ Content:
     "context": null,
     "display_content": {
       "type": "json_block",
-      "json_block": "{\"language\": \"bash\", \"code\": \"cd ~/aigovops-repo\\ngit add js/main.js js/chat.js scripts/fetch_posts.py\\ngit commit -m \\\"Use rss.app RSS feed for Ken Johnston's posts (view all + chatbot + fetch script)\\\"\\nTOKEN=\\\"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\\\"\\nGIT_TERMINAL_PROMPT=0 git push https://bobrapp:${TOKEN}@github.com/bobrapp/aigovops-foundation-site-redesign-June2026-ken-and-bob.git main 2>&1\"}"
+      "json_block": "{\"language\": \"bash\", \"code\": \"cd ~/aigovops-repo\\ngit add js/main.js js/chat.js scripts/fetch_posts.py\\ngit commit -m \\\"Use rss.app RSS feed for Ken Johnston's posts (view all + chatbot + fetch script)\\\"\\nTOKEN=\\\"ghp_REDACTED_ROTATE_THIS_TOKEN\\\"\\nGIT_TERMINAL_PROMPT=0 git push https://bobrapp:${TOKEN}@github.com/bobrapp/aigovops-foundation-site-redesign-June2026-ken-and-bob.git main 2>&1\"}"
     },
     "approval_options": null,
     "approval_key": null,
@@ -6875,7 +6875,7 @@ Content:
     "id": "toolu_016TMDh1MpvaEus2SXgxQh5Y",
     "name": "bash_tool",
     "input": {
-      "command": "cd ~/aigovops-repo\nTOKEN=\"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\"\nGIT_TERMINAL_PROMPT=0 git push https://bobrapp:${TOKEN}@github.com/bobrapp/aigovops-foundation-site-redesign-June2026-ken-and-bob.git main 2>&1",
+      "command": "cd ~/aigovops-repo\nTOKEN=\"ghp_REDACTED_ROTATE_THIS_TOKEN\"\nGIT_TERMINAL_PROMPT=0 git push https://bobrapp:${TOKEN}@github.com/bobrapp/aigovops-foundation-site-redesign-June2026-ken-and-bob.git main 2>&1",
       "description": "Push all pending commits"
     },
     "message": "Push all pending commits",
@@ -6885,7 +6885,7 @@ Content:
     "context": null,
     "display_content": {
       "type": "json_block",
-      "json_block": "{\"language\": \"bash\", \"code\": \"cd ~/aigovops-repo\\nTOKEN=\\\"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\\\"\\nGIT_TERMINAL_PROMPT=0 git push https://bobrapp:${TOKEN}@github.com/bobrapp/aigovops-foundation-site-redesign-June2026-ken-and-bob.git main 2>&1\"}"
+      "json_block": "{\"language\": \"bash\", \"code\": \"cd ~/aigovops-repo\\nTOKEN=\\\"ghp_REDACTED_ROTATE_THIS_TOKEN\\\"\\nGIT_TERMINAL_PROMPT=0 git push https://bobrapp:${TOKEN}@github.com/bobrapp/aigovops-foundation-site-redesign-June2026-ken-and-bob.git main 2>&1\"}"
     },
     "approval_options": null,
     "approval_key": null,
@@ -7151,7 +7151,7 @@ Content:
     "id": "toolu_01HAYo5chNU43fm4Wpz1jvQJ",
     "name": "bash_tool",
     "input": {
-      "command": "cd ~/aigovops-repo\ngit add js/main.js js/chat.js\ngit commit -m \"Fix Ken posts button: link to LinkedIn profile, not raw RSS feed (RSS feed stays in fetch script only)\"\nTOKEN=\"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\"\nGIT_TERMINAL_PROMPT=0 git push https://bobrapp:${TOKEN}@github.com/bobrapp/aigovops-foundation-site-redesign-June2026-ken-and-bob.git main 2>&1",
+      "command": "cd ~/aigovops-repo\ngit add js/main.js js/chat.js\ngit commit -m \"Fix Ken posts button: link to LinkedIn profile, not raw RSS feed (RSS feed stays in fetch script only)\"\nTOKEN=\"ghp_REDACTED_ROTATE_THIS_TOKEN\"\nGIT_TERMINAL_PROMPT=0 git push https://bobrapp:${TOKEN}@github.com/bobrapp/aigovops-foundation-site-redesign-June2026-ken-and-bob.git main 2>&1",
       "description": "Commit and push"
     },
     "message": "Commit and push",
@@ -7161,7 +7161,7 @@ Content:
     "context": null,
     "display_content": {
       "type": "json_block",
-      "json_block": "{\"language\": \"bash\", \"code\": \"cd ~/aigovops-repo\\ngit add js/main.js js/chat.js\\ngit commit -m \\\"Fix Ken posts button: link to LinkedIn profile, not raw RSS feed (RSS feed stays in fetch script only)\\\"\\nTOKEN=\\\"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\\\"\\nGIT_TERMINAL_PROMPT=0 git push https://bobrapp:${TOKEN}@github.com/bobrapp/aigovops-foundation-site-redesign-June2026-ken-and-bob.git main 2>&1\"}"
+      "json_block": "{\"language\": \"bash\", \"code\": \"cd ~/aigovops-repo\\ngit add js/main.js js/chat.js\\ngit commit -m \\\"Fix Ken posts button: link to LinkedIn profile, not raw RSS feed (RSS feed stays in fetch script only)\\\"\\nTOKEN=\\\"ghp_REDACTED_ROTATE_THIS_TOKEN\\\"\\nGIT_TERMINAL_PROMPT=0 git push https://bobrapp:${TOKEN}@github.com/bobrapp/aigovops-foundation-site-redesign-June2026-ken-and-bob.git main 2>&1\"}"
     },
     "approval_options": null,
     "approval_key": null,
@@ -8550,7 +8550,7 @@ Content:
     "id": "toolu_013tBtZXJnNdSwuL41EwG8hi",
     "name": "bash_tool",
     "input": {
-      "command": "cd ~/aigovops-repo\ngit add js/schedule.js js/chat.js css/style.css index.html\ngit commit -m \"Add scheduling agent: modal flow, M365 free/busy check, hero card + chatbot intent\"\nTOKEN=\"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\"\nGIT_TERMINAL_PROMPT=0 git push https://bobrapp:${TOKEN}@github.com/bobrapp/aigovops-foundation-site-redesign-June2026-ken-and-bob.git main 2>&1",
+      "command": "cd ~/aigovops-repo\ngit add js/schedule.js js/chat.js css/style.css index.html\ngit commit -m \"Add scheduling agent: modal flow, M365 free/busy check, hero card + chatbot intent\"\nTOKEN=\"ghp_REDACTED_ROTATE_THIS_TOKEN\"\nGIT_TERMINAL_PROMPT=0 git push https://bobrapp:${TOKEN}@github.com/bobrapp/aigovops-foundation-site-redesign-June2026-ken-and-bob.git main 2>&1",
       "description": "Commit and push"
     },
     "message": "Commit and push",
@@ -8560,7 +8560,7 @@ Content:
     "context": null,
     "display_content": {
       "type": "json_block",
-      "json_block": "{\"language\": \"bash\", \"code\": \"cd ~/aigovops-repo\\ngit add js/schedule.js js/chat.js css/style.css index.html\\ngit commit -m \\\"Add scheduling agent: modal flow, M365 free/busy check, hero card + chatbot intent\\\"\\nTOKEN=\\\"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\\\"\\nGIT_TERMINAL_PROMPT=0 git push https://bobrapp:${TOKEN}@github.com/bobrapp/aigovops-foundation-site-redesign-June2026-ken-and-bob.git main 2>&1\"}"
+      "json_block": "{\"language\": \"bash\", \"code\": \"cd ~/aigovops-repo\\ngit add js/schedule.js js/chat.js css/style.css index.html\\ngit commit -m \\\"Add scheduling agent: modal flow, M365 free/busy check, hero card + chatbot intent\\\"\\nTOKEN=\\\"ghp_REDACTED_ROTATE_THIS_TOKEN\\\"\\nGIT_TERMINAL_PROMPT=0 git push https://bobrapp:${TOKEN}@github.com/bobrapp/aigovops-foundation-site-redesign-June2026-ken-and-bob.git main 2>&1\"}"
     },
     "approval_options": null,
     "approval_key": null,
@@ -8852,7 +8852,7 @@ Content:
     "id": "toolu_01Y1oddQsu79RoZqYgwYyBD2",
     "name": "bash_tool",
     "input": {
-      "command": "cd ~/aigovops-repo\ngit add .github/workflows/fetch-linkedin-posts.yml\ngit commit -m \"Fetch LinkedIn posts twice daily: 7am + 7pm UTC (midnight + noon Pacific)\"\nTOKEN=\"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\"\nGIT_TERMINAL_PROMPT=0 git push https://bobrapp:${TOKEN}@github.com/bobrapp/aigovops-foundation-site-redesign-June2026-ken-and-bob.git main 2>&1",
+      "command": "cd ~/aigovops-repo\ngit add .github/workflows/fetch-linkedin-posts.yml\ngit commit -m \"Fetch LinkedIn posts twice daily: 7am + 7pm UTC (midnight + noon Pacific)\"\nTOKEN=\"ghp_REDACTED_ROTATE_THIS_TOKEN\"\nGIT_TERMINAL_PROMPT=0 git push https://bobrapp:${TOKEN}@github.com/bobrapp/aigovops-foundation-site-redesign-June2026-ken-and-bob.git main 2>&1",
       "description": "Commit and push updated workflow"
     },
     "message": "Commit and push updated workflow",
@@ -8862,7 +8862,7 @@ Content:
     "context": null,
     "display_content": {
       "type": "json_block",
-      "json_block": "{\"language\": \"bash\", \"code\": \"cd ~/aigovops-repo\\ngit add .github/workflows/fetch-linkedin-posts.yml\\ngit commit -m \\\"Fetch LinkedIn posts twice daily: 7am + 7pm UTC (midnight + noon Pacific)\\\"\\nTOKEN=\\\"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\\\"\\nGIT_TERMINAL_PROMPT=0 git push https://bobrapp:${TOKEN}@github.com/bobrapp/aigovops-foundation-site-redesign-June2026-ken-and-bob.git main 2>&1\"}"
+      "json_block": "{\"language\": \"bash\", \"code\": \"cd ~/aigovops-repo\\ngit add .github/workflows/fetch-linkedin-posts.yml\\ngit commit -m \\\"Fetch LinkedIn posts twice daily: 7am + 7pm UTC (midnight + noon Pacific)\\\"\\nTOKEN=\\\"ghp_REDACTED_ROTATE_THIS_TOKEN\\\"\\nGIT_TERMINAL_PROMPT=0 git push https://bobrapp:${TOKEN}@github.com/bobrapp/aigovops-foundation-site-redesign-June2026-ken-and-bob.git main 2>&1\"}"
     },
     "approval_options": null,
     "approval_key": null,
@@ -8914,7 +8914,7 @@ Content:
     "id": "toolu_01BpLNCdVtBFYBrkahKJ8FHK",
     "name": "bash_tool",
     "input": {
-      "command": "TOKEN=\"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\"\ncurl -s -X POST \\\n  -H \"Authorization: Bearer $TOKEN\" \\\n  -H \"Accept: application/vnd.github+json\" \\\n  \"https://api.github.com/repos/bobrapp/aigovops-foundation-site-redesign-June2026-ken-and-bob/actions/workflows/fetch-linkedin-posts.yml/dispatches\" \\\n  -d '{\"ref\":\"main\"}' \\\n  -w \"\\nHTTP Status: %{http_code}\\n\"",
+      "command": "TOKEN=\"ghp_REDACTED_ROTATE_THIS_TOKEN\"\ncurl -s -X POST \\\n  -H \"Authorization: Bearer $TOKEN\" \\\n  -H \"Accept: application/vnd.github+json\" \\\n  \"https://api.github.com/repos/bobrapp/aigovops-foundation-site-redesign-June2026-ken-and-bob/actions/workflows/fetch-linkedin-posts.yml/dispatches\" \\\n  -d '{\"ref\":\"main\"}' \\\n  -w \"\\nHTTP Status: %{http_code}\\n\"",
       "description": "Trigger workflow_dispatch via GitHub API"
     },
     "message": "Trigger workflow_dispatch via GitHub API",
@@ -8924,7 +8924,7 @@ Content:
     "context": null,
     "display_content": {
       "type": "json_block",
-      "json_block": "{\"language\": \"bash\", \"code\": \"TOKEN=\\\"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\\\"\\ncurl -s -X POST \\\\\\n  -H \\\"Authorization: Bearer $TOKEN\\\" \\\\\\n  -H \\\"Accept: application/vnd.github+json\\\" \\\\\\n  \\\"https://api.github.com/repos/bobrapp/aigovops-foundation-site-redesign-June2026-ken-and-bob/actions/workflows/fetch-linkedin-posts.yml/dispatches\\\" \\\\\\n  -d '{\\\"ref\\\":\\\"main\\\"}' \\\\\\n  -w \\\"\\\\nHTTP Status: %{http_code}\\\\n\\\"\"}"
+      "json_block": "{\"language\": \"bash\", \"code\": \"TOKEN=\\\"ghp_REDACTED_ROTATE_THIS_TOKEN\\\"\\ncurl -s -X POST \\\\\\n  -H \\\"Authorization: Bearer $TOKEN\\\" \\\\\\n  -H \\\"Accept: application/vnd.github+json\\\" \\\\\\n  \\\"https://api.github.com/repos/bobrapp/aigovops-foundation-site-redesign-June2026-ken-and-bob/actions/workflows/fetch-linkedin-posts.yml/dispatches\\\" \\\\\\n  -d '{\\\"ref\\\":\\\"main\\\"}' \\\\\\n  -w \\\"\\\\nHTTP Status: %{http_code}\\\\n\\\"\"}"
     },
     "approval_options": null,
     "approval_key": null,
@@ -8976,7 +8976,7 @@ Content:
     "id": "toolu_015R9TeuLG8TAWgEBNc7inkr",
     "name": "bash_tool",
     "input": {
-      "command": "sleep 8\nTOKEN=\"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\"\ncurl -s \\\n  -H \"Authorization: Bearer $TOKEN\" \\\n  -H \"Accept: application/vnd.github+json\" \\\n  \"https://api.github.com/repos/bobrapp/aigovops-foundation-site-redesign-June2026-ken-and-bob/actions/runs?per_page=3\" \\\n  | python3 -c \"\nimport sys, json\nruns = json.load(sys.stdin)['workflow_runs']\nfor r in runs[:3]:\n    print(f\\\"{r['name']} | {r['status']} | {r['conclusion'] or 'running'} | {r['created_at']}\\\")\"",
+      "command": "sleep 8\nTOKEN=\"ghp_REDACTED_ROTATE_THIS_TOKEN\"\ncurl -s \\\n  -H \"Authorization: Bearer $TOKEN\" \\\n  -H \"Accept: application/vnd.github+json\" \\\n  \"https://api.github.com/repos/bobrapp/aigovops-foundation-site-redesign-June2026-ken-and-bob/actions/runs?per_page=3\" \\\n  | python3 -c \"\nimport sys, json\nruns = json.load(sys.stdin)['workflow_runs']\nfor r in runs[:3]:\n    print(f\\\"{r['name']} | {r['status']} | {r['conclusion'] or 'running'} | {r['created_at']}\\\")\"",
       "description": "Check workflow run status"
     },
     "message": "Check workflow run status",
@@ -8986,7 +8986,7 @@ Content:
     "context": null,
     "display_content": {
       "type": "json_block",
-      "json_block": "{\"language\": \"bash\", \"code\": \"sleep 8\\nTOKEN=\\\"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\\\"\\ncurl -s \\\\\\n  -H \\\"Authorization: Bearer $TOKEN\\\" \\\\\\n  -H \\\"Accept: application/vnd.github+json\\\" \\\\\\n  \\\"https://api.github.com/repos/bobrapp/aigovops-foundation-site-redesign-June2026-ken-and-bob/actions/runs?per_page=3\\\" \\\\\\n  | python3 -c \\\"\\nimport sys, json\\nruns = json.load(sys.stdin)['workflow_runs']\\nfor r in runs[:3]:\\n    print(f\\\\\\\"{r['name']} | {r['status']} | {r['conclusion'] or 'running'} | {r['created_at']}\\\\\\\")\\\"\"}"
+      "json_block": "{\"language\": \"bash\", \"code\": \"sleep 8\\nTOKEN=\\\"ghp_REDACTED_ROTATE_THIS_TOKEN\\\"\\ncurl -s \\\\\\n  -H \\\"Authorization: Bearer $TOKEN\\\" \\\\\\n  -H \\\"Accept: application/vnd.github+json\\\" \\\\\\n  \\\"https://api.github.com/repos/bobrapp/aigovops-foundation-site-redesign-June2026-ken-and-bob/actions/runs?per_page=3\\\" \\\\\\n  | python3 -c \\\"\\nimport sys, json\\nruns = json.load(sys.stdin)['workflow_runs']\\nfor r in runs[:3]:\\n    print(f\\\\\\\"{r['name']} | {r['status']} | {r['conclusion'] or 'running'} | {r['created_at']}\\\\\\\")\\\"\"}"
     },
     "approval_options": null,
     "approval_key": null,
@@ -9038,7 +9038,7 @@ Content:
     "id": "toolu_01RZaCHzqjvV1ETgrENzzBh3",
     "name": "bash_tool",
     "input": {
-      "command": "cd ~/aigovops-repo && git pull --quiet\nTOKEN=\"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\"\nGIT_TERMINAL_PROMPT=0 git pull https://bobrapp:${TOKEN}@github.com/bobrapp/aigovops-foundation-site-redesign-June2026-ken-and-bob.git main 2>&1 | tail -3\npython3 -c \"\nimport json\nd = json.load(open('data/linkedin-posts.json'))\nken = d.get('ken', [])\nbob = d.get('bob', [])\nprint(f'Ken posts: {len(ken)}')\nprint(f'Bob posts: {len(bob)}')\nif ken: print(f'Ken latest: {ken[0][\\\"title\\\"][:80]}')\nif bob: print(f'Bob latest: {bob[0][\\\"title\\\"][:80]}')\n\"",
+      "command": "cd ~/aigovops-repo && git pull --quiet\nTOKEN=\"ghp_REDACTED_ROTATE_THIS_TOKEN\"\nGIT_TERMINAL_PROMPT=0 git pull https://bobrapp:${TOKEN}@github.com/bobrapp/aigovops-foundation-site-redesign-June2026-ken-and-bob.git main 2>&1 | tail -3\npython3 -c \"\nimport json\nd = json.load(open('data/linkedin-posts.json'))\nken = d.get('ken', [])\nbob = d.get('bob', [])\nprint(f'Ken posts: {len(ken)}')\nprint(f'Bob posts: {len(bob)}')\nif ken: print(f'Ken latest: {ken[0][\\\"title\\\"][:80]}')\nif bob: print(f'Bob latest: {bob[0][\\\"title\\\"][:80]}')\n\"",
       "description": "Pull latest and check posts JSON"
     },
     "message": "Pull latest and check posts JSON",
@@ -9048,7 +9048,7 @@ Content:
     "context": null,
     "display_content": {
       "type": "json_block",
-      "json_block": "{\"language\": \"bash\", \"code\": \"cd ~/aigovops-repo && git pull --quiet\\nTOKEN=\\\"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\\\"\\nGIT_TERMINAL_PROMPT=0 git pull https://bobrapp:${TOKEN}@github.com/bobrapp/aigovops-foundation-site-redesign-June2026-ken-and-bob.git main 2>&1 | tail -3\\npython3 -c \\\"\\nimport json\\nd = json.load(open('data/linkedin-posts.json'))\\nken = d.get('ken', [])\\nbob = d.get('bob', [])\\nprint(f'Ken posts: {len(ken)}')\\nprint(f'Bob posts: {len(bob)}')\\nif ken: print(f'Ken latest: {ken[0][\\\\\\\"title\\\\\\\"][:80]}')\\nif bob: print(f'Bob latest: {bob[0][\\\\\\\"title\\\\\\\"][:80]}')\\n\\\"\"}"
+      "json_block": "{\"language\": \"bash\", \"code\": \"cd ~/aigovops-repo && git pull --quiet\\nTOKEN=\\\"ghp_REDACTED_ROTATE_THIS_TOKEN\\\"\\nGIT_TERMINAL_PROMPT=0 git pull https://bobrapp:${TOKEN}@github.com/bobrapp/aigovops-foundation-site-redesign-June2026-ken-and-bob.git main 2>&1 | tail -3\\npython3 -c \\\"\\nimport json\\nd = json.load(open('data/linkedin-posts.json'))\\nken = d.get('ken', [])\\nbob = d.get('bob', [])\\nprint(f'Ken posts: {len(ken)}')\\nprint(f'Bob posts: {len(bob)}')\\nif ken: print(f'Ken latest: {ken[0][\\\\\\\"title\\\\\\\"][:80]}')\\nif bob: print(f'Bob latest: {bob[0][\\\\\\\"title\\\\\\\"][:80]}')\\n\\\"\"}"
     },
     "approval_options": null,
     "approval_key": null,
@@ -9178,7 +9178,7 @@ Content:
     "id": "toolu_012xMJubu1eUyH2F6Es1hfq9",
     "name": "bash_tool",
     "input": {
-      "command": "cd ~/aigovops-repo\ngit add index.html\ngit commit -m \"Add ken.johnston@aigovops.community to footer\"\nTOKEN=\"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\"\nGIT_TERMINAL_PROMPT=0 git push https://bobrapp:${TOKEN}@github.com/bobrapp/aigovops-foundation-site-redesign-June2026-ken-and-bob.git main 2>&1",
+      "command": "cd ~/aigovops-repo\ngit add index.html\ngit commit -m \"Add ken.johnston@aigovops.community to footer\"\nTOKEN=\"ghp_REDACTED_ROTATE_THIS_TOKEN\"\nGIT_TERMINAL_PROMPT=0 git push https://bobrapp:${TOKEN}@github.com/bobrapp/aigovops-foundation-site-redesign-June2026-ken-and-bob.git main 2>&1",
       "description": "Commit and push"
     },
     "message": "Commit and push",
@@ -9188,7 +9188,7 @@ Content:
     "context": null,
     "display_content": {
       "type": "json_block",
-      "json_block": "{\"language\": \"bash\", \"code\": \"cd ~/aigovops-repo\\ngit add index.html\\ngit commit -m \\\"Add ken.johnston@aigovops.community to footer\\\"\\nTOKEN=\\\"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\\\"\\nGIT_TERMINAL_PROMPT=0 git push https://bobrapp:${TOKEN}@github.com/bobrapp/aigovops-foundation-site-redesign-June2026-ken-and-bob.git main 2>&1\"}"
+      "json_block": "{\"language\": \"bash\", \"code\": \"cd ~/aigovops-repo\\ngit add index.html\\ngit commit -m \\\"Add ken.johnston@aigovops.community to footer\\\"\\nTOKEN=\\\"ghp_REDACTED_ROTATE_THIS_TOKEN\\\"\\nGIT_TERMINAL_PROMPT=0 git push https://bobrapp:${TOKEN}@github.com/bobrapp/aigovops-foundation-site-redesign-June2026-ken-and-bob.git main 2>&1\"}"
     },
     "approval_options": null,
     "approval_key": null,
@@ -9729,7 +9729,7 @@ Content:
     "id": "toolu_01Gu79ZEKVpn2UZX46SxLGEU",
     "name": "bash_tool",
     "input": {
-      "command": "cd ~/aigovops-repo\ngit add blog.html events.html\ngit commit -m \"Remove Events nav/footer links from home; stub events.html (Coming Soon \u2192 Luma)\"\nTOKEN=\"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\"\nGIT_TERMINAL_PROMPT=0 git push https://bobrapp:${TOKEN}@github.com/bobrapp/aigovops-foundation-site-redesign-June2026-ken-and-bob.git main 2>&1",
+      "command": "cd ~/aigovops-repo\ngit add blog.html events.html\ngit commit -m \"Remove Events nav/footer links from home; stub events.html (Coming Soon \u2192 Luma)\"\nTOKEN=\"ghp_REDACTED_ROTATE_THIS_TOKEN\"\nGIT_TERMINAL_PROMPT=0 git push https://bobrapp:${TOKEN}@github.com/bobrapp/aigovops-foundation-site-redesign-June2026-ken-and-bob.git main 2>&1",
       "description": "Commit and push"
     },
     "message": "Commit and push",
@@ -9739,7 +9739,7 @@ Content:
     "context": null,
     "display_content": {
       "type": "json_block",
-      "json_block": "{\"language\": \"bash\", \"code\": \"cd ~/aigovops-repo\\ngit add blog.html events.html\\ngit commit -m \\\"Remove Events nav/footer links from home; stub events.html (Coming Soon \\u2192 Luma)\\\"\\nTOKEN=\\\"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\\\"\\nGIT_TERMINAL_PROMPT=0 git push https://bobrapp:${TOKEN}@github.com/bobrapp/aigovops-foundation-site-redesign-June2026-ken-and-bob.git main 2>&1\"}"
+      "json_block": "{\"language\": \"bash\", \"code\": \"cd ~/aigovops-repo\\ngit add blog.html events.html\\ngit commit -m \\\"Remove Events nav/footer links from home; stub events.html (Coming Soon \\u2192 Luma)\\\"\\nTOKEN=\\\"ghp_REDACTED_ROTATE_THIS_TOKEN\\\"\\nGIT_TERMINAL_PROMPT=0 git push https://bobrapp:${TOKEN}@github.com/bobrapp/aigovops-foundation-site-redesign-June2026-ken-and-bob.git main 2>&1\"}"
     },
     "approval_options": null,
     "approval_key": null,
@@ -12185,7 +12185,7 @@ Content:
     "id": "toolu_01YRcGDvhZUY21uani3PbGqP",
     "name": "bash_tool",
     "input": {
-      "command": "cd ~/aigovops-repo\ngit commit -m \"PR #1: Quality, polish & accessibility \u2014 all 9 items\n\n- fix: strip hashtag-only titles in fetch_posts.py, use first real sentence\n- fix: uniform hero action cards, Schedule a Call as primary CTA (filled purple)\n- fix: chatbot bubble aria-label, badge clears on open, aria-live on messages\n- fix: skip-to-content link, Schedule button aria-label, post card new-tab labels\n- fix: tighten inter-section padding 72px \u2192 52px\n- fix: hero sub-text + muted text contrast (WCAG AA)\n- feat: favicons (32px, 16px, apple-touch-icon) generated from logo\n- fix: post card smart word-boundary truncation with Read \u2192 cue\n- feat: dynamic PST/PDT + UTC offset in scheduling agent slot labels\"\nTOKEN=\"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\"\nGIT_TERMINAL_PROMPT=0 git push https://bobrapp:${TOKEN}@github.com/bobrapp/aigovops-foundation-site-redesign-June2026-ken-and-bob.git main 2>&1",
+      "command": "cd ~/aigovops-repo\ngit commit -m \"PR #1: Quality, polish & accessibility \u2014 all 9 items\n\n- fix: strip hashtag-only titles in fetch_posts.py, use first real sentence\n- fix: uniform hero action cards, Schedule a Call as primary CTA (filled purple)\n- fix: chatbot bubble aria-label, badge clears on open, aria-live on messages\n- fix: skip-to-content link, Schedule button aria-label, post card new-tab labels\n- fix: tighten inter-section padding 72px \u2192 52px\n- fix: hero sub-text + muted text contrast (WCAG AA)\n- feat: favicons (32px, 16px, apple-touch-icon) generated from logo\n- fix: post card smart word-boundary truncation with Read \u2192 cue\n- feat: dynamic PST/PDT + UTC offset in scheduling agent slot labels\"\nTOKEN=\"ghp_REDACTED_ROTATE_THIS_TOKEN\"\nGIT_TERMINAL_PROMPT=0 git push https://bobrapp:${TOKEN}@github.com/bobrapp/aigovops-foundation-site-redesign-June2026-ken-and-bob.git main 2>&1",
       "description": "Commit and push PR #1"
     },
     "message": "Commit and push PR #1",
@@ -12195,7 +12195,7 @@ Content:
     "context": null,
     "display_content": {
       "type": "json_block",
-      "json_block": "{\"language\": \"bash\", \"code\": \"cd ~/aigovops-repo\\ngit commit -m \\\"PR #1: Quality, polish & accessibility \\u2014 all 9 items\\n\\n- fix: strip hashtag-only titles in fetch_posts.py, use first real sentence\\n- fix: uniform hero action cards, Schedule a Call as primary CTA (filled purple)\\n- fix: chatbot bubble aria-label, badge clears on open, aria-live on messages\\n- fix: skip-to-content link, Schedule button aria-label, post card new-tab labels\\n- fix: tighten inter-section padding 72px \\u2192 52px\\n- fix: hero sub-text + muted text contrast (WCAG AA)\\n- feat: favicons (32px, 16px, apple-touch-icon) generated from logo\\n- fix: post card smart word-boundary truncation with Read \\u2192 cue\\n- feat: dynamic PST/PDT + UTC offset in scheduling agent slot labels\\\"\\nTOKEN=\\\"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\\\"\\nGIT_TERMINAL_PROMPT=0 git push https://bobrapp:${TOKEN}@github.com/bobrapp/aigovops-foundation-site-redesign-June2026-ken-and-bob.git main 2>&1\"}"
+      "json_block": "{\"language\": \"bash\", \"code\": \"cd ~/aigovops-repo\\ngit commit -m \\\"PR #1: Quality, polish & accessibility \\u2014 all 9 items\\n\\n- fix: strip hashtag-only titles in fetch_posts.py, use first real sentence\\n- fix: uniform hero action cards, Schedule a Call as primary CTA (filled purple)\\n- fix: chatbot bubble aria-label, badge clears on open, aria-live on messages\\n- fix: skip-to-content link, Schedule button aria-label, post card new-tab labels\\n- fix: tighten inter-section padding 72px \\u2192 52px\\n- fix: hero sub-text + muted text contrast (WCAG AA)\\n- feat: favicons (32px, 16px, apple-touch-icon) generated from logo\\n- fix: post card smart word-boundary truncation with Read \\u2192 cue\\n- feat: dynamic PST/PDT + UTC offset in scheduling agent slot labels\\\"\\nTOKEN=\\\"ghp_REDACTED_ROTATE_THIS_TOKEN\\\"\\nGIT_TERMINAL_PROMPT=0 git push https://bobrapp:${TOKEN}@github.com/bobrapp/aigovops-foundation-site-redesign-June2026-ken-and-bob.git main 2>&1\"}"
     },
     "approval_options": null,
     "approval_key": null,
@@ -12247,7 +12247,7 @@ Content:
     "id": "toolu_01SJ1iBJkHyPHvnuPQVb5zsH",
     "name": "bash_tool",
     "input": {
-      "command": "TOKEN=\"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\"\ncurl -s -X POST \\\n  -H \"Authorization: Bearer $TOKEN\" \\\n  -H \"Accept: application/vnd.github+json\" \\\n  \"https://api.github.com/repos/bobrapp/aigovops-foundation-site-redesign-June2026-ken-and-bob/actions/workflows/fetch-linkedin-posts.yml/dispatches\" \\\n  -d '{\"ref\":\"main\"}' \\\n  -w \"HTTP %{http_code}\\n\"",
+      "command": "TOKEN=\"ghp_REDACTED_ROTATE_THIS_TOKEN\"\ncurl -s -X POST \\\n  -H \"Authorization: Bearer $TOKEN\" \\\n  -H \"Accept: application/vnd.github+json\" \\\n  \"https://api.github.com/repos/bobrapp/aigovops-foundation-site-redesign-June2026-ken-and-bob/actions/workflows/fetch-linkedin-posts.yml/dispatches\" \\\n  -d '{\"ref\":\"main\"}' \\\n  -w \"HTTP %{http_code}\\n\"",
       "description": "Re-trigger post fetcher with new clean_title logic"
     },
     "message": "Re-trigger post fetcher with new clean_title logic",
@@ -12257,7 +12257,7 @@ Content:
     "context": null,
     "display_content": {
       "type": "json_block",
-      "json_block": "{\"language\": \"bash\", \"code\": \"TOKEN=\\\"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\\\"\\ncurl -s -X POST \\\\\\n  -H \\\"Authorization: Bearer $TOKEN\\\" \\\\\\n  -H \\\"Accept: application/vnd.github+json\\\" \\\\\\n  \\\"https://api.github.com/repos/bobrapp/aigovops-foundation-site-redesign-June2026-ken-and-bob/actions/workflows/fetch-linkedin-posts.yml/dispatches\\\" \\\\\\n  -d '{\\\"ref\\\":\\\"main\\\"}' \\\\\\n  -w \\\"HTTP %{http_code}\\\\n\\\"\"}"
+      "json_block": "{\"language\": \"bash\", \"code\": \"TOKEN=\\\"ghp_REDACTED_ROTATE_THIS_TOKEN\\\"\\ncurl -s -X POST \\\\\\n  -H \\\"Authorization: Bearer $TOKEN\\\" \\\\\\n  -H \\\"Accept: application/vnd.github+json\\\" \\\\\\n  \\\"https://api.github.com/repos/bobrapp/aigovops-foundation-site-redesign-June2026-ken-and-bob/actions/workflows/fetch-linkedin-posts.yml/dispatches\\\" \\\\\\n  -d '{\\\"ref\\\":\\\"main\\\"}' \\\\\\n  -w \\\"HTTP %{http_code}\\\\n\\\"\"}"
     },
     "approval_options": null,
     "approval_key": null,
