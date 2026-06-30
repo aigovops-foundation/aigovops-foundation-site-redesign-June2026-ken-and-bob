@@ -1,8 +1,8 @@
 /* Jeeves — the governed AiGovOps assistant, present on every page. A calm corner launcher
  * opens a quarter-screen chatbot panel with three views:
  *   • Help — Jeeves greets and shows the propose -> approve gate inline.
- *   • Tour — the guided video tour, embedded and deep-linked to THIS property; an easy
- *            "start video", plus a 10s-idle auto-offer (this section / the whole estate / stop).
+ *   • Tour — the guided video tour, embedded and deep-linked to THIS property; fully opt-in
+ *            (pick "these pages" or "the whole estate"). It never auto-opens or auto-plays.
  *   • Map  — the whole estate: every site + sub-site, with where-you-are highlighted.
  * One line on any site:
  *   <script src="https://www.aigovops-foundation.com/jeeves-widget.js" data-jeeves-site="foundation" defer></script>
