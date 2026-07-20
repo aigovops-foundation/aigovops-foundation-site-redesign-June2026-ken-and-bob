@@ -12,6 +12,7 @@ NLP pass:      Set ANTHROPIC_API_KEY secret to enable Haiku enrichment.
 
 import sys
 import urllib.request
+from pathlib import Path
 import urllib.error
 import xml.etree.ElementTree as ET
 import json
