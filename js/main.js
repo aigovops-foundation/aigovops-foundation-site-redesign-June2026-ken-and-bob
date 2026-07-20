@@ -70,19 +70,43 @@ function renderCol(person, posts) {
 function loadPosts(data) {
   const grid = document.getElementById('postsGrid');
   if (!grid) return;
-  grid.innerHTML = renderCol('bob', data.bob) + renderCol('ken', data.ken);
-  // Show last-updated timestamp so visitors know how fresh the feed is
-  if (data.updated) {
-    const ts = document.getElementById('postsUpdated');
-    if (ts) {
-      try {
-        const d = new Date(data.updated);
-        const age = Math.round((Date.now() - d) / 3600000);
-        const label = age < 1 ? 'just now' : age < 24 ? `${age}h ago` : `${Math.round(age/24)}d ago`;
-        ts.textContent = `Updated ${label}`;
-        ts.title = d.toLocaleString();
-      } catch(e) {}
-    }
+
+  // IS THIS FEED ACTUALLY ALIVE?
+  //
+  // On 2026-07-20 this section had been showing posts from 2 June under the heading
+  // "Latest" for seven weeks. The RSS bridge subscription had lapsed (HTTP 402) and the
+  // fetch job reported success every run, so nothing anywhere said otherwise. The data
+  // itself was honest — it carried fetch_error:true and updated:2026-06-02 — and both
+  // layers that could have read it did not.
+  //
+  // A stale feed must not be dressed as a live one. Past the threshold we show the
+  // profile links (always correct, never stale) instead of pretending June is today.
+  const STALE_HOURS = 48;
+  let ageHours = null;
+  if (data && data.updated) {
+    try { ageHours = (Date.now() - new Date(data.updated)) / 3600000; } catch (e) {}
+  }
+  const stale = (data && data.fetch_error) || (ageHours !== null && ageHours > STALE_HOURS);
+
+  grid.innerHTML = stale
+    ? renderCol('bob', []) + renderCol('ken', [])   // profile links, not old posts
+    : renderCol('bob', data.bob) + renderCol('ken', data.ken);
+
+  const ts = document.getElementById('postsUpdated');
+  if (!ts) return;
+  if (stale) {
+    // Say it plainly and visibly. A staleness notice in muted 0.75rem grey next to a
+    // heading that says "Latest" is not a notice, it is decoration.
+    ts.textContent = 'Live feed is not updating right now — visit our profiles for the latest.';
+    ts.style.color = 'var(--warn, #b8860b)';
+    ts.title = data && data.updated ? 'Last successful fetch: ' + new Date(data.updated).toLocaleString() : '';
+  } else if (ageHours !== null) {
+    const label = ageHours < 1 ? 'just now'
+      : ageHours < 24 ? Math.round(ageHours) + 'h ago'
+      : Math.round(ageHours / 24) + 'd ago';
+    ts.textContent = 'Updated ' + label;
+    ts.style.color = '';
+    try { ts.title = new Date(data.updated).toLocaleString(); } catch (e) {}
   }
 }
 

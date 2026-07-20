@@ -10,6 +10,7 @@ Run via CI:    GitHub Actions reads secrets automatically.
 NLP pass:      Set ANTHROPIC_API_KEY secret to enable Haiku enrichment.
 """
 
+import sys
 import urllib.request
 import urllib.error
 import xml.etree.ElementTree as ET
@@ -19,6 +20,10 @@ import re
 from datetime import datetime, timezone
 
 MAX_POSTS = 5
+
+
+# Set by main(); read by the exit-code contract at the bottom of this file.
+STATE = {}
 
 
 def strip_html(text):
@@ -246,6 +251,7 @@ def main():
             age_hours = (datetime.now(timezone.utc) - last_updated).total_seconds() / 3600
             if age_hours > 48:
                 print(f"  ⚠️  WARNING: Posts data is {age_hours:.0f}h old (threshold: 48h)")
+                STATE['stale_hours'] = age_hours
         except Exception:
             pass
 
@@ -269,6 +275,7 @@ def main():
     # If both fetches failed, keep last successful data
     if not bob_posts and not ken_posts and last_payload:
         print("  ⚠️  Both feeds failed — keeping last successful data")
+        STATE['both_failed'] = True
         last_payload['fetch_error'] = True
         last_payload['fetch_attempted'] = datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
         with open(out_path, 'w', encoding='utf-8') as f:
@@ -371,5 +378,32 @@ def _regenerate_rss(data, rss_path):
         f.write(rss)
 
 
+# --------------------------------------------------------------------------------------
+# GREEN MUST MEAN FRESH.
+#
+# This script already DETECTED both failure modes — it printed "Posts data is 1140h old"
+# and "Both feeds failed" — and then returned normally, so the GitHub Action exited 0 and
+# went green. The RSS bridge subscription lapsed on 2 June 2026 (HTTP 402 on both feeds)
+# and the site showed June posts under the heading "Latest" for SEVEN WEEKS. Nobody was
+# told, because the only thing that could have told them was reporting success.
+#
+# A job that reports success while producing nothing is worse than a job that fails: it
+# spends the trust it has not earned. So the exit code now carries the truth.
+#
+# Keeping the last good data is still right — a blank section helps nobody — but it is a
+# DEGRADED state, and degraded is not success.
+
 if __name__ == '__main__':
     main()
+    problems = []
+    if STATE.get('both_failed'):
+        problems.append("both RSS feeds failed (check the bridge subscription — a lapsed "
+                        "plan returns HTTP 402)")
+    if STATE.get('stale_hours'):
+        problems.append(f"posts data is {STATE['stale_hours']:.0f}h old "
+                        f"(threshold 48h) — the feed is not updating")
+    if problems:
+        print("\n::error::LinkedIn feed is NOT healthy — " + "; ".join(problems))
+        print("The site now shows profile links instead of stale posts, so visitors are not "
+              "misled. Fix the feed source to restore live posts.")
+        sys.exit(1)
