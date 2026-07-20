@@ -341,6 +341,18 @@ def main():
           f"Ken {len(ken_fresh)}/{len(ken_posts)} kept "
           f"(max {MAX_POSTS}, newer than {MAX_AGE_DAYS}d)")
 
+    # THE RUN JUST FIXED THE STALENESS IT WARNED ABOUT AT STARTUP.
+    #
+    # The age check at the top reads the PREVIOUS file, which is exactly right as a warning
+    # — but it left STATE['stale_hours'] set, so the exit contract then failed a run that had
+    # just fetched 20 fresh posts, and the failure stopped the commit step before the good
+    # data could land. My own guard became the thing blocking the fix, which is the same
+    # shape as the missing-Path crash it was written to catch.
+    #
+    # A guard must judge the state it LEAVES BEHIND, not the state it arrived in.
+    if bob_fresh or ken_fresh:
+        STATE.pop('stale_hours', None)
+
     payload = {
         'updated': datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
         'bob': bob_fresh,
