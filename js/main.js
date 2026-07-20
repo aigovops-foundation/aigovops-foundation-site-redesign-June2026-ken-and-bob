@@ -82,18 +82,42 @@ function loadPosts(data) {
   // A stale feed must not be dressed as a live one. Past the threshold we show the
   // profile links (always correct, never stale) instead of pretending June is today.
   const STALE_HOURS = 48;
+  const MAX_POSTS = 10;      // never show more than this per person
+  const MAX_AGE_DAYS = 30;   // …and nothing older than this, however few that leaves
+
+  // The same rule the fetcher applies, applied again here. Belt and braces on purpose: the
+  // JSON is a file on a CDN and can be cached, hand-edited, or simply old, and the page is
+  // the last thing between a stale post and a visitor who will read it as current. A post
+  // with an unreadable date is KEPT — a feed changing its date format should look odd, not
+  // vanish silently.
+  function fresh(posts){
+    const cutoff = Date.now() - MAX_AGE_DAYS * 86400000;
+    return (posts || []).filter(function (p) {
+      const t = Date.parse(p && p.date);
+      return isNaN(t) ? true : t >= cutoff;
+    }).slice(0, MAX_POSTS);
+  }
   let ageHours = null;
   if (data && data.updated) {
     try { ageHours = (Date.now() - new Date(data.updated)) / 3600000; } catch (e) {}
   }
   const stale = (data && data.fetch_error) || (ageHours !== null && ageHours > STALE_HOURS);
 
-  grid.innerHTML = stale
-    ? renderCol('bob', []) + renderCol('ken', [])   // profile links, not old posts
-    : renderCol('bob', data.bob) + renderCol('ken', data.ken);
+  const bob = stale ? [] : fresh(data.bob);
+  const ken = stale ? [] : fresh(data.ken);
+  grid.innerHTML = renderCol('bob', bob) + renderCol('ken', ken);
+
+  // If the feed is technically fresh but nothing survives the age filter, say so rather than
+  // showing two empty columns that look like a broken page.
+  const emptied = !stale && !bob.length && !ken.length;
 
   const ts = document.getElementById('postsUpdated');
   if (!ts) return;
+  if (emptied) {
+    ts.textContent = 'No posts in the last ' + MAX_AGE_DAYS + ' days — visit our profiles for the latest.';
+    ts.style.color = 'var(--muted)';
+    return;
+  }
   if (stale) {
     // Say it plainly and visibly. A staleness notice in muted 0.75rem grey next to a
     // heading that says "Latest" is not a notice, it is decoration.

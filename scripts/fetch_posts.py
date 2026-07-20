@@ -18,9 +18,16 @@ import xml.etree.ElementTree as ET
 import json
 import os
 import re
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
-MAX_POSTS = 5
+MAX_POSTS = 10          # the most we ever show per person
+MAX_AGE_DAYS = 30       # …and nothing older than this, however few that leaves
+
+# WHY AN AGE LIMIT AND NOT JUST A COUNT. "Latest from Ken & Bob" showed posts from 2 June
+# for seven weeks because the fetcher only ever asked for "the newest 5" — and the newest 5
+# of a dead feed are simply the last 5 it ever saw. A count keeps the section looking full
+# while it quietly stops being true. An age limit is the part that can actually go empty,
+# which is the honest outcome when there is nothing recent to show.
 
 
 # Set by main(); read by the exit-code contract at the bottom of this file.
@@ -153,6 +160,30 @@ Return ONLY a JSON array. No markdown, no explanation.
     except Exception as exc:
         print(f"  [{author_name}] Haiku NLP pass failed (non-fatal): {exc}")
         return posts  # degrade gracefully
+
+def _fresh_only(posts, max_age_days=None, max_items=None):
+    """Newest first, nothing older than max_age_days, at most max_items.
+
+    Posts with an unparseable date are KEPT: a feed that changes its date format should make
+    the section look odd, not make it silently disappear. Dropping what we cannot read is how
+    a filter turns into censorship of its own inputs."""
+    from email.utils import parsedate_to_datetime
+    max_age_days = MAX_AGE_DAYS if max_age_days is None else max_age_days
+    max_items = MAX_POSTS if max_items is None else max_items
+    cutoff = datetime.now(timezone.utc) - timedelta(days=max_age_days)
+    keep = []
+    for p in posts or []:
+        try:
+            when = parsedate_to_datetime(p.get("date", ""))
+            if when.tzinfo is None:
+                when = when.replace(tzinfo=timezone.utc)
+            if when < cutoff:
+                continue
+        except Exception:
+            pass          # unreadable date — keep it and let a human notice
+        keep.append(p)
+    return keep[:max_items]
+
 
 def fetch_feed(url, author_name, max_items=MAX_POSTS):
     """Fetch an rss.app (or any RSS 2.0 / Atom) feed, return list of post dicts."""
@@ -302,16 +333,24 @@ def main():
     bob_posts = haiku_enrich_posts(bob_posts, 'Bob Rapp')
     ken_posts = haiku_enrich_posts(ken_posts, 'Ken Johnston')
 
+    # The freshness rule, applied per person: at most MAX_POSTS, none older than
+    # MAX_AGE_DAYS. Fallback data from a dead feed is filtered by the SAME rule, so a
+    # person whose feed has been down for a month goes empty rather than showing a museum.
+    bob_fresh, ken_fresh = _fresh_only(bob_posts), _fresh_only(ken_posts)
+    print(f"  freshness: Bob {len(bob_fresh)}/{len(bob_posts)} kept, "
+          f"Ken {len(ken_fresh)}/{len(ken_posts)} kept "
+          f"(max {MAX_POSTS}, newer than {MAX_AGE_DAYS}d)")
+
     payload = {
         'updated': datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
-        'bob': bob_posts,
-        'ken': ken_posts,
+        'bob': bob_fresh,
+        'ken': ken_fresh,
     }
 
     with open(out_path, 'w', encoding='utf-8') as f:
         json.dump(payload, f, indent=2, ensure_ascii=False)
 
-    print(f"Wrote data/linkedin-posts.json  (Bob: {len(bob_posts)}, Ken: {len(ken_posts)})")
+    print(f"Wrote data/linkedin-posts.json  (Bob: {len(bob_fresh)}, Ken: {len(ken_fresh)})")
 
     # ── Regenerate RSS feed ───────────────────────────────────────────────
     rss_path = Path(__file__).parent.parent / 'feed.xml'
