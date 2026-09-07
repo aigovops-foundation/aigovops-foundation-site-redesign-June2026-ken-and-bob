@@ -1,0 +1,140 @@
+#!/usr/bin/env python3
+"""Self-test for build_content.py — runs the whole pipeline against a throwaway copy of the repo.
+
+    python3 scripts/test_build_content.py        (needs: pip install markdown)
+
+The publish workflow runs this before rendering, so a story that would break the blog, the feed
+or the drafts never reaches main. Nothing here touches the real blog/, blog.html, feed.xml or
+content/ — every check happens in a temp directory.
+"""
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import importlib.util
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+_p = _f = 0
+
+
+def check(name, cond):
+    global _p, _f
+    if cond:
+        _p += 1
+    else:
+        _f += 1
+        print(f"  FAIL: {name}")
+
+
+def load(root):
+    """Import build_content with ROOT pointed at a copy of the repo."""
+    spec = importlib.util.spec_from_file_location("bc", os.path.join(ROOT, "scripts", "build_content.py"))
+    bc = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(bc)
+    bc.ROOT = root
+    bc.STORIES = os.path.join(root, "content", "stories")
+    bc.TEMPLATE = os.path.join(root, "blog", "what-is-aigovops.html")
+    bc.BLOG_INDEX = os.path.join(root, "blog.html")
+    bc.FEED = os.path.join(root, "feed.xml")
+    bc.DRAFTS = os.path.join(root, "content", "drafts")
+    bc.FOUNDERS_MD = os.path.join(root, "content", "founders.md")
+    bc.FOUNDERS_HTML = os.path.join(root, "founders.html")
+    return bc
+
+
+STORY = """---
+title: A test story about gates
+date: 2026-09-15
+author: Ken Johnston
+---
+The first paragraph says what the story is about, in one plain sentence that a manager would read twice.
+
+The second paragraph has a [link](https://example.com) and *emphasis* and `code` that must not leak into a LinkedIn post.
+
+## A heading that should be dropped from drafts
+
+""" + ("A third paragraph long enough to force the LinkedIn draft to trim. " * 30)
+
+
+def main():
+    tmp = tempfile.mkdtemp(prefix="build-content-test-")
+    for f in ("blog.html", "feed.xml"):
+        shutil.copy(os.path.join(ROOT, f), tmp)
+    os.makedirs(os.path.join(tmp, "blog"))
+    shutil.copy(os.path.join(ROOT, "blog", "what-is-aigovops.html"), os.path.join(tmp, "blog"))
+    os.makedirs(os.path.join(tmp, "content", "stories"))
+    open(os.path.join(tmp, "content", "stories", "2026-09-a-test-story.md"), "w", encoding="utf-8").write(STORY)
+    open(os.path.join(tmp, "content", "stories", "_TEMPLATE.md"), "w").write("---\ntitle: x\ndate: 2026-01-01\n---\nignored\n")
+
+    bc = load(tmp)
+    check("pipeline runs", bc.main() == 0)
+
+    post = os.path.join(tmp, "blog", "a-test-story.html")
+    check("post rendered from the filename slug", os.path.exists(post))
+    html = open(post, encoding="utf-8").read()
+    check("post carries the title", "A test story about gates" in html)
+    check("post carries the author", "Ken Johnston" in html)
+    check("template story is ignored", not os.path.exists(os.path.join(tmp, "blog", "template.html")))
+
+    idx = open(os.path.join(tmp, "blog.html"), encoding="utf-8").read()
+    check("index has one generated card", idx.count('data-content-slug="a-test-story"') == 1)
+    feed = open(os.path.join(tmp, "feed.xml"), encoding="utf-8").read()
+    check("feed has one generated item", feed.count("<item><!-- content -->") == 1)
+
+    nl = open(os.path.join(tmp, "content", "drafts", "a-test-story.newsletter.md"), encoding="utf-8").read()
+    li = open(os.path.join(tmp, "content", "drafts", "a-test-story.linkedin.md"), encoding="utf-8").read()
+    check("newsletter draft has a subject", nl.startswith("Subject: A test story about gates"))
+    check("newsletter links the story tagged src=newsletter", "/blog/a-test-story.html?src=newsletter" in nl)
+    check("newsletter ends on the Gate Check tagged src=newsletter", "gate-check.html?src=newsletter" in nl)
+    check("linkedin draft opens with the hook", li.startswith("A test story about gates\n\n"))
+    check("linkedin draft is under the limit", len(li) <= bc.LINKEDIN_LIMIT)
+    check("linkedin draft trims on a word, not mid-word", "…" in li and "…" not in li.split("\n\n")[1][:-1].split(" ")[-1][:-1])
+    check("linkedin links the story tagged src=linkedin", "/blog/a-test-story.html?src=linkedin" in li)
+    check("linkedin ends on the Gate Check tagged src=linkedin", "gate-check.html?src=linkedin" in li)
+    check("markdown syntax does not leak into drafts", not re.search(r"[*`]|\]\(", li + nl.replace("Subject:", "")))
+    check("headings are dropped from drafts", "A heading that should be dropped" not in li and "A heading that should be dropped" not in nl)
+    check("exactly three hashtags at the end", li.rstrip().endswith(bc.HASHTAGS) and li.count("#") == 3)
+    check("editor line-wraps are joined into one paragraph", "\n" not in li.split("\n\n")[1] and "\n" not in nl.split("\n\n")[1])
+
+    # idempotent: a second run changes nothing
+    before = {f: open(os.path.join(tmp, "content", "drafts", f), encoding="utf-8").read() for f in os.listdir(os.path.join(tmp, "content", "drafts"))}
+    bc.main()
+    after = {f: open(os.path.join(tmp, "content", "drafts", f), encoding="utf-8").read() for f in os.listdir(os.path.join(tmp, "content", "drafts"))}
+    check("second run is idempotent", before == after)
+    check("index still has exactly one card after a re-run", open(os.path.join(tmp, "blog.html"), encoding="utf-8").read().count('data-content-slug="a-test-story"') == 1)
+
+    # removing the story removes its post's card, feed item and drafts
+    os.remove(os.path.join(tmp, "content", "stories", "2026-09-a-test-story.md"))
+    bc.main()
+    check("removed story → no card", 'data-content-slug="a-test-story"' not in open(os.path.join(tmp, "blog.html"), encoding="utf-8").read())
+    check("removed story → no feed item", "<item><!-- content -->" not in open(os.path.join(tmp, "feed.xml"), encoding="utf-8").read())
+    check("removed story → no drafts", not os.path.exists(os.path.join(tmp, "content", "drafts", "a-test-story.linkedin.md")))
+
+    print("[founders] founders.html renders from content/founders.md (plan 2.3)")
+    os.makedirs(os.path.join(tmp, "content"), exist_ok=True)
+    shutil.copy(os.path.join(ROOT, "founders.html"), tmp)
+    open(os.path.join(tmp, "content", "founders.md"), "w", encoding="utf-8").write(
+        "# Founders\n\n## Ken Johnston\n\nTitle: Tester turned governor\nHook: A receipt for every action.\n\nKen para one with *emphasis*.\n\nKen para two.\n\n"
+        "## Bob Rapp\n\nTitle: Gate keeper\nHook: Maybe is expensive.\n\nBob para one.\n\n## In their words\n\n- Bob: \"Policies describe. Code decides.\"\n- Ken: \"Beacon proves it.\"\n")
+    n = bc.render_founders()
+    fh = open(os.path.join(tmp, "founders.html"), encoding="utf-8").read()
+    check("three regions rendered", n == 3)
+    check("titles replaced", "Tester turned governor" in fh and "Gate keeper" in fh)
+    check("bios replaced with emphasis rendered", "Ken para one with <em>emphasis</em>." in fh and "Bob para one." in fh)
+    check("hooks rendered", "A receipt for every action." in fh and "Maybe is expensive." in fh)
+    check("quotes section present with cites", fh.count('class="founder-quote"') == 2 and "<cite>Bob</cite>" in fh)
+    check("old bio text gone", "Complete the Governance 101" not in fh and "spent his career at the intersection" not in fh)
+    before = fh
+    bc.render_founders()
+    check("idempotent (second render identical)", open(os.path.join(tmp, "founders.html"), encoding="utf-8").read() == before)
+    check("frame untouched (speaking section + links)", 'class="speaking-section"' in fh and "founder-link primary" in fh)
+    shutil.rmtree(tmp, ignore_errors=True)
+
+    print(f"BUILD CONTENT: {_p} passed, {_f} failed")
+    return 1 if _f else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

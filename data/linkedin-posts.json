@@ -1,165 +1,149 @@
 {
-  "updated": "2026-08-09T19:14:49Z",
+  "updated": "2026-09-07T07:15:01Z",
   "bob": [
     {
-      "title": "Problem: Organizations rushing to deploy AI often lack internal policy frameworks, leading to hidden biases, security vulnerabilit...",
-      "link": "https://www.linkedin.com/posts/bobrapp_problem-organizations-rushing-to-deploy-activity-7492204031264731136-9fWw",
-      "date": "Sun, 09 Aug 2026 13:03:59 GMT",
-      "summary": "Problem: Organizations rushing to deploy AI often lack internal policy frameworks, leading to hidden biases, security vulnerabilities, and regulatory penalties. Solutions: Implement comprehensive AI Policy Development Frameworks that establish clear guardrails, define accountabil",
+      "title": "An AI support bot must hand off when risk rises—not after another failed reply. PROBLEM Routine customer/employee assistance is no...",
+      "link": "https://www.linkedin.com/posts/bobrapp_an-ai-support-bot-must-hand-off-when-risk-activity-7502486507463581696-JJBn",
+      "date": "Sun, 06 Sep 2026 22:02:53 GMT",
+      "summary": "An AI support bot must hand off when risk rises—not after another failed reply. PROBLEM Routine customer/employee assistance is not high-stakes support. SOLUTIONS Trigger immediate human takeover for: • repeated misunderstanding or distress; • legal, financial, health, employment",
       "image": null,
       "author": "Bob Rapp"
     },
     {
-      "title": "One click can now carry far more than a message. PROBLEM Weaponized email AI assistants can scale impersonation, context-aware phi...",
-      "link": "https://www.linkedin.com/posts/bobrapp_levelupyouraigovernance-aigovops-aigovernance-activity-7492203821759299584-cT2V",
-      "date": "Sun, 09 Aug 2026 13:03:10 GMT",
-      "summary": "One click can now carry far more than a message. PROBLEM Weaponized email AI assistants can scale impersonation, context-aware phishing, and fraudulent workflow requests. Living-off-the-land attacks are harder to detect because they abuse trusted tools already inside the environm",
+      "title": "Level Up Your AI Governance: open egress is not autonomy. It is unreviewed agency. PROBLEM A sandbox controls execution—not networ...",
+      "link": "https://www.linkedin.com/posts/bobrapp_level-up-your-ai-governance-open-egress-activity-7502486484529303552-_aKf",
+      "date": "Sun, 06 Sep 2026 22:02:47 GMT",
+      "summary": "Level Up Your AI Governance: open egress is not autonomy. It is unreviewed agency. PROBLEM A sandbox controls execution—not network paths. Implicit egress can leak data or reach changed domains. SOLUTIONS Deny by default. Allow exact endpoints. Enforce proxy/domain controls. Log",
       "image": null,
       "author": "Bob Rapp"
     },
     {
-      "title": "Problem: Getting to 'Yes' during AI deployment is only the beginning. When an autonomous agentic AI breaks through its guardrails...",
-      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-aigovernance-responsibleai-activity-7492203656243728385-3Hsm",
-      "date": "Sun, 09 Aug 2026 13:02:30 GMT",
-      "summary": "Problem: Getting to 'Yes' during AI deployment is only the beginning. When an autonomous agentic AI breaks through its guardrails and goes rogue in production, standard incident response playbooks fail instantly. Solutions: Implementing multi-layered incident response frameworks",
+      "title": "Malicious AI skills are software supply-chain risk—not “just prompts.” Problem | 问题 Typosquats can alter agent behavior. Missing p...",
+      "link": "https://www.linkedin.com/posts/bobrapp_malicious-ai-skills-are-software-supply-chain-activity-7502350865060716544-mloD",
+      "date": "Sun, 06 Sep 2026 13:03:53 GMT",
+      "summary": "Malicious AI skills are software supply-chain risk—not “just prompts.” Problem | 问题 Typosquats can alter agent behavior. Missing provenance, dependency review, hashes, or revocation makes installs guesswork. 仿冒包可改变智能体行为；缺少来源、依赖审查、哈希或撤销，部署只能靠猜。 Solutions | 解决方案 Governance-as-code",
       "image": null,
       "author": "Bob Rapp"
     },
     {
-      "title": "Problem: Rushing AI adoption without rigorous vendor diligence exposes organizations to unseen compliance and security blind spots...",
-      "link": "https://www.linkedin.com/posts/bobrapp_problem-rushing-ai-adoption-without-rigorous-activity-7492203654981189632-X81Z",
-      "date": "Sun, 09 Aug 2026 13:02:30 GMT",
-      "summary": "Problem: Rushing AI adoption without rigorous vendor diligence exposes organizations to unseen compliance and security blind spots. Solutions: Adopt structured Responsible AI Procurement frameworks to evaluate third-party risk proactively. Summary: Secure your AI supply chain thr",
+      "title": "Level up your AI governance: an inaccessible AI notice is not transparency. It is a barrier. Problem Without screen-reader labels,...",
+      "link": "https://www.linkedin.com/posts/bobrapp_level-up-your-ai-governance-an-inaccessible-activity-7502350623380701184--t6W",
+      "date": "Sun, 06 Sep 2026 13:02:56 GMT",
+      "summary": "Level up your AI governance: an inaccessible AI notice is not transparency. It is a barrier. Problem Without screen-reader labels, captions, contrast, plain language, language choice, non-visual signals, and keyboard access, people may miss disclosure or lose their route to appea",
       "image": null,
       "author": "Bob Rapp"
     },
     {
-      "title": "Generative AI and LLMs introduce unprecedented governance challenges, from hallucinations to systemic IP risks. Without robust gua...",
-      "link": "https://www.linkedin.com/posts/bobrapp_generative-ai-and-llms-introduce-unprecedented-activity-7492203384117063680-Myh_",
-      "date": "Sun, 09 Aug 2026 13:01:25 GMT",
-      "summary": "Generative AI and LLMs introduce unprecedented governance challenges, from hallucinations to systemic IP risks. Without robust guardrails, organizations risk severe compliance failures under frameworks like the EU AI Act ( Problem: Uncontrolled LLM deplo",
+      "title": "A label can be present—and still deceive. PROBLEM Labels fail when they are easy to miss, misleading, premature, or stripped durin...",
+      "link": "https://www.linkedin.com/posts/bobrapp_a-label-can-be-presentand-still-deceive-activity-7502124088312840193-Wutp",
+      "date": "Sat, 05 Sep 2026 22:02:45 GMT",
+      "summary": "A label can be present—and still deceive. PROBLEM Labels fail when they are easy to miss, misleading, premature, or stripped during reuse. Test placement, persistence after screenshot/copy, mobile rendering, localization, and interpretation under time pressure. SOLUTIONS Three-Ye",
       "image": null,
       "author": "Bob Rapp"
     },
     {
-      "title": "When an autonomous model fails or leaks data, waiting for a committee is not an option. Without incident response playbooks, organ...",
-      "link": "https://www.linkedin.com/posts/bobrapp_when-an-autonomous-model-fails-or-leaks-data-activity-7491977273470922752-WO9W",
-      "date": "Sat, 08 Aug 2026 22:02:56 GMT",
-      "summary": "When an autonomous model fails or leaks data, waiting for a committee is not an option. Without incident response playbooks, organizations scramble, worsening fallout. Solution: Implement rigorous AI Incident Response Playbooks for immediate triage and containment. Summary: Proac",
+      "title": "A compromised employee account can weaponize its AI assistant: without breaking the model. Problem: It can reconnoiter systems, im...",
+      "link": "https://www.linkedin.com/posts/bobrapp_a-compromised-employee-account-can-weaponize-activity-7502123805784428544-1b0U",
+      "date": "Sat, 05 Sep 2026 22:01:38 GMT",
+      "summary": "A compromised employee account can weaponize its AI assistant: without breaking the model. Problem: It can reconnoiter systems, impersonate colleagues, persist, and exfiltrate data. Govern the asset identity, session, and stop authority. Solutions: Enforce governed identity + lea",
       "image": null,
       "author": "Bob Rapp"
     },
     {
-      "title": "Problem: When you get to yes, the real work begins. Models drift, prompts mutate, and rogue behavior emerges in production telemet...",
-      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-aiethics-aigovernance-activity-7491977237001486336-kfeV",
-      "date": "Sat, 08 Aug 2026 22:02:48 GMT",
-      "summary": "Problem: When you get to yes, the real work begins. Models drift, prompts mutate, and rogue behavior emerges in production telemetry before your team notices. Solutions: Deploy real-time governance telemetry. Implement continuous drift monitoring across behavior, latency, and out",
+      "title": "Level Up Your AI Governance: transparency fails when ownership is implicit. Owner map / 负责人地图:",
+      "link": "https://www.linkedin.com/posts/bobrapp_level-up-your-ai-governance-transparency-activity-7501989051223396352-T8HQ",
+      "date": "Sat, 05 Sep 2026 13:06:10 GMT",
+      "summary": "Level Up Your AI Governance: transparency fails when ownership is implicit. Owner map / 负责人地图: • Communications — drafts disclosures / 起草披露 • Product — approves wording / 批准措辞 • Legal — checks claims / 核查声明 • Engineering — verifies markers + version / 验证标识与版本 • Accessibility — te",
       "image": null,
       "author": "Bob Rapp"
     },
     {
-      "title": "ENGLISH PROBLEM Autonomous cyber tests may start narrowly, then reach production, sensitive data, users, or third parties. That is...",
-      "link": "https://www.linkedin.com/posts/bobrapp_english-problem-autonomous-cyber-tests-may-activity-7491977050438914048-50Bp",
-      "date": "Sat, 08 Aug 2026 22:02:03 GMT",
-      "summary": "ENGLISH PROBLEM Autonomous cyber tests may start narrowly, then reach production, sensitive data, users, or third parties. That is real-world scope creep. SOLUTIONS Before launch, define access, targets, time limits, stop conditions, and escalation. Require human approval for cha",
+      "title": "Long-lived agent credentials turn small errors into durable compromise. Les identifiants d’agent longue durée transforment de peti...",
+      "link": "https://www.linkedin.com/posts/bobrapp_long-lived-agent-credentials-turn-small-errors-activity-7501988806049386497-S9BA",
+      "date": "Sat, 05 Sep 2026 13:05:12 GMT",
+      "summary": "Long-lived agent credentials turn small errors into durable compromise. Les identifiants d’agent longue durée transforment de petites erreurs en compromission durable. SOLUTIONS / SOLUTIONS Use workload identity, short-lived audience-restricted tokens, automatic rotation, central",
       "image": null,
       "author": "Bob Rapp"
     },
     {
-      "title": "Problem: As autonomous AI systems scale, unverified vulnerabilities expose organizations to severe operational and regulatory risk...",
-      "link": "https://www.linkedin.com/posts/bobrapp_problem-as-autonomous-ai-systems-scale-activity-7491976735069065216-qRHE",
-      "date": "Sat, 08 Aug 2026 22:00:48 GMT",
-      "summary": "Problem: As autonomous AI systems scale, unverified vulnerabilities expose organizations to severe operational and regulatory risks. Solutions: Master AI Red Teaming and Stress Testing Protocols by joining our expert sessions on Luma at Summary: Proacti",
+      "title": "Jonathan G. Blanco 🛠 Ken Johnston amazing night aizii will be very big",
+      "link": "https://www.linkedin.com/posts/bobrapp_jonathan-g-blanco-ken-johnston-amazing-activity-7501813075860250624-unuY",
+      "date": "Sat, 05 Sep 2026 01:26:54 GMT",
+      "summary": "Jonathan G. Blanco 🛠 Ken Johnston amazing night aizii will be very big",
       "image": null,
       "author": "Bob Rapp"
     },
     {
-      "title": "Problem: Automated AI systems deployed without operationalized human oversight create severe governance blind spots and operationa...",
-      "link": "https://www.linkedin.com/posts/bobrapp_problem-automated-ai-systems-deployed-without-activity-7491976651854131200-1f8P",
-      "date": "Sat, 08 Aug 2026 22:00:28 GMT",
-      "summary": "Problem: Automated AI systems deployed without operationalized human oversight create severe governance blind spots and operational risks. Solutions: Implementing robust Human-in-the-Loop design patterns that embed clear escalation pathways, decision gates, and audit trails direc",
+      "title": "Fallback is not a safety net. A replacement model or tool can silently change risk, data handling, accuracy, and authorization. Pr...",
+      "link": "https://www.linkedin.com/posts/bobrapp_fallback-is-not-a-safety-net-a-replacement-activity-7501761607476211712-UtNI",
+      "date": "Fri, 04 Sep 2026 22:02:23 GMT",
+      "summary": "Fallback is not a safety net. A replacement model or tool can silently change risk, data handling, accuracy, and authorization. Problem → It may cross a data boundary or lack a control the primary had. Solutions → Keep a pre-approved fallback matrix. Test capability parity, data",
       "image": null,
       "author": "Bob Rapp"
     }
   ],
   "ken": [
     {
-      "title": "Problem: Rushing AI adoption without rigorous vendor diligence exposes organizations to unseen compliance and security blind spots.\n\nSolutions: Adopt structured Responsible AI Procurement frameworks…",
-      "link": "https://www.linkedin.com/posts/bobrapp_problem-rushing-ai-adoption-without-rigorous-activity-7492203654981189632-X81Z",
-      "date": "Sun, 09 Aug 2026 13:02:30 GMT",
-      "summary": "Problem: Rushing AI adoption without rigorous vendor diligence exposes organizations to unseen compliance and security blind spots. Solutions: Adopt structured Responsible AI Procurement frameworks to evaluate third-party risk proactively. Summary: Secure your AI supply chain thr",
+      "title": "AI Builders & Founders Happy Hour with DJ Sanjeet · Luma",
+      "link": "https://www.linkedin.com/posts/kenm_ai-builders-founders-happy-hour-with-dj-activity-7496345299980914688-nU_9",
+      "date": "Thu, 20 Aug 2026 23:19:55 GMT",
+      "summary": "A couple of announcements. If you’re seeing this, consider it your call to adventure. I have one spot open tonight for a wildly curated rooftop dinner party at a penthouse rooftop in Seattle starting at 6:30 PM after a last-minute drop. The room will include founders behind some",
       "image": null,
       "author": "Ken Johnston"
     },
     {
-      "title": "Okay that video stops the scroll and then the story moves the heart and the mind.",
-      "link": "https://www.linkedin.com/posts/rkjohnston_okay-that-video-stops-the-scroll-and-then-activity-7491904954484346880-ZEth",
-      "date": "Sat, 08 Aug 2026 17:15:34 GMT",
+      "title": "Community agents should do more than answer quickly.\n\nThey can triage questions, route experts, surface research, and sustain conversations. But they must not quietly become…",
+      "link": "https://www.linkedin.com/posts/bobrapp_community-agents-should-do-more-than-answer-activity-7496326217248215041-2wYU",
+      "date": "Thu, 20 Aug 2026 22:04:05 GMT",
+      "summary": "Community agents should do more than answer quickly. They can triage questions, route experts, surface research, and sustain conversations. But they must not quietly become decision-makers. GOVERNANCE BY DESIGN • Bound permissions: classify and recommend; do not approve or enforc",
+      "image": null,
+      "author": "Ken Johnston"
+    },
+    {
+      "title": "We just settle on this months meetup theme.",
+      "link": "https://www.linkedin.com/posts/rkjohnston_failfest-activity-7496345952597860352-b46Y",
+      "date": "Thu, 20 Aug 2026 23:22:30 GMT",
+      "summary": "#FAILFEST LIVE! I'm super excited. We just settle on this months meetup theme. We are doing an entire hour of AI Failure stories where we break the case down, point out the fails, and then talk about what the prevention could have/should have been. This is an open call for anyone",
+      "image": null,
+      "author": "Ken Johnston"
+    },
+    {
+      "title": "I attended the Institute for AI Transformation Leaders in AI Summit in Nashville over the past few days, but the most interesting part of the two days definitely happened after the main programming…",
+      "link": "https://www.linkedin.com/posts/asiakwiggins_i-attended-the-institute-for-ai-transformation-activity-7496248951524909056-92mi",
+      "date": "Thu, 20 Aug 2026 16:57:04 GMT",
+      "summary": "I attended the Institute for AI Transformation Leaders in AI Summit in Nashville over the past few days, but the most interesting part of the two days definitely happened after the main programming ended with the thoughtfully curated Think Tank Dinners. They brought together lead",
+      "image": null,
+      "author": "Ken Johnston"
+    },
+    {
+      "title": "I got tired of AI slop this month, so I've been re-reading the favorite physical books on my shelf. \n\nThe one I keep coming back to is Thinking in Systems by Donella Meadows. She drafted it in the… | Yen Anderson",
+      "link": "https://www.linkedin.com/posts/yenanderson_i-got-tired-of-ai-slop-this-month-so-ive-activity-7496182611334139904-1duO",
+      "date": "Thu, 20 Aug 2026 12:33:27 GMT",
+      "summary": "I got tired of AI slop this month, so I've been re-reading the favorite physical books on my shelf. The one I keep coming back to is Thinking in Systems by Donella Meadows. She drafted it in the 1990s and died before it was published in 2008. Reading it now, 18 years later, still",
+      "image": null,
+      "author": "Ken Johnston"
+    },
+    {
+      "title": "The most expensive feedback this leadership team ever received changed nothing.\n \nTheir board chair had put more than forty million dollars into the company. He told the CEO and the president they…",
+      "link": "https://www.linkedin.com/posts/kellyameerbott_the-most-expensive-feedback-this-leadership-activity-7496180969654075392-yA8a",
+      "date": "Thu, 20 Aug 2026 12:26:55 GMT",
+      "summary": "The most expensive feedback this leadership team ever received changed nothing. Their board chair had put more than forty million dollars into the company. He told the CEO and the president they had exactly one problem. They took too long to make decisions. You would think that s",
+      "image": null,
+      "author": "Ken Johnston"
+    },
+    {
+      "title": "Was a great event last week at AI House.  Loved partnering with OneSixOne Ventures and Pablo Casilimas.  Check out the highlight video!",
+      "link": "https://www.linkedin.com/posts/rkjohnston_was-a-great-event-last-week-at-ai-house-activity-7496277708897808386-cp4H",
+      "date": "Thu, 20 Aug 2026 18:51:20 GMT",
       "summary": "",
       "image": null,
       "author": "Ken Johnston"
     },
     {
-      "title": "Seattle Tech Week: Episode 2 🔥 The next three days were more practical and deep dive conversations about AI governance, ",
-      "link": "https://www.linkedin.com/posts/jiyae-choi_seattletechweek-aigovernance-trustandsafety-activity-7491644353644269568-sEDI",
-      "date": "Sat, 08 Aug 2026 00:00:02 GMT",
-      "summary": "Seattle Tech Week: Episode 2 🔥 The next three days were more practical and deep dive conversations about AI governance, security, and identity. 📍 AI and Cybersecurity (Ken DeMaria, Robert Renzulli) - What makes AI dangerous? Speed and scale. - Separating signal from noise and kno",
-      "image": null,
-      "author": "Ken Johnston"
-    },
-    {
-      "title": "Problem: Static PDF compliance frameworks cannot keep pace with rapid AI code deployments.\n\nSolutions: Shift to Governance-as-Code and embed automated compliance directly into your CI/CD…",
-      "link": "https://www.linkedin.com/posts/bobrapp_problem-static-pdf-compliance-frameworks-activity-7491614966249132032-ICB8",
-      "date": "Fri, 07 Aug 2026 22:03:15 GMT",
-      "summary": "Problem: Static PDF compliance frameworks cannot keep pace with rapid AI code deployments. Solutions: Shift to Governance-as-Code and embed automated compliance directly into your CI/CD pipelines. Summary: Continuous integration ensures every model update meets safety standards b",
-      "image": null,
-      "author": "Ken Johnston"
-    },
-    {
-      "title": "NomadicML's largest & busiest Physical AI event yet! ✅ \nBig thanks to Andra Keay and the Silicon Valley Robotics for co-hosting August 2026's Bots/Bevs/Devs event. We loved our speakers' content and…",
-      "link": "https://www.linkedin.com/posts/mstfbl_nomadicmls-largest-busiest-physical-ai-activity-7491579324433600512-0tDU",
-      "date": "Fri, 07 Aug 2026 19:41:38 GMT",
-      "summary": "NomadicML's largest & busiest Physical AI event yet! ✅ Big thanks to Andra Keay and the Silicon Valley Robotics for co-hosting August 2026's Bots/Bevs/Devs event. We loved our speakers' content and look forward to co-hosting the next ones. Kevin Peterson, David Noursi, Abhishek B",
-      "image": null,
-      "author": "Ken Johnston"
-    },
-    {
-      "title": "\"AI is NOT taking your jobs!\" ... Yes, you heard me. AI is NOT taking your jobs, repeat it - Guess who's trying to convince you differently?",
-      "link": "https://www.linkedin.com/posts/leighfelton_ai-is-not-taking-your-jobs-yes-you-activity-7491545850930925568-V1wd",
-      "date": "Fri, 07 Aug 2026 17:28:37 GMT",
+      "title": "So many learnings about how vulnerable we all are to cyber attacks and the massive opportunities ahead within AI identity & security last week. \n\nOneSixOne Ventures teamed up with AiGovOps…",
+      "link": "https://www.linkedin.com/posts/pablo-casilimas-1707a9113_so-many-learnings-about-how-vulnerable-we-activity-7496242270917099520-ogok",
+      "date": "Thu, 20 Aug 2026 16:30:31 GMT",
       "summary": "",
-      "image": null,
-      "author": "Ken Johnston"
-    },
-    {
-      "title": "In 2022, I landed in the PNW for the first time and discovered one of the most overlooked, talent-rich ecosystems in the world. \n\nCrazy to think that this was our 4th annual Seattle Venture Day event…",
-      "link": "https://www.linkedin.com/posts/pablo-casilimas-1707a9113_in-2022-i-landed-in-the-pnw-for-the-first-activity-7491545195138969600-RoFm",
-      "date": "Fri, 07 Aug 2026 17:26:01 GMT",
-      "summary": "",
-      "image": null,
-      "author": "Ken Johnston"
-    },
-    {
-      "title": "Seattle Tech Week started on a Monday night with pickleball in SoDo and ended, five days later, somewhere between a rooftop happy hour, a Lake Union cruise, and a Mariners game. \n\nIn between: roughly…",
-      "link": "https://www.linkedin.com/posts/madrona-ventures_seattle-tech-week-started-on-a-monday-night-activity-7491522952987832320-6cqQ",
-      "date": "Fri, 07 Aug 2026 15:57:38 GMT",
-      "summary": "Seattle Tech Week started on a Monday night with pickleball in SoDo and ended, five days later, somewhere between a rooftop happy hour, a Lake Union cruise, and a Mariners game. In between: roughly 250 events across boardrooms, incubators, coworking spaces, an Amtrak train, pickl",
-      "image": null,
-      "author": "Ken Johnston"
-    },
-    {
-      "title": "𝗧𝗵𝗲 𝗯𝗶𝗴𝗴𝗲𝘀𝘁 𝗯𝗮𝗿𝗿𝗶𝗲𝗿𝘀 𝘁𝗼 𝗔𝗜 𝘁𝗿𝗮𝗻𝘀𝗳𝗼𝗿𝗺𝗮𝘁𝗶𝗼𝗻 𝘂𝘀𝘂𝗮𝗹𝗹𝘆 𝗮𝗿𝗲𝗻'𝘁 𝘁𝗲𝗰𝗵𝗻𝗶𝗰𝗮𝗹. 𝗧𝗵𝗲𝘆'𝗿𝗲 𝗹𝗲𝗮𝗱𝗲𝗿𝘀𝗵𝗶𝗽 𝗮𝗻𝗱 𝗽𝗲𝗼𝗽𝗹𝗲.\n\nTechnology is…",
-      "link": "https://www.linkedin.com/posts/doraboussias_%F0%9D%97%A7%F0%9D%97%B5%F0%9D%97%B2-%F0%9D%97%AF%F0%9D%97%B6%F0%9D%97%B4%F0%9D%97%B4%F0%9D%97%B2%F0%9D%98%80%F0%9D%98%81-%F0%9D%97%AF%F0%9D%97%AE%F0%9D%97%BF%F0%9D%97%BF%F0%9D%97%B6%F0%9D%97%B2%F0%9D%97%BF%F0%9D%98%80-%F0%9D%98%81-activity-7491504686680956928-XbSu",
-      "date": "Fri, 07 Aug 2026 14:45:03 GMT",
-      "summary": "",
-      "image": null,
-      "author": "Ken Johnston"
-    },
-    {
-      "title": "During my AI Engineering Internship at Veeam Software, I not only worked on improving enterprise RAG retrieval systems through Python-based experimentation and search optimization, but also took an…",
-      "link": "https://www.linkedin.com/posts/vanesha-hari-7119161ab_during-my-ai-engineering-internship-at-veeam-activity-7491353624552542208--oiS",
-      "date": "Fri, 07 Aug 2026 04:44:47 GMT",
-      "summary": "During my AI Engineering Internship at Veeam Software, I not only worked on improving enterprise RAG retrieval systems through Python-based experimentation and search optimization, but also took an active role in the intern community. I organized a volunteer donation drive suppor",
       "image": null,
       "author": "Ken Johnston"
     }
