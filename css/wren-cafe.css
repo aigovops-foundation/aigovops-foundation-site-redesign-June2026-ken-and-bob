@@ -129,3 +129,5 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .six-find { margin: 1.1rem 0 0; }
 .six-find a { color: var(--wc-green-ink, #1F5E3A); font-weight: 600; }
 @media (prefers-reduced-motion: reduce) { .six-card { transition: none; } .six-card:hover { transform: none; } }
+.six-find a { display: inline-flex; align-items: center; min-height: 44px; }
+.main-nav a { min-width: 44px; justify-content: center; text-align: center; }
