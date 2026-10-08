@@ -11,7 +11,7 @@ window.I18N = {
     title: 'What would you like to do?',
     member: { e: 'Free · 30 seconds', t: 'Become a member', d: 'One email, no password. The Library, Thursdays and the community.' },
     give: { e: 'From $25 · tax-deductible', t: 'Give some money', d: 'Keep the gates free for everyone. One-time or monthly.' },
-    meet: { e: 'Thursdays · 15:00 Pacific', t: 'Join a meeting', d: 'Online, one hour. Bring a case, leave with a mark.' },
+    meet: { e: 'Thursdays · 15:00 Pacific', t: 'Join a meeting', d: 'One hour. Bring a case, leave with a mark.' },
     news: { e: 'Weekly · free', t: 'Read the newsletter', d: 'What changed in AI governance, and one thing to do about it.' },
     audit: { e: 'Ten minutes · no account', t: 'Get an audit plan', d: 'Answer ten questions about one AI system; get a plan mapped to the four gates.' },
     book: { e: '20 minutes', t: 'Book time with the founders', d: 'Ken or Bob. Pick a time that suits you.' },

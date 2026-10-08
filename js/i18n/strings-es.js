@@ -11,7 +11,7 @@ window.I18N = {
     title: '¿Qué te gustaría hacer?',
     member: { e: 'Gratis · 30 segundos', t: 'Hazte miembro', d: 'Con un solo correo, sin contraseña. Accede a la Biblioteca, las reuniones de los jueves y la comunidad.' },
     give: { e: 'Desde $25 · deducible de impuestos', t: 'Haz una donación', d: 'Mantén el acceso abierto para todos. Puedes donar una sola vez o mensualmente.' },
-    meet: { e: 'Jueves · 15:00 hora del Pacífico', t: 'Únete a una reunión', d: 'En línea, una hora. Trae un caso y llévate una marca.' },
+    meet: { e: 'Jueves · 15:00 hora del Pacífico', t: 'Únete a una reunión', d: 'Una hora. Trae un caso y llévate una marca.' },
     news: { e: 'Cada semana · gratis', t: 'Lee el boletín', d: 'Qué cambió en la gobernanza de la IA y una acción para ponerlo en práctica.' },
     audit: { e: 'Diez minutos · sin cuenta', t: 'Obtén un plan de auditoría', d: 'Responde diez preguntas sobre un sistema de IA y recibe un plan alineado con las cuatro compuertas.' },
     book: { e: '20 minutos', t: 'Reserva una reunión con los fundadores', d: 'Ken o Bob. Elige el horario que mejor te convenga.' },
