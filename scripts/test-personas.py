@@ -95,16 +95,16 @@ for filename, label in PAGES.items():
         if not urlsplit(href).scheme and not urlsplit(href).netloc
     ]
     check(
-        local_scripts == ["js/main.js?v=20261009a", "feedback.js?v=20261009a"],
+        local_scripts == ["js/main.js?v=20261009b", "feedback.js?v=20261009b"],
         f"{filename}: main.js and feedback.js are the only local scripts and are versioned",
     )
     check(
-        '<script src="feedback.js?v=20261009a" class="aig-feedback-loader" defer></script>' in page,
+        '<script src="feedback.js?v=20261009b" class="aig-feedback-loader" defer></script>' in page,
         f"{filename}: feedback strip loader matches the site shell",
     )
     local_stylesheets = [
         href for href in re.findall(r"<link\b[^>]*\bhref=[\"']([^\"']+)[\"'][^>]*>", page, re.IGNORECASE)
-        if href.endswith(".css?v=20261009a")
+        if href.endswith(".css?v=20261009b")
     ]
     check(len(local_stylesheets) == 3, f"{filename}: all three local stylesheets are versioned")
     check(font_stylesheet(page) == reference_fonts, f"{filename}: Google Fonts href matches open-source.html")
