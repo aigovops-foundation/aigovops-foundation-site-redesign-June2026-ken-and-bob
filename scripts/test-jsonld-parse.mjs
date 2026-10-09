@@ -3,7 +3,12 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const IGNORED = new Set(['.git', '.backups', 'node_modules', '__pycache__']);
+const IGNORED = new Set(
+  fs.readFileSync(path.join(ROOT, 'scripts', 'asset-version-excludes.txt'), 'utf8')
+    .split(/\r?\n/)
+    .map((entry) => entry.trim())
+    .filter(Boolean),
+);
 
 function findHtmlFiles(directory) {
   return fs.readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {

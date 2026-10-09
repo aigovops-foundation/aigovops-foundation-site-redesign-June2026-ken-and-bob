@@ -27,6 +27,11 @@ from urllib.parse import parse_qs, urlsplit
 ROOT = Path(__file__).resolve().parent.parent
 WORKFLOW = ROOT / ".github" / "workflows" / "publish-content.yml"
 GENERATOR = ROOT / "scripts" / "build_content.py"
+ASSET_VERSION_EXCLUDES = {
+    entry.strip()
+    for entry in (ROOT / "scripts" / "asset-version-excludes.txt").read_text(encoding="utf-8").splitlines()
+    if entry.strip()
+}
 
 PASS = FAIL = 0
 
@@ -166,14 +171,35 @@ def main():
 
     html_files = [
         p for p in ROOT.rglob("*.html")
-        if not any(part in {".git", ".backups", "node_modules", "__pycache__"} for part in p.relative_to(ROOT).parts)
+        if not any(part in ASSET_VERSION_EXCLUDES for part in p.relative_to(ROOT).parts)
     ]
     asset_references = 0
     asset_versions = set()
     asset_errors = []
     attr_re = re.compile(r"""([:\w-]+)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))""")
     asset_tag_re = re.compile(r"<(?:link|script)\b[^>]*>", re.I | re.S)
+    css_import_re = re.compile(r"""@import\s+(?:url\(\s*)?(['"]?)([^'"\s)]+)\1\s*\)?""", re.I)
     local_hosts = {"www.aigovops-foundation.com", "aigovops-foundation.com"}
+
+    def check_asset_reference(page, value, extension):
+        nonlocal asset_references
+        parsed_url = urlsplit(value)
+        if not parsed_url.path.lower().endswith(extension):
+            return
+        same_site = (
+            not parsed_url.scheme and not parsed_url.netloc
+            or parsed_url.scheme in {"http", "https"} and parsed_url.hostname in local_hosts
+            or not parsed_url.scheme and parsed_url.hostname in local_hosts
+        )
+        if not same_site:
+            return
+        asset_references += 1
+        values = parse_qs(parsed_url.query, keep_blank_values=True).get("v", [])
+        if len(values) != 1 or not values[0]:
+            asset_errors.append(f"{page.relative_to(ROOT)}: {value}")
+        else:
+            asset_versions.add(values[0])
+
     for page in html_files:
         source = page.read_text(encoding="utf-8", errors="replace")
         for asset_tag in asset_tag_re.finditer(source):
@@ -189,22 +215,15 @@ def main():
                 value, extension = attrs.get("src", ""), ".js"
             else:
                 continue
-            parsed_url = urlsplit(value)
-            if not parsed_url.path.lower().endswith(extension):
-                continue
-            same_site = (
-                not parsed_url.scheme and not parsed_url.netloc
-                or parsed_url.scheme in {"http", "https"} and parsed_url.hostname in local_hosts
-                or not parsed_url.scheme and parsed_url.hostname in local_hosts
-            )
-            if not same_site:
-                continue
-            asset_references += 1
-            values = parse_qs(parsed_url.query, keep_blank_values=True).get("v", [])
-            if len(values) != 1 or not values[0]:
-                asset_errors.append(f"{page.relative_to(ROOT)}: {value}")
-            else:
-                asset_versions.add(values[0])
+            check_asset_reference(page, value, extension)
+    css_files = [
+        p for p in (ROOT / "css").rglob("*.css")
+        if not any(part in ASSET_VERSION_EXCLUDES for part in p.relative_to(ROOT).parts)
+    ]
+    for stylesheet in css_files:
+        source = stylesheet.read_text(encoding="utf-8", errors="replace")
+        for imported in css_import_re.finditer(source):
+            check_asset_reference(stylesheet, imported.group(2), ".css")
     jsonld = subprocess.run(
         ["node", str(ROOT / "scripts" / "test-jsonld-parse.mjs")],
         cwd=ROOT, text=True, check=False,
@@ -215,7 +234,7 @@ def main():
     version_detail = (
         f"version(s): {sorted(asset_versions)}; missing/duplicate: {asset_errors[:5]}"
     )
-    check(f"all {asset_references} local CSS/JS references across {len(html_files)} HTML files share one ?v= cache version",
+    check(f"all {asset_references} local CSS/JS and @import references across {len(html_files)} HTML and {len(css_files)} CSS files share one ?v= cache version",
           versioned, version_detail)
     i18n_source = (ROOT / "js" / "i18n" / "i18n.js").read_text(encoding="utf-8")
     check("i18n loader carries its cache version to strings-{lang}.js",
