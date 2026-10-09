@@ -104,6 +104,35 @@ for filename in PAGES:
 
     document = path.read_text(encoding="utf-8")
     expected_url = f"{SITE}/{filename}"
+    main_matches = list(re.finditer(r"<main\b([^>]*)>([\s\S]*?)</main\s*>", document, re.I))
+    check(f"{filename}: exactly one main landmark", len(main_matches) == 1, str(len(main_matches)))
+    skip_link = re.search(
+        r'<a\b[^>]*class=["\'][^"\']*\bskip-link\b[^"\']*["\'][^>]*>',
+        document,
+        re.I,
+    )
+    main_id = attr(f"<main {main_matches[0].group(1)}>", "id") if main_matches else None
+    skip_target = attr(skip_link.group(0), "href") if skip_link else None
+    check(
+        f"{filename}: skip link targets the main landmark",
+        main_id is not None and skip_target == f"#{main_id}",
+        str(skip_target),
+    )
+    inline_scripts = re.findall(
+        r"<script\b([^>]*)>([\s\S]*?)</script\s*>",
+        document,
+        re.I,
+    )
+    has_inline_nav_handler = any(
+        not re.search(r"\bsrc\s*=", attributes, re.I)
+        and re.search(r"\.nav-toggle[\s\S]*?addEventListener\s*\(", script, re.I)
+        for attributes, script in inline_scripts
+    )
+    check(f"{filename}: no inline .nav-toggle addEventListener", not has_inline_nav_handler)
+    check(
+        f"{filename}: no I18N_SET or i18n.js reference",
+        re.search(r"\bI18N_SET\b|i18n\.js", document, re.I) is None,
+    )
     check(
         f"{filename}: Google Fonts href matches open-source.html",
         google_fonts_href(document) == reference_fonts_href,
@@ -139,6 +168,12 @@ for filename in PAGES:
         answer_text = ""
         check(f"{filename}: question H1 directly precedes answer", False, "missing H1 followed by .answer")
         check(f"{filename}: answer has 40–60 words", False, "missing answer paragraph")
+    answer_inside_main = (
+        len(main_matches) == 1
+        and answer_match is not None
+        and answer_match.group(0) in main_matches[0].group(2)
+    )
+    check(f"{filename}: .answer is inside main", answer_inside_main)
 
     key_facts = re.findall(
         r"<ul\b[^>]*class=[\"']answer-facts[\"'][^>]*>([\s\S]*?)</ul>",

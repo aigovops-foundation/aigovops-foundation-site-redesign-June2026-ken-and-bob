@@ -22,7 +22,6 @@
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Source+Sans+3:ital,wght@0,300..800;1,300..800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/garden.css?v=20261009a" />
   <link rel="stylesheet" href="css/wren-cafe.css?v=20261009a" />
-  <script src="js/i18n/i18n.js?v=20261009a"></script>
   <script defer data-domain="aigovops-foundation.com" src="https://plausible.io/js/script.js"></script>
   <link rel="alternate" type="application/rss+xml" title="AiGovOps Foundation Feed" href="/feed.xml" />
   <style>
@@ -174,21 +173,17 @@
       <a href="blog.html" data-i18n="nav.blog">Blog</a>
       <a href="https://community.aigovops-foundation.com/signin.html" class="nav-join">Join</a>
     </nav>
-    <div class="lang-toggle" aria-label="Language selector">
-      <button class="lang-btn lang-active" data-lang="en" onclick="window.I18N_SET('en')" aria-label="Switch to English">EN</button>
-      <button class="lang-btn" data-lang="es" onclick="window.I18N_SET('es')" aria-label="Cambiar a español">ES</button>
-    </div>
     <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">&#9776;</button>
   </div>
 </header>
-<section class="support-hero" id="main-content">
+<main id="main-content">
+<section class="support-hero">
   <div class="container answer-content">
     <p class="hero-eyebrow">AiGovOps Foundation · Topic</p>
     <h1>Which AI governance starter kits can I use?</h1>
     <p class="answer">Start with Practice level 100 Begin and continue through 400, with one hour per level, English and Spanish worksheets, and a manifesto. The NCW AI Camp is a complete open-source community AI training program built for the NCW Tech Alliance AI Expo on 11 August 2026. Vendor RFI, Beacon, Gate Check, and the Library offer additional starting points.</p>
   </div>
 </section>
-<main>
   <section class="section">
     <div class="container answer-content">
       <h2 class="section-title">Key facts</h2>
@@ -316,16 +311,6 @@
   </div>
 </footer>
 <script src="js/main.js?v=20261009a"></script>
-<script>
-const navToggle = document.querySelector('.nav-toggle');
-const mainNav = document.querySelector('.main-nav');
-if (navToggle && mainNav) {
-  navToggle.addEventListener('click', () => {
-    const open = mainNav.classList.toggle('open');
-    navToggle.setAttribute('aria-expanded', open);
-  });
-}
-</script>
 <script src="feedback.js?v=20261009a" class="aig-feedback-loader" defer></script>
 </body>
 </html>
