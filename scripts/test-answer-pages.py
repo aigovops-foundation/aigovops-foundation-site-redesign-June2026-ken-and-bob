@@ -67,6 +67,14 @@ def meta_content(document, name):
     return None
 
 
+def google_fonts_href(document):
+    for tag in re.findall(r"<link\b[^>]*>", document, re.I):
+        href = html.unescape(attr(tag, "href") or "")
+        if "fonts.googleapis.com/css2" in href:
+            return href
+    return None
+
+
 try:
     sitemap_root = ET.parse(ROOT / "sitemap.xml").getroot()
     sitemap_urls = {
@@ -83,6 +91,9 @@ topics_section = ""
 if "## Topics" in llms:
     topics_section = llms.split("## Topics", 1)[1].split("\n## ", 1)[0]
 check("llms.txt contains a Topics section", bool(topics_section))
+reference_document = (ROOT / "open-source.html").read_text(encoding="utf-8")
+reference_fonts_href = google_fonts_href(reference_document)
+check("open-source.html has a Google Fonts CSS2 href", reference_fonts_href is not None)
 
 titles = []
 for filename in PAGES:
@@ -93,6 +104,10 @@ for filename in PAGES:
 
     document = path.read_text(encoding="utf-8")
     expected_url = f"{SITE}/{filename}"
+    check(
+        f"{filename}: Google Fonts href matches open-source.html",
+        google_fonts_href(document) == reference_fonts_href,
+    )
     title_match = re.search(r"<title\b[^>]*>([\s\S]*?)</title\s*>", document, re.I)
     title = plain_text(title_match.group(1)) if title_match else ""
     titles.append(title)
