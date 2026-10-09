@@ -166,7 +166,7 @@ def main():
 
     html_files = [
         p for p in ROOT.rglob("*.html")
-        if not any(part in {".git", "node_modules", "__pycache__"} for part in p.relative_to(ROOT).parts)
+        if not any(part in {".git", ".backups", "node_modules", "__pycache__"} for part in p.relative_to(ROOT).parts)
     ]
     asset_references = 0
     asset_versions = set()

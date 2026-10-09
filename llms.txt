@@ -1,8 +1,8 @@
 # AiGovOps Foundation
 
-> AiGovOps Foundation is a 501(c)(3) nonprofit that builds open-source AI governance operations — policy as code, signed evidence receipts (Beacon), and conformance to the OVERT open standard for runtime trust, and co-steward of the OVERT open standard for runtime trust with CHAI (Coalition for Health AI). Everything is Apache-2.0.
+> AiGovOps Foundation is a 501(c)(3) nonprofit that builds open-source AI governance operations — policy as code, signed evidence receipts (Beacon), and tools that conform to OVERT, the open standard for runtime trust, which the Foundation co-stewards with CHAI (Coalition for Health AI). Everything is Apache-2.0.
 
-The front door offers six actions: become a member, give, join a meeting, read the newsletter, review the audit plan, or book the founders. The Library is free for members; meetings are Thursdays at 15:00 Pacific.
+The front door offers six actions: become a member, give, join a meeting, read the newsletter, get an audit plan, or book the founders. The Library is free for members; meetings are Thursdays at 15:00 Pacific.
 
 ## Start here
 - [AiGovOps Foundation — Ship Safe AI. Never Unsafe AI.](https://www.aigovops-foundation.com/): Ship safe AI — never unsafe AI. Sit down at the AiGovOps Foundation café: say what brought you in, run the ten-minute Gate Check, and leave in an hour with a rule, a signed receipt and a Thursday.

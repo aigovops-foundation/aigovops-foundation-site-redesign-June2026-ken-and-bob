@@ -50,6 +50,8 @@ def versioned_url(value, extension):
     return urlunsplit(parsed._replace(query=urlencode(query, doseq=True)))
 
 for relative in filter(None, paths):
+    if relative.startswith(".backups/"):
+        continue
     page = root / relative
     source = page.read_text(encoding="utf-8")
     page_changes = 0
