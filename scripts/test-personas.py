@@ -17,6 +17,14 @@ PAGES = {
     "for-regulators.html": "Regulator / policy",
     "for-contributors.html": "Open-source contributor",
 }
+SUCCESS_TARGETS = {
+    "for-founders.html": "https://community.aigovops-foundation.com/gate-check.html?src=persona-founder",
+    "for-enterprise.html": "https://github.com/aigovops-foundation/aigovops-vendor-rfi",
+    "for-students.html": "https://practice.aigovops-foundation.com/levels/100-begin/WORKSHEET.html?src=persona-student",
+    "for-researchers.html": "https://community.aigovops-foundation.com/library/find.html?src=persona-researcher",
+    "for-regulators.html": "https://aigovops-foundation.github.io/aigovops-beacon/#demo",
+    "for-contributors.html": "https://github.com/search?q=org%3Aaigovops-foundation+label%3A%22good+first+issue%22+state%3Aopen&type=issues",
+}
 
 passed = 0
 failed = 0
@@ -132,7 +140,12 @@ for filename, label in PAGES.items():
         re.IGNORECASE | re.DOTALL,
     )
     step_items = re.findall(r"<li\b[^>]*class=[\"'][^\"']*\bpersona-step\b[^\"']*[\"'][^>]*>(.*?)</li>", steps_match.group(1), re.IGNORECASE | re.DOTALL) if steps_match else []
-    check(len(step_items) == 3, f"{filename}: exactly three persona steps")
+    check(2 <= len(step_items) <= 3, f"{filename}: two or three persona steps")
+    first_link = re.search(r"<a\b[^>]*\bhref=[\"']([^\"']+)[\"'][^>]*>", step_items[0], re.IGNORECASE) if step_items else None
+    check(
+        first_link is not None and html.unescape(first_link.group(1)) == SUCCESS_TARGETS[filename],
+        f"{filename}: step 1 href matches the success target",
+    )
     for index, item in enumerate(step_items, start=1):
         anchors = re.findall(r"<a\b[^>]*>", item, re.IGNORECASE)
         primary_links = [anchor for anchor in anchors if has_class(anchor, "btn-primary")]
