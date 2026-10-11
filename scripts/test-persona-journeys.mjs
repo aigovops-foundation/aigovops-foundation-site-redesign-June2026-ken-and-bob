@@ -13,7 +13,7 @@ const PERSONAS = [
   { id: 'student', page: 'for-students.html', title: 'AI governance for students', successHref: 'https://practice.aigovops-foundation.com/levels/100-begin/WORKSHEET.html?src=persona-student' },
   { id: 'researcher', page: 'for-researchers.html', title: 'AI governance for researchers', successHref: 'https://community.aigovops-foundation.com/library/find.html?src=persona-researcher', accessGatePath: '/library-rules.html' },
   { id: 'regulator', page: 'for-regulators.html', title: 'AI governance for regulators and policy staff', successHref: 'https://aigovops-foundation.github.io/aigovops-beacon/#demo' },
-  { id: 'contributor', page: 'for-contributors.html', title: 'AI governance for open-source contributors', successHref: 'https://github.com/search?q=org%3Aaigovops-foundation+label%3A%22good+first+issue%22+state%3Aopen&type=issues' },
+  { id: 'contributor', page: 'for-contributors.html', title: 'AI governance for open-source contributors', successHref: 'https://github.com/aigovops-foundation/aigovops-beacon/blob/main/CONTRIBUTING.md' },
 ];
 const failures = [];
 const statusCache = new Map();

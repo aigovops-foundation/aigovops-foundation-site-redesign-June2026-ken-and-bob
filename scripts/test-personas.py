@@ -23,7 +23,7 @@ SUCCESS_TARGETS = {
     "for-students.html": "https://practice.aigovops-foundation.com/levels/100-begin/WORKSHEET.html?src=persona-student",
     "for-researchers.html": "https://community.aigovops-foundation.com/library/find.html?src=persona-researcher",
     "for-regulators.html": "https://aigovops-foundation.github.io/aigovops-beacon/#demo",
-    "for-contributors.html": "https://github.com/search?q=org%3Aaigovops-foundation+label%3A%22good+first+issue%22+state%3Aopen&type=issues",
+    "for-contributors.html": "https://github.com/aigovops-foundation/aigovops-beacon/blob/main/CONTRIBUTING.md",
 }
 
 passed = 0
@@ -149,7 +149,31 @@ for filename, label in PAGES.items():
     for index, item in enumerate(step_items, start=1):
         anchors = re.findall(r"<a\b[^>]*>", item, re.IGNORECASE)
         primary_links = [anchor for anchor in anchors if has_class(anchor, "btn-primary")]
-        check(len(primary_links) == 1, f"{filename}: step {index} has exactly one primary link")
+        expected_primary_links = 0 if filename == "for-contributors.html" and index == 2 else 1
+        check(
+            len(primary_links) == expected_primary_links,
+            f"{filename}: step {index} has {expected_primary_links} primary link(s)",
+        )
+        if filename == "for-contributors.html" and index == 2:
+            search_link = next(
+                (
+                    match
+                    for match in re.finditer(
+                        r"<a\b[^>]*\bhref=[\"']([^\"']+)[\"'][^>]*>(.*?)</a>",
+                        item,
+                        re.IGNORECASE | re.DOTALL,
+                    )
+                    if html.unescape(match.group(1))
+                    == "https://github.com/search?q=org%3Aaigovops-foundation+label%3A%22good+first+issue%22+state%3Aopen&type=issues"
+                ),
+                None,
+            )
+            check(
+                search_link is not None
+                and clean_text(search_link.group(2)) == "Search open good first issues →"
+                and not has_class(search_link.group(0), "btn-primary"),
+                "for-contributors.html: step 2 issue search is a plain link",
+            )
 
     details = re.findall(
         r"<details\b[^>]*>\s*<summary\b[^>]*>(.*?)</summary>\s*<p\b[^>]*>(.*?)</p>\s*</details>",
