@@ -11,12 +11,16 @@ const failures = [];
 const notes = [];
 const record = (ok, msg) => { (ok ? notes : failures).push(msg); };
 const statusCache = new Map();
+// Substack answers GitHub's datacenter IPs with 403 (bot wall) while serving browsers 200;
+// a 403 from these hosts means "exists, blocked the robot", not "broken link".
+const BOT_WALLED_HOSTS = ['aigovops.substack.com'];
 
 async function status(url, api) {
   if (!statusCache.has(url)) {
     statusCache.set(url, (async () => {
-      try { const r = await api.get(url, { maxRedirects: 10 }); return r.status(); }
-      catch { try { const r = await api.get(url, { maxRedirects: 10 }); return r.status(); } catch { return null; } }
+      const walled = BOT_WALLED_HOSTS.includes(new URL(url).hostname);
+      const fetchOnce = async () => { const r = await api.get(url, { maxRedirects: 10 }); return r.status() === 403 && walled ? 200 : r.status(); };
+      try { return await fetchOnce(); } catch { try { return await fetchOnce(); } catch { return null; } }
     })());
   }
   return statusCache.get(url);
