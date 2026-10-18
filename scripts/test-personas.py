@@ -117,7 +117,7 @@ for filename, label in PAGES.items():
         href for href in re.findall(r"<link\b[^>]*\bhref=[\"']([^\"']+)[\"'][^>]*>", page, re.IGNORECASE)
         if href.endswith(".css?v=20261011b")
     ]
-    check(len(local_stylesheets) == 3, f"{filename}: all three local stylesheets are versioned")
+    check(len(local_stylesheets) == 4, f"{filename}: all four local stylesheets (tokens, style, page, fonts) are versioned")
     check(font_stylesheet(page) == reference_fonts, f"{filename}: font stylesheet href matches open-source.html")
     check(re.search(r'<meta\b(?=[^>]*\bname=["\']robots["\'])(?=[^>]*\bcontent=["\']index, follow["\'])[^>]*>', page, re.IGNORECASE) is not None, f"{filename}: indexable robots metadata")
     check(re.search(r'<meta\b(?=[^>]*\bproperty=["\']og:title["\'])[^>]*>', page, re.IGNORECASE) is not None, f"{filename}: Open Graph title")
