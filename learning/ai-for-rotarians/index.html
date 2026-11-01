@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https:; script-src 'self' 'unsafe-inline' https://plausible.io https://www.aigovops-foundation.com https://community.aigovops-foundation.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https:; frame-src https://aigovops-foundation.github.io https://buy.stripe.com; connect-src 'self' https://plausible.io https://community.aigovops-foundation.com https://raw.githubusercontent.com; object-src 'none'; base-uri 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>AI for Rotarians | AiGovOps Foundation</title>
+  <link rel="canonical" href="https://www.aigovops-foundation.com/learning/ai-for-rotarians/" />
+  <meta name="description" content="A pocket guide to Rotary International's AI Guidelines for Members (February 2026): check an AI use before you paste anything in, label AI help, read the rules in plain language, and quiz yourself." />
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png" />
+  <meta property="og:title" content="AI for Rotarians | AiGovOps Foundation" />
+  <meta property="og:description" content="Check an AI use against Rotary International's AI Guidelines for Members before you paste anything in." />
+  <meta property="og:image" content="https://www.aigovops-foundation.com/images/founders.jpg" />
+  <meta property="og:url" content="https://www.aigovops-foundation.com/learning/ai-for-rotarians/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="/css/style.css?v=20261011b" />
+  <link rel="stylesheet" href="/fonts/fonts.css?v=20261011b" />
+  <link rel="stylesheet" href="/css/garden.css?v=20261011b" />
+  <link rel="stylesheet" href="/css/wren-cafe.css?v=20261011b" />
+  <script defer data-domain="aigovops-foundation.com" src="https://plausible.io/js/script.js"></script>
+<!-- rr:css:start -->
+<style>
+/* ── AI for Rotarians — a learning page in the Wren Café layer.
+   Layout: a pocket field guide. One question up top, a three-lamp verdict that updates as you tap,
+   the rulebook filed by section number, then the people to talk to.
+   Every class carries the rr- prefix so the site's base styles never reach in. ── */
+.rr{
+  --rr-stick:env(safe-area-inset-top,0px);
+  --rr-card:#FFFFFF;
+  --rr-stop:#A2352B; --rr-stop-soft:#F6E1DB;
+  --rr-go-soft:#E3EFE5; --rr-check-soft:#F8E8D5;
+  display:block;background:var(--wc-cream);color:var(--wc-charcoal);
+  font-family:var(--wc-sans);font-size:17px;line-height:1.6;
+}
+.rr-site .rr{--rr-stick:61px}
+.rr :where(*,*::before,*::after){box-sizing:border-box}
+.rr :where(p,h1,h2,h3,ul,ol,li,dl,dd,dt,figure,pre){margin:0;padding:0}
+.rr :where(p,li,dd,dt,label){color:inherit}
+.rr :where(a){color:var(--wc-green-ink);text-decoration:underline;text-underline-offset:3px}
+.rr :where(button,input){font:inherit}
+.rr :focus-visible{outline:var(--wc-focus);outline-offset:var(--wc-focus-offset)}
+.rr [hidden]{display:none!important}
+
+.rr-wrap{max-width:1100px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.rr-narrow{max-width:720px}
+.rr-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.rr-list{padding-left:22px;list-style:disc;display:flex;flex-direction:column;gap:6px}
+
+/* intro */
+.rr-intro{padding-block:36px 22px}
+.rr-eyebrow{font-family:var(--wc-mono);font-weight:600;font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--wc-green-ink)}
+.rr-brand{display:flex;align-items:center;gap:16px;margin-top:12px}
+.rr-mark{display:inline-flex;flex-direction:column;gap:5px;padding:8px 7px;border:1px solid var(--wc-card-line);border-radius:999px;background:var(--rr-card);box-shadow:var(--wc-shadow-sm);flex:none}
+.rr-mark i{display:block;width:10px;height:10px;border-radius:50%}
+.rr-mark i:nth-child(1){background:var(--rr-stop)}
+.rr-mark i:nth-child(2){background:var(--wc-orange)}
+.rr-mark i:nth-child(3){background:var(--wc-green)}
+.rr-h1{font-family:var(--wc-serif);font-weight:560;font-size:clamp(2.4rem,5.6vw,4.2rem);line-height:1.08;letter-spacing:-.015em;color:var(--wc-charcoal);text-wrap:balance}
+.rr-lede{margin-top:16px;color:var(--wc-ink-soft);font-size:1.12rem;max-width:62ch}
+.rr-lede a{font-weight:600}
+
+/* tabs */
+.rr-nav{position:sticky;top:var(--rr-stick);z-index:50;background:var(--wc-cream);border-bottom:1px solid var(--wc-line)}
+.rr-tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));max-width:720px}
+.rr-tab{display:flex;align-items:center;justify-content:center;min-height:54px;font-family:var(--wc-sans);font-weight:600;font-size:16px;color:var(--wc-ink-soft);text-decoration:none;position:relative}
+.rr-tab:hover{color:var(--wc-charcoal)}
+.rr-tab[aria-current="page"]{color:var(--wc-charcoal)}
+.rr-tab[aria-current="page"]::after{content:"";position:absolute;left:12%;right:12%;bottom:-1px;height:3px;border-radius:3px 3px 0 0;background:var(--wc-green)}
+@media (max-width:380px){.rr-tab{font-size:14.5px}}
+
+/* views */
+.rr-main{padding-block:30px 40px}
+.rr[data-view="check"] .rr-main{padding-bottom:110px}
+.rr-h2{font-family:var(--wc-serif);font-weight:700;font-size:clamp(1.5rem,4.5vw,2rem);line-height:1.2;color:var(--wc-charcoal);text-wrap:balance}
+.rr-h3{font-family:var(--wc-serif);font-weight:600;font-size:1.2rem;line-height:1.3;color:var(--wc-charcoal);text-wrap:balance}
+.rr-sub{margin-top:8px;color:var(--wc-ink-soft);max-width:62ch}
+.rr-sec{font-family:var(--wc-mono);font-size:.75rem;font-weight:500;color:var(--wc-ink-soft);white-space:nowrap;letter-spacing:.02em}
+.rr-label{font-family:var(--wc-mono);font-weight:600;font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--wc-ink-soft)}
+.rr-stack{display:flex;flex-direction:column;gap:44px}
+.rr-card{background:var(--rr-card);border:1px solid var(--wc-card-line);border-radius:14px;box-shadow:var(--wc-shadow-sm)}
+
+/* buttons */
+.rr-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:9px 18px;border-radius:999px;border:1.5px solid var(--wc-green);background:transparent;color:var(--wc-green-ink);font-weight:600;font-size:15.5px;line-height:1.2;text-decoration:none;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+.rr-btn:hover{background:var(--wc-green);color:#FFFFFF}
+.rr-btn--solid{background:var(--wc-green);color:#FFFFFF}
+.rr-btn--solid:hover{background:var(--wc-green-deep);border-color:var(--wc-green-deep)}
+.rr-btn--warm{background:var(--wc-orange);border-color:var(--wc-orange);color:var(--wc-charcoal)}
+.rr-btn--warm:hover{background:#E98A40;border-color:#E98A40;color:var(--wc-charcoal)}
+
+/* check */
+.rr-examples{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:16px}
+.rr-ex{font-size:15px;background:transparent;border:1.5px dashed var(--wc-green-ink);color:var(--wc-green-ink);border-radius:999px;padding:7px 15px;min-height:40px;cursor:pointer}
+.rr-ex:hover{background:var(--rr-go-soft)}
+.rr-grid{display:grid;gap:30px;margin-top:28px}
+.rr-steps{display:flex;flex-direction:column;gap:28px;min-width:0}
+.rr-qhead{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.rr-qnum{font-family:var(--wc-mono);font-size:13px;font-weight:600;width:28px;height:28px;border-radius:50%;border:1.5px solid var(--wc-charcoal);display:inline-grid;place-items:center;flex:none}
+.rr-qtitle{font-family:var(--wc-serif);font-weight:600;font-size:1.2rem;line-height:1.25}
+.rr-qhint{font-size:15.5px;color:var(--wc-ink-soft);margin:-4px 0 12px}
+.rr-chips{display:flex;flex-wrap:wrap;gap:8px}
+.rr-chip{font-size:16px;line-height:1.25;text-align:left;background:var(--rr-card);color:var(--wc-charcoal);border:1.5px solid var(--wc-line);border-radius:999px;padding:9px 16px;min-height:44px;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+.rr-chip:hover{border-color:var(--wc-green)}
+.rr-chip[aria-pressed="true"]{background:var(--wc-charcoal);border-color:var(--wc-charcoal);color:var(--wc-cream)}
+.rr-multi .rr-chip[aria-pressed="true"]::before{content:"✓\00a0";font-weight:700}
+.rr-cgroups{display:flex;flex-direction:column;gap:14px}
+.rr-cglabel{margin-bottom:7px}
+
+.rr [data-level="go"]{--lvl:var(--wc-green-ink);--lvl-soft:var(--rr-go-soft)}
+.rr [data-level="check"]{--lvl:var(--wc-orange-ink);--lvl-soft:var(--rr-check-soft)}
+.rr [data-level="stop"]{--lvl:var(--rr-stop);--lvl-soft:var(--rr-stop-soft)}
+.rr [data-level="none"]{--lvl:var(--wc-ink-soft);--lvl-soft:var(--wc-deep-cream)}
+.rr-verdict{min-width:0;scroll-margin-top:calc(var(--rr-stick) + 70px)}
+.rr-vtop{padding:18px 20px;border-radius:13px 13px 0 0;background:var(--lvl-soft);border-bottom:1px solid var(--wc-card-line);transition:background .2s}
+.rr-signal{display:flex;flex-wrap:wrap;gap:6px 16px;margin-bottom:12px}
+.rr-lamp{display:flex;align-items:center;gap:7px;font-family:var(--wc-mono);font-size:.75rem;font-weight:500;color:var(--wc-ink-soft);text-transform:uppercase;letter-spacing:.06em}
+.rr-lamp i{width:14px;height:14px;border-radius:50%;display:block;border:2px solid currentColor;opacity:.45;transition:background .2s,opacity .2s,box-shadow .2s}
+.rr-lamp[data-l="go"] i{color:var(--wc-green)}
+.rr-lamp[data-l="check"] i{color:var(--wc-orange)}
+.rr-lamp[data-l="stop"] i{color:var(--rr-stop)}
+.rr-lamp.is-on{color:var(--wc-charcoal)}
+.rr-lamp.is-on i{background:currentColor;opacity:1;box-shadow:0 0 10px 1px currentColor}
+.rr-vword{font-family:var(--wc-serif);font-weight:700;font-size:2rem;line-height:1.05;letter-spacing:-.01em;color:var(--lvl)}
+.rr-vsub{margin-top:6px}
+.rr-vbody{padding:18px 20px 20px;display:flex;flex-direction:column;gap:20px}
+.rr-vh{margin-bottom:9px}
+.rr-reasons,.rr-todos{list-style:none;display:flex;flex-direction:column;gap:10px}
+.rr-reasons li{display:grid;grid-template-columns:12px minmax(0,1fr);gap:11px;align-items:start}
+.rr-dot{width:10px;height:10px;border-radius:50%;margin-top:8px;background:var(--wc-ink-soft)}
+.rr-reasons li[data-l="stop"] .rr-dot{background:var(--rr-stop)}
+.rr-reasons li[data-l="check"] .rr-dot{background:var(--wc-orange)}
+.rr-reasons li[data-l="ok"] .rr-dot{background:var(--wc-green)}
+.rr-todos li{display:grid;grid-template-columns:14px minmax(0,1fr);gap:11px;align-items:start}
+.rr-todos li::before{content:"";width:12px;height:12px;border:1.5px solid var(--wc-ink-soft);border-radius:3px;margin-top:6px}
+.rr-todos li.is-tip::before{border-color:var(--rr-stop);background:var(--rr-stop-soft)}
+
+.rr-bar{position:fixed;left:0;right:0;bottom:0;z-index:80;background:var(--rr-card);border-top:1px solid var(--wc-line);box-shadow:0 -10px 26px -14px rgba(78,60,32,.3);padding-bottom:env(safe-area-inset-bottom,0px)}
+.rr-barin{display:flex;align-items:center;gap:12px;padding-block:11px}
+.rr-barlamp{width:16px;height:16px;border-radius:50%;background:var(--lvl);box-shadow:0 0 10px 1px var(--lvl);flex:none}
+.rr-bartext{min-width:0;flex:1;line-height:1.25}
+.rr-bartext b{font-family:var(--wc-serif);font-weight:700;font-size:1.1rem;color:var(--lvl);display:block}
+.rr-bartext span{font-size:14px;color:var(--wc-ink-soft)}
+
+@media (min-width:980px){
+  .rr-grid{grid-template-columns:minmax(0,1fr) 380px;align-items:start}
+  .rr-verdict{position:sticky;top:calc(var(--rr-stick) + 70px);max-height:calc(100vh - var(--rr-stick) - 90px);overflow:auto}
+  .rr-bar{display:none}
+  .rr[data-view="check"] .rr-main{padding-bottom:40px}
+}
+
+/* share */
+.rr-fourway{list-style:none;margin-top:18px;display:flex;flex-direction:column;gap:10px}
+.rr-fw{display:grid;grid-template-columns:26px minmax(0,1fr);gap:12px;padding:14px 16px;background:var(--rr-card);border:1.5px solid var(--wc-card-line);border-radius:14px;cursor:pointer;transition:background .15s,border-color .15s}
+.rr-fw input{width:22px;height:22px;accent-color:var(--wc-green);margin-top:3px}
+.rr-fw strong{font-family:var(--wc-serif);font-weight:600;font-size:1.15rem;display:block;line-height:1.3}
+.rr-fwd{color:var(--wc-ink-soft);font-size:15.5px}
+.rr-fw:has(input:checked){border-color:var(--wc-green);background:var(--rr-go-soft)}
+.rr-fwstatus{margin-top:12px;font-weight:700;color:var(--wc-ink-soft)}
+.rr-fwstatus[data-done="true"]{color:var(--wc-green-ink)}
+.rr-labels{display:grid;gap:10px;margin-top:16px}
+.rr-labelcard{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px}
+.rr-tag{font-family:var(--wc-mono);font-size:14px;padding:6px 10px;border:1.5px solid var(--wc-charcoal);border-radius:6px;min-width:0;overflow-wrap:anywhere}
+.rr-need{display:grid;gap:12px;margin-top:16px}
+@media (min-width:640px){.rr-need{grid-template-columns:1fr 1fr}}
+.rr-need > div{padding:16px 18px;border-radius:14px;border:1px solid var(--wc-card-line)}
+.rr-need .is-yes{background:var(--rr-check-soft)}
+.rr-need .is-no{background:var(--rr-card)}
+.rr-need .rr-list{margin-top:8px}
+.rr-tipline{margin-top:14px;font-size:15.5px;color:var(--wc-ink-soft);max-width:62ch}
+
+/* rules */
+.rr-pocket{display:grid;gap:12px;margin-top:18px}
+@media (min-width:640px){.rr-pocket{grid-template-columns:1fr 1fr}}
+.rr-pocket section{padding:18px 20px}
+.rr-pocket .rr-h3{display:flex;align-items:center;gap:9px}
+.rr-pocket .rr-h3 i{width:12px;height:12px;border-radius:50%;display:block}
+.rr-pocket .is-do .rr-h3 i{background:var(--wc-green)}
+.rr-pocket .is-dont .rr-h3 i{background:var(--rr-stop)}
+.rr-pocket .rr-list{margin-top:10px}
+.rr-secshead{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:10px;margin-top:36px}
+.rr-secs{margin-top:14px;border-top:1px solid var(--wc-line)}
+.rr-s{border-bottom:1px solid var(--wc-line)}
+.rr-s summary{list-style:none;display:grid;grid-template-columns:48px minmax(0,1fr) 18px;align-items:center;gap:8px;padding:14px 0;cursor:pointer;min-height:48px}
+.rr-s summary::-webkit-details-marker{display:none}
+.rr-snum{font-family:var(--wc-mono);font-size:14px;font-weight:600;color:var(--wc-green-ink)}
+.rr-stitle{font-family:var(--wc-serif);font-weight:600;font-size:1.12rem;line-height:1.3}
+.rr-chev{width:9px;height:9px;border-right:2px solid var(--wc-ink-soft);border-bottom:2px solid var(--wc-ink-soft);transform:rotate(45deg);transition:transform .2s;justify-self:center;margin-top:-4px}
+.rr-s[open] .rr-chev{transform:rotate(-135deg);margin-top:4px}
+.rr-sbody{padding:0 0 18px 56px;max-width:66ch;display:flex;flex-direction:column;gap:10px}
+.rr-sbody dt{font-weight:700}
+.rr-sbody dd{margin-bottom:10px}
+.rr-motto{padding:10px 14px;border-radius:14px;background:var(--wc-deep-cream);font-family:var(--wc-serif);font-style:italic;font-weight:500;font-size:1.12rem;color:var(--wc-coffee,#6B4A35)}
+@media (max-width:520px){.rr-sbody{padding-left:0}}
+
+/* quiz */
+.rr-quiz{margin-top:18px}
+.rr-progress{display:flex;align-items:center;gap:12px;font-family:var(--wc-mono);font-size:13px;color:var(--wc-ink-soft)}
+.rr-track{flex:1;height:6px;background:var(--wc-line);border-radius:3px;overflow:hidden;min-width:40px}
+.rr-track i{display:block;height:100%;background:var(--wc-green);transition:width .3s}
+.rr-scenario{margin-top:14px;padding:22px}
+.rr-case{font-family:var(--wc-serif);font-weight:500;font-size:1.3rem;line-height:1.4;text-wrap:pretty}
+.rr-answers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:18px}
+.rr-ans{font-weight:700;font-size:15px;background:var(--wc-cream);border:1.5px solid var(--wc-line);color:var(--wc-charcoal);border-radius:14px;padding:12px 6px;min-height:60px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;line-height:1.15}
+.rr-ans:hover:not(:disabled){border-color:var(--wc-green)}
+.rr-ans i{width:12px;height:12px;border-radius:50%;display:block}
+.rr-ans i[data-l="go"]{background:var(--wc-green)}
+.rr-ans i[data-l="check"]{background:var(--wc-orange)}
+.rr-ans i[data-l="stop"]{background:var(--rr-stop)}
+.rr-ans:disabled{cursor:default}
+.rr-ans.is-correct{border-color:var(--wc-green);background:var(--rr-go-soft)}
+.rr-ans.is-wrong{border-color:var(--rr-stop);background:var(--rr-stop-soft)}
+.rr-feedback{margin-top:16px;padding-top:16px;border-top:1px solid var(--wc-line);display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.rr-fbhead{font-family:var(--wc-serif);font-weight:700;font-size:1.25rem}
+.rr-fbhead.is-right{color:var(--wc-green-ink)}
+.rr-fbhead.is-miss{color:var(--rr-stop)}
+.rr-feedback p{max-width:62ch}
+.rr-score{font-family:var(--wc-serif);font-weight:700;font-size:3.2rem;line-height:1;letter-spacing:-.02em;margin-top:6px}
+.rr-missed{margin-top:8px}
+
+/* connect */
+.rr-people{display:grid;gap:12px;margin-top:18px}
+@media (min-width:640px){.rr-people{grid-template-columns:1fr 1fr}}
+.rr-person{padding:18px 20px;display:flex;flex-direction:column;gap:6px}
+.rr-role{color:var(--wc-ink-soft);font-size:15.5px}
+.rr-mail{font-family:var(--wc-mono);font-size:14px;color:var(--wc-charcoal);user-select:all;-webkit-user-select:all;overflow-wrap:anywhere}
+.rr-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.rr-offers{display:grid;gap:12px;margin-top:18px}
+@media (min-width:640px){.rr-offers{grid-template-columns:1fr 1fr}}
+.rr-offer{padding:20px 22px;display:flex;flex-direction:column;gap:8px}
+.rr-offer .rr-actions{margin-top:auto;padding-top:8px}
+.rr-next{font-size:15px;color:var(--wc-orange-ink);font-weight:600}
+.rr-form{padding:20px 22px;display:flex;flex-direction:column;gap:18px;margin-top:18px}
+.rr-opt{display:grid;grid-template-columns:24px minmax(0,1fr);gap:12px;align-items:start;cursor:pointer}
+.rr-opt input{width:22px;height:22px;accent-color:var(--wc-green);margin-top:3px}
+.rr-opt strong{display:block;font-weight:700}
+.rr-optd{color:var(--wc-ink-soft);font-size:15.5px}
+.rr-fields{display:grid;gap:12px}
+@media (min-width:640px){.rr-fields{grid-template-columns:1fr 1fr}}
+.rr-field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.rr-field label{font-size:15px;font-weight:600}
+.rr-input{width:100%;border:1.5px solid var(--wc-line);border-radius:10px;padding:10px 12px;min-height:44px;font-size:16px;background:var(--wc-cream);color:var(--wc-charcoal)}
+.rr-input:focus{border-color:var(--wc-green)}
+.rr-preview{white-space:pre-wrap;overflow-wrap:anywhere;font-family:var(--wc-mono);font-size:13.5px;line-height:1.5;background:var(--wc-cream);border:1px dashed var(--wc-line);border-radius:10px;padding:12px 14px;color:var(--wc-charcoal);max-height:260px;overflow:auto}
+.rr-sendto{font-size:15px;color:var(--wc-ink-soft)}
+.rr-give{background:var(--wc-deep-cream);border-radius:14px;padding:18px 20px;display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;justify-content:space-between;margin-top:14px}
+.rr-give p{max-width:52ch;min-width:0}
+
+/* closing */
+.rr-closing{margin-top:48px;display:flex;flex-direction:column;gap:16px;max-width:720px}
+.rr-ask{padding:16px 18px;border:1.5px dashed var(--wc-line);border-radius:14px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between}
+.rr-ask p{min-width:0}
+.rr-fine{display:flex;flex-direction:column;gap:8px;color:var(--wc-ink-soft);font-size:14.5px}
+.rr-aitag{align-self:flex-start;font-family:var(--wc-mono);font-size:.75rem;font-weight:600;letter-spacing:.06em;padding:4px 9px;border:1.5px solid var(--wc-ink-soft);border-radius:6px}
+
+.rr-toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 92px);background:var(--wc-charcoal);color:var(--wc-cream);padding:10px 16px;border-radius:999px;font-size:15px;z-index:90;max-width:calc(100% - 32px);box-shadow:var(--wc-shadow-sm)}
+
+@media (prefers-reduced-motion: reduce){.rr *{transition:none!important;scroll-behavior:auto!important}}
+</style>
+<!-- rr:css:end -->
+</head>
+<body class="rr-site">
+<a href="#main-content" class="skip-link">Skip to main content</a>
+<header class="site-header">
+  <div class="container nav-inner">
+    <a href="/index.html" class="logo-link">
+      <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" style="height:38px;width:38px;flex-shrink:0">
+        <title>AiGovOps Foundation</title>
+        <circle cx="100" cy="100" r="96" fill="#071a12"/>
+        <circle cx="100" cy="100" r="96" fill="none" stroke="#1d9e75" stroke-width="1.5"/>
+        <rect x="78" y="41" width="44" height="52" rx="1.5" fill="#0a3d2a"/>
+        <ellipse cx="100" cy="60" rx="7" ry="9" fill="#5dcaa5" opacity="0.75"/>
+        <ellipse cx="100" cy="57" rx="4" ry="6" fill="#9fe1cb" opacity="0.95"/>
+        <path d="M78 93 L84 111 L116 111 L122 93 Z" fill="#0f6e56"/>
+      </svg>
+    </a>
+    <nav class="main-nav">
+      <a href="/index.html">Home</a>
+      <a href="/library.html">Library</a>
+      <a href="/open-source.html">Open source</a>
+      <a href="/blog.html">Blog</a>
+      <a href="https://community.aigovops-foundation.com/signin.html" class="nav-join">Become a member</a>
+    </nav>
+    <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">&#9776;</button>
+  </div>
+</header>
+
+<main id="main-content" class="rr" data-view="check">
+<!-- rr:app:start -->
+  <div class="rr-intro rr-wrap">
+    <p class="rr-eyebrow">Learning · AiGovOps Foundation</p>
+    <div class="rr-brand">
+      <span class="rr-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <h1 class="rr-h1">AI for Rotarians</h1>
+    </div>
+    <p class="rr-lede">A pocket guide to Rotary International's <cite>AI Guidelines for Members</cite> (February 2026). Check a use before you paste anything in. Made by the AiGovOps Foundation, whose co-founder Bob Rapp is a long-time Rotarian. <a href="#connect">Talk with us</a></p>
+  </div>
+
+  <nav class="rr-nav" aria-label="Guide sections">
+    <div class="rr-wrap">
+      <div class="rr-tabs">
+        <a class="rr-tab" data-tab="check" href="#check">Check</a>
+        <a class="rr-tab" data-tab="share" href="#share">Share</a>
+        <a class="rr-tab" data-tab="rules" href="#rules">Rules</a>
+        <a class="rr-tab" data-tab="quiz" href="#quiz">Quiz</a>
+        <a class="rr-tab" data-tab="connect" href="#connect">Connect</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="rr-main rr-wrap">
+
+    <!-- CHECK -->
+    <section id="rr-view-check" class="rr-view">
+      <div class="rr-narrow">
+        <h2 class="rr-h2">Can I use AI for this?</h2>
+        <p class="rr-sub">Tap what you're making and what you'd paste in. The verdict updates as you go.</p>
+        <div class="rr-examples" id="rr-examples"><span class="rr-label">Try</span></div>
+      </div>
+
+      <div class="rr-grid">
+        <div class="rr-steps" id="rr-steps">
+          <div role="group" aria-labelledby="rr-q1t">
+            <div class="rr-qhead"><span class="rr-qnum">1</span><span class="rr-qtitle" id="rr-q1t">What are you making?</span></div>
+            <div class="rr-chips" id="rr-chips-task"></div>
+          </div>
+          <div role="group" aria-labelledby="rr-q2t">
+            <div class="rr-qhead"><span class="rr-qnum">2</span><span class="rr-qtitle" id="rr-q2t">What would you put into the AI tool?</span></div>
+            <p class="rr-qhint">Pick everything that applies.</p>
+            <div class="rr-cgroups" id="rr-chips-input"></div>
+          </div>
+          <div id="rr-q-consent" role="group" aria-labelledby="rr-q3t" hidden>
+            <div class="rr-qhead"><span class="rr-qnum">3</span><span class="rr-qtitle" id="rr-q3t">Do you have the people's permission?</span></div>
+            <p class="rr-qhint">Names, photos, likenesses and project participants all need it. Minors need a guardian's written approval.</p>
+            <div class="rr-chips" id="rr-chips-consent"></div>
+          </div>
+          <div role="group" aria-labelledby="rr-q4t">
+            <div class="rr-qhead"><span class="rr-qnum" id="rr-qn-tool">3</span><span class="rr-qtitle" id="rr-q4t">Which kind of AI tool?</span></div>
+            <div class="rr-chips" id="rr-chips-tool"></div>
+          </div>
+        </div>
+
+        <aside class="rr-verdict rr-card" id="rr-verdict" data-level="go" aria-labelledby="rr-vword">
+          <div class="rr-vtop">
+            <div class="rr-signal" aria-hidden="true">
+              <span class="rr-lamp" data-l="go"><i></i>Go</span>
+              <span class="rr-lamp" data-l="check"><i></i>Check first</span>
+              <span class="rr-lamp" data-l="stop"><i></i>Don't</span>
+            </div>
+            <p class="rr-vword" id="rr-vword" aria-live="polite"></p>
+            <p class="rr-vsub" id="rr-vsub"></p>
+          </div>
+          <div class="rr-vbody">
+            <div>
+              <p class="rr-label rr-vh">Why</p>
+              <ul class="rr-reasons" id="rr-reasons"></ul>
+            </div>
+            <div>
+              <p class="rr-label rr-vh" id="rr-todo-h">Before you use it</p>
+              <ul class="rr-todos" id="rr-todos"></ul>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SHARE -->
+    <section id="rr-view-share" class="rr-view rr-narrow" hidden>
+      <div class="rr-stack">
+        <div>
+          <h2 class="rr-h2">Before you share it</h2>
+          <p class="rr-sub">Section 3 of the guidelines echoes the Four-Way Test. Run anything AI helped make through it.</p>
+          <ul class="rr-fourway">
+            <li><label class="rr-fw" for="rr-fw1"><input type="checkbox" id="rr-fw1"><span><strong>Is it true?</strong><span class="rr-fwd">You fact-checked names, dates and figures, and any sources it cites are real and trustworthy.</span> <span class="rr-sec">§9</span></span></label></li>
+            <li><label class="rr-fw" for="rr-fw2"><input type="checkbox" id="rr-fw2"><span><strong>Is it fair?</strong><span class="rr-fwd">It treats people fairly, with no biased wording, stereotypes or groups left out.</span> <span class="rr-sec">§3 §9</span></span></label></li>
+            <li><label class="rr-fw" for="rr-fw3"><input type="checkbox" id="rr-fw3"><span><strong>Does it build goodwill?</strong><span class="rr-fwd">You respected privacy, permissions and likenesses, and you'll say how AI was used.</span> <span class="rr-sec">§8 §10</span></span></label></li>
+            <li><label class="rr-fw" for="rr-fw4"><input type="checkbox" id="rr-fw4"><span><strong>Does it benefit everyone?</strong><span class="rr-fwd">It serves the club's mission and community without creating new inequities.</span> <span class="rr-sec">§3</span></span></label></li>
+          </ul>
+          <p class="rr-fwstatus" id="rr-fwstatus" role="status">0 of 4 checked</p>
+        </div>
+
+        <div>
+          <h2 class="rr-h2">Label it</h2>
+          <p class="rr-sub">Disclose when AI played a significant role, such as writing the text or creating images or designs. <span class="rr-sec">§10</span></p>
+          <div class="rr-labels">
+            <div class="rr-labelcard rr-card"><span class="rr-tag" id="rr-lab1">Generated with AI assistance</span><button type="button" class="rr-btn" data-copy="rr-lab1">Copy</button></div>
+            <div class="rr-labelcard rr-card"><span class="rr-tag" id="rr-lab2">Created using AI tools</span><button type="button" class="rr-btn" data-copy="rr-lab2">Copy</button></div>
+            <div class="rr-labelcard rr-card"><span class="rr-tag" id="rr-lab3">AI-generated content — verified by human reviewer</span><button type="button" class="rr-btn" data-copy="rr-lab3">Copy</button></div>
+          </div>
+          <div class="rr-need">
+            <div class="is-yes">
+              <h3 class="rr-h3">Label it when AI…</h3>
+              <ul class="rr-list"><li>wrote a draft you used</li><li>generated an image or illustration</li><li>produced the layout or design</li></ul>
+            </div>
+            <div class="is-no">
+              <h3 class="rr-h3">No label needed for…</h3>
+              <ul class="rr-list"><li>spelling and grammar fixes</li><li>formatting help</li><li>other minor edits</li></ul>
+            </div>
+          </div>
+          <p class="rr-tipline">Put the label where people will see it: the end of a post, a flyer's footer, or the corner of a slide.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- RULES -->
+    <section id="rr-view-rules" class="rr-view rr-narrow" hidden>
+      <h2 class="rr-h2">The guidelines in plain language</h2>
+      <p class="rr-sub">The short version first, then all eleven sections in the order Rotary International wrote them.</p>
+      <div class="rr-pocket">
+        <section class="is-do rr-card">
+          <h3 class="rr-h3"><i aria-hidden="true"></i>Do</h3>
+          <ul class="rr-list">
+            <li>Use AI for public, nonconfidential work</li>
+            <li>Fact-check everything before you share</li>
+            <li>Label significant AI help</li>
+            <li>Prefer licensed tools that don't train on your data</li>
+            <li>Turn off chat history where you can</li>
+            <li>Get permission before using anyone's name, photo or likeness</li>
+          </ul>
+        </section>
+        <section class="is-dont rr-card">
+          <h3 class="rr-h3"><i aria-hidden="true"></i>Don't</h3>
+          <ul class="rr-list">
+            <li>Paste in member, donor, financial or grant records</li>
+            <li>Upload Rotary, club or district logos</li>
+            <li>Make Rotary-branded logos or graphics with AI</li>
+            <li>Let AI note-takers into sensitive meetings</li>
+            <li>Work on Rotary data over public Wi-Fi</li>
+            <li>Name a bot so it looks official</li>
+          </ul>
+        </section>
+      </div>
+
+      <div class="rr-secshead">
+        <h3 class="rr-h3">Section by section</h3>
+        <button type="button" class="rr-btn" id="rr-expand">Open all</button>
+      </div>
+      <div class="rr-secs" id="rr-secs">
+        <details class="rr-s"><summary><span class="rr-snum">§1</span><span class="rr-stitle">Definitions</span><span class="rr-chev" aria-hidden="true"></span></summary>
+          <div class="rr-sbody"><dl>
+            <dt>AI</dt><dd>A machine-based system that generates content, makes recommendations or makes predictions.</dd>
+            <dt>Generative AI</dt><dd>AI that creates new text, images, code or media from existing data.</dd>
+            <dt>AI tool</dt><dd>Any app, chatbot or online service that uses AI to do a task.</dd>
+            <dt>PII</dt><dd>Personally identifiable information: anything that can identify a specific person, such as a name, contact details, a photo or an ID number.</dd>
+          </dl></div>
+        </details>
+        <details class="rr-s"><summary><span class="rr-snum">§2</span><span class="rr-stitle">Good uses of AI</span><span class="rr-chev" aria-hidden="true"></span></summary>
+          <div class="rr-sbody"><p>For nonconfidential, public-facing work, including:</p><ul class="rr-list">
+            <li>Drafting social media posts</li>
+            <li>Writing public newsletters and event invitations</li>
+            <li>Preparing presentations and talking points</li>
+            <li>Analyzing publicly available data</li>
+            <li>Brainstorming ideas for projects and outreach</li>
+            <li>Translating public content, checking that it fits the culture and context</li>
+          </ul></div>
+        </details>
+        <details class="rr-s"><summary><span class="rr-snum">§3</span><span class="rr-stitle">Ethical and fair AI</span><span class="rr-chev" aria-hidden="true"></span></summary>
+          <div class="rr-sbody"><p>Good AI practice furthers the truth, increases fairness, builds goodwill and benefits all.</p><ul class="rr-list">
+            <li>Use AI to advance Rotary's mission and areas of focus.</li>
+            <li>People make the decisions. AI helps.</li>
+            <li>Don't create new inequities through biased content or decisions.</li>
+            <li>Choose providers committed to ethical, socially responsible and sustainable practice.</li>
+            <li>Model responsible use for others.</li>
+            <li>Be open about AI's good and bad effects, including social, economic and environmental ones.</li>
+          </ul></div>
+        </details>
+        <details class="rr-s"><summary><span class="rr-snum">§4</span><span class="rr-stitle">What stays out of AI tools</span><span class="rr-chev" aria-hidden="true"></span></summary>
+          <div class="rr-sbody"><ul class="rr-list">
+            <li>Personal data such as names, contact details or photos, without explicit permission</li>
+            <li>Club administration records, including club and district database records</li>
+            <li>Financial records, budgets and dues</li>
+            <li>Donor information: amounts, giving history, recognition levels</li>
+            <li>Grant applications and details, Cadre of Technical Advisers reports, audit letters</li>
+            <li>Information about project participants or partners, unless they gave informed consent</li>
+            <li>Club or district Foundation information</li>
+            <li>Contracts and agreements</li>
+          </ul><p>Why: whatever you enter may be stored, analyzed and used to train AI systems. That puts privacy and community trust at risk.</p></div>
+        </details>
+        <details class="rr-s"><summary><span class="rr-snum">§5</span><span class="rr-stitle">Data privacy</span><span class="rr-chev" aria-hidden="true"></span></summary>
+          <div class="rr-sbody"><ul class="rr-list">
+            <li>Never share PII without consent.</li>
+            <li>Prefer a licensed tool whose terms bar using your data for training.</li>
+            <li>Turn off chat history where you can.</li>
+            <li>Assume a free or unlicensed tool stores what you type.</li>
+            <li>Don't use AI to record or transcribe meetings on private or sensitive topics.</li>
+            <li>If someone adds an AI note-taker to a sensitive meeting, politely ask them to turn it off, or use a platform that doesn't allow it.</li>
+            <li>Remember that anyone with a recording can run it through AI later.</li>
+          </ul><p>Sharing personal data with AI platforms can break the EU's GDPR and other privacy laws, with penalties or reputational harm.</p>
+          <p class="rr-motto">If in doubt, don't upload it.</p></div>
+        </details>
+        <details class="rr-s"><summary><span class="rr-snum">§6</span><span class="rr-stitle">Data security</span><span class="rr-chev" aria-hidden="true"></span></summary>
+          <div class="rr-sbody"><ul class="rr-list">
+            <li>Use trusted networks, not public Wi-Fi. Add a VPN when you can.</li>
+            <li>Check privacy and sharing settings so Rotary data isn't exposed.</li>
+            <li>Use strong passwords and multifactor authentication.</li>
+            <li>Don't turn on AI plug-ins in email, calendar, messaging, documents or project tools that could reach Rotary data or auto-join and transcribe meetings.</li>
+          </ul></div>
+        </details>
+        <details class="rr-s"><summary><span class="rr-snum">§7</span><span class="rr-stitle">Intellectual property and the brand</span><span class="rr-chev" aria-hidden="true"></span></summary>
+          <div class="rr-sbody"><ul class="rr-list">
+            <li>Online doesn't mean free to use. Check the source's terms before using it with AI.</li>
+            <li>Don't upload Rotary logos, Brand Center materials, publications or website content, or club and district logos, without Rotary International's explicit permission.</li>
+            <li>Don't use AI to create Rotary-branded logos, graphics or other trademarked materials.</li>
+            <li>Don't mimic a person's likeness or creative style without permission. That includes Paul Harris.</li>
+            <li>You may add your club or district logo to AI-made materials yourself. Don't alter it with AI.</li>
+            <li>Follow the Brand Center for logo color, placement and sizing.</li>
+            <li>An AI tool's name can't imply Rotary International endorsement. Any name using "Rotary" or "Rotarian" must clearly identify the sponsoring club or district.</li>
+          </ul></div>
+        </details>
+        <details class="rr-s"><summary><span class="rr-snum">§8</span><span class="rr-stitle">Photos, videos and likenesses</span><span class="rr-chev" aria-hidden="true"></span></summary>
+          <div class="rr-sbody"><ul class="rr-list">
+            <li>No identifiable photos or video of anyone go into AI without their explicit permission.</li>
+            <li>No deepfakes, composites or synthetic images of a real person without consent.</li>
+            <li>For minors or sensitive situations, get written approval from a guardian first.</li>
+          </ul></div>
+        </details>
+        <details class="rr-s"><summary><span class="rr-snum">§9</span><span class="rr-stitle">Accuracy and bias</span><span class="rr-chev" aria-hidden="true"></span></summary>
+          <div class="rr-sbody"><p>AI can be wrong, biased or incomplete. Fact-check everything before you share it, and confirm any sources it cites are trustworthy.</p></div>
+        </details>
+        <details class="rr-s"><summary><span class="rr-snum">§10</span><span class="rr-stitle">Disclosing AI use</span><span class="rr-chev" aria-hidden="true"></span></summary>
+          <div class="rr-sbody"><ul class="rr-list">
+            <li>Say when AI played a significant role, such as generating text, images or designs.</li>
+            <li>Minor edits and formatting help don't need a label.</li>
+            <li>Use a clear label. The Share tab has the three examples Rotary gives.</li>
+            <li>AI supports members' judgment and creativity. It doesn't replace them.</li>
+          </ul></div>
+        </details>
+        <details class="rr-s"><summary><span class="rr-snum">§11</span><span class="rr-stitle">Questions</span><span class="rr-chev" aria-hidden="true"></span></summary>
+          <div class="rr-sbody"><p>Not sure a use is appropriate? Write to the Rotary Support Center. The address is at the bottom of this page.</p></div>
+        </details>
+      </div>
+    </section>
+
+    <!-- QUIZ -->
+    <section id="rr-view-quiz" class="rr-view rr-narrow" hidden>
+      <h2 class="rr-h2">Make the call</h2>
+      <p class="rr-sub">Ten everyday club situations. Decide whether each one is Go, Check first or Don't.</p>
+      <div class="rr-quiz" id="rr-quiz"></div>
+    </section>
+
+    <!-- CONNECT -->
+    <section id="rr-view-connect" class="rr-view rr-narrow" hidden>
+      <div class="rr-stack">
+        <div>
+          <h2 class="rr-h2">Talk with Bob and Ken</h2>
+          <p class="rr-sub">The AiGovOps Foundation's two co-founders are happy to chat about AI in your club.</p>
+          <div class="rr-people">
+            <div class="rr-person rr-card">
+              <h3 class="rr-h3">Bob Rapp</h3>
+              <p class="rr-role">Co-founder, AiGovOps Foundation · long-time Rotarian, Ellensburg Morning Rotary Club</p>
+              <p class="rr-mail" id="rr-mail-bob">bob.rapp@aigovops.community</p>
+              <div class="rr-actions">
+                <a class="rr-btn rr-btn--solid" href="mailto:bob.rapp@aigovops.community?subject=AI%20for%20Rotarians%20%E2%80%94%20let's%20chat" data-ev="Rotarians: Email Bob">Email Bob</a>
+                <button type="button" class="rr-btn" data-copy="rr-mail-bob">Copy address</button>
+              </div>
+            </div>
+            <div class="rr-person rr-card">
+              <h3 class="rr-h3">Ken Johnston</h3>
+              <p class="rr-role">Co-founder, AiGovOps Foundation</p>
+              <p class="rr-mail" id="rr-mail-ken">ken.johnston@aigovops.community</p>
+              <div class="rr-actions">
+                <a class="rr-btn rr-btn--solid" href="mailto:ken.johnston@aigovops.community?subject=AI%20for%20Rotarians%20%E2%80%94%20let's%20chat" data-ev="Rotarians: Email Ken">Email Ken</a>
+                <button type="button" class="rr-btn" data-copy="rr-mail-ken">Copy address</button>
+              </div>
+            </div>
+          </div>
+          <p class="rr-tipline"><a href="https://www.aigovops-foundation.com/founders.html" target="_blank" rel="noopener" data-ev="Rotarians: Founders">Read their full stories</a></p>
+        </div>
+
+        <div>
+          <h2 class="rr-h2">Stay in the loop</h2>
+          <div class="rr-offers">
+            <div class="rr-offer rr-card">
+              <p class="rr-label">Every Tuesday</p>
+              <h3 class="rr-h3">The Tuesday Letter</h3>
+              <p class="rr-optd">A short weekly note from the Foundation on using AI safely.</p>
+              <div class="rr-actions"><a class="rr-btn rr-btn--warm" href="https://aigovops.substack.com/?utm_source=ai-for-rotarians" target="_blank" rel="noopener" data-ev="Rotarians: Substack">Subscribe on Substack</a></div>
+            </div>
+            <div class="rr-offer rr-card">
+              <p class="rr-label">Online and in person</p>
+              <h3 class="rr-h3">Events</h3>
+              <p class="rr-optd">Free talks and sessions from the Foundation. Register on Luma.</p>
+              <p class="rr-next" id="rr-next" hidden></p>
+              <div class="rr-actions"><a class="rr-btn rr-btn--solid" id="rr-event-link" href="https://luma.com/aigovops" target="_blank" rel="noopener" data-ev="Rotarians: Luma">See events on Luma</a></div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <h2 class="rr-h2">Ask for help</h2>
+          <p class="rr-sub">Pick what would help your club. This writes the email for you. Nothing is sent until you send it yourself.</p>
+          <form class="rr-form rr-card" id="rr-form" novalidate>
+            <label class="rr-opt" for="rr-want-translate">
+              <input type="checkbox" id="rr-want-translate">
+              <span><strong>Translate this guide into my language</strong>
+              <span class="rr-optd">We translate it with AI tools, then a fluent Rotarian checks it fits the culture and context before it goes up. <span class="rr-sec">§2 §10</span></span></span>
+            </label>
+            <div class="rr-field" id="rr-lang-field" hidden>
+              <label for="rr-lang">Which language?</label>
+              <input class="rr-input" id="rr-lang" type="text" autocomplete="language" placeholder="For example Spanish, Portuguese or Japanese">
+            </div>
+            <label class="rr-opt" for="rr-want-session">
+              <input type="checkbox" id="rr-want-session">
+              <span><strong>A free session with AI-friendly Rotarians</strong>
+              <span class="rr-optd">Meet Bob, Hana or Marisol from the Ellensburg Morning Rotary Club and see how an AI team could help your club with social media, within these guidelines.</span></span>
+            </label>
+            <div class="rr-fields">
+              <div class="rr-field"><label for="rr-name">Your name</label><input class="rr-input" id="rr-name" type="text" autocomplete="name"></div>
+              <div class="rr-field"><label for="rr-club">Your club or district</label><input class="rr-input" id="rr-club" type="text" autocomplete="organization"></div>
+            </div>
+            <div class="rr-field">
+              <span class="rr-label">Your message</span>
+              <pre class="rr-preview" id="rr-msg" aria-live="polite"></pre>
+            </div>
+            <p class="rr-sendto">It goes to <span class="rr-mail">bob.rapp@aigovops.community</span>, copying Ken.</p>
+            <div class="rr-actions">
+              <a class="rr-btn rr-btn--solid" id="rr-send" href="mailto:bob.rapp@aigovops.community" data-ev="Rotarians: Request">Open in email</a>
+              <button type="button" class="rr-btn" data-copy="rr-msg">Copy message</button>
+            </div>
+          </form>
+          <div class="rr-give">
+            <p><strong>Sessions are free.</strong> If one helps your club, please consider a donation to the Ellensburg Morning Rotary Club.</p>
+            <a class="rr-btn rr-btn--warm" href="https://ellenburgmorningrotary.square.site/" target="_blank" rel="noopener" data-ev="Rotarians: Donate">Donate to the club</a>
+          </div>
+        </div>
+
+        <div>
+          <h2 class="rr-h2">Share this guide</h2>
+          <p class="rr-sub">Its home is on the AiGovOps Foundation site, under Learning. Pass it on to your club.</p>
+          <div class="rr-ask" style="margin-top:16px">
+            <p class="rr-mail" id="rr-home-url">https://www.aigovops-foundation.com/learning/ai-for-rotarians/</p>
+            <div class="rr-actions" style="margin-top:0">
+              <button type="button" class="rr-btn" data-copy="rr-home-url" data-ev="Rotarians: Copy link">Copy link</button>
+              <a class="rr-btn" href="https://www.aigovops-foundation.com/learning/ai-for-rotarians/" target="_blank" rel="noopener">Open it</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="rr-closing">
+      <div class="rr-ask">
+        <p><strong>Still unsure?</strong> Ask the Rotary Support Center:<br><span class="rr-mail" id="rr-support">rotarysupportcenter@rotary.org</span></p>
+        <button type="button" class="rr-btn" data-copy="rr-support">Copy address</button>
+      </div>
+      <div class="rr-fine">
+        <span class="rr-aitag">Created using AI tools</span>
+        <p>An independent learning guide from the AiGovOps Foundation, based on Rotary International's <cite>AI Guidelines for Members</cite> (February 2026). It isn't operated or endorsed by Rotary International, and a verdict here isn't an official ruling. Check the official guidelines before relying on it. The guidelines and Rotary's marks belong to Rotary International.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="rr-bar" id="rr-bar" data-level="go" hidden>
+    <div class="rr-wrap rr-barin">
+      <span class="rr-barlamp" aria-hidden="true"></span>
+      <div class="rr-bartext"><b id="rr-barword"></b><span id="rr-barnote"></span></div>
+      <button type="button" class="rr-btn rr-btn--solid" id="rr-barbtn">See why</button>
+    </div>
+  </div>
+  <div class="rr-toast" id="rr-toast" role="status" aria-live="polite" hidden></div>
+<!-- rr:app:end -->
+</main>
+
+<footer class="site-footer site-footer--line">
+  <div class="footer-bottom">
+    <div class="container">
+      <p>© 2026 AiGovOps Foundation. All rights reserved. · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a> · <a href="mailto:bob.rapp@aigovops.community">Contact</a></p>
+    </div>
+  </div>
+</footer>
+<script>
+(function(){
+  var t = document.querySelector('.nav-toggle'), n = document.querySelector('.main-nav');
+  if (t && n) t.addEventListener('click', function(){ var o = n.classList.toggle('open'); t.setAttribute('aria-expanded', o); });
+})();
+</script>
+<!-- rr:js:start -->
+<script>
+(function(){
+  var $ = function(s){ return document.querySelector(s); };
+  var $$ = function(s){ return Array.prototype.slice.call(document.querySelectorAll(s)); };
+  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var root = $(".rr");
+
+  /* ---------- Data ---------- */
+  var TASKS = [
+    ["social","Social post or invitation"],
+    ["newsletter","Newsletter or article"],
+    ["talk","Talk or presentation"],
+    ["translate","Translation"],
+    ["ideas","Project ideas"],
+    ["analyze","Data analysis"],
+    ["design","Image, flyer or design"],
+    ["notes","Meeting notes or transcript"],
+    ["bot","A chatbot or assistant"]
+  ];
+  var INPUT_GROUPS = [
+    ["Public material", [["public","Only public, nonconfidential info"],["web","Articles or images from websites"]]],
+    ["People", [["contacts","Names, emails or phone numbers"],["photos","Photos or video of real people"],["minors","Anything about minors"],["partners","Project participants or partners"],["likeness","A real person's likeness or style"]]],
+    ["Club business", [["records","Club or district database records"],["money","Budgets, dues or finances"],["donors","Donor names, gifts or giving history"],["grants","Grant applications, Cadre reports or audits"],["foundation","Club or district Foundation info"],["contracts","Contracts or agreements"]]],
+    ["Brand", [["logos","Rotary, club or district logos or branded content"]]]
+  ];
+  var CONSENT = [["written","Yes, in writing"],["yes","Yes, they said so"],["no","No, or not sure"]];
+  var TOOLS = [["licensed","Licensed tool that doesn't train on our data"],["free","Free or personal account"],["unsure","Not sure"]];
+  var PERSONAL = ["contacts","photos","minors","partners","likeness"];
+
+  var HARD = {
+    records: ["Club and district database records stay out of AI tools.","§4"],
+    money: ["Budgets, dues and other financial records stay out of AI tools.","§4"],
+    donors: ["Donor names, gift amounts, giving history and recognition levels stay out of AI tools.","§4"],
+    grants: ["Grant applications, Cadre of Technical Advisers reports and audit letters stay out of AI tools.","§4"],
+    foundation: ["Club and district Foundation information stays out of AI tools.","§4"],
+    contracts: ["Contracts and agreements stay out of AI tools.","§4"],
+    logos: ["Don't upload Rotary, club or district logos or branded content without Rotary International's explicit permission. You can add your club logo yourself afterward, outside the AI tool.","§7"]
+  };
+  var CONS = {
+    contacts: ["Names and contact details need each person's explicit permission first.","You have permission. Share only the details the task needs.","§4 §5"],
+    photos: ["Photos or video of identifiable people need explicit permission from everyone shown.","Permission covers uploading. Changing or animating anyone's likeness needs their consent too.","§8"],
+    minors: ["Anything involving minors needs a guardian's written approval before it goes into an AI tool.","Written guardian approval is on file. Use only what the task needs.","§8"],
+    partners: ["Project participants and partners must give informed consent for how their data will be used.","They've given informed consent. Stay within what they agreed to.","§4"],
+    likeness: ["Don't mimic a real person's likeness or creative style without permission. That includes Paul Harris.","Permission given. Make nothing beyond what they agreed to, such as deepfakes or composites.","§7 §8"]
+  };
+  var TASK_R = {
+    social: ["ok","Social posts and event invitations are a listed good use.","§2"],
+    newsletter: ["ok","Public newsletters are a listed good use.","§2"],
+    talk: ["ok","Presentations and talking points are a listed good use.","§2"],
+    translate: ["ok","Translating public content is a listed good use. Have a fluent speaker check that it fits the culture and context.","§2"],
+    ideas: ["ok","Brainstorming ideas for projects and outreach is a listed good use.","§2"],
+    analyze: ["ok","Analyzing publicly available data is a listed good use. Keep member and club records out.","§2"],
+    design: ["ok","Flyers and posts are fine. Don't ask AI to make Rotary logos or branded graphics, and follow the Brand Center for logo color, placement and size.","§7"],
+    notes: ["check","Don't use AI to record or transcribe meetings on private or sensitive topics, and keep auto-join note-taker plug-ins off.","§5 §6"],
+    bot: ["check","Name it after your club or district, and make clear that Rotary International doesn't run or endorse it.","§7"]
+  };
+  var V = {
+    go: ["Good to go","Public, nonconfidential work. Go ahead, then check it before you share."],
+    check: ["Check first","Allowed with conditions. Sort out the orange items first."],
+    stop: ["Don't upload this","Something here has to stay out of AI tools. Take it out, then check again."],
+    none: ["Pick what you'd put in","Choose at least one item in step 2 to get a verdict."]
+  };
+  var LVL_WORD = { stop:"Don't", check:"Check first", ok:"OK", none:"" };
+
+  var EXAMPLES = [
+    { label:"Event invite", task:"social", inputs:["public"], consent:"no", tool:"unsure" },
+    { label:"Club FAQ chatbot", task:"bot", inputs:["public"], consent:"no", tool:"licensed" },
+    { label:"Donor thank-you post", task:"social", inputs:["donors","contacts"], consent:"no", tool:"free" },
+    { label:"Flyer with our logo", task:"design", inputs:["logos"], consent:"no", tool:"unsure" }
+  ];
+
+  var QUIZ = [
+    { c:"You ask an AI tool to draft a post for the pancake breakfast, using the date, place and price already on the club website.", a:"go",
+      e:"Public, nonconfidential and public-facing. That's a listed good use. Check the details before you post.", s:"§2 §9" },
+    { c:"You paste the dues list, with names and amounts owed, into a free chatbot so it can write reminder emails.", a:"stop",
+      e:"Dues and financial records stay out of AI tools, and so do names without permission. Have it write one generic reminder with a placeholder name instead.", s:"§4 §5" },
+    { c:"You upload a photo from the youth exchange picnic and ask AI to turn it into a painting for the newsletter. You haven't asked the families.", a:"stop",
+      e:"Images of minors need a guardian's written approval before they go into an AI tool, and altering anyone's likeness needs consent.", s:"§8" },
+    { c:"A board member's AI note-taker joins the call where a member's request for hardship help is discussed.", a:"stop",
+      e:"This is a sensitive meeting. Politely ask for the note-taker to be turned off, or meet on a platform that doesn't allow one.", s:"§5" },
+    { c:"You run the public newsletter through AI to translate it into Spanish, then ask a fluent member to review it.", a:"go",
+      e:"Translating public content is a listed good use, and the review makes sure it fits the culture and context.", s:"§2" },
+    { c:"For the club's centennial, you ask AI to redesign the Rotary wheel with a birthday theme.", a:"stop",
+      e:"Don't use AI to create Rotary-branded logos or graphics, and don't alter club or district logos with it either.", s:"§7" },
+    { c:"You build a question-answering chatbot for the club website and name it “Rotary Helper.”", a:"check",
+      e:"Building it can be fine, but the name can't suggest Rotary International runs it. Name the sponsoring club, such as “Riverside Rotary Club Helper,” and say who operates it.", s:"§7" },
+    { c:"You paste the Cadre of Technical Advisers' evaluation into AI to help write your grant report.", a:"stop",
+      e:"Grant details and technical adviser evaluation reports stay out of AI tools.", s:"§4" },
+    { c:"AI wrote the text and generated the artwork for your literacy project flyer. You're about to post it with no mention of AI.", a:"check",
+      e:"AI did significant work, so add a disclosure label, and fact-check the text before posting.", s:"§9 §10" },
+    { c:"You ask AI to summarize a public WHO report on clean water for a club talk, then check its figures against the report.", a:"go",
+      e:"Analyzing public data for a presentation is a listed good use, and you verified the numbers.", s:"§2 §9" }
+  ];
+  var ANS = [["go","Go"],["check","Check first"],["stop","Don't"]];
+
+  /* ---------- Checker ---------- */
+  var state = { task:"social", inputs:["public"], consent:"no", tool:"unsure" };
+  function has(k){ return state.inputs.indexOf(k) !== -1; }
+
+  function chipsHTML(list, group){
+    return list.map(function(it){
+      return '<button type="button" class="rr-chip" id="rr-'+group+'-'+it[0]+'" data-group="'+group+'" data-id="'+it[0]+'" aria-pressed="false">'+it[1]+'</button>';
+    }).join("");
+  }
+  $("#rr-chips-task").innerHTML = chipsHTML(TASKS, "task");
+  $("#rr-chips-input").innerHTML = INPUT_GROUPS.map(function(g){
+    return '<div><p class="rr-label rr-cglabel">'+g[0]+'</p><div class="rr-chips rr-multi">'+chipsHTML(g[1], "input")+'</div></div>';
+  }).join("");
+  $("#rr-chips-consent").innerHTML = chipsHTML(CONSENT, "consent");
+  $("#rr-chips-tool").innerHTML = chipsHTML(TOOLS, "tool");
+  $("#rr-examples").insertAdjacentHTML("beforeend", EXAMPLES.map(function(ex, i){
+    return '<button type="button" class="rr-ex" id="rr-ex-'+i+'" data-ex="'+i+'">'+ex.label+'</button>';
+  }).join(""));
+
+  function evaluate(s){
+    var R = [];
+    function add(l, t, sec){ R.push({ l:l, t:t, sec:sec }); }
+    if (!s.inputs.length) return { level:"none", R:[], todos:[], consented:false };
+
+    Object.keys(HARD).forEach(function(k){ if (has(k)) add("stop", HARD[k][0], HARD[k][1]); });
+
+    var consented = false;
+    PERSONAL.forEach(function(k){
+      if (!has(k)) return;
+      var pass = k === "minors" ? s.consent === "written" : s.consent !== "no";
+      if (pass) { add("check", CONS[k][1], CONS[k][2]); consented = true; }
+      else add("stop", CONS[k][0], CONS[k][2]);
+    });
+    if (has("web")) add("check","Being online doesn't make it free to use. Check the source's terms and copyright before you paste it in.","§7");
+    if (consented && s.tool !== "licensed") add("check","Personal details belong in a licensed tool whose terms bar training on your data. Assume a free tool keeps what you type.","§5");
+
+    var T = TASK_R[s.task];
+    if (T) add(T[0], T[1], T[2]);
+    if (has("public")) add("ok","Public, nonconfidential material is the right kind of input.","§2");
+
+    var rank = { stop:0, check:1, ok:2 };
+    R.sort(function(a, b){ return rank[a.l] - rank[b.l]; });
+    var level = R.some(function(r){ return r.l === "stop"; }) ? "stop" : R.some(function(r){ return r.l === "check"; }) ? "check" : "go";
+
+    var todos = [];
+    if (level === "stop") todos.push({ tip:true, t:"Take out the items marked Don't. You can often still get help by describing the task in general terms, with placeholder names and made-up numbers." });
+    todos.push({ t:"Fact-check names, dates, figures and any sources the AI cites.", sec:"§9" });
+    todos.push({ t:'Add a disclosure label if AI wrote, drew or designed a real part of it. <a href="#share">Get a label</a>', sec:"§10" });
+    todos.push({ t:"Turn off chat history in the tool's settings where you can.", sec:"§5" });
+    todos.push({ t:"Use a trusted network, not public Wi-Fi, and sign in with multifactor authentication.", sec:"§6" });
+    if (s.tool !== "licensed" && !consented) todos.push({ t:"When you can, use a licensed tool whose terms bar training on your data.", sec:"§5" });
+
+    return { level:level, R:R, todos:todos, consented:consented };
+  }
+
+  var verdictEl = $("#rr-verdict"), bar = $("#rr-bar");
+
+  function update(){
+    $$("#rr-steps .rr-chip").forEach(function(b){
+      var g = b.dataset.group, id = b.dataset.id, on;
+      if (g === "task") on = state.task === id;
+      else if (g === "consent") on = state.consent === id;
+      else if (g === "tool") on = state.tool === id;
+      else on = has(id);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    var needConsent = PERSONAL.some(has);
+    $("#rr-q-consent").hidden = !needConsent;
+    $("#rr-qn-tool").textContent = needConsent ? "4" : "3";
+
+    var r = evaluate(state);
+    verdictEl.dataset.level = r.level;
+    bar.dataset.level = r.level;
+    $$(".rr-lamp").forEach(function(l){ l.classList.toggle("is-on", l.dataset.l === r.level); });
+    $("#rr-vword").textContent = V[r.level][0];
+    $("#rr-vsub").textContent = V[r.level][1];
+
+    $("#rr-reasons").innerHTML = r.R.length ? r.R.map(function(x){
+      return '<li data-l="'+x.l+'"><span class="rr-dot" aria-hidden="true"></span><span><span class="rr-sr">'+LVL_WORD[x.l]+': </span>'+x.t+' <span class="rr-sec">'+x.sec+'</span></span></li>';
+    }).join("") : '<li data-l="none"><span class="rr-dot" aria-hidden="true"></span><span>Nothing selected in step 2 yet.</span></li>';
+
+    $("#rr-todo-h").textContent = r.level === "stop" ? "To fix it, then before you use it" : "Before you use it";
+    $("#rr-todos").innerHTML = r.todos.map(function(t){
+      return '<li'+(t.tip ? ' class="is-tip"' : '')+'><span>'+t.t+(t.sec ? ' <span class="rr-sec">'+t.sec+'</span>' : '')+'</span></li>';
+    }).join("");
+
+    var stops = r.R.filter(function(x){ return x.l === "stop"; }).length;
+    var checks = r.R.filter(function(x){ return x.l === "check"; }).length;
+    var note = r.level === "stop" ? stops + (stops === 1 ? " item must" : " items must") + " stay out"
+      : r.level === "check" ? checks + (checks === 1 ? " condition" : " conditions") + " to meet"
+      : r.level === "go" ? "Fact-check before you share"
+      : "Pick at least one item in step 2";
+    $("#rr-barword").textContent = V[r.level][0];
+    $("#rr-barnote").textContent = note;
+  }
+
+  $("#rr-steps").addEventListener("click", function(e){
+    var b = e.target.closest(".rr-chip");
+    if (!b) return;
+    var g = b.dataset.group, id = b.dataset.id;
+    if (g === "task") state.task = id;
+    else if (g === "consent") state.consent = id;
+    else if (g === "tool") state.tool = id;
+    else if (g === "input") {
+      if (id === "public") state.inputs = has("public") ? [] : ["public"];
+      else {
+        state.inputs = state.inputs.filter(function(k){ return k !== "public"; });
+        if (has(id)) state.inputs = state.inputs.filter(function(k){ return k !== id; });
+        else state.inputs.push(id);
+      }
+    }
+    update();
+  });
+
+  $("#rr-examples").addEventListener("click", function(e){
+    var b = e.target.closest("[data-ex]");
+    if (!b) return;
+    var ex = EXAMPLES[+b.dataset.ex];
+    state = { task:ex.task, inputs:ex.inputs.slice(), consent:ex.consent, tool:ex.tool };
+    update();
+    toast("Loaded: " + ex.label);
+  });
+
+  $("#rr-barbtn").addEventListener("click", function(){
+    verdictEl.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block:"start" });
+  });
+
+  var verdictInView = false, currentView = "check";
+  function syncBar(){ bar.hidden = currentView !== "check" || verdictInView; }
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function(entries){
+      verdictInView = entries[0].isIntersecting;
+      syncBar();
+    }, { threshold:0, rootMargin:"0px 0px -90px 0px" }).observe(verdictEl);
+  }
+
+  /* ---------- Share ---------- */
+  var fws = $$(".rr-fw input");
+  function fwUpdate(){
+    var n = fws.filter(function(x){ return x.checked; }).length;
+    var st = $("#rr-fwstatus");
+    st.textContent = n === 4 ? "Passes all four. Ready to share." : n + " of 4 checked";
+    st.dataset.done = n === 4 ? "true" : "false";
+  }
+  fws.forEach(function(x){ x.addEventListener("change", fwUpdate); });
+
+  /* ---------- Rules ---------- */
+  $("#rr-expand").addEventListener("click", function(){
+    var ds = $$("#rr-secs details");
+    var open = ds.some(function(d){ return !d.open; });
+    ds.forEach(function(d){ d.open = open; });
+    this.textContent = open ? "Close all" : "Open all";
+  });
+
+  /* ---------- Quiz ---------- */
+  var qi = 0, score = 0, missed = [];
+  function ansName(k){ for (var i = 0; i < ANS.length; i++) if (ANS[i][0] === k) return ANS[i][1]; return k; }
+  function renderQuiz(){
+    var box = $("#rr-quiz");
+    if (qi >= QUIZ.length) {
+      var msg = score === QUIZ.length ? "Spot on. You could run this at the next club meeting."
+        : score >= 7 ? "Solid. The Rules tab covers the ones you missed."
+        : "Worth a second pass. The Rules tab has the plain-language version.";
+      box.innerHTML = '<div class="rr-scenario rr-card"><p class="rr-label">Your score</p><p class="rr-score">'+score+' of '+QUIZ.length+'</p><p style="margin-top:10px">'+msg+'</p>'
+        + (missed.length ? '<p class="rr-label" style="margin-top:20px">Ones to review</p><ul class="rr-list rr-missed">' + missed.map(function(i){
+            var q = QUIZ[i]; return '<li>'+q.c+' <strong>'+ansName(q.a)+'.</strong> <span class="rr-sec">'+q.s+'</span></li>';
+          }).join("") + '</ul>' : '')
+        + '<div style="margin-top:20px"><button type="button" class="rr-btn rr-btn--solid" id="rr-qrestart">Start over</button></div></div>';
+      $("#rr-qrestart").addEventListener("click", function(){ qi = 0; score = 0; missed = []; renderQuiz(); });
+      return;
+    }
+    var q = QUIZ[qi];
+    box.innerHTML = '<div class="rr-progress"><span>'+(qi + 1)+' of '+QUIZ.length+'</span><span class="rr-track"><i style="width:'+(qi / QUIZ.length * 100)+'%"></i></span><span>'+score+' right</span></div>'
+      + '<div class="rr-scenario rr-card"><p class="rr-case">'+q.c+'</p>'
+      + '<div class="rr-answers" role="group" aria-label="Your call">' + ANS.map(function(a){
+          return '<button type="button" class="rr-ans" id="rr-ans-'+a[0]+'" data-a="'+a[0]+'"><i data-l="'+a[0]+'" aria-hidden="true"></i>'+a[1]+'</button>';
+        }).join("") + '</div><div id="rr-fb"></div></div>';
+  }
+  $("#rr-quiz").addEventListener("click", function(e){
+    var b = e.target.closest(".rr-ans");
+    if (b && !b.disabled) {
+      var q = QUIZ[qi], pick = b.dataset.a, right = pick === q.a;
+      if (right) score++; else missed.push(qi);
+      $$("#rr-quiz .rr-ans").forEach(function(x){
+        x.disabled = true;
+        if (x.dataset.a === q.a) x.classList.add("is-correct");
+        else if (x === b) x.classList.add("is-wrong");
+      });
+      $("#rr-fb").innerHTML = '<div class="rr-feedback"><p class="rr-fbhead '+(right ? 'is-right' : 'is-miss')+'">'+(right ? 'Right. ' : 'Not quite. ')+'It’s '+ansName(q.a)+'.</p><p>'+q.e+' <span class="rr-sec">'+q.s+'</span></p>'
+        + '<button type="button" class="rr-btn rr-btn--solid" id="rr-qnext">'+(qi + 1 < QUIZ.length ? 'Next situation' : 'See my score')+'</button></div>';
+      $("#rr-qnext").focus({ preventScroll:true });
+      return;
+    }
+    if (e.target.closest("#rr-qnext")) { qi++; renderQuiz(); }
+  });
+
+  /* ---------- Connect: request email ---------- */
+  var TO = "bob.rapp@aigovops.community", CC = "ken.johnston@aigovops.community";
+  function val(id){ return ($(id).value || "").trim(); }
+  function compose(){
+    var wantT = $("#rr-want-translate").checked, wantS = $("#rr-want-session").checked;
+    $("#rr-lang-field").hidden = !wantT;
+    var lang = val("#rr-lang"), name = val("#rr-name"), club = val("#rr-club");
+    var lines = ["Hi Bob and Ken,", ""];
+    if (wantT || wantS) {
+      lines.push("I found the AI for Rotarians guide and I'd like:");
+      if (wantT) lines.push("- The guide translated into " + (lang || "[my language]") + ", with AI tools and a fluent Rotarian's review");
+      if (wantS) lines.push("- A free session with AI-friendly Rotarians (Bob, Hana or Marisol) on how an AI team could help our club with social media");
+    } else {
+      lines.push("I found the AI for Rotarians guide and I'd like to chat about AI in our club.");
+    }
+    lines.push("", "Name: " + (name || "[your name]"), "Club or district: " + (club || "[your club]"), "", "Thanks!");
+    var body = lines.join("\n");
+    var subject = "AI for Rotarians: " + (wantS && wantT ? "translation and a session" : wantS ? "a session" : wantT ? "a translation" : "let's chat") + (club ? " (" + club + ")" : "");
+    $("#rr-msg").textContent = "To: " + TO + "\nCc: " + CC + "\nSubject: " + subject + "\n\n" + body;
+    $("#rr-send").href = "mailto:" + TO + "?cc=" + encodeURIComponent(CC) + "&subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+  }
+  ["#rr-want-translate","#rr-want-session"].forEach(function(id){ $(id).addEventListener("change", compose); });
+  ["#rr-lang","#rr-name","#rr-club"].forEach(function(id){ $(id).addEventListener("input", compose); });
+  $("#rr-form").addEventListener("submit", function(e){ e.preventDefault(); });
+
+  /* ---------- Connect: next event (on the Foundation site, from the daily Luma snapshot) ---------- */
+  try {
+    fetch("/data/next-meeting.json", { cache:"no-store" }).then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
+      if (!d || typeof d.url !== "string" || !/^https:\/\/(luma\.com|lu\.ma)\//.test(d.url) || !d.start || !d.title) return;
+      var when = new Date(d.start);
+      if (isNaN(when) || when < new Date()) return;
+      var el = $("#rr-next");
+      el.textContent = "Next: " + String(d.title) + " · " + when.toLocaleDateString(undefined, { weekday:"short", month:"short", day:"numeric" }) + ", " + when.toLocaleTimeString(undefined, { hour:"numeric", minute:"2-digit" });
+      el.hidden = false;
+      $("#rr-event-link").href = d.url;
+    }).catch(function(){});
+  } catch (_) {}
+
+  /* ---------- Copy, toast, analytics ---------- */
+  var tt;
+  function toast(m){
+    var t = $("#rr-toast");
+    t.textContent = m; t.hidden = false;
+    clearTimeout(tt); tt = setTimeout(function(){ t.hidden = true; }, 2200);
+  }
+  function selectEl(el){
+    try {
+      var r = document.createRange(); r.selectNodeContents(el);
+      var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+    } catch (_) {}
+    toast("Selected. Use your device's Copy.");
+  }
+  document.addEventListener("click", function(e){
+    var ev = e.target.closest("[data-ev]");
+    if (ev && window.plausible) { try { window.plausible(ev.dataset.ev); } catch (_) {} }
+    var b = e.target.closest("[data-copy]");
+    if (!b) return;
+    var el = document.getElementById(b.dataset.copy);
+    var text = el.textContent.trim();
+    try {
+      var p = navigator.clipboard && navigator.clipboard.writeText(text);
+      if (!p) throw new Error("no clipboard");
+      p.then(function(){ toast(text.length > 60 ? "Copied" : "Copied: " + text); }, function(){ selectEl(el); });
+    } catch (_) { selectEl(el); }
+  });
+
+  /* ---------- Routing ---------- */
+  var VIEWS = ["check","share","rules","quiz","connect"];
+  var intro = $(".rr-intro");
+  function route(scroll){
+    var h = (location.hash || "").slice(1);
+    currentView = VIEWS.indexOf(h) !== -1 ? h : "check";
+    VIEWS.forEach(function(v){
+      $("#rr-view-" + v).hidden = v !== currentView;
+      var a = document.querySelector('[data-tab="' + v + '"]');
+      if (v === currentView) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+    });
+    root.dataset.view = currentView;
+    syncBar();
+    if (scroll) {
+      var y = intro.getBoundingClientRect().bottom + window.scrollY;
+      if (window.scrollY > y) window.scrollTo(0, y);
+    }
+  }
+  window.addEventListener("hashchange", function(){ route(true); });
+
+  update();
+  fwUpdate();
+  renderQuiz();
+  compose();
+  route(false);
+})();
+</script>
+<!-- rr:js:end -->
+</body>
+</html>
