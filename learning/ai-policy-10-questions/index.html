@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https:; script-src 'self' 'unsafe-inline' https://plausible.io https://www.aigovops-foundation.com https://community.aigovops-foundation.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https:; frame-src https://aigovops-foundation.github.io https://buy.stripe.com; connect-src 'self' https://plausible.io https://community.aigovops-foundation.com https://raw.githubusercontent.com; object-src 'none'; base-uri 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>10 Questions About Your AI Policy | AiGovOps Foundation</title>
+  <link rel="canonical" href="https://www.aigovops-foundation.com/learning/ai-policy-10-questions/" />
+  <meta name="description" content="How your organization can create an AI policy, one decision at a time, from the AiGovOps Foundation's open-source work. Ten questions; your policy writes itself as you answer." />
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png" />
+  <meta property="og:title" content="10 Questions About Your AI Policy | AiGovOps Foundation" />
+  <meta property="og:description" content="Ten questions on how your organization can create an AI policy, drawn from the AiGovOps Foundation's open-source work." />
+  <meta property="og:image" content="https://www.aigovops-foundation.com/images/founders.jpg" />
+  <meta property="og:url" content="https://www.aigovops-foundation.com/learning/ai-policy-10-questions/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="/css/style.css?v=20261011b" />
+  <link rel="stylesheet" href="/fonts/fonts.css?v=20261011b" />
+  <link rel="stylesheet" href="/css/garden.css?v=20261011b" />
+  <link rel="stylesheet" href="/css/wren-cafe.css?v=20261011b" />
+  <script defer data-domain="aigovops-foundation.com" src="https://plausible.io/js/script.js"></script>
+<!-- art:css:start -->
+<style>
+/* ── 10 Questions About Your AI Policy — a learning page in the Wren Café layer.
+   Layout: one question card on the left; the policy it builds, line by line, beside it.
+   Every class carries the lq- prefix so the site's base styles never reach in. ── */
+.lq{
+  --lq-card:#FFFFFF;
+  --lq-stop:#A2352B; --lq-stop-soft:#F6E1DB; --lq-go-soft:#E3EFE5;
+  display:block;background:var(--wc-cream);color:var(--wc-charcoal);
+  font-family:var(--wc-sans);font-size:17px;line-height:1.6;
+}
+.lq :where(*,*::before,*::after){box-sizing:border-box}
+.lq :where(p,h1,h2,h3,ul,ol,li,figure){margin:0;padding:0}
+.lq :where(p,li,label){color:inherit}
+.lq :where(a){color:var(--wc-green-ink);text-decoration:underline;text-underline-offset:3px}
+.lq :where(button){font:inherit}
+.lq :focus-visible{outline:var(--wc-focus);outline-offset:var(--wc-focus-offset)}
+.lq [hidden]{display:none!important}
+
+.lq-wrap{max-width:1100px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.lq-label{font-family:var(--wc-mono);font-weight:600;font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--wc-ink-soft)}
+.lq-eyebrow{font-family:var(--wc-mono);font-weight:600;font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--wc-green-ink)}
+.lq-card{background:var(--lq-card);border:1px solid var(--wc-card-line);border-radius:14px;box-shadow:var(--wc-shadow-sm)}
+.lq-h2{font-family:var(--wc-serif);font-weight:700;font-size:clamp(1.5rem,4.5vw,2rem);line-height:1.2;text-wrap:balance}
+.lq-h3{font-family:var(--wc-serif);font-weight:600;font-size:1.2rem;line-height:1.3;text-wrap:balance}
+.lq-sub{margin-top:8px;color:var(--wc-ink-soft);max-width:62ch}
+.lq-actions{display:flex;flex-wrap:wrap;gap:8px}
+
+.lq-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:9px 18px;border-radius:999px;border:1.5px solid var(--wc-green);background:transparent;color:var(--wc-green-ink);font-weight:600;font-size:15.5px;line-height:1.2;text-decoration:none;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+.lq-btn:hover{background:var(--wc-green);color:#FFFFFF}
+.lq-btn--solid{background:var(--wc-green);color:#FFFFFF}
+.lq-btn--solid:hover{background:var(--wc-green-deep);border-color:var(--wc-green-deep)}
+.lq-btn--warm{background:var(--wc-orange);border-color:var(--wc-orange);color:var(--wc-charcoal)}
+.lq-btn--warm:hover{background:#E98A40;border-color:#E98A40;color:var(--wc-charcoal)}
+
+/* intro */
+.lq-intro{padding-block:36px 26px}
+.lq-h1{margin-top:12px;font-family:var(--wc-serif);font-weight:560;font-size:clamp(2.4rem,5.6vw,4.2rem);line-height:1.08;letter-spacing:-.015em;text-wrap:balance;max-width:16ch}
+.lq-lede{margin-top:16px;color:var(--wc-ink-soft);font-size:1.12rem;max-width:62ch}
+.lq-movements{margin-top:14px;font-family:var(--wc-serif);font-size:clamp(1.02rem,1.7vw,1.3rem);color:var(--wc-green-ink);font-weight:640}
+.lq-movements span{color:var(--wc-orange-ink);font-weight:400;padding:0 .35em}
+.lq-intro .lq-actions{margin-top:20px}
+
+/* quiz + policy */
+.lq-grid{display:grid;gap:28px;padding-bottom:20px}
+@media (min-width:980px){.lq-grid{grid-template-columns:minmax(0,1fr) 400px;align-items:start}.lq-policy{position:sticky;top:76px}}
+.lq-quiz{min-width:0}
+.lq-progress{display:flex;align-items:center;gap:12px;font-family:var(--wc-mono);font-size:13px;color:var(--wc-ink-soft)}
+.lq-track{flex:1;height:6px;background:var(--wc-line);border-radius:3px;overflow:hidden;min-width:40px}
+.lq-track i{display:block;height:100%;background:var(--wc-green);transition:width .3s}
+.lq-qcard{margin-top:14px;padding:22px}
+.lq-topic{color:var(--wc-orange-ink)}
+.lq-q{margin-top:8px;font-family:var(--wc-serif);font-weight:500;font-size:1.32rem;line-height:1.38;text-wrap:pretty}
+.lq-opts{list-style:none;display:flex;flex-direction:column;gap:8px;margin-top:18px}
+.lq-opt{width:100%;display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px;align-items:start;text-align:left;background:var(--wc-cream);border:1.5px solid var(--wc-line);border-radius:14px;padding:12px 14px;min-height:52px;cursor:pointer;color:var(--wc-charcoal);font-size:16px;line-height:1.45}
+.lq-opt:hover:not(:disabled){border-color:var(--wc-green)}
+.lq-opt:disabled{cursor:default}
+.lq-letter{width:28px;height:28px;border-radius:50%;border:1.5px solid var(--wc-charcoal);display:grid;place-items:center;font-family:var(--wc-mono);font-size:13px;font-weight:600}
+.lq-opt.is-correct{border-color:var(--wc-green);background:var(--lq-go-soft)}
+.lq-opt.is-correct .lq-letter{background:var(--wc-green);border-color:var(--wc-green);color:#FFFFFF}
+.lq-opt.is-wrong{border-color:var(--lq-stop);background:var(--lq-stop-soft)}
+.lq-feedback{margin-top:16px;padding-top:16px;border-top:1px solid var(--wc-line);display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.lq-fbhead{font-family:var(--wc-serif);font-weight:700;font-size:1.25rem}
+.lq-fbhead.is-right{color:var(--wc-green-ink)}
+.lq-fbhead.is-miss{color:var(--lq-stop)}
+.lq-feedback p{max-width:62ch}
+.lq-src{font-size:15px;color:var(--wc-ink-soft)}
+.lq-score{font-family:var(--wc-serif);font-weight:700;font-size:3.2rem;line-height:1;letter-spacing:-.02em;margin-top:6px}
+
+.lq-policy{padding:20px 22px;min-width:0}
+.lq-policy .lq-h3{margin-top:4px}
+.lq-lines{list-style:none;counter-reset:ln;margin-top:14px;display:flex;flex-direction:column;gap:10px}
+.lq-lines li{counter-increment:ln;display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:start;font-size:15.5px;line-height:1.45}
+.lq-lines li::before{content:counter(ln);width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-family:var(--wc-mono);font-size:12px;font-weight:600;border:1.5px solid var(--wc-line);color:var(--wc-ink-soft)}
+.lq-lines li.is-on::before{background:var(--wc-green);border-color:var(--wc-green);color:#FFFFFF}
+.lq-lines li.is-off{color:var(--wc-ink-soft)}
+.lq-lines li.is-off span{font-style:italic}
+.lq-policy .lq-actions{margin-top:16px}
+
+/* closing */
+.lq-band{background:var(--wc-deep-cream);border-radius:14px;padding:20px 22px;display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;justify-content:space-between;margin-top:36px}
+.lq-band p{max-width:56ch;min-width:0}
+.lq-more{display:grid;gap:12px;margin-top:14px}
+@media (min-width:640px){.lq-more{grid-template-columns:1fr 1fr}}
+.lq-more > div{padding:18px 20px;display:flex;flex-direction:column;gap:8px}
+.lq-more .lq-actions{margin-top:auto;padding-top:6px}
+.lq-mail{font-family:var(--wc-mono);font-size:14px;user-select:all;-webkit-user-select:all;overflow-wrap:anywhere}
+.lq-muted{color:var(--wc-ink-soft);font-size:15.5px}
+.lq-fine{margin-top:36px;padding-bottom:40px;display:flex;flex-direction:column;gap:8px;color:var(--wc-ink-soft);font-size:14.5px;max-width:72ch}
+.lq-aitag{align-self:flex-start;font-family:var(--wc-mono);font-size:.75rem;font-weight:600;letter-spacing:.06em;padding:4px 9px;border:1.5px solid var(--wc-ink-soft);border-radius:6px}
+.lq-toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 24px);background:var(--wc-charcoal);color:var(--wc-cream);padding:10px 16px;border-radius:999px;font-size:15px;z-index:90;max-width:calc(100% - 32px);box-shadow:var(--wc-shadow-sm)}
+@media (prefers-reduced-motion: reduce){.lq *{transition:none!important}}
+</style>
+<!-- art:css:end -->
+</head>
+<body>
+<a href="#main-content" class="skip-link">Skip to main content</a>
+<header class="site-header">
+  <div class="container nav-inner">
+    <a href="/index.html" class="logo-link">
+      <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" style="height:38px;width:38px;flex-shrink:0">
+        <title>AiGovOps Foundation</title>
+        <circle cx="100" cy="100" r="96" fill="#071a12"/>
+        <circle cx="100" cy="100" r="96" fill="none" stroke="#1d9e75" stroke-width="1.5"/>
+        <rect x="78" y="41" width="44" height="52" rx="1.5" fill="#0a3d2a"/>
+        <ellipse cx="100" cy="60" rx="7" ry="9" fill="#5dcaa5" opacity="0.75"/>
+        <ellipse cx="100" cy="57" rx="4" ry="6" fill="#9fe1cb" opacity="0.95"/>
+        <path d="M78 93 L84 111 L116 111 L122 93 Z" fill="#0f6e56"/>
+      </svg>
+    </a>
+    <nav class="main-nav">
+      <a href="/index.html">Home</a>
+      <a href="/library.html">Library</a>
+      <a href="/open-source.html">Open source</a>
+      <a href="/blog.html">Blog</a>
+      <a href="https://community.aigovops-foundation.com/signin.html" class="nav-join">Become a member</a>
+    </nav>
+    <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">&#9776;</button>
+  </div>
+</header>
+
+<main id="main-content" class="lq">
+<!-- art:app:start -->
+  <div class="lq-intro lq-wrap">
+    <p class="lq-eyebrow">Learning · AiGovOps Foundation</p>
+    <h1 class="lq-h1">10 Questions About Your AI Policy</h1>
+    <p class="lq-lede">How your organization can create an AI policy, one decision at a time, from the AiGovOps Foundation's open-source work. Answer each question and your policy writes itself, line by line.</p>
+    <p class="lq-movements">Get to Yes<span>·</span>Stay at Yes<span>·</span>Recover to Yes</p>
+    <div class="lq-actions">
+      <a class="lq-btn lq-btn--solid" href="#lq-quiz" data-ev="Policy quiz: Start">Start the questions</a>
+      <a class="lq-btn" href="https://www.aigovops-foundation.com/learning/ai-policy-10-questions/10-questions-ai-policy.pdf" target="_blank" rel="noopener" data-ev="Policy quiz: PDF">Get the PDF</a>
+    </div>
+  </div>
+
+  <div class="lq-wrap">
+    <div class="lq-grid">
+      <section class="lq-quiz" id="lq-quiz" aria-label="The ten questions"></section>
+      <aside class="lq-policy lq-card" aria-labelledby="lq-policy-h">
+        <p class="lq-label">Your AI policy</p>
+        <h2 class="lq-h3" id="lq-policy-h">In ten lines</h2>
+        <ol class="lq-lines" id="lq-lines"></ol>
+        <div class="lq-actions">
+          <button type="button" class="lq-btn" id="lq-showall" data-ev="Policy quiz: Show all lines">Show all ten</button>
+          <button type="button" class="lq-btn" id="lq-copy" data-ev="Policy quiz: Copy policy">Copy as text</button>
+        </div>
+      </aside>
+    </div>
+
+    <div class="lq-band">
+      <p><span class="lq-label">One next step</span><br><strong>Run the ten-minute Gate Check</strong> on one AI system you use. Ten yes-or-no questions, each with the evidence to point at. No account, nothing sent anywhere.</p>
+      <a class="lq-btn lq-btn--solid" href="https://community.aigovops-foundation.com/gate-check.html?src=ai-policy-quiz" target="_blank" rel="noopener" data-ev="Policy quiz: Gate Check">Run the Gate Check</a>
+    </div>
+
+    <div class="lq-more">
+      <div class="lq-card">
+        <p class="lq-label">Talk it through</p>
+        <h3 class="lq-h3">Bob Rapp and Ken Johnston</h3>
+        <p class="lq-muted">The Foundation's co-founders are glad to talk about your policy.</p>
+        <p class="lq-mail">bob.rapp@aigovops.community</p>
+        <p class="lq-mail">ken.johnston@aigovops.community</p>
+        <div class="lq-actions"><a class="lq-btn" href="mailto:bob.rapp@aigovops.community?cc=ken.johnston@aigovops.community&amp;subject=Our%20AI%20policy" data-ev="Policy quiz: Email founders">Email Bob and Ken</a></div>
+      </div>
+      <div class="lq-card">
+        <p class="lq-label">Keep going</p>
+        <h3 class="lq-h3">The Tuesday Letter and the Library</h3>
+        <p class="lq-muted">One story from the practice every week, and one hundred verified AI harms, each with the gate that would have caught it.</p>
+        <div class="lq-actions">
+          <a class="lq-btn lq-btn--warm" href="https://aigovops.substack.com/?utm_source=ai-policy-quiz" target="_blank" rel="noopener" data-ev="Policy quiz: Substack">Subscribe</a>
+          <a class="lq-btn" href="https://www.aigovops-foundation.com/library.html" target="_blank" rel="noopener" data-ev="Policy quiz: Library">Open the Library</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="lq-fine">
+      <span class="lq-aitag">Created using AI tools</span>
+      <p>A starting point drawn from the AiGovOps Foundation's open-source practice, the Policy Foundry and the Library. It isn't legal advice or a certification. For Rotary clubs, see <a href="https://www.aigovops-foundation.com/learning/ai-for-rotarians/" target="_blank" rel="noopener">AI for Rotarians</a>.</p>
+    </div>
+  </div>
+  <div class="lq-toast" id="lq-toast" role="status" aria-live="polite" hidden></div>
+
+<script type="application/json" id="lq-data">
+[
+  {"move":"Get to Yes","topic":"Start with what's real",
+   "q":"You're writing your organization's first AI policy. Where do you start?",
+   "opts":["A statement of the values you want your AI to reflect","A list of the AI already in use, each with one named owner","A pause on all AI until the policy is approved"],"a":1,
+   "why":"A policy governs real systems. The Foundation's ten-minute Gate Check opens with a scope statement that has an owner's name on it. Values matter, but a rule nobody owns is a rule nobody runs.",
+   "src":["The ten-minute Gate Check","https://www.aigovops-foundation.com/blog/the-ten-minute-gate-check.html"],
+   "line":"We list every AI system we use, and each one has a named owner."},
+  {"move":"Get to Yes","topic":"Write it so it can be checked",
+   "q":"Which sentence belongs in your policy?",
+   "opts":["AI-assisted changes to plant software are reviewed by a person and never go straight into the operations network.","We use AI responsibly and ethically.","Teams should think about risk before using AI."],"a":0,
+   "why":"Write rules someone can check, not a hoped-for outcome. This example comes from the Foundation's Policy Foundry, where every requirement also names its scope, its owner, its risk tier, how exceptions work and when it gets reviewed.",
+   "src":["Policy Foundry","https://github.com/aigovops-foundation/aigovops-policy-foundry"],
+   "line":"Every rule can be checked, and names its scope, owner, risk tier, exceptions and review date."},
+  {"move":"Get to Yes","topic":"One rule, many frameworks",
+   "q":"You answer to the EU AI Act, the NIST AI RMF and ISO/IEC 42001. How should your policy handle all three?",
+   "opts":["Write a separate policy for each framework","Follow whichever framework is shortest","Write each rule once and map it to every framework it satisfies"],"a":2,
+   "why":"One rule, many mappings. The Foundation's Frameworks explorer shows which of forty frameworks apply to you, and Umbrella declares each control once and tracks its coverage across frameworks.",
+   "src":["Frameworks explorer","https://www.aigovops-foundation.com/frameworks.html"],
+   "line":"We write each rule once and map it to the frameworks we answer to."},
+  {"move":"Get to Yes","topic":"A prompt is not a rule",
+   "q":"Your support chatbot's instructions say, “Never offer more than a 10% discount.” Is that enough?",
+   "opts":["Yes. The model will follow its instructions.","No. Enforce the limit in a check outside the model.","Yes, as long as the instruction is repeated several times."],"a":1,
+   "why":"A polite instruction to a language model is not a gate. In 2023 a dealer's chatbot agreed to sell a new Tahoe for $1 and called it a legally binding offer. Level 200 of the Foundation's practice starts here.",
+   "src":["The one-dollar Tahoe","https://www.aigovops-foundation.com/blog/the-one-dollar-tahoe.html"],
+   "line":"Limits are enforced outside the model. A prompt is not a control."},
+  {"move":"Stay at Yes","topic":"Three answers, and no maybe",
+   "q":"An AI agent asks to take an action that matters, such as sending money or changing a record. How should your gate answer?",
+   "opts":["Yes, no or maybe, and a maybe stays open until someone gets to it","Yes by default, with a review later","Yes with evidence, no on the record, or held for a person, and a hold turns into no if nobody approves in time"],"a":2,
+   "why":"This is the Foundation's gate law: 1 is a yes earned with evidence, 0 is a no written to the record, and ? waits for a human and decays to 0 at its deadline. An open-ended maybe is a no with homework.",
+   "src":["The gate law","https://www.aigovops-foundation.com/resources.html#library"],
+   "line":"Every consequential action gets a 1, a 0 or a ?, and a ? that nobody answers becomes a 0."},
+  {"move":"Stay at Yes","topic":"The hold",
+   "q":"When should a person review an AI decision before it takes effect?",
+   "opts":["Before consequential ones, such as moving money or denying a claim, with enough time to actually look","Only after a customer complains","Never, because review slows the system down"],"a":0,
+   "why":"Level 300 of the Foundation's practice is the hold. ProPublica reported insurance claims denied in seconds each; an Arup employee moved HK$200 million after a deepfake video call. A hold only counts if the review is real.",
+   "src":["Seconds each","https://www.aigovops-foundation.com/blog/seconds-each.html"],
+   "line":"Consequential decisions wait for a real human review."},
+  {"move":"Stay at Yes","topic":"Who approves",
+   "q":"Who should approve a new rule in your AI policy?",
+   "opts":["The person who asked for it","Two authorized people other than the requester, with a third person signing the approved version","The AI that drafted it, since it knows the rule best"],"a":1,
+   "why":"In the Policy Foundry the requester never counts as an approver, two different people approve, a separate signing officer signs, and AI agents can draft and test but never approve or sign.",
+   "src":["Policy Foundry: approvals","https://github.com/aigovops-foundation/aigovops-policy-foundry/blob/main/docs/wiki/Policy-and-governance.md"],
+   "line":"Two people approve each rule, a third signs it, and AI never approves its own work."},
+  {"move":"Stay at Yes","topic":"Receipts, not reassurance",
+   "q":"How do you show that your policy actually ran?",
+   "opts":["A slide that says the team is compliant","The AI vendor's certificate","A signed receipt for each decision that someone outside your team can verify"],"a":2,
+   "why":"Evidence that ships. Beacon writes signed receipts of AI decisions that anyone can check in a browser. The Post Office Horizon scandal shows why a system's own output is not evidence on its own.",
+   "src":["What is Beacon?","https://www.aigovops-foundation.com/beacon.html"],
+   "line":"Each decision leaves a signed receipt that an outsider can verify."},
+  {"move":"Get to Yes","topic":"Vendor claims",
+   "q":"A vendor says its AI is “fully compliant.” What does your policy ask for?",
+   "opts":["Evidence you can check yourself, before you say yes","Nothing more. They're the experts.","A ban on every vendor that uses AI"],"a":0,
+   "why":"A claim is not evidence. The Gate Check includes a vendor-claim check, and the Foundation's open-source Vendor RFI gives you the questions, a scored self-audit and a receipt you can keep.",
+   "src":["Vendor RFI","https://github.com/aigovops-foundation/aigovops-vendor-rfi"],
+   "line":"Vendors show evidence we can check, not just claims."},
+  {"move":"Recover to Yes","topic":"The way back",
+   "q":"Your AI system starts causing harm at 9:30 on a Tuesday morning. What should your policy already say?",
+   "opts":["Call the vendor and wait for a fix","Who can turn it off, how, and how you get back to a safe state, practiced in advance","Let it run until the next review meeting"],"a":1,
+   "why":"Recover to yes. One bad deploy cost Knight Capital $440 million in 45 minutes. The Gate Check asks for the name of the person who last turned the system off, because a kill switch nobody has used is a guess.",
+   "src":["Forty-five minutes at Knight Capital","https://www.aigovops-foundation.com/blog/forty-five-minutes-at-knight.html"],
+   "line":"We know who can turn each system off, and we rehearse the way back."}
+]
+</script>
+<!-- art:app:end -->
+</main>
+
+<footer class="site-footer site-footer--line">
+  <div class="footer-bottom">
+    <div class="container">
+      <p>© 2026 AiGovOps Foundation. All rights reserved. · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a> · <a href="mailto:bob.rapp@aigovops.community">Contact</a></p>
+    </div>
+  </div>
+</footer>
+<script>
+(function(){
+  var t = document.querySelector('.nav-toggle'), n = document.querySelector('.main-nav');
+  if (t && n) t.addEventListener('click', function(){ var o = n.classList.toggle('open'); t.setAttribute('aria-expanded', o); });
+})();
+</script>
+<!-- art:js:start -->
+<script>
+(function(){
+  var $ = function(s){ return document.querySelector(s); };
+  var $$ = function(s){ return Array.prototype.slice.call(document.querySelectorAll(s)); };
+  var Q = JSON.parse($("#lq-data").textContent);
+  var LETTERS = ["A","B","C","D"];
+  var qi = 0, score = 0, missed = [], seen = Q.map(function(){ return false; }), showAll = false;
+  function esc(t){ return String(t).replace(/[&<>"]/g, function(c){ return { "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c]; }); }
+
+  function renderLines(){
+    $("#lq-lines").innerHTML = Q.map(function(q, i){
+      var on = seen[i] || showAll;
+      return '<li class="'+(on ? 'is-on' : 'is-off')+'"><span>'+(on ? esc(q.line) : 'Answer question '+(i + 1)+': '+esc(q.topic))+'</span></li>';
+    }).join("");
+    $("#lq-showall").hidden = showAll || seen.every(Boolean);
+  }
+
+  function render(){
+    var box = $("#lq-quiz"), n = Q.length;
+    if (qi >= n) {
+      var msg = score === n ? "All ten. Your policy is ready for its first draft."
+        : score >= 7 ? "Strong start. The ones you missed are below."
+        : "Worth another pass. The ten lines beside this are your checklist.";
+      box.innerHTML = '<div class="lq-qcard lq-card"><p class="lq-label">Your score</p><p class="lq-score" tabindex="-1">'+score+' of '+n+'</p><p style="margin-top:10px">'+msg+'</p>'
+        + (missed.length ? '<p class="lq-label" style="margin-top:20px">Ones to review</p><ul style="margin-top:8px;padding-left:22px;display:flex;flex-direction:column;gap:8px">' + missed.map(function(i){
+            return '<li>'+esc(Q[i].q)+' <strong>'+esc(Q[i].opts[Q[i].a])+'.</strong></li>';
+          }).join("") + '</ul>' : '')
+        + '<div class="lq-actions" style="margin-top:20px"><button type="button" class="lq-btn lq-btn--solid" id="lq-restart" data-ev="Policy quiz: Restart">Start over</button>'
+        + '<a class="lq-btn" href="https://www.aigovops-foundation.com/learning/ai-policy-10-questions/10-questions-ai-policy.pdf" target="_blank" rel="noopener" data-ev="Policy quiz: PDF end">Get the PDF</a></div></div>';
+      return;
+    }
+    var q = Q[qi];
+    box.innerHTML = '<div class="lq-progress"><span>Question '+(qi + 1)+' of '+n+'</span><span class="lq-track"><i style="width:'+(qi / n * 100)+'%"></i></span><span>'+score+' right</span></div>'
+      + '<div class="lq-qcard lq-card"><p class="lq-label lq-topic">'+esc(q.move)+' · '+esc(q.topic)+'</p><p class="lq-q" tabindex="-1">'+esc(q.q)+'</p>'
+      + '<ul class="lq-opts" role="group" aria-label="Choose an answer">' + q.opts.map(function(o, k){
+          return '<li><button type="button" class="lq-opt" id="lq-opt-'+k+'" data-k="'+k+'"><span class="lq-letter" aria-hidden="true">'+LETTERS[k]+'</span><span>'+esc(o)+'</span></button></li>';
+        }).join("") + '</ul><div id="lq-fb"></div></div>';
+  }
+  function focusQ(){ var t = document.querySelector('#lq-quiz [tabindex="-1"]'); if (t) t.focus({ preventScroll:true }); }
+
+  $("#lq-quiz").addEventListener("click", function(e){
+    var b = e.target.closest(".lq-opt");
+    if (b && !b.disabled) {
+      var q = Q[qi], k = +b.dataset.k, right = k === q.a;
+      if (right) score++; else missed.push(qi);
+      seen[qi] = true; renderLines();
+      $$("#lq-quiz .lq-opt").forEach(function(x){
+        x.disabled = true;
+        if (+x.dataset.k === q.a) x.classList.add("is-correct");
+        else if (x === b) x.classList.add("is-wrong");
+      });
+      $("#lq-fb").innerHTML = '<div class="lq-feedback"><p class="lq-fbhead '+(right ? 'is-right' : 'is-miss')+'">'+(right ? 'Right.' : 'Not quite. The answer is '+LETTERS[q.a]+'.')+'</p>'
+        + '<p>'+esc(q.why)+'</p><p class="lq-src">From the Foundation: <a href="'+esc(q.src[1])+'" target="_blank" rel="noopener">'+esc(q.src[0])+'</a></p>'
+        + '<p class="lq-src">Added to your policy: <strong>'+esc(q.line)+'</strong></p>'
+        + '<button type="button" class="lq-btn lq-btn--solid" id="lq-next">'+(qi + 1 < Q.length ? 'Next question' : 'See my score')+'</button></div>';
+      $("#lq-next").focus({ preventScroll:true });
+      return;
+    }
+    if (e.target.closest("#lq-next")) { qi++; render(); focusQ(); return; }
+    if (e.target.closest("#lq-restart")) { qi = 0; score = 0; missed = []; seen = Q.map(function(){ return false; }); showAll = false; render(); renderLines(); focusQ(); }
+  });
+
+  $("#lq-showall").addEventListener("click", function(){ showAll = true; renderLines(); });
+
+  /* copy, toast, analytics */
+  var tt;
+  function toast(m){ var t = $("#lq-toast"); t.textContent = m; t.hidden = false; clearTimeout(tt); tt = setTimeout(function(){ t.hidden = true; }, 2200); }
+  function policyText(){
+    return "Our AI policy, in ten lines\n(from 10 Questions About Your AI Policy, AiGovOps Foundation)\n\n"
+      + Q.map(function(q, i){ return (i + 1) + ". " + q.line; }).join("\n");
+  }
+  $("#lq-copy").addEventListener("click", function(){
+    var text = policyText();
+    try {
+      var p = navigator.clipboard && navigator.clipboard.writeText(text);
+      if (!p) throw new Error("no clipboard");
+      p.then(function(){ toast("Copied your ten lines"); }, function(){ showAll = true; renderLines(); toast("Copy isn't available here. All ten lines are showing to select."); });
+    } catch (_) { showAll = true; renderLines(); toast("Copy isn't available here. All ten lines are showing to select."); }
+  });
+  document.addEventListener("click", function(e){
+    var ev = e.target.closest("[data-ev]");
+    if (ev && window.plausible) { try { window.plausible(ev.dataset.ev); } catch (_) {} }
+  });
+
+  render();
+  renderLines();
+})();
+</script>
+<!-- art:js:end -->
+</body>
+</html>

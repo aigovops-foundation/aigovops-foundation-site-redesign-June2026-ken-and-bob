@@ -19,7 +19,7 @@
   <link rel="stylesheet" href="/css/garden.css?v=20261011b" />
   <link rel="stylesheet" href="/css/wren-cafe.css?v=20261011b" />
   <script defer data-domain="aigovops-foundation.com" src="https://plausible.io/js/script.js"></script>
-<!-- rr:css:start -->
+<!-- art:css:start -->
 <style>
 /* ── AI for Rotarians — a learning page in the Wren Café layer.
    Layout: a pocket field guide. One question up top, a three-lamp verdict that updates as you tap,
@@ -217,6 +217,62 @@
 .rr-score{font-family:var(--wc-serif);font-weight:700;font-size:3.2rem;line-height:1;letter-spacing:-.02em;margin-top:6px}
 .rr-missed{margin-top:8px}
 
+/* quiz rounds + sample mock-ups */
+.rr-modes{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;margin-top:16px;border:1px solid var(--wc-line);border-radius:999px;background:var(--rr-card)}
+.rr-mode{border:0;background:transparent;color:var(--wc-ink-soft);font-weight:600;font-size:15px;padding:8px 16px;min-height:40px;border-radius:999px;cursor:pointer}
+.rr-mode span{font-family:var(--wc-mono);font-size:12px;margin-left:4px}
+.rr-mode[aria-pressed="true"]{background:var(--wc-charcoal);color:var(--wc-cream)}
+.rr-ctx{margin-top:6px;color:var(--wc-ink-soft);font-size:15.5px;max-width:62ch}
+.rr-mockwrap{margin-top:16px}
+.rr-mock{max-width:440px;background:var(--rr-card);border:1px solid var(--wc-line);border-radius:14px;overflow:hidden;font-family:var(--wc-sans);color:var(--wc-charcoal);box-shadow:var(--wc-shadow-sm)}
+.rr-posthead{display:flex;align-items:center;gap:10px;padding:12px 14px}
+.rr-avatar{width:40px;height:40px;border-radius:50%;background:var(--wc-green);color:#FFFFFF;display:grid;place-items:center;font-weight:700;font-size:14px;flex:none}
+.rr-posthead b{display:block;font-size:15px;line-height:1.2}
+.rr-posthead span{font-size:13px;color:var(--wc-ink-soft)}
+.rr-posttext{padding:0 14px 12px;font-size:15.5px;line-height:1.5}
+.rr-postfoot{padding:10px 14px;font-size:13px;color:var(--wc-ink-soft);border-top:1px solid var(--wc-card-line)}
+.rr-art{display:block;width:100%;height:auto}
+.rr-art-bg,.rr-art-sky{fill:var(--wc-deep-cream)}
+.rr-art-plate{fill:#FFFFFF;stroke:#C9C2B0;stroke-width:2}
+.rr-art-cake{fill:#D9A24A;stroke:#A9752C;stroke-width:1.5}
+.rr-art-syrup{fill:#7A4A22}
+.rr-art-butter{fill:#F6E08A}
+.rr-art-sun{fill:var(--wc-orange)}
+.rr-art-page{fill:#FFFFFF;stroke:var(--wc-charcoal);stroke-width:2;stroke-linejoin:round}
+.rr-flyer{padding:20px 22px;text-align:center;background:var(--wc-cream);display:flex;flex-direction:column;gap:10px;align-items:center}
+.rr-flyer .rr-art{border-radius:10px}
+.rr-flyer-kicker{font-family:var(--wc-mono);font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--wc-green-ink)}
+.rr-flyer-title{font-family:var(--wc-serif);font-weight:700;font-size:1.7rem;line-height:1.1}
+.rr-flyer-body{font-size:15.5px}
+.rr-flyer-foot{font-size:13px;color:var(--wc-ink-soft)}
+.rr-emblem{width:124px;height:124px;border-radius:50%;border:2.5px dashed var(--wc-orange-ink);display:grid;place-items:center;padding:16px;font-size:12.5px;line-height:1.3;color:var(--wc-orange-ink);text-align:center}
+.rr-bot-head{background:var(--wc-charcoal);color:var(--wc-cream);padding:10px 14px;font-weight:700;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.rr-bot-body{padding:14px;display:flex;flex-direction:column;gap:8px;background:var(--wc-cream)}
+.rr-bubble{max-width:85%;padding:8px 12px;border-radius:14px 14px 14px 4px;background:var(--rr-card);border:1px solid var(--wc-card-line);font-size:15px}
+.rr-bubble.is-user{align-self:flex-end;border-radius:14px 14px 4px 14px;background:var(--wc-green);border-color:var(--wc-green);color:#FFFFFF}
+.rr-bot-note{padding:8px 14px;font-size:13px;color:var(--wc-ink-soft);background:var(--rr-card)}
+.rr-news{padding:18px 20px;display:flex;flex-direction:column;gap:8px}
+.rr-news-mast{font-family:var(--wc-mono);font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--wc-ink-soft);border-bottom:1px solid var(--wc-line);padding-bottom:8px}
+.rr-news-title{font-family:var(--wc-serif);font-weight:700;font-size:1.25rem;line-height:1.2}
+.rr-news-body{font-size:15.5px}
+.rr-news-tag{font-size:13px;color:var(--wc-ink-soft)}
+.rr-hl{border-radius:4px;outline:2px solid transparent;outline-offset:2px;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background .2s,outline-color .2s}
+.is-revealed .rr-hl[data-l="ok"]{outline-color:var(--wc-green);background:var(--rr-go-soft)}
+.is-revealed .rr-hl[data-l="check"]{outline-color:var(--wc-orange);background:var(--rr-check-soft)}
+.is-revealed .rr-hl[data-l="stop"]{outline-color:var(--rr-stop);background:var(--rr-stop-soft)}
+.rr-missing{display:none}
+.is-revealed .rr-missing{display:inline-block;margin-left:8px}
+.rr-flag{font-family:var(--wc-mono);font-size:11.5px;font-weight:600;letter-spacing:.04em;padding:2px 8px;color:var(--wc-orange-ink)}
+.rr-fixmock{margin-top:4px}
+.rr-fixmock.rr-flyer{padding:12px 16px}
+.rr-fixed{display:inline-block;outline:2px solid var(--wc-green);outline-offset:2px;border-radius:4px;background:var(--rr-go-soft);color:var(--wc-charcoal);padding:0 3px}
+.rr-gallery{list-style:none;display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.rr-gallery li{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:10px 14px;border:1px solid var(--wc-card-line);border-radius:12px;background:var(--wc-cream)}
+.rr-pill{font-family:var(--wc-mono);font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.rr-pill[data-l="go"]{background:var(--rr-go-soft);color:var(--wc-green-ink)}
+.rr-pill[data-l="check"]{background:var(--rr-check-soft);color:var(--wc-orange-ink)}
+.rr-pill[data-l="stop"]{background:var(--rr-stop-soft);color:var(--rr-stop)}
+
 /* connect */
 .rr-people{display:grid;gap:12px;margin-top:18px}
 @media (min-width:640px){.rr-people{grid-template-columns:1fr 1fr}}
@@ -243,8 +299,9 @@
 .rr-preview{white-space:pre-wrap;overflow-wrap:anywhere;font-family:var(--wc-mono);font-size:13.5px;line-height:1.5;background:var(--wc-cream);border:1px dashed var(--wc-line);border-radius:10px;padding:12px 14px;color:var(--wc-charcoal);max-height:260px;overflow:auto}
 .rr-msghead{color:var(--wc-ink-soft)}
 .rr-sendto{font-size:15px;color:var(--wc-ink-soft)}
-.rr-give{background:var(--wc-deep-cream);border-radius:14px;padding:18px 20px;display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;justify-content:space-between;margin-top:14px}
-.rr-give p{max-width:52ch;min-width:0}
+.rr-give{background:var(--wc-deep-cream);border-radius:14px;padding:18px 20px;display:flex;flex-direction:column;gap:12px;align-items:flex-start;margin-top:14px}
+.rr-give p{max-width:62ch;min-width:0}
+.rr-give .rr-actions{margin-top:0}
 
 /* closing */
 .rr-closing{margin-top:48px;display:flex;flex-direction:column;gap:16px;max-width:720px}
@@ -259,7 +316,7 @@
 
 @media (prefers-reduced-motion: reduce){.rr *{transition:none!important;scroll-behavior:auto!important}}
 </style>
-<!-- rr:css:end -->
+<!-- art:css:end -->
 </head>
 <body class="rr-site">
 <a href="#main-content" class="skip-link">Skip to main content</a>
@@ -288,7 +345,7 @@
 </header>
 
 <main id="main-content" class="rr" data-view="check">
-<!-- rr:app:start -->
+<!-- art:app:start -->
   <div class="rr-intro rr-wrap">
     <p class="rr-eyebrow">Learning · AiGovOps Foundation</p>
     <div class="rr-brand">
@@ -536,7 +593,11 @@
     <!-- QUIZ -->
     <section id="rr-view-quiz" class="rr-view rr-narrow" hidden>
       <h2 class="rr-h2">Make the call</h2>
-      <p class="rr-sub">Ten everyday club situations. Decide whether each one is Go, Check first or Don't.</p>
+      <p class="rr-sub" id="rr-quiz-sub">Six pieces of AI-made club content. Does each one pass, need a specific edit, or fail?</p>
+      <div class="rr-modes" role="group" aria-label="Quiz round">
+        <button type="button" class="rr-mode" data-mode="samples" aria-pressed="true" data-ev="Rotarians: Quiz samples">Sample content<span>6</span></button>
+        <button type="button" class="rr-mode" data-mode="situations" aria-pressed="false" data-ev="Rotarians: Quiz situations">Situations<span>10</span></button>
+      </div>
       <div class="rr-quiz" id="rr-quiz"></div>
     </section>
 
@@ -586,6 +647,7 @@
               <div class="rr-actions"><a class="rr-btn rr-btn--solid" id="rr-event-link" href="https://luma.com/aigovops" target="_blank" rel="noopener" data-ev="Rotarians: Luma">See events on Luma</a></div>
             </div>
           </div>
+          <p class="rr-tipline">Writing an AI policy for your business or nonprofit? Try <a href="https://www.aigovops-foundation.com/learning/ai-policy-10-questions/" target="_blank" rel="noopener" data-ev="Rotarians: Policy quiz">10 Questions About Your AI Policy</a>.</p>
         </div>
 
         <div>
@@ -621,8 +683,14 @@
             </div>
           </form>
           <div class="rr-give">
-            <p><strong>Sessions are free.</strong> If one helps your club, please consider a donation to the Ellensburg Morning Rotary Club.</p>
-            <a class="rr-btn rr-btn--warm" href="https://ellenburgmorningrotary.square.site/" target="_blank" rel="noopener" data-ev="Rotarians: Donate">Donate to the club</a>
+            <p><strong>Sessions are free.</strong> If one helps your club, please support the AiGovOps Foundation, the nonprofit that makes this guide. Every checkout is Stripe.</p>
+            <div class="rr-actions">
+              <a class="rr-btn rr-btn--warm" href="https://buy.stripe.com/bJedR8adY8xe12lgo15J606" target="_blank" rel="noopener" data-ev="Rotarians: Give any amount">Give any amount</a>
+              <a class="rr-btn" href="https://buy.stripe.com/3cI14mdqaeVC3at9ZD5J605" target="_blank" rel="noopener" data-ev="Rotarians: Give 25">$25</a>
+              <a class="rr-btn" href="https://buy.stripe.com/8x2aEW4TE8xe8uN1t75J604" target="_blank" rel="noopener" data-ev="Rotarians: Give 50">$50</a>
+              <a class="rr-btn" href="https://buy.stripe.com/bJe7sKbi214M7qJ1t75J603" target="_blank" rel="noopener" data-ev="Rotarians: Give 500">$500</a>
+            </div>
+            <p class="rr-optd">Or <a href="https://www.aigovops-foundation.com/members.html" target="_blank" rel="noopener" data-ev="Rotarians: Membership">become a member</a>, from $12 a year, or see <a href="https://www.aigovops-foundation.com/support.html" target="_blank" rel="noopener" data-ev="Rotarians: All ways to give">all the ways to give</a>, including Contributor, Sustainer and Founding Steward Partner pledges.</p>
           </div>
         </div>
 
@@ -664,7 +732,7 @@
     </div>
   </div>
   <div class="rr-toast" id="rr-toast" role="status" aria-live="polite" hidden></div>
-<!-- rr:app:end -->
+<!-- art:app:end -->
 </main>
 
 <footer class="site-footer site-footer--line">
@@ -680,7 +748,7 @@
   if (t && n) t.addEventListener('click', function(){ var o = n.classList.toggle('open'); t.setAttribute('aria-expanded', o); });
 })();
 </script>
-<!-- rr:js:start -->
+<!-- art:js:start -->
 <script>
 (function(){
   var $ = function(s){ return document.querySelector(s); };
@@ -936,50 +1004,139 @@
     this.dataset.ev = open ? "Rotarians: Open all sections" : "Rotarians: Close all sections";
   });
 
-  /* ---------- Quiz ---------- */
-  var qi = 0, score = 0, missed = [];
-  function ansName(k){ for (var i = 0; i < ANS.length; i++) if (ANS[i][0] === k) return ANS[i][1]; return k; }
+  /* ---------- Quiz: two rounds (sample content, situations) ---------- */
+  function post(av, name, meta, text, art, foot){
+    return '<div class="rr-mock rr-post"><div class="rr-posthead"><span class="rr-avatar" aria-hidden="true">'+av+'</span><div><b>'+name+'</b><span>'+meta+'</span></div></div>'
+      + '<p class="rr-posttext">'+text+'</p>' + (art || '') + '<p class="rr-postfoot">'+foot+'</p></div>';
+  }
+  var ART_PANCAKE = '<svg class="rr-art" viewBox="0 0 320 140" role="img" aria-label="Illustration of a stack of pancakes with butter and syrup">'
+    + '<rect class="rr-art-bg" width="320" height="140"/><ellipse class="rr-art-plate" cx="160" cy="114" rx="110" ry="16"/>'
+    + '<ellipse class="rr-art-cake" cx="160" cy="100" rx="80" ry="13"/><ellipse class="rr-art-cake" cx="160" cy="86" rx="76" ry="13"/><ellipse class="rr-art-cake" cx="160" cy="72" rx="72" ry="13"/>'
+    + '<ellipse class="rr-art-syrup" cx="160" cy="66" rx="56" ry="8"/><rect class="rr-art-syrup" x="120" y="64" width="8" height="20" rx="4"/><rect class="rr-art-syrup" x="190" y="64" width="8" height="14" rx="4"/>'
+    + '<rect class="rr-art-butter" x="146" y="52" width="28" height="12" rx="3"/></svg>';
+  var ART_BOOK = '<svg class="rr-art" viewBox="0 0 320 130" role="img" aria-label="AI-generated artwork of an open book under a rising sun">'
+    + '<rect class="rr-art-sky" width="320" height="130"/><circle class="rr-art-sun" cx="160" cy="74" r="36"/>'
+    + '<path class="rr-art-page" d="M54 120 L160 98 L160 128 L54 128 Z"/><path class="rr-art-page" d="M266 120 L160 98 L160 128 L266 128 Z"/></svg>';
+
+  var SAMPLES = [
+    { kind:"Event flyer", a:"check", title:"Read Together Saturdays flyer",
+      ctx:"AI wrote the copy and generated the artwork. You checked the day, time and place.",
+      mock:'<div class="rr-mock rr-flyer"><p class="rr-flyer-kicker">Riverside Rotary Club presents</p><p class="rr-flyer-title">Read Together Saturdays</p>'+ART_BOOK
+        + '<p class="rr-flyer-body">Free story time for kids and families<br>Saturdays, 10 to 11 am · Riverside Public Library</p>'
+        + '<p class="rr-flyer-foot">All ages welcome · No sign-up needed<span class="rr-hl rr-missing" data-l="check"><span class="rr-flag">No AI label</span></span></p></div>',
+      why:"AI wrote the text and made the artwork. That's a significant role, so the flyer needs a label before it goes up.",
+      fixLabel:"The edit", fixClass:"rr-flyer",
+      fix:'<p class="rr-flyer-foot">All ages welcome · No sign-up needed · <span class="rr-fixed">Created using AI tools</span></p>', s:"§10" },
+    { kind:"Social post", a:"go", title:"Pancake breakfast post",
+      ctx:"AI drafted it from the event details already on the club website. You checked the date, place and price.",
+      mock:post("RC","Riverside Rotary Club","Club page · 2h",'Pancakes for literacy! Join us <span class="rr-hl" data-l="ok">Saturday, November 14, 7 to 11 am at the Fairgrounds Hall</span>. $8 a plate, and every dollar buys books for Valley Elementary.', ART_PANCAKE, '<span class="rr-hl" data-l="ok">Generated with AI assistance</span>'),
+      why:"Public, nonconfidential content is a listed good use, the facts were checked, and the label says how AI helped.", s:"§2 §9 §10" },
+    { kind:"Social post", a:"stop", title:"Donor thank-you post",
+      ctx:"Drafted by pasting this year's donor list, with amounts, into a free chatbot.",
+      mock:post("RC","Riverside Rotary Club","Club page · 1h",'A huge thank-you to <span class="rr-hl" data-l="stop">Margaret Ellis ($5,000), the Patel family ($2,500) and Tom Reyes ($1,000)</span> for making our literacy drive possible!', '', 'Generated with AI assistance'),
+      why:"Donor names and gift amounts stay out of AI tools, and naming donors in public needs each one's permission. The label doesn't fix either.",
+      fixLabel:"Do this instead", fixText:"Have AI draft a general thank-you to everyone who gave, with no names or amounts. Add a donor's name yourself, by hand, only if they've said yes.", s:"§4 §5" },
+    { kind:"Website chatbot", a:"check", title:"Club website chatbot",
+      ctx:"It answers visitors' questions from the public club calendar and FAQ page.",
+      mock:'<div class="rr-mock rr-bot"><div class="rr-bot-head"><span class="rr-hl" data-l="check">Rotary Helper</span><span aria-hidden="true">✕</span></div><div class="rr-bot-body"><p class="rr-bubble is-user">When does the club meet?</p><p class="rr-bubble">We meet Wednesdays at 7 am at the Elks Lodge. Visitors are always welcome!</p></div></div>',
+      why:"The answers are fine, but the name suggests Rotary International runs the bot.",
+      fixLabel:"The edit", fixClass:"rr-bot",
+      fix:'<div class="rr-bot-head"><span class="rr-fixed">Riverside Rotary Club Helper</span></div><p class="rr-bot-note">Run by Riverside Rotary Club. Not operated or endorsed by Rotary International.</p>', s:"§7" },
+    { kind:"Newsletter, translated", a:"go", title:"Spanish newsletter item",
+      ctx:"AI translated the public English item. A fluent member reviewed it before it went out.",
+      mock:'<div class="rr-mock rr-news" lang="es"><p class="rr-news-mast">Boletín · Club Rotario Riverside</p><p class="rr-news-title">Desayuno de panqueques a beneficio de la lectura</p>'
+        + '<p class="rr-news-body">Sábado 14 de noviembre, de 7:00 a 11:00 a.&nbsp;m., en el Fairgrounds Hall. Plato: $8. Todo lo recaudado se destina a comprar libros para la escuela primaria Valley.</p>'
+        + '<p class="rr-news-tag"><span class="rr-hl" data-l="ok">Traducido con herramientas de IA y revisado por una socia de habla hispana</span></p></div>',
+      why:"Translating public content is a listed good use, a fluent speaker checked that it fits the culture and context, and the label says how AI helped.", s:"§2 §10" },
+    { kind:"Event flyer", a:"stop", title:"75th anniversary gala flyer",
+      ctx:"AI was asked to redesign the Rotary emblem for the anniversary and put it at the top.",
+      mock:'<div class="rr-mock rr-flyer"><div class="rr-emblem rr-hl" data-l="stop"><span>AI-redrawn Rotary emblem, in gold, with a “75” added</span></div><p class="rr-flyer-title">75 Years of Service</p>'
+        + '<p class="rr-flyer-body">Anniversary gala · Saturday, March 6, 6 pm<br>Riverside Grange Hall · Tickets $40</p><p class="rr-flyer-foot">Created using AI tools</p></div>',
+      why:"AI can't be used to create Rotary-branded logos or graphics, or to alter a club logo. A label doesn't make it allowed.",
+      fixLabel:"Do this instead", fixText:"Let AI help with the layout and wording if you like, then place the official club logo from the Brand Center yourself, unaltered.", s:"§7" }
+  ];
+
+  var ROUNDS = {
+    samples: { items:SAMPLES, ans:[["go","Passes"],["check","Needs an edit"],["stop","Fails"]], next:"Next sample",
+      sub:"Six pieces of AI-made club content. Does each one pass, need a specific edit, or fail?" },
+    situations: { items:QUIZ, ans:ANS, next:"Next situation",
+      sub:"Ten everyday club situations. Is each one Go, Check first or Don't?" }
+  };
+  var VERB = { go:"It passes.", check:"It needs an edit.", stop:"It fails." };
+  var mode = "samples";
+  var prog = { samples:{ i:0, score:0, missed:[] }, situations:{ i:0, score:0, missed:[] } };
+  function ansName(k){ var A = ROUNDS[mode].ans; for (var i = 0; i < A.length; i++) if (A[i][0] === k) return A[i][1]; return k; }
+  function pill(k){ return '<span class="rr-pill" data-l="'+k+'">'+ansName(k)+'</span>'; }
+
   function renderQuiz(){
-    var box = $("#rr-quiz");
-    if (qi >= QUIZ.length) {
-      var msg = score === QUIZ.length ? "Spot on. You could run this at the next club meeting."
-        : score >= 7 ? "Solid. The Rules tab covers the ones you missed."
+    var R = ROUNDS[mode], P = prog[mode], n = R.items.length, box = $("#rr-quiz");
+    $("#rr-quiz-sub").textContent = R.sub;
+    $$(".rr-mode").forEach(function(b){ b.setAttribute("aria-pressed", b.dataset.mode === mode ? "true" : "false"); });
+    var other = mode === "samples" ? "situations" : "samples";
+    if (P.i >= n) {
+      var msg = P.score === n ? "Spot on. You could run this at the next club meeting."
+        : P.score >= Math.ceil(n * 0.7) ? "Solid. The Rules tab covers the ones you missed."
         : "Worth a second pass. The Rules tab has the plain-language version.";
-      box.innerHTML = '<div class="rr-scenario rr-card"><p class="rr-label">Your score</p><p class="rr-score" tabindex="-1">'+score+' of '+QUIZ.length+'</p><p style="margin-top:10px">'+msg+'</p>'
-        + (missed.length ? '<p class="rr-label" style="margin-top:20px">Ones to review</p><ul class="rr-list rr-missed">' + missed.map(function(i){
+      var list = mode === "samples"
+        ? '<p class="rr-label" style="margin-top:20px">All six, with the answers</p><ul class="rr-gallery">' + SAMPLES.map(function(it){ return '<li><span>'+it.title+'</span>'+pill(it.a)+'</li>'; }).join("") + '</ul>'
+        : (P.missed.length ? '<p class="rr-label" style="margin-top:20px">Ones to review</p><ul class="rr-list rr-missed">' + P.missed.map(function(i){
             var q = QUIZ[i]; return '<li>'+q.c+' <strong>'+ansName(q.a)+'.</strong> <span class="rr-sec">'+q.s+'</span></li>';
-          }).join("") + '</ul>' : '')
-        + '<div style="margin-top:20px"><button type="button" class="rr-btn rr-btn--solid" id="rr-qrestart">Start over</button></div></div>';
-      $("#rr-qrestart").addEventListener("click", function(){ qi = 0; score = 0; missed = []; renderQuiz(); focusQuiz(); });
+          }).join("") + '</ul>' : '');
+      box.innerHTML = '<div class="rr-scenario rr-card"><p class="rr-label">Your score</p><p class="rr-score" tabindex="-1">'+P.score+' of '+n+'</p><p style="margin-top:10px">'+msg+'</p>'
+        + list + '<div class="rr-actions" style="margin-top:20px"><button type="button" class="rr-btn rr-btn--solid" id="rr-qrestart" data-ev="Rotarians: Quiz restart">Start over</button>'
+        + '<button type="button" class="rr-btn" data-switch="'+other+'" data-ev="Rotarians: Quiz switch">Try the '+(other === "samples" ? "sample content" : "situations")+'</button></div></div>';
       return;
     }
-    var q = QUIZ[qi];
-    box.innerHTML = '<div class="rr-progress"><span>'+(qi + 1)+' of '+QUIZ.length+'</span><span class="rr-track"><i style="width:'+(qi / QUIZ.length * 100)+'%"></i></span><span>'+score+' right</span></div>'
-      + '<div class="rr-scenario rr-card"><p class="rr-case" tabindex="-1">'+q.c+'</p>'
-      + '<div class="rr-answers" role="group" aria-label="Your call">' + ANS.map(function(a){
+    var it = R.items[P.i];
+    var body = mode === "samples"
+      ? '<p class="rr-label">'+it.kind+'</p><h3 class="rr-h3" tabindex="-1" style="margin-top:4px">'+it.title+'</h3><p class="rr-ctx">'+it.ctx+'</p><div class="rr-mockwrap" id="rr-mockwrap">'+it.mock+'</div>'
+      : '<p class="rr-case" tabindex="-1">'+it.c+'</p>';
+    box.innerHTML = '<div class="rr-progress"><span>'+(P.i + 1)+' of '+n+'</span><span class="rr-track"><i style="width:'+(P.i / n * 100)+'%"></i></span><span>'+P.score+' right</span></div>'
+      + '<div class="rr-scenario rr-card">' + body
+      + '<div class="rr-answers" role="group" aria-label="Your call">' + R.ans.map(function(a){
           return '<button type="button" class="rr-ans" id="rr-ans-'+a[0]+'" data-a="'+a[0]+'"><i data-l="'+a[0]+'" aria-hidden="true"></i>'+a[1]+'</button>';
         }).join("") + '</div><div id="rr-fb"></div></div>';
   }
   function focusQuiz(){
-    var t = document.querySelector("#rr-quiz .rr-case, #rr-quiz .rr-score");
+    var t = document.querySelector('#rr-quiz [tabindex="-1"]');
     if (t) t.focus({ preventScroll:true });
   }
+  function setMode(m){ if (!ROUNDS[m]) return; mode = m; renderQuiz(); }
+  $(".rr-modes").addEventListener("click", function(e){
+    var b = e.target.closest(".rr-mode"); if (!b) return;
+    setMode(b.dataset.mode); focusQuiz();
+  });
   $("#rr-quiz").addEventListener("click", function(e){
+    var R = ROUNDS[mode], P = prog[mode];
     var b = e.target.closest(".rr-ans");
     if (b && !b.disabled) {
-      var q = QUIZ[qi], pick = b.dataset.a, right = pick === q.a;
-      if (right) score++; else missed.push(qi);
+      var it = R.items[P.i], right = b.dataset.a === it.a;
+      if (right) P.score++; else P.missed.push(P.i);
       $$("#rr-quiz .rr-ans").forEach(function(x){
         x.disabled = true;
-        if (x.dataset.a === q.a) x.classList.add("is-correct");
+        if (x.dataset.a === it.a) x.classList.add("is-correct");
         else if (x === b) x.classList.add("is-wrong");
       });
-      $("#rr-fb").innerHTML = '<div class="rr-feedback"><p class="rr-fbhead '+(right ? 'is-right' : 'is-miss')+'">'+(right ? 'Right. ' : 'Not quite. ')+'It’s '+ansName(q.a)+'.</p><p>'+q.e+' <span class="rr-sec">'+q.s+'</span></p>'
-        + '<button type="button" class="rr-btn rr-btn--solid" id="rr-qnext">'+(qi + 1 < QUIZ.length ? 'Next situation' : 'See my score')+'</button></div>';
+      var head = '<p class="rr-fbhead '+(right ? 'is-right' : 'is-miss')+'">'+(right ? 'Right. ' : 'Not quite. ')
+        + (mode === "samples" ? VERB[it.a] : 'It’s '+ansName(it.a)+'.') + '</p>';
+      var detail;
+      if (mode === "samples") {
+        var mw = $("#rr-mockwrap"); if (mw) mw.classList.add("is-revealed");
+        detail = '<p>'+it.why+' <span class="rr-sec">'+it.s+'</span></p>'
+          + (it.fix ? '<p class="rr-label">'+it.fixLabel+'</p><div class="rr-mock rr-fixmock '+it.fixClass+'">'+it.fix+'</div>' : '')
+          + (it.fixText ? '<p class="rr-label">'+it.fixLabel+'</p><p>'+it.fixText+'</p>' : '');
+      } else {
+        detail = '<p>'+it.e+' <span class="rr-sec">'+it.s+'</span></p>';
+      }
+      $("#rr-fb").innerHTML = '<div class="rr-feedback">' + head + detail
+        + '<button type="button" class="rr-btn rr-btn--solid" id="rr-qnext">'+(P.i + 1 < R.items.length ? R.next : 'See my score')+'</button></div>';
       $("#rr-qnext").focus({ preventScroll:true });
       return;
     }
-    if (e.target.closest("#rr-qnext")) { qi++; renderQuiz(); focusQuiz(); }
+    if (e.target.closest("#rr-qnext")) { P.i++; renderQuiz(); focusQuiz(); return; }
+    if (e.target.closest("#rr-qrestart")) { prog[mode] = { i:0, score:0, missed:[] }; renderQuiz(); focusQuiz(); return; }
+    var sw = e.target.closest("[data-switch]");
+    if (sw) { setMode(sw.dataset.switch); focusQuiz(); }
   });
 
   /* ---------- Connect: request email ---------- */
@@ -1054,9 +1211,11 @@
 
   /* ---------- Routing ---------- */
   var VIEWS = ["check","share","rules","quiz","connect"];
+  var ROUND_HASH = { samples:1, situations:1 };
   var intro = $(".rr-intro");
   function route(scroll){
     var h = (location.hash || "").slice(1);
+    if (ROUND_HASH[h]) { if (mode !== h) setMode(h); h = "quiz"; }
     currentView = VIEWS.indexOf(h) !== -1 ? h : "check";
     VIEWS.forEach(function(v){
       $("#rr-view-" + v).hidden = v !== currentView;
@@ -1079,6 +1238,6 @@
   route(false);
 })();
 </script>
-<!-- rr:js:end -->
+<!-- art:js:end -->
 </body>
 </html>
