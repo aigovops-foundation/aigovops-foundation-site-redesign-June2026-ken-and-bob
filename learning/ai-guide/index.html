@@ -184,7 +184,7 @@ textarea.ag-input{min-height:96px;resize:vertical}
   /* ---------- the interview ---------- */
   var STEPS = [
     { id:"org", q:"What kind of organization are you?", type:"one",
-      opts:[["rotary","A Rotary or service club"],["nonprofit","A nonprofit"],["business","A business"],["public","A public agency or school"],["me","Just me, for now"]] },
+      opts:[["rotary","A Rotary club"],["service","Another service club"],["nonprofit","A nonprofit"],["business","A business"],["public","A public agency or school"],["me","Just me, for now"]] },
     { id:"use", q:"Where is AI in your work today?", type:"one",
       opts:[["none","We're not using it yet"],["adhoc","People use it on their own"],["approved","A few approved tools"],["built","It's built into what we offer"]] },
     { id:"policy", q:"Do you have a written AI policy?", type:"one",
@@ -199,6 +199,7 @@ textarea.ag-input{min-height:96px;resize:vertical}
   ];
   var REACT = {
     org:{ rotary:"Good. Rotary International published AI guidelines for members in February 2026, so I'll keep those in mind.",
+          service:"Good. Service clubs run on volunteer trust, so I'll keep that in mind.",
           nonprofit:"Good. Nonprofits carry donor and member trust, so I'll keep that in mind.",
           business:"Good. I'll keep customers and vendors in mind.",
           public:"Good. Public bodies answer to everyone, so I'll keep that in mind.",
@@ -375,14 +376,17 @@ textarea.ag-input{min-height:96px;resize:vertical}
   }
   function wireCall(){
     function upd(){
-      var ok = $("#ag-cok").checked, a = $("#ag-csend");
+      var ok = $("#ag-cok").checked && ($("#ag-cphone").value || "").trim().length > 0, a = $("#ag-csend");
       a.setAttribute("aria-disabled", ok ? "false" : "true");
       a.style.opacity = ok ? "1" : ".45";
       a.href = ok ? mailto("Please call me about AI", callBody()) : "#";
     }
     ["#ag-cname","#ag-corg","#ag-cphone","#ag-cwhen"].forEach(function(id){ $(id).addEventListener("input", upd); });
     $("#ag-cok").addEventListener("change", upd);
-    $("#ag-csend").addEventListener("click", function(e){ if (!$("#ag-cok").checked) { e.preventDefault(); toast("Tick the box first so we know a call is okay."); } });
+    $("#ag-csend").addEventListener("click", function(e){
+      if (!($("#ag-cphone").value || "").trim()) { e.preventDefault(); toast("Add a phone number or email so we can reach you."); $("#ag-cphone").focus(); return; }
+      if (!$("#ag-cok").checked) { e.preventDefault(); toast("Tick the box first so we know a call is okay."); }
+    });
     upd();
   }
   function recordForm(){
@@ -392,7 +396,7 @@ textarea.ag-input{min-height:96px;resize:vertical}
       + '<div class="ag-actions"><a class="ag-btn ag-btn--solid" href="'+esc(mailto("My AI voice memo", "Hi Bob and Ken,\n\nMy voice memo is attached. It answers the seven questions from the AI guide.\n\nName:\nOrganization:\n\nThanks!"))+'" data-ev="Guide: Recording email">Email it to Bob</a>'
       + '<button type="button" class="ag-btn" data-copy-text="'+TO+'" data-ev="Guide: Copy address">Copy the address</button>'
       + '<button type="button" class="ag-link" id="ag-restart">Choose another way</button></div>'
-      + '<p class="ag-muted">Attach the memo in your email app. It goes to <span class="ag-mail">'+TO+'</span>; please copy <span class="ag-mail">'+CC+'</span>.</p></div>';
+      + '<p class="ag-muted">Attach the memo in your email app. It goes to <span class="ag-mail">'+TO+'</span>, copying Ken (<span class="ag-mail">'+CC+'</span>).</p></div>';
   }
 
   function focusTurn(){ var t = chat.querySelector('[tabindex="-1"]'); if (t) t.focus({ preventScroll:true }); var last = chat.lastElementChild; if (last && last.scrollIntoView) last.scrollIntoView({ block:"nearest" }); }
