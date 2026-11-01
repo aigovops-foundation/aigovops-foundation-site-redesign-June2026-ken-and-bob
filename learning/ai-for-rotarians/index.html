@@ -800,7 +800,9 @@
   function evaluate(s){
     var R = [];
     function add(l, t, sec){ R.push({ l:l, t:t, sec:sec }); }
-    if (!s.inputs.length) return { level:"none", R:[], todos:[], consented:false };
+    var T = TASK_R[s.task];
+    var taskStop = !!T && T[0] === "stop";
+    if (!s.inputs.length && !taskStop) return { level:"none", R:[], todos:[], consented:false };
 
     Object.keys(HARD).forEach(function(k){ if (has(k)) add("stop", HARD[k][0], HARD[k][1]); });
 
@@ -814,7 +816,6 @@
     if (has("web")) add("check","Being online doesn't make it free to use. Check the source's terms and copyright before you paste it in.","§7");
     if (consented && s.tool !== "licensed") add("check","Personal details belong in a licensed tool whose terms bar training on your data. Assume a free tool keeps what you type.","§5");
 
-    var T = TASK_R[s.task];
     if (T) add(T[0], T[1], T[2]);
     if (has("public")) add("ok","Public, nonconfidential material is the right kind of input.","§2");
 
@@ -823,14 +824,16 @@
     var level = R.some(function(r){ return r.l === "stop"; }) ? "stop" : R.some(function(r){ return r.l === "check"; }) ? "check" : "go";
 
     var todos = [];
-    if (level === "stop") todos.push({ tip:true, t:"Take out the items marked Don't. You can often still get help by describing the task in general terms, with placeholder names and made-up numbers." });
+    var inputStops = R.filter(function(r){ return r.l === "stop"; }).length - (taskStop ? 1 : 0);
+    if (taskStop) todos.push({ tip:true, t:"Change what you're making. Use AI for the rest of the design if you like, then add your club logo yourself from the Brand Center." });
+    if (inputStops > 0) todos.push({ tip:true, t:"Take out the items marked Don't. You can often still get help by describing the task in general terms, with placeholder names and made-up numbers." });
     todos.push({ t:"Fact-check names, dates, figures and any sources the AI cites.", sec:"§9" });
     todos.push({ t:'Add a disclosure label if AI wrote, drew or designed a real part of it. <a href="#share">Get a label</a>', sec:"§10" });
     todos.push({ t:"Turn off chat history in the tool's settings where you can.", sec:"§5" });
     todos.push({ t:"Use a trusted network, not public Wi-Fi, and sign in with multifactor authentication.", sec:"§6" });
     if (s.tool !== "licensed" && !consented) todos.push({ t:"When you can, use a licensed tool whose terms bar training on your data.", sec:"§5" });
 
-    return { level:level, R:R, todos:todos, consented:consented };
+    return { level:level, R:R, todos:todos, consented:consented, taskStop:taskStop, inputStops:inputStops };
   }
 
   var verdictEl = $("#rr-verdict"), bar = $("#rr-bar");
@@ -853,7 +856,7 @@
     bar.dataset.level = r.level;
     $$(".rr-lamp").forEach(function(l){ l.classList.toggle("is-on", l.dataset.l === r.level); });
     $("#rr-vword").textContent = V[r.level][0];
-    $("#rr-vsub").textContent = V[r.level][1];
+    $("#rr-vsub").textContent = (r.level === "stop" && r.taskStop && !r.inputStops) ? "AI can't be used to make this. Change what you're making, then check again." : V[r.level][1];
 
     $("#rr-reasons").innerHTML = r.R.length ? r.R.map(function(x){
       return '<li data-l="'+x.l+'"><span class="rr-dot" aria-hidden="true"></span><span><span class="rr-sr">'+LVL_WORD[x.l]+': </span>'+x.t+' <span class="rr-sec">'+x.sec+'</span></span></li>';
@@ -864,9 +867,8 @@
       return '<li'+(t.tip ? ' class="is-tip"' : '')+'><span>'+t.t+(t.sec ? ' <span class="rr-sec">'+t.sec+'</span>' : '')+'</span></li>';
     }).join("");
 
-    var stops = r.R.filter(function(x){ return x.l === "stop"; }).length;
     var checks = r.R.filter(function(x){ return x.l === "check"; }).length;
-    var note = r.level === "stop" ? stops + (stops === 1 ? " item must" : " items must") + " stay out"
+    var note = r.level === "stop" ? (r.taskStop && !r.inputStops ? "Not something to make with AI" : r.inputStops + (r.inputStops === 1 ? " item must" : " items must") + " stay out")
       : r.level === "check" ? checks + (checks === 1 ? " condition" : " conditions") + " to meet"
       : r.level === "go" ? "Fact-check before you share"
       : "Pick at least one item in step 2";
@@ -930,6 +932,8 @@
     var open = ds.some(function(d){ return !d.open; });
     ds.forEach(function(d){ d.open = open; });
     this.textContent = open ? "Close all" : "Open all";
+    /* the page-level analytics listener runs after this one, so name the action just taken */
+    this.dataset.ev = open ? "Rotarians: Open all sections" : "Rotarians: Close all sections";
   });
 
   /* ---------- Quiz ---------- */
