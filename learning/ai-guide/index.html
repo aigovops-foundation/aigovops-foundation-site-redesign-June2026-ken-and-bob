@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https:; script-src 'self' 'unsafe-inline' https://plausible.io https://www.aigovops-foundation.com https://community.aigovops-foundation.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https:; frame-src https://aigovops-foundation.github.io https://buy.stripe.com; connect-src 'self' https://plausible.io https://community.aigovops-foundation.com https://raw.githubusercontent.com; object-src 'none'; base-uri 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https:; script-src 'self' 'unsafe-inline' https://plausible.io https://www.aigovops-foundation.com https://community.aigovops-foundation.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https:; frame-src https://aigovops-foundation.github.io https://buy.stripe.com; connect-src 'self' https://plausible.io https://community.aigovops-foundation.com https://raw.githubusercontent.com; media-src 'self' blob:; object-src 'none'; base-uri 'self'">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>How Your Organization Thinks About AI | AiGovOps Foundation</title>
   <link rel="canonical" href="https://www.aigovops-foundation.com/learning/ai-guide/" />
@@ -81,6 +81,20 @@ a.ag-chip{text-decoration:none;color:var(--wc-charcoal);display:inline-flex;alig
 .ag-way:hover{border-color:var(--wc-green)}
 .ag-way b{font-family:var(--wc-serif);font-weight:600;font-size:1.08rem}
 .ag-way span{font-size:14.5px;color:var(--wc-ink-soft);line-height:1.4}
+a.ag-way{text-decoration:none}
+.ag-way--lead{width:100%;min-height:0;margin-bottom:10px;background:var(--wc-deep-cream);border-color:var(--wc-green);border-width:2px}
+.ag-way--lead b{font-size:1.25rem}
+@media (min-width:640px){.ag-ways[data-n="4"]{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ag-sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.ag-typing{display:inline-flex;gap:5px;padding-top:6px}
+.ag-typing i{width:8px;height:8px;border-radius:50%;background:var(--wc-gold);animation:ag-dot 1.2s infinite ease-in-out}
+.ag-typing i:nth-child(2){animation-delay:.15s}.ag-typing i:nth-child(3){animation-delay:.3s}
+@keyframes ag-dot{0%,80%,100%{opacity:.25;transform:translateY(0)}40%{opacity:1;transform:translateY(-3px)}}
+.ag-composer textarea.ag-input{min-height:72px}
+.ag-mic.is-on{background:var(--wc-coffee,#6B4A35);border-color:var(--wc-coffee,#6B4A35)}
+.ag-prompts summary{cursor:pointer;font-weight:600;font-size:15.5px;min-height:32px}
+.ag-prompts .ag-olist{margin-top:8px}
+.ag audio{width:100%;max-width:420px}
 .ag-field{display:flex;flex-direction:column;gap:6px;min-width:0}
 .ag-field label{font-size:15px;font-weight:600}
 .ag-input{width:100%;border:1.5px solid var(--wc-line);border-radius:10px;padding:10px 12px;min-height:44px;font-size:16px;background:var(--wc-cream);color:var(--wc-charcoal)}
@@ -107,7 +121,7 @@ textarea.ag-input{min-height:96px;resize:vertical}
 .ag-fine{margin-top:32px;padding-bottom:40px;display:flex;flex-direction:column;gap:8px;color:var(--wc-ink-soft);font-size:14.5px}
 .ag-aitag{align-self:flex-start;font-family:var(--wc-mono);font-size:.75rem;font-weight:600;letter-spacing:.06em;padding:4px 9px;border:1.5px solid var(--wc-ink-soft);border-radius:6px}
 .ag-toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 24px);background:var(--wc-charcoal);color:var(--wc-cream);padding:10px 16px;border-radius:999px;font-size:15px;z-index:90;max-width:calc(100% - 32px);box-shadow:var(--wc-shadow-sm)}
-@media (prefers-reduced-motion: reduce){.ag *{transition:none!important}}
+@media (prefers-reduced-motion: reduce){.ag *{transition:none!important;animation:none!important}}
 </style>
 <!-- art:css:end -->
 </head>
@@ -142,7 +156,7 @@ textarea.ag-input{min-height:96px;resize:vertical}
   <div class="ag-intro ag-wrap">
     <p class="ag-eyebrow">Learning · AiGovOps Foundation</p>
     <h1 class="ag-h1">How Your Organization Thinks About AI</h1>
-    <p class="ag-lede">Wren, the Foundation's guide, walks you through it in about five minutes, then suggests three next steps. Answer here, ask for a call, or send a recording. Nothing you type is stored on this site.</p>
+    <p class="ag-lede">Wren, the Foundation's AI guide, talks it through with you in about five minutes, then suggests three next steps. Chat, talk out loud, answer quick questions, send a voice memo, or ask for a call.</p>
   </div>
 
   <div class="ag-wrap">
@@ -150,7 +164,7 @@ textarea.ag-input{min-height:96px;resize:vertical}
 
     <div class="ag-fine">
       <span class="ag-aitag">Created using AI tools</span>
-      <p>Wren is a guided interview with fixed questions and rule-based suggestions, not a live AI chat. Your answers stay in your browser unless you choose to email them. A starting point, not legal advice. See also <a href="https://www.aigovops-foundation.com/learning/ai-for-rotarians/" target="_blank" rel="noopener">AI for Rotarians</a> and <a href="https://www.aigovops-foundation.com/learning/ai-policy-10-questions/" target="_blank" rel="noopener">10 Questions About Your AI Policy</a>.</p>
+      <p>Chatting or talking with Wren uses Claude, an AI from Anthropic, through the Foundation's server. We don't store the conversation; it stays in your browser until you close the page, and a count of turns (no words) is logged to keep costs in check. Talking uses your browser's own speech service, which may send your voice to Google, Apple or Microsoft. Voice memos go to the Foundation's server for Bob and Ken, may be transcribed by ElevenLabs, and are deleted after 14 days. The quick questions stay entirely in your browser. If live chat is unavailable, Wren switches to the quick questions. A starting point, not legal advice. See also <a href="https://www.aigovops-foundation.com/learning/ai-for-rotarians/" target="_blank" rel="noopener">AI for Rotarians</a> and <a href="https://www.aigovops-foundation.com/learning/ai-policy-10-questions/" target="_blank" rel="noopener">10 Questions About Your AI Policy</a>.</p>
     </div>
   </div>
   <div class="ag-toast" id="ag-toast" role="status" aria-live="polite" hidden></div>
@@ -271,6 +285,7 @@ textarea.ag-input{min-height:96px;resize:vertical}
   function you(text){ return '<p class="ag-you">'+esc(text)+'</p>'; }
 
   function summaryText(){
+    if (mode === "chat" || mode === "talk") return liveSummary();
     var lines = ["How we think about AI (from the AiGovOps Foundation guide)", ""];
     STEPS.forEach(function(st){ if (ans[st.id] !== undefined && !(st.type === "text" && !ans[st.id])) lines.push(st.q + " " + answerText(st, ans[st.id])); });
     if (idx >= STEPS.length) {
@@ -284,18 +299,24 @@ textarea.ag-input{min-height:96px;resize:vertical}
   }
 
   function render(){
-    var h = say("Hi, I'm Wren. I'll walk you through how your organization thinks about AI, then suggest three next steps. It takes about five minutes. <b>How would you like to do this?</b>");
+    if (mode === "chat" || mode === "talk") { liveRender(); return; }
+    var h = say("Hi, I'm Wren, the Foundation's AI guide. I'll walk you through how your organization thinks about AI, then suggest three next steps. It takes about five minutes. <b>How would you like to do this?</b>");
     if (!mode) {
-      h += '<div class="ag-turn ag-card"><div class="ag-ways">'
-        + '<button type="button" class="ag-way" data-mode="steps" data-ev="Guide: Step by step"><b>Answer here</b><span>Seven short questions, one at a time.</span></button>'
-        + '<button type="button" class="ag-way" data-mode="call" data-ev="Guide: Ask for a call"><b>Ask for a call</b><span>Tell us when; someone calls you to talk it through.</span></button>'
-        + '<button type="button" class="ag-way" data-mode="record" data-ev="Guide: Send a recording"><b>Send a recording</b><span>Answer the questions in a voice memo and email it.</span></button>'
-        + '</div></div>';
+      var rest = [
+        canTalk ? '<button type="button" class="ag-way" data-mode="talk" data-ev="Guide: Talk"><b>Talk with Wren</b><span>Speak your answers; Wren answers out loud.</span></button>' : '',
+        '<button type="button" class="ag-way" data-mode="steps" data-ev="Guide: Step by step"><b>Quick questions</b><span>Seven multiple-choice questions, one at a time.</span></button>',
+        ON_SITE ? '<button type="button" class="ag-way" data-mode="upload" data-ev="Guide: Send a recording"><b>Send a recording</b><span>Record a voice memo for Bob and Ken.</span></button>' : '',
+        '<button type="button" class="ag-way" data-mode="call" data-ev="Guide: Ask for a call"><b>Ask for a call</b><span>Tell us when; someone calls you.</span></button>'
+      ].filter(Boolean);
+      h += '<div class="ag-turn ag-card">'
+        + (ON_SITE ? '<button type="button" class="ag-way ag-way--lead" data-mode="chat" data-ev="Guide: Chat"><b>Chat with Wren</b><span>A real conversation, typed. About five minutes. Recommended.</span></button>'
+          : '<a class="ag-way ag-way--lead" href="https://www.aigovops-foundation.com/learning/ai-guide/" target="_blank" rel="noopener" data-ev="Guide: Open live"><b>Chat with Wren</b><span>Opens the live guide on aigovops-foundation.com, where you can chat, talk or send a voice memo.</span></a>')
+        + '<div class="ag-ways" data-n="'+rest.length+'">' + rest.join("") + '</div></div>';
       chat.innerHTML = h; return;
     }
-    h += you(mode === "steps" ? "Answer here" : mode === "call" ? "Ask for a call" : "Send a recording");
+    h += you(mode === "steps" ? "Quick questions" : mode === "call" ? "Ask for a call" : "Send a recording");
     if (mode === "call") { chat.innerHTML = h + callForm(); wireCall(); return; }
-    if (mode === "record") { chat.innerHTML = h + recordForm(); return; }
+    if (mode === "upload") { chat.innerHTML = h + uploadForm(); return; }
 
     for (var i = 0; i < idx && i < STEPS.length; i++) {
       var st = STEPS[i];
@@ -328,23 +349,22 @@ textarea.ag-input{min-height:96px;resize:vertical}
     return say(esc(st.q)) + body + '</div>';
   }
 
-  function readout(){
-    var sg = stage(ans), top = suggest(ans);
-    var h = say("Thanks. Here's what I heard, and where I'd go next.")
-      + '<div class="ag-stage"><p class="ag-label">Where you are</p><p class="ag-stage-name">'+esc(sg[0])+'</p><p>'+esc(sg[1])+'</p></div>'
+  function readout(){ return say("Thanks. Here's what I heard, and where I'd go next.") + readoutBlock(stage(ans), suggest(ans), ans.org === "rotary", false); }
+  function readoutBlock(sg, top, isRotary, isLive){
+    var h = '<div class="ag-stage"><p class="ag-label">Where you are</p><p class="ag-stage-name">'+esc(sg[0])+'</p><p>'+esc(sg[1])+'</p></div>'
       + say("<b>Three next steps</b>, best first:")
       + '<ol class="ag-next">' + top.map(function(k){ return '<li class="ag-card">' + stepCard(k) + '</li>'; }).join("") + '</ol>'
       + say("Or choose your own, or tell us what you need in your own words.")
       + '<div class="ag-own ag-card"><div class="ag-chips" role="group" aria-label="Other next steps">'
-      + Object.keys(NEXT).filter(function(k){ return top.indexOf(k) === -1 && (!NEXT[k].rotary || ans.org === "rotary"); }).map(function(k){
+      + Object.keys(NEXT).filter(function(k){ return top.indexOf(k) === -1 && (!NEXT[k].rotary || isRotary); }).map(function(k){
           var n = NEXT[k];
           return n.mail ? '<a class="ag-chip" href="'+esc(mailto("Our AI next step", summaryText()))+'" data-ev="Guide: Own pick '+k+'">'+esc(n.t)+'</a>'
             : '<a class="ag-chip" href="'+esc(n.href)+'" target="_blank" rel="noopener" data-ev="Guide: Own pick '+k+'">'+esc(n.t)+'</a>';
         }).join("") + '</div>'
       + '<div class="ag-field"><label for="ag-free">Something else</label><textarea class="ag-input" id="ag-free" maxlength="800" placeholder="What do you need? We read every one."></textarea></div>'
       + '<div class="ag-actions"><a class="ag-btn ag-btn--solid" id="ag-freesend" href="'+esc(mailto("Our AI next step", summaryText()))+'" data-ev="Guide: Free-form send">Send to Bob and Ken</a>'
-      + '<button type="button" class="ag-btn" id="ag-copy" data-ev="Guide: Copy summary">Copy my answers</button>'
-      + '<button type="button" class="ag-btn" id="ag-again" data-ev="Guide: Start over">Start over</button></div>'
+      + '<button type="button" class="ag-btn" id="ag-copy" data-ev="Guide: Copy summary">'+(isLive ? 'Copy our conversation' : 'Copy my answers')+'</button>'
+      + (isLive ? '' : '<button type="button" class="ag-btn" id="ag-again" data-ev="Guide: Start over">Start over</button>') + '</div>'
       + '<p class="ag-muted">Emails go to <span class="ag-mail">'+TO+'</span>, copying Ken, from your own account. Nothing is sent until you send it.</p></div>';
     return h;
   }
@@ -389,22 +409,12 @@ textarea.ag-input{min-height:96px;resize:vertical}
     });
     upd();
   }
-  function recordForm(){
-    return say("Easy. Record a voice memo on your phone answering these, in your own words. Two or three minutes is plenty.")
-      + '<div class="ag-turn ag-card"><ol class="ag-olist">' + STEPS.map(function(st){ return '<li>'+esc(st.q)+'</li>'; }).join("") + '</ol>'
-      + '<p class="ag-muted">Please leave out names, finances and anything confidential.</p>'
-      + '<div class="ag-actions"><a class="ag-btn ag-btn--solid" href="'+esc(mailto("My AI voice memo", "Hi Bob and Ken,\n\nMy voice memo is attached. It answers the seven questions from the AI guide.\n\nName:\nOrganization:\n\nThanks!"))+'" data-ev="Guide: Recording email">Email it to Bob</a>'
-      + '<button type="button" class="ag-btn" data-copy-text="'+TO+'" data-ev="Guide: Copy address">Copy the address</button>'
-      + '<button type="button" class="ag-link" id="ag-restart">Choose another way</button></div>'
-      + '<p class="ag-muted">Attach the memo in your email app. It goes to <span class="ag-mail">'+TO+'</span>, copying Ken (<span class="ag-mail">'+CC+'</span>).</p></div>';
-  }
-
   function focusTurn(){ var t = chat.querySelector('[tabindex="-1"]'); if (t) t.focus({ preventScroll:true }); var last = chat.lastElementChild; if (last && last.scrollIntoView) last.scrollIntoView({ block:"nearest" }); }
   function advance(){ idx++; pick = (STEPS[idx] && STEPS[idx].type === "multi" && Array.isArray(ans[STEPS[idx].id])) ? ans[STEPS[idx].id].slice() : []; render(); focusTurn(); }
 
   chat.addEventListener("click", function(e){
     var t;
-    if ((t = e.target.closest("[data-mode]"))) { mode = t.dataset.mode; idx = 0; render(); focusTurn(); return; }
+    if ((t = e.target.closest("[data-mode]"))) { resetRec(); mode = t.dataset.mode; idx = 0; if (mode === "chat" || mode === "talk") resetLive(); render(); focusTurn(); return; }
     if ((t = e.target.closest("[data-one]"))) { ans[STEPS[idx].id] = t.dataset.one; advance(); return; }
     if ((t = e.target.closest("[data-multi]"))) {
       var k = t.dataset.multi, i = pick.indexOf(k), max = STEPS[idx].max || 9;
@@ -416,7 +426,7 @@ textarea.ag-input{min-height:96px;resize:vertical}
     if (e.target.closest("#ag-notego")) { ans.note = ($("#ag-note").value || "").trim(); advance(); return; }
     if (e.target.closest("#ag-skip")) { ans.note = ""; advance(); return; }
     if (e.target.closest("#ag-back")) { idx = Math.max(0, idx - 1); var st = STEPS[idx]; pick = st.type === "multi" && Array.isArray(ans[st.id]) ? ans[st.id].slice() : []; render(); focusTurn(); return; }
-    if (e.target.closest("#ag-restart")) { mode = null; idx = 0; render(); focusTurn(); return; }
+    if (e.target.closest("#ag-restart")) { live.gen = (live.gen || 0) + 1; resetRec(); try { recog && recog.abort(); window.speechSynthesis && window.speechSynthesis.cancel(); } catch (_) {} live.listening = false; mode = null; idx = 0; render(); focusTurn(); return; }
     if (e.target.closest("#ag-again")) { mode = "steps"; idx = 0; ans = {}; pick = []; render(); focusTurn(); return; }
     if (e.target.closest("#ag-copy")) { copy(summaryText() + freeText()); return; }
     if ((t = e.target.closest("[data-copy-text]"))) { copy(t.dataset.copyText); return; }
@@ -439,6 +449,242 @@ textarea.ag-input{min-height:96px;resize:vertical}
   document.addEventListener("click", function(e){
     var ev = e.target.closest("[data-ev]");
     if (ev && window.plausible) { try { window.plausible(ev.dataset.ev); } catch (_) {} }
+  });
+
+  /* ---------- live Wren (Claude), talking in the browser, and recording uploads ---------- */
+  var API = "https://community.aigovops-foundation.com/api/wren";
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  // Live modes need the Foundation's server, which only answers the Foundation's own pages; a copy
+  // shown anywhere else (a shared preview, say) links to the live guide instead.
+  var ON_SITE = /(^|\.)aigovops-foundation\.com$/.test(location.hostname) || /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+  var canTalk = ON_SITE && !!(SR && window.speechSynthesis);
+  var GREET = "Hi, I'm Wren, the Foundation's AI guide. I'll ask a few questions about how your organization thinks about AI, then suggest three next steps. To start: what kind of organization are you part of?";
+  var live = { history: [], busy: false, stage: "", steps: [], speak: true, listening: false, interim: "" };
+  var STAGE_TEXT = {
+    "Getting started": "You're early, which is the best time to set a few simple rules before habits form.",
+    "Using AI without a map yet": "People are already using AI. A short written policy with named owners is the next move.",
+    "Rules on paper": "You have rules. The next move is checking that they actually run, and naming who owns them.",
+    "Running the rules": "You have rules and someone checks them. Keep the evidence, and rehearse the way back for when something goes wrong."
+  };
+  function resetLive(){ live.gen = (live.gen || 0) + 1; live.history = [{ role:"wren", text:GREET }]; live.busy = false; live.done = false; live.stage = ""; live.steps = []; live.interim = ""; }
+  function liveRotary(){ return live.history.some(function(m){ return m.role === "visitor" && /\brotar(y|ian|act)/i.test(m.text); }); }
+  function liveSummary(){
+    var head = ["Our conversation with Wren (AiGovOps Foundation AI guide)"];
+    if (live.steps.length) head.push("Stage: " + (live.stage || "not named"), "Suggested next steps: " + live.steps.map(function(k, i){ return (i + 1) + ". " + NEXT[k].t; }).join("  "));
+    var talk = live.history.filter(function(m){ return m.role === "visitor"; }).map(function(m){ return "- " + m.text; }).join("\n");
+    if (talk.length > 1100) talk = talk.slice(0, 1100) + " [trimmed]";
+    return head.join("\n") + "\n\nWhat we told Wren:\n" + talk;
+  }
+
+  function liveRender(){
+    var keep = $("#ag-free"); keep = keep ? keep.value : "";
+    var h = "";
+    live.history.forEach(function(m, i){
+      h += m.role === "wren" ? say(esc(m.text)) : you(m.text);
+      // the readout sits where Wren first suggested it; anything said afterwards follows it
+      if (live.steps.length && i === live.stepsAt - 1) h += readoutBlock([live.stage || "Your next steps", STAGE_TEXT[live.stage] || "Here's where I'd go next."], live.steps, liveRotary(), true);
+    });
+    if (live.busy) h += say('<span class="ag-typing" aria-label="Wren is thinking"><i></i><i></i><i></i></span>');
+    h += '<div class="ag-turn ag-card ag-composer">'
+      + (mode === "talk"
+          ? '<div class="ag-actions"><button type="button" class="ag-btn ag-btn--solid ag-mic'+(live.listening ? ' is-on' : '')+'" id="ag-mic" aria-pressed="'+live.listening+'">'+(live.listening ? 'Listening… tap to stop' : 'Tap to talk')+'</button>'
+            + '<label class="ag-consent" for="ag-speak" style="align-self:center"><input type="checkbox" id="ag-speak"'+(live.speak ? ' checked' : '')+'><span>Wren speaks her replies</span></label></div>'
+            + '<p class="ag-muted" id="ag-heard">'+(live.interim ? esc(live.interim) : 'Or type below.')+'</p>'
+          : '')
+      + (live.done ? '<div class="ag-actions"><button type="button" class="ag-btn ag-btn--solid" data-mode="steps">Answer quick questions</button>'
+          : '<div class="ag-field"><label for="ag-msg" class="ag-sr">Your message</label><textarea class="ag-input" id="ag-msg" maxlength="1200" placeholder="Type your answer"'+(live.busy ? ' disabled' : '')+'></textarea></div>'
+          + '<div class="ag-actions"><button type="button" class="ag-btn ag-btn--solid" id="ag-send"'+(live.busy ? ' disabled' : '')+'>Send</button>')
+      + (live.history.length > 2 && !live.steps.length && !live.done ? '<button type="button" class="ag-btn" id="ag-ask-steps">Show my next steps</button>' : '')
+      + '<button type="button" class="ag-link" id="ag-restart">Choose another way</button></div>'
+      + '<p class="ag-muted">Wren is an AI. She uses Claude, from Anthropic, to reply'
+      + (mode === "talk" ? ', and your browser’s speech service (Google, Apple or Microsoft, depending on your browser) turns your voice into text' : '')
+      + '. We don’t store this conversation. Please leave out names, finances and other confidential details.</p></div>';
+    chat.innerHTML = h;
+    var fr = $("#ag-free"); if (fr && keep) { fr.value = keep; $("#ag-freesend").href = mailto("Our AI next step", summaryText() + freeText()); }
+    var m = $("#ag-msg"); if (m && !live.busy && mode === "chat") m.focus({ preventScroll:true });
+    var last = chat.lastElementChild; if (last && last.scrollIntoView) last.scrollIntoView({ block:"nearest" });
+  }
+
+  function fallbackToSteps(){
+    live.busy = false;
+    live.history.push({ role:"wren", text:"My live mode isn't available just now, so let's switch to quick questions. Same three next steps at the end." });
+    liveRender();
+    var gen = live.gen;
+    setTimeout(function(){ if (gen !== live.gen || !isLive()) return; mode = "steps"; idx = 0; render(); focusTurn(); }, 1600);
+  }
+  function isLive(){ return mode === "chat" || mode === "talk"; }
+  function sendLive(text){
+    text = String(text || "").trim();
+    if (!text || live.busy || !isLive()) return;
+    var gen = live.gen;
+    var prior = live.history.slice();
+    live.history.push({ role:"visitor", text:text.slice(0, 1200) });
+    live.busy = true; live.interim = ""; liveRender();
+    var ctrl = window.AbortController ? new AbortController() : null;
+    var tm = setTimeout(function(){ if (ctrl) ctrl.abort(); }, 45000);
+    fetch(API + "/chat", { method:"POST", headers:{ "Content-Type":"application/json" }, signal: ctrl ? ctrl.signal : undefined,
+      body: JSON.stringify({ history: prior, message: text }) })
+      .then(function(r){ return r.json().then(function(d){ return { ok:r.ok, d:d }; }, function(){ return { ok:false, d:{} }; }); })
+      .then(function(res){
+        clearTimeout(tm);
+        if (gen !== live.gen || !isLive()) return;   // they left this conversation while Wren was thinking
+        if (!res.ok || !res.d || typeof res.d.reply !== "string") { fallbackToSteps(); return; }
+        live.busy = false;
+        if (res.d.reply) live.history.push({ role:"wren", text:res.d.reply });
+        var keys = (res.d.next_steps || []).map(function(x){ return x && x.key; }).filter(function(k){ return NEXT[k]; });
+        if (keys.length === 3) { live.steps = keys; live.stage = STAGE_TEXT[res.d.stage] ? res.d.stage : ""; live.stepsAt = live.history.length; }
+        if (res.d.done) live.done = true;
+        liveRender();
+        if (mode === "talk" && live.speak && res.d.reply) say_aloud(res.d.reply);
+      })
+      .catch(function(){ clearTimeout(tm); if (gen === live.gen && isLive()) fallbackToSteps(); });
+  }
+  function say_aloud(text){
+    try { window.speechSynthesis.cancel(); var u = new SpeechSynthesisUtterance(text); u.rate = 1; window.speechSynthesis.speak(u); } catch (_) {}
+  }
+  var recog = null;
+  function toggleMic(){
+    if (live.listening) { try { recog && recog.stop(); } catch (_) {} return; }
+    try { window.speechSynthesis.cancel(); } catch (_) {}
+    try {
+      recog = new SR();
+      recog.lang = navigator.language || "en-US"; recog.interimResults = true; recog.continuous = false;
+      var finalText = "";
+      recog.onresult = function(ev){
+        var interim = "";
+        for (var i = ev.resultIndex; i < ev.results.length; i++) {
+          if (ev.results[i].isFinal) finalText += ev.results[i][0].transcript; else interim += ev.results[i][0].transcript;
+        }
+        live.interim = finalText || interim; var hd = $("#ag-heard"); if (hd) hd.textContent = live.interim;
+      };
+      recog.onerror = function(ev){ live.listening = false; if (!isLive()) return; liveRender(); toast(ev.error === "not-allowed" ? "Your microphone is off for this site. You can type instead." : "I didn't catch that. Try again, or type."); };
+      recog.onend = function(){ live.listening = false; if (!isLive()) return; if (finalText.trim()) sendLive(finalText); else liveRender(); };
+      recog.start(); live.listening = true; live.interim = ""; liveRender();
+    } catch (_) { live.listening = false; toast("Talking isn't available in this browser. You can type instead."); }
+  }
+
+  /* recordings */
+  // One upload session per visit to the form: leaving it ends the session, so a memo, a pending
+  // microphone prompt or an in-flight upload from an earlier visit can never reach a fresh form.
+  var rec = { mr:null, chunks:[], blob:null, timer:null, t0:0, url:"", stream:null, session:0 };
+  function endStream(st){ try { st && st.getTracks().forEach(function(t){ t.stop(); }); } catch (_) {} if (rec.stream === st) rec.stream = null; }
+  function resetRec(){
+    rec.session++;
+    clearInterval(rec.timer);
+    try { if (rec.mr && rec.mr.state !== "inactive") rec.mr.stop(); } catch (_) {}
+    endStream(rec.stream);
+    try { if (rec.url) URL.revokeObjectURL(rec.url); } catch (_) {}
+    rec.mr = null; rec.chunks = []; rec.blob = null; rec.url = "";
+  }
+  function clearPick(msg){
+    rec.blob = null; var a = $("#ag-preview"); if (a) { a.removeAttribute("src"); a.hidden = true; }
+    var st = $("#ag-recstate"); if (st) st.textContent = "Up to 10 minutes or 10 MB."; updUpload(); if (msg) toast(msg);
+  }
+  function pickType(){
+    var c = ["audio/webm;codecs=opus", "audio/webm", "audio/mp4", "audio/ogg;codecs=opus"];
+    if (!window.MediaRecorder || !MediaRecorder.isTypeSupported) return "";
+    for (var i = 0; i < c.length; i++) if (MediaRecorder.isTypeSupported(c[i])) return c[i];
+    return "";
+  }
+  function uploadForm(){
+    return say("Wonderful. Record a short voice memo here, or choose one from your phone. Bob and Ken will listen and reply.")
+      + '<div class="ag-turn ag-card">'
+      + '<details class="ag-prompts"><summary>What to talk about</summary><ol class="ag-olist">' + STEPS.map(function(st){ return '<li>'+esc(st.q)+'</li>'; }).join("") + '</ol></details>'
+      + '<div class="ag-actions">'
+      + (window.MediaRecorder && navigator.mediaDevices ? '<button type="button" class="ag-btn ag-btn--solid" id="ag-rec">Record here</button>' : '')
+      + '<label class="ag-btn" for="ag-file">Choose a file</label><input type="file" id="ag-file" accept="audio/*" class="ag-sr"></div>'
+      + '<p class="ag-muted" id="ag-recstate">Up to 10 minutes or 10 MB.</p><audio id="ag-preview" controls hidden></audio>'
+      + '<div class="ag-fields">'
+      + '<div class="ag-field"><label for="ag-uname">Your name</label><input class="ag-input" id="ag-uname" type="text" autocomplete="name"></div>'
+      + '<div class="ag-field"><label for="ag-uorg">Organization</label><input class="ag-input" id="ag-uorg" type="text" autocomplete="organization"></div>'
+      + '<div class="ag-field"><label for="ag-ucontact">Phone or email for a reply</label><input class="ag-input" id="ag-ucontact" type="text" autocomplete="email"></div>'
+      + '<input type="text" id="ag-hp" tabindex="-1" autocomplete="off" class="ag-sr" aria-hidden="true">'
+      + '</div><label class="ag-consent" for="ag-uok"><input type="checkbox" id="ag-uok"><span>Bob and Ken may listen to this. I left out names, finances and anything confidential.</span></label>'
+      + '<div class="ag-actions"><button type="button" class="ag-btn ag-btn--solid" id="ag-usend" disabled>Send to Bob and Ken</button>'
+      + '<button type="button" class="ag-link" id="ag-restart">Choose another way</button></div>'
+      + '<p class="ag-muted">It goes to the Foundation’s server, which emails Bob and Ken a private link and, when it’s set up, a transcript. The recording is deleted after 14 days. '
+      + 'Prefer email? <a href="'+esc(mailto("My AI voice memo", "Hi Bob and Ken,\n\nMy voice memo is attached. It answers the questions from the AI guide.\n\nName:\nOrganization:\n\nThanks!"))+'" data-ev="Guide: Recording email">Email the memo instead</a>.</p></div>';
+  }
+  function updUpload(){
+    var b = $("#ag-usend"); if (b) b.disabled = !(rec.blob && $("#ag-uok") && $("#ag-uok").checked);
+  }
+  function showPreview(){
+    try { if (rec.url) URL.revokeObjectURL(rec.url); rec.url = URL.createObjectURL(rec.blob); var a = $("#ag-preview"); a.src = rec.url; a.hidden = false; } catch (_) {}
+    var kb = Math.round(rec.blob.size / 1024);
+    $("#ag-recstate").textContent = "Ready to send (" + (kb > 1024 ? (kb / 1024).toFixed(1) + " MB" : kb + " KB") + "). Play it back first if you like.";
+    updUpload();
+  }
+  function stopRec(){ if (rec.mr && rec.mr.state === "recording") rec.mr.stop(); }
+  function startRec(){
+    var my = rec.session;
+    navigator.mediaDevices.getUserMedia({ audio:true }).then(function(stream){
+      if (my !== rec.session || !$("#ag-rec")) { endStream(stream); return; }   // they left while the prompt was open
+      rec.stream = stream;
+      var type = pickType(), mr;
+      try {
+        mr = type ? new MediaRecorder(stream, { mimeType:type }) : new MediaRecorder(stream);
+        rec.chunks = []; rec.mr = mr;
+        mr.ondataavailable = function(e){ if (e.data && e.data.size && my === rec.session) rec.chunks.push(e.data); };
+        mr.onstop = function(){
+          clearInterval(rec.timer); endStream(stream);
+          if (my !== rec.session) return;   // this form is gone; the memo goes nowhere
+          rec.blob = new Blob(rec.chunks, { type:(mr.mimeType || type || "audio/webm") });
+          var rb = $("#ag-rec"); if (rb) rb.textContent = "Record again";
+          showPreview();
+        };
+        mr.start();
+      } catch (_) { endStream(stream); rec.mr = null; toast("Recording isn't available in this browser. Choose a file instead."); return; }
+      rec.t0 = Date.now(); $("#ag-rec").textContent = "Stop recording";
+      rec.timer = setInterval(function(){
+        var s = Math.floor((Date.now() - rec.t0) / 1000);
+        var rs = $("#ag-recstate"); if (!rs || my !== rec.session) { clearInterval(rec.timer); stopRec(); return; }
+        rs.textContent = "Recording… " + Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0") + " (tap Stop when you're done)";
+        if (s >= 600) stopRec();
+      }, 500);
+    }, function(){ if (my === rec.session) toast("The microphone isn't available here. Choose a file instead."); });
+  }
+  function sendUpload(){
+    if (!rec.blob) return;
+    var my = rec.session, contact = ($("#ag-ucontact").value || "").trim();
+    var b = $("#ag-usend"); b.disabled = true; b.textContent = "Sending…";
+    var ext = /mp4|m4a|aac/.test(rec.blob.type) ? "m4a" : /ogg/.test(rec.blob.type) ? "ogg" : /mpeg|mp3/.test(rec.blob.type) ? "mp3" : /wav/.test(rec.blob.type) ? "wav" : "webm";
+    var fd = new FormData();
+    fd.append("audio", rec.blob, "memo." + ext);
+    fd.append("name", ($("#ag-uname").value || "").trim()); fd.append("org", ($("#ag-uorg").value || "").trim());
+    fd.append("contact", ($("#ag-ucontact").value || "").trim()); fd.append("consent", "yes"); fd.append("website", $("#ag-hp").value || "");
+    fetch(API + "/recording", { method:"POST", body:fd })
+      .then(function(r){ return r.json().then(function(d){ return { ok:r.ok, d:d }; }, function(){ return { ok:false, d:{} }; }); })
+      .then(function(res){
+        if (my !== rec.session) return;   // they left the form while it uploaded
+        if (!res.ok) { b.disabled = false; b.textContent = "Send to Bob and Ken"; toast((res.d && res.d.error) || "That didn't go through. You can email it instead."); return; }
+        chat.insertAdjacentHTML("beforeend", say("Got it, thank you. Bob and Ken will listen and reply" + (contact ? "." : ". Add a way to reach you next time so they can answer.")
+          + " While you wait, the quick questions will suggest three next steps.")
+          + '<div class="ag-turn ag-card"><div class="ag-actions"><button type="button" class="ag-btn ag-btn--solid" data-mode="steps">Answer quick questions</button></div></div>');
+        b.textContent = "Sent"; rec.blob = null;
+      })
+      .catch(function(){ if (my !== rec.session) return; b.disabled = false; b.textContent = "Send to Bob and Ken"; toast("That didn't go through. You can email it instead."); });
+  }
+
+  chat.addEventListener("click", function(e){
+    if (e.target.closest("#ag-send")) { var m = $("#ag-msg"); sendLive(m && m.value); return; }
+    if (e.target.closest("#ag-ask-steps")) { sendLive("Please suggest my three next steps now."); return; }
+    if (e.target.closest("#ag-mic")) { toggleMic(); return; }
+    if (e.target.closest("#ag-rec")) { if (rec.mr && rec.mr.state === "recording") stopRec(); else startRec(); return; }
+    if (e.target.closest("#ag-usend")) { sendUpload(); return; }
+  });
+  chat.addEventListener("change", function(e){
+    if (e.target.id === "ag-speak") { live.speak = e.target.checked; if (!live.speak) { try { window.speechSynthesis.cancel(); } catch (_) {} } }
+    if (e.target.id === "ag-uok") updUpload();
+    if (e.target.id === "ag-file" && e.target.files && e.target.files[0]) {
+      var f = e.target.files[0];
+      if (f.size > 10 * 1024 * 1024) { clearPick("That file is over 10 MB. Try a shorter memo."); return; }
+      var ty = f.type || ({ m4a:"audio/mp4", mp4:"audio/mp4", mp3:"audio/mpeg", wav:"audio/wav", ogg:"audio/ogg", webm:"audio/webm", aac:"audio/aac" })[(f.name.split(".").pop() || "").toLowerCase()] || "";
+      if (!/^audio\/|^video\/webm/.test(ty)) { clearPick("Please choose an audio file, such as a voice memo."); return; }
+      rec.blob = f.type ? f : new Blob([f], { type:ty }); showPreview();
+    }
+  });
+  chat.addEventListener("keydown", function(e){
+    if (e.target.id === "ag-msg" && e.key === "Enter" && !e.shiftKey) { e.preventDefault(); sendLive(e.target.value); }
   });
 
   render();
