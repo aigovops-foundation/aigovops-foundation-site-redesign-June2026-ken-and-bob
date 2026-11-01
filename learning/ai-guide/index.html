@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https:; script-src 'self' 'unsafe-inline' https://plausible.io https://www.aigovops-foundation.com https://community.aigovops-foundation.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https:; frame-src https://aigovops-foundation.github.io https://buy.stripe.com; connect-src 'self' https://plausible.io https://community.aigovops-foundation.com https://raw.githubusercontent.com; object-src 'none'; base-uri 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>How Your Organization Thinks About AI | AiGovOps Foundation</title>
+  <link rel="canonical" href="https://www.aigovops-foundation.com/learning/ai-guide/" />
+  <meta name="description" content="Wren walks you through how your organization thinks about AI in about five minutes, then suggests three next steps. Answer here, ask for a call, or send a recording." />
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png" />
+  <meta property="og:title" content="How Your Organization Thinks About AI | AiGovOps Foundation" />
+  <meta property="og:description" content="A five-minute guided interview with three suggested next steps, from the AiGovOps Foundation." />
+  <meta property="og:image" content="https://www.aigovops-foundation.com/images/wren/cafe-og.jpg" />
+  <meta property="og:url" content="https://www.aigovops-foundation.com/learning/ai-guide/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="/css/style.css?v=20261011b" />
+  <link rel="stylesheet" href="/fonts/fonts.css?v=20261011b" />
+  <link rel="stylesheet" href="/css/garden.css?v=20261011b" />
+  <link rel="stylesheet" href="/css/wren-cafe.css?v=20261011b" />
+  <script defer data-domain="aigovops-foundation.com" src="https://plausible.io/js/script.js"></script>
+<!-- art:css:start -->
+<style>
+/* ── How Your Organization Thinks About AI — Wren's guided interview, in the Wren Café layer.
+   Layout: one conversation column. Wren speaks in her italic voice, answers stack as chips,
+   and the close is three suggested next steps plus a choose-your-own.
+   Every class carries the ag- prefix so the site's base styles never reach in. ── */
+.ag{
+  --ag-card:#FFFFFF; --ag-go-soft:#E3EFE5; --ag-check-soft:#F8E8D5;
+  display:block;background:var(--wc-cream);color:var(--wc-charcoal);
+  font-family:var(--wc-sans);font-size:17px;line-height:1.6;
+}
+.ag :where(*,*::before,*::after){box-sizing:border-box}
+.ag :where(p,h1,h2,h3,ul,ol,li,label,pre){margin:0;padding:0}
+.ag :where(p,li,label){color:inherit}
+.ag :where(a){color:var(--wc-green-ink);text-decoration:underline;text-underline-offset:3px}
+.ag :where(button,input,textarea){font:inherit}
+.ag :focus-visible{outline:var(--wc-focus);outline-offset:var(--wc-focus-offset)}
+.ag [hidden]{display:none!important}
+
+.ag-wrap{max-width:760px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.ag-label{font-family:var(--wc-mono);font-weight:600;font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--wc-ink-soft)}
+.ag-eyebrow{font-family:var(--wc-mono);font-weight:600;font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--wc-green-ink)}
+.ag-card{background:var(--ag-card);border:1px solid var(--wc-card-line);border-radius:14px;box-shadow:var(--wc-shadow-sm)}
+.ag-h3{font-family:var(--wc-serif);font-weight:600;font-size:1.15rem;line-height:1.3;text-wrap:balance}
+.ag-muted{color:var(--wc-ink-soft);font-size:15.5px}
+.ag-actions{display:flex;flex-wrap:wrap;gap:8px}
+
+.ag-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:9px 18px;border-radius:999px;border:1.5px solid var(--wc-green);background:transparent;color:var(--wc-green-ink);font-weight:600;font-size:15.5px;line-height:1.2;text-decoration:none;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+.ag-btn:hover{background:var(--wc-green);color:#FFFFFF}
+.ag-btn--solid{background:var(--wc-green);color:#FFFFFF}
+.ag-btn--solid:hover{background:var(--wc-green-deep);border-color:var(--wc-green-deep)}
+.ag-btn:disabled{opacity:.45;cursor:not-allowed;background:transparent;color:var(--wc-green-ink)}
+.ag-btn--solid:disabled{background:var(--wc-green);color:#FFFFFF}
+.ag-link{background:none;border:0;padding:0;color:var(--wc-ink-soft);text-decoration:underline;text-underline-offset:3px;cursor:pointer;font-size:15px;min-height:32px}
+
+/* intro */
+.ag-intro{padding-block:36px 20px}
+.ag-h1{margin-top:12px;font-family:var(--wc-serif);font-weight:560;font-size:clamp(2.3rem,5.4vw,3.8rem);line-height:1.08;letter-spacing:-.015em;text-wrap:balance}
+.ag-lede{margin-top:16px;color:var(--wc-ink-soft);font-size:1.12rem;max-width:58ch}
+
+/* conversation */
+.ag-chat{display:flex;flex-direction:column;gap:16px;padding-bottom:12px}
+.ag-say{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start}
+.ag-av{width:44px;height:44px;border-radius:50%;background:var(--wc-deep-cream);border:2px solid var(--wc-gold);display:grid;place-items:center;font-family:var(--wc-serif);font-style:italic;font-weight:600;font-size:1.2rem;color:var(--wc-coffee,#6B4A35)}
+.ag-wren{font-family:var(--wc-serif);font-style:italic;font-weight:500;font-size:1.12rem;line-height:1.45;color:var(--wc-coffee,#6B4A35);padding-top:8px}
+.ag-wren b{font-style:normal;font-weight:600;color:var(--wc-charcoal)}
+.ag-you{align-self:flex-end;max-width:85%;background:var(--wc-charcoal);color:var(--wc-cream);border-radius:14px 14px 4px 14px;padding:8px 14px;font-size:15.5px}
+.ag-turn{padding:18px 20px;display:flex;flex-direction:column;gap:12px}
+.ag-step{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.ag-q{font-family:var(--wc-serif);font-weight:600;font-size:1.25rem;line-height:1.3;text-wrap:balance}
+.ag-hint{color:var(--wc-ink-soft);font-size:15px;margin-top:-4px}
+.ag-chips{display:flex;flex-wrap:wrap;gap:8px}
+.ag-chip{font-size:16px;line-height:1.25;text-align:left;background:var(--wc-cream);color:var(--wc-charcoal);border:1.5px solid var(--wc-line);border-radius:999px;padding:9px 16px;min-height:44px;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+.ag-chip:hover{border-color:var(--wc-green)}
+a.ag-chip{text-decoration:none;color:var(--wc-charcoal);display:inline-flex;align-items:center}
+.ag-chip[aria-pressed="true"]{background:var(--wc-charcoal);border-color:var(--wc-charcoal);color:var(--wc-cream)}
+.ag-ways{display:grid;gap:10px}
+@media (min-width:640px){.ag-ways{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.ag-way{text-align:left;background:var(--wc-cream);border:1.5px solid var(--wc-line);border-radius:14px;padding:14px 16px;cursor:pointer;display:flex;flex-direction:column;gap:4px;color:var(--wc-charcoal);min-height:96px}
+.ag-way:hover{border-color:var(--wc-green)}
+.ag-way b{font-family:var(--wc-serif);font-weight:600;font-size:1.08rem}
+.ag-way span{font-size:14.5px;color:var(--wc-ink-soft);line-height:1.4}
+.ag-field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.ag-field label{font-size:15px;font-weight:600}
+.ag-input{width:100%;border:1.5px solid var(--wc-line);border-radius:10px;padding:10px 12px;min-height:44px;font-size:16px;background:var(--wc-cream);color:var(--wc-charcoal)}
+.ag-input:focus{border-color:var(--wc-green)}
+textarea.ag-input{min-height:96px;resize:vertical}
+.ag-fields{display:grid;gap:12px}
+@media (min-width:640px){.ag-fields{grid-template-columns:1fr 1fr}}
+.ag-consent{display:grid;grid-template-columns:24px minmax(0,1fr);gap:10px;align-items:start;font-size:15px;cursor:pointer}
+.ag-consent input{width:20px;height:20px;accent-color:var(--wc-green);margin-top:3px}
+.ag-mail{font-family:var(--wc-mono);font-size:14px;user-select:all;-webkit-user-select:all;overflow-wrap:anywhere}
+.ag-olist{padding-left:22px;display:flex;flex-direction:column;gap:4px;font-size:15.5px}
+.ag-preview{white-space:pre-wrap;overflow-wrap:anywhere;font-family:var(--wc-mono);font-size:13px;line-height:1.5;background:var(--wc-cream);border:1px dashed var(--wc-line);border-radius:10px;padding:12px 14px;max-height:240px;overflow:auto}
+
+/* readout */
+.ag-stage{padding:18px 20px;background:var(--wc-deep-cream);border-radius:14px}
+.ag-stage-name{font-family:var(--wc-serif);font-weight:700;font-size:1.5rem;line-height:1.15;margin-top:4px}
+.ag-stage p+p{margin-top:6px}
+.ag-next{list-style:none;counter-reset:nx;display:flex;flex-direction:column;gap:10px}
+.ag-next li{counter-increment:nx;display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:start;padding:16px 18px}
+.ag-next li::before{content:counter(nx);width:30px;height:30px;border-radius:50%;background:var(--wc-green);color:#FFFFFF;display:grid;place-items:center;font-family:var(--wc-mono);font-weight:600;font-size:13px}
+.ag-next .ag-actions{margin-top:8px}
+.ag-own{padding:18px 20px;display:flex;flex-direction:column;gap:12px}
+
+.ag-fine{margin-top:32px;padding-bottom:40px;display:flex;flex-direction:column;gap:8px;color:var(--wc-ink-soft);font-size:14.5px}
+.ag-aitag{align-self:flex-start;font-family:var(--wc-mono);font-size:.75rem;font-weight:600;letter-spacing:.06em;padding:4px 9px;border:1.5px solid var(--wc-ink-soft);border-radius:6px}
+.ag-toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 24px);background:var(--wc-charcoal);color:var(--wc-cream);padding:10px 16px;border-radius:999px;font-size:15px;z-index:90;max-width:calc(100% - 32px);box-shadow:var(--wc-shadow-sm)}
+@media (prefers-reduced-motion: reduce){.ag *{transition:none!important}}
+</style>
+<!-- art:css:end -->
+</head>
+<body>
+<a href="#main-content" class="skip-link">Skip to main content</a>
+<header class="site-header">
+  <div class="container nav-inner">
+    <a href="/index.html" class="logo-link">
+      <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" style="height:38px;width:38px;flex-shrink:0">
+        <title>AiGovOps Foundation</title>
+        <circle cx="100" cy="100" r="96" fill="#071a12"/>
+        <circle cx="100" cy="100" r="96" fill="none" stroke="#1d9e75" stroke-width="1.5"/>
+        <rect x="78" y="41" width="44" height="52" rx="1.5" fill="#0a3d2a"/>
+        <ellipse cx="100" cy="60" rx="7" ry="9" fill="#5dcaa5" opacity="0.75"/>
+        <ellipse cx="100" cy="57" rx="4" ry="6" fill="#9fe1cb" opacity="0.95"/>
+        <path d="M78 93 L84 111 L116 111 L122 93 Z" fill="#0f6e56"/>
+      </svg>
+    </a>
+    <nav class="main-nav">
+      <a href="/index.html">Home</a>
+      <a href="/library.html">Library</a>
+      <a href="/open-source.html">Open source</a>
+      <a href="/blog.html">Blog</a>
+      <a href="https://community.aigovops-foundation.com/signin.html" class="nav-join">Become a member</a>
+    </nav>
+    <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">&#9776;</button>
+  </div>
+</header>
+
+<main id="main-content" class="ag">
+<!-- art:app:start -->
+  <div class="ag-intro ag-wrap">
+    <p class="ag-eyebrow">Learning · AiGovOps Foundation</p>
+    <h1 class="ag-h1">How Your Organization Thinks About AI</h1>
+    <p class="ag-lede">Wren, the Foundation's guide, walks you through it in about five minutes, then suggests three next steps. Answer here, ask for a call, or send a recording. Nothing you type is stored on this site.</p>
+  </div>
+
+  <div class="ag-wrap">
+    <div class="ag-chat" id="ag-chat" aria-live="polite"></div>
+
+    <div class="ag-fine">
+      <span class="ag-aitag">Created using AI tools</span>
+      <p>Wren is a guided interview with fixed questions and rule-based suggestions, not a live AI chat. Your answers stay in your browser unless you choose to email them. A starting point, not legal advice. See also <a href="https://www.aigovops-foundation.com/learning/ai-for-rotarians/" target="_blank" rel="noopener">AI for Rotarians</a> and <a href="https://www.aigovops-foundation.com/learning/ai-policy-10-questions/" target="_blank" rel="noopener">10 Questions About Your AI Policy</a>.</p>
+    </div>
+  </div>
+  <div class="ag-toast" id="ag-toast" role="status" aria-live="polite" hidden></div>
+<!-- art:app:end -->
+</main>
+
+<footer class="site-footer site-footer--line">
+  <div class="footer-bottom">
+    <div class="container">
+      <p>© 2026 AiGovOps Foundation. All rights reserved. · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a> · <a href="mailto:bob.rapp@aigovops.community">Contact</a></p>
+    </div>
+  </div>
+</footer>
+<script>
+(function(){
+  var t = document.querySelector('.nav-toggle'), n = document.querySelector('.main-nav');
+  if (t && n) t.addEventListener('click', function(){ var o = n.classList.toggle('open'); t.setAttribute('aria-expanded', o); });
+})();
+</script>
+<!-- art:js:start -->
+<script>
+(function(){
+  var $ = function(s){ return document.querySelector(s); };
+  var $$ = function(s){ return Array.prototype.slice.call(document.querySelectorAll(s)); };
+  function esc(t){ return String(t).replace(/[&<>"]/g, function(c){ return { "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c]; }); }
+  var TO = "bob.rapp@aigovops.community", CC = "ken.johnston@aigovops.community";
+  var SITE = "https://www.aigovops-foundation.com";
+  var ROT = SITE + "/learning/ai-for-rotarians/", POL = SITE + "/learning/ai-policy-10-questions/";
+  var GATE = "https://community.aigovops-foundation.com/gate-check.html";
+
+  /* ---------- the interview ---------- */
+  var STEPS = [
+    { id:"org", q:"What kind of organization are you?", type:"one",
+      opts:[["rotary","A Rotary club"],["service","Another service club"],["nonprofit","A nonprofit"],["business","A business"],["public","A public agency or school"],["me","Just me, for now"]] },
+    { id:"use", q:"Where is AI in your work today?", type:"one",
+      opts:[["none","We're not using it yet"],["adhoc","People use it on their own"],["approved","A few approved tools"],["built","It's built into what we offer"]] },
+    { id:"policy", q:"Do you have a written AI policy?", type:"one",
+      opts:[["no","No"],["draft","A draft"],["unchecked","Yes, but nobody checks it"],["checked","Yes, and we check it"]] },
+    { id:"owner", q:"Who makes the call on AI?", type:"one",
+      opts:[["nobody","Nobody yet"],["it","IT or a tech volunteer"],["leaders","Leadership or the board"],["named","A named owner or committee"]] },
+    { id:"worry", q:"What worries you most?", hint:"Pick up to two.", type:"multi", max:2,
+      opts:[["privacy","Privacy and member or customer data"],["facts","AI getting facts wrong"],["brand","Our brand and reputation"],["rules","Laws and compliance"],["vendors","Vendors' claims"],["skills","People's skills and confidence"]] },
+    { id:"goal", q:"What would help most right now?", type:"one",
+      opts:[["daily","Using AI safely day to day"],["policy","Writing our policy"],["check","Checking a tool or vendor"],["train","Training our people"],["talk","Talking it through with someone"]] },
+    { id:"note", q:"Anything else I should know?", hint:"Optional. Please leave out names, finances and other confidential details.", type:"text" }
+  ];
+  var REACT = {
+    org:{ rotary:"Good. Rotary International published AI guidelines for members in February 2026, so I'll keep those in mind.",
+          service:"Good. Service clubs run on volunteer trust, so I'll keep that in mind.",
+          nonprofit:"Good. Nonprofits carry donor and member trust, so I'll keep that in mind.",
+          business:"Good. I'll keep customers and vendors in mind.",
+          public:"Good. Public bodies answer to everyone, so I'll keep that in mind.",
+          me:"That's a fine place to start." },
+    use:{ none:"Then this is the best time to set a few simple rules, before habits form.",
+          adhoc:"That's the most common answer I hear. It usually means the rules haven't caught up yet.",
+          approved:"Approved tools are a real start.", built:"Then customers are already relying on it." },
+    policy:{ no:"That's fine. We'll get you a first draft.", draft:"A draft is most of the way there.",
+             unchecked:"A rule nobody checks is a rule nobody runs. We can fix that.", checked:"That puts you ahead of most organizations." },
+    owner:{ nobody:"Then naming one owner may be the single most useful step.", it:"IT often ends up owning it by default.",
+            leaders:"Good. Decisions need someone who can say yes and no.", named:"A named owner makes everything else easier." },
+    worry:{ _:"Noted. Those shape what I'll suggest." },
+    goal:{ _:"Got it." }
+  };
+  function answerText(step, val){
+    if (step.type === "text") return val || "Nothing to add";
+    var m = {}; step.opts.forEach(function(o){ m[o[0]] = o[1]; });
+    return step.type === "multi" ? val.map(function(v){ return m[v]; }).join(" · ") : m[val];
+  }
+
+  /* ---------- three next steps ---------- */
+  var NEXT = {
+    rotaryCheck:{ rotary:true, t:"Check one AI use against Rotary's guidelines", w:"Rotary International's February 2026 guidelines cover what can go into AI tools, labels and branding. Get a Go, Check first or Don't in a minute.", href:ROT + "#check", cta:"Open the checker" },
+    samples:{ rotary:true, t:"Spot the problem in six sample posts and flyers", w:"See what passes, what needs one edit and what fails, before your club posts anything.", href:ROT + "#samples", cta:"Try the samples" },
+    policyQuiz:{ t:"Answer 10 Questions About Your AI Policy", w:"Each answer adds a line, and you finish with a ten-line policy and a printable workbook.", href:POL, cta:"Start the 10 questions" },
+    gateCheck:{ t:"Run the ten-minute Gate Check", w:"Ten yes-or-no questions about one AI system, each with the evidence to point at. No account needed.", href:GATE + "?src=ai-guide", cta:"Run the Gate Check" },
+    vendor:{ t:"Check a vendor's AI claim", w:"A claim isn't evidence. This check shows what to ask a vendor for before you say yes.", href:GATE + "?c=vendor-claim&src=ai-guide", cta:"Check a claim" },
+    session:{ rotary:true, t:"Ask for a free session with AI-friendly Rotarians", w:"Bob, Hana or Marisol from the Ellensburg Morning Rotary Club can show how an AI team could help your club with social media.", href:ROT + "#connect", cta:"Ask for a session" },
+    talk:{ t:"Talk it through with Bob and Ken", w:"The Foundation's co-founders are glad to talk about where you are. Your answers here go with the email.", mail:true, cta:"Email Bob and Ken" },
+    library:{ t:"Read real cases in the Library", w:"One hundred verified AI harms, each with the gate that would have caught it.", href:SITE + "/library.html", cta:"Open the Library" },
+    events:{ t:"Come to a free Foundation event", w:"Talks and sessions, online and in person. Register on Luma.", href:"https://luma.com/aigovops", cta:"See events" },
+    letter:{ t:"Get the Tuesday Letter", w:"One short story from the practice every week, from Bob, Ken and volunteers.", href:"https://aigovops.substack.com/?utm_source=ai-guide", cta:"Subscribe" }
+  };
+  function suggest(a){
+    var s = {}; function add(k, n){ s[k] = (s[k] || 0) + n; }
+    var rotary = a.org === "rotary", w = a.worry || [];
+    if (rotary) { add("rotaryCheck", 5); add("samples", 3); add("session", 2); }
+    if (a.policy === "no" || a.policy === "draft") add("policyQuiz", 5);
+    if (a.policy === "unchecked") { add("gateCheck", 3); add("policyQuiz", 2); }
+    if (a.policy === "checked") add("gateCheck", 3);
+    if (a.use === "approved" || a.use === "built") add("gateCheck", 3);
+    if (a.owner === "nobody") add("policyQuiz", 2);
+    if (w.indexOf("vendors") > -1) add("vendor", 4);
+    if (w.indexOf("facts") > -1) { add("library", 2); if (rotary) add("samples", 2); }
+    if (w.indexOf("brand") > -1) { if (rotary) add("samples", 2); else add("library", 1); }
+    if (w.indexOf("rules") > -1) { add("policyQuiz", 2); add("library", 1); }
+    if (w.indexOf("privacy") > -1) { if (rotary) add("rotaryCheck", 2); else add("policyQuiz", 1); add("gateCheck", 1); }
+    if (w.indexOf("skills") > -1) { add("events", 2); if (rotary) add("session", 2); }
+    if (a.goal === "daily") { if (rotary) add("rotaryCheck", 3); else add("gateCheck", 2); add("library", 1); }
+    if (a.goal === "policy") add("policyQuiz", 4);
+    if (a.goal === "check") { add("gateCheck", 4); add("vendor", 2); }
+    if (a.goal === "train") { add("events", 3); if (rotary) add("session", 3); add("library", 1); }
+    if (a.goal === "talk") { add("talk", 5); if (rotary) add("session", 2); }
+    if (a.note) add("talk", 1);
+    add("letter", 0.5); add("events", 0.25);
+    return Object.keys(s).sort(function(x, y){ return s[y] - s[x]; }).slice(0, 3);
+  }
+  function stage(a){
+    if (a.use === "none") return ["Getting started", "You're early, which is the best time to set a few simple rules before habits form."];
+    if (a.policy === "no" || a.policy === "draft") return ["Using AI without a map yet", "People are already using AI. A short written policy with named owners is the next move."];
+    if (a.policy === "unchecked" || a.owner === "nobody") return ["Rules on paper", "You have rules. The next move is checking that they actually run, and naming who owns them."];
+    return ["Running the rules", "You have rules and someone checks them. Keep the evidence, and rehearse the way back for when something goes wrong."];
+  }
+
+  /* ---------- state + rendering ---------- */
+  var mode = null, idx = 0, ans = {}, pick = [];
+  var chat = $("#ag-chat");
+  function say(html){ return '<div class="ag-say"><span class="ag-av" aria-hidden="true">W</span><p class="ag-wren">'+html+'</p></div>'; }
+  function you(text){ return '<p class="ag-you">'+esc(text)+'</p>'; }
+
+  function summaryText(){
+    var lines = ["How we think about AI (from the AiGovOps Foundation guide)", ""];
+    STEPS.forEach(function(st){ if (ans[st.id] !== undefined && !(st.type === "text" && !ans[st.id])) lines.push(st.q + " " + answerText(st, ans[st.id])); });
+    if (idx >= STEPS.length) {
+      var sg = stage(ans); lines.push("", "Stage: " + sg[0]);
+      lines.push("Suggested next steps: " + suggest(ans).map(function(k, i){ return (i + 1) + ". " + NEXT[k].t; }).join("  "));
+    }
+    return lines.join("\n");
+  }
+  function mailto(subject, body){
+    return "mailto:" + TO + "?cc=" + encodeURIComponent(CC) + "&subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+  }
+
+  function render(){
+    var h = say("Hi, I'm Wren. I'll walk you through how your organization thinks about AI, then suggest three next steps. It takes about five minutes. <b>How would you like to do this?</b>");
+    if (!mode) {
+      h += '<div class="ag-turn ag-card"><div class="ag-ways">'
+        + '<button type="button" class="ag-way" data-mode="steps" data-ev="Guide: Step by step"><b>Answer here</b><span>Seven short questions, one at a time.</span></button>'
+        + '<button type="button" class="ag-way" data-mode="call" data-ev="Guide: Ask for a call"><b>Ask for a call</b><span>Tell us when; someone calls you to talk it through.</span></button>'
+        + '<button type="button" class="ag-way" data-mode="record" data-ev="Guide: Send a recording"><b>Send a recording</b><span>Answer the questions in a voice memo and email it.</span></button>'
+        + '</div></div>';
+      chat.innerHTML = h; return;
+    }
+    h += you(mode === "steps" ? "Answer here" : mode === "call" ? "Ask for a call" : "Send a recording");
+    if (mode === "call") { chat.innerHTML = h + callForm(); wireCall(); return; }
+    if (mode === "record") { chat.innerHTML = h + recordForm(); return; }
+
+    for (var i = 0; i < idx && i < STEPS.length; i++) {
+      var st = STEPS[i];
+      h += say(esc(st.q)) + you(answerText(st, ans[st.id]));
+      var r = REACT[st.id]; var line = r && (r[ans[st.id]] || r._);
+      if (line) h += say(esc(line));
+    }
+    if (idx < STEPS.length) h += turn(STEPS[idx]);
+    else h += readout();
+    chat.innerHTML = h;
+    if (idx < STEPS.length && STEPS[idx].type === "text") { var ta = $("#ag-note"); if (ta) ta.value = ans.note || ""; }
+  }
+
+  function turn(st){
+    var body = '<div class="ag-turn ag-card"><div class="ag-step"><span class="ag-label">Question '+(idx + 1)+' of '+STEPS.length+'</span>'
+      + (idx > 0 ? '<button type="button" class="ag-link" id="ag-back">Back</button>' : '<button type="button" class="ag-link" id="ag-restart">Change how</button>') + '</div>'
+      + '<p class="ag-q" tabindex="-1">'+esc(st.q)+'</p>' + (st.hint ? '<p class="ag-hint">'+esc(st.hint)+'</p>' : '');
+    if (st.type === "text") {
+      body += '<div class="ag-field"><label for="ag-note" class="ag-label" style="font-weight:600">Your note</label><textarea class="ag-input" id="ag-note" maxlength="600"></textarea></div>'
+        + '<div class="ag-actions"><button type="button" class="ag-btn ag-btn--solid" id="ag-notego">See my next steps</button><button type="button" class="ag-btn" id="ag-skip">Skip</button></div>';
+    } else if (st.type === "multi") {
+      body += '<div class="ag-chips" role="group" aria-label="'+esc(st.q)+'">' + st.opts.map(function(o){
+        return '<button type="button" class="ag-chip" data-multi="'+o[0]+'" aria-pressed="'+(pick.indexOf(o[0]) > -1)+'">'+esc(o[1])+'</button>';
+      }).join("") + '</div><div class="ag-actions"><button type="button" class="ag-btn ag-btn--solid" id="ag-multigo"'+(pick.length ? '' : ' disabled')+'>Next</button></div>';
+    } else {
+      body += '<div class="ag-chips" role="group" aria-label="'+esc(st.q)+'">' + st.opts.map(function(o){
+        return '<button type="button" class="ag-chip" data-one="'+o[0]+'">'+esc(o[1])+'</button>';
+      }).join("") + '</div>';
+    }
+    return say(esc(st.q)) + body + '</div>';
+  }
+
+  function readout(){
+    var sg = stage(ans), top = suggest(ans);
+    var h = say("Thanks. Here's what I heard, and where I'd go next.")
+      + '<div class="ag-stage"><p class="ag-label">Where you are</p><p class="ag-stage-name">'+esc(sg[0])+'</p><p>'+esc(sg[1])+'</p></div>'
+      + say("<b>Three next steps</b>, best first:")
+      + '<ol class="ag-next">' + top.map(function(k){ return '<li class="ag-card">' + stepCard(k) + '</li>'; }).join("") + '</ol>'
+      + say("Or choose your own, or tell us what you need in your own words.")
+      + '<div class="ag-own ag-card"><div class="ag-chips" role="group" aria-label="Other next steps">'
+      + Object.keys(NEXT).filter(function(k){ return top.indexOf(k) === -1 && (!NEXT[k].rotary || ans.org === "rotary"); }).map(function(k){
+          var n = NEXT[k];
+          return n.mail ? '<a class="ag-chip" href="'+esc(mailto("Our AI next step", summaryText()))+'" data-ev="Guide: Own pick '+k+'">'+esc(n.t)+'</a>'
+            : '<a class="ag-chip" href="'+esc(n.href)+'" target="_blank" rel="noopener" data-ev="Guide: Own pick '+k+'">'+esc(n.t)+'</a>';
+        }).join("") + '</div>'
+      + '<div class="ag-field"><label for="ag-free">Something else</label><textarea class="ag-input" id="ag-free" maxlength="800" placeholder="What do you need? We read every one."></textarea></div>'
+      + '<div class="ag-actions"><a class="ag-btn ag-btn--solid" id="ag-freesend" href="'+esc(mailto("Our AI next step", summaryText()))+'" data-ev="Guide: Free-form send">Send to Bob and Ken</a>'
+      + '<button type="button" class="ag-btn" id="ag-copy" data-ev="Guide: Copy summary">Copy my answers</button>'
+      + '<button type="button" class="ag-btn" id="ag-again" data-ev="Guide: Start over">Start over</button></div>'
+      + '<p class="ag-muted">Emails go to <span class="ag-mail">'+TO+'</span>, copying Ken, from your own account. Nothing is sent until you send it.</p></div>';
+    return h;
+  }
+  function stepCard(k){
+    var n = NEXT[k];
+    var btn = n.mail
+      ? '<a class="ag-btn ag-btn--solid" href="'+esc(mailto("Let's talk about AI", summaryText()))+'" data-ev="Guide: Next '+k+'">'+esc(n.cta)+'</a>'
+      : '<a class="ag-btn ag-btn--solid" href="'+esc(n.href)+'" target="_blank" rel="noopener" data-ev="Guide: Next '+k+'">'+esc(n.cta)+'</a>';
+    return '<div><p class="ag-h3">'+esc(n.t)+'</p><p class="ag-muted" style="margin-top:4px">'+esc(n.w)+'</p><div class="ag-actions">'+btn+'</div></div>';
+  }
+
+  function callForm(){
+    return say("Happy to. Tell us how to reach you and when. Bob, Ken or a Foundation volunteer will reply to set up the call.")
+      + '<div class="ag-turn ag-card"><div class="ag-fields">'
+      + '<div class="ag-field"><label for="ag-cname">Your name</label><input class="ag-input" id="ag-cname" type="text" autocomplete="name"></div>'
+      + '<div class="ag-field"><label for="ag-corg">Organization</label><input class="ag-input" id="ag-corg" type="text" autocomplete="organization"></div>'
+      + '<div class="ag-field"><label for="ag-cphone">Phone or email</label><input class="ag-input" id="ag-cphone" type="text" autocomplete="tel"></div>'
+      + '<div class="ag-field"><label for="ag-cwhen">Best days and times</label><input class="ag-input" id="ag-cwhen" type="text" placeholder="For example, weekday afternoons Pacific"></div>'
+      + '</div><label class="ag-consent" for="ag-cok"><input type="checkbox" id="ag-cok"><span>I’m happy to be called about this. If the call is recorded, we’ll ask everyone on it first.</span></label>'
+      + '<div class="ag-actions"><a class="ag-btn ag-btn--solid" id="ag-csend" href="#" aria-disabled="true" data-ev="Guide: Call request">Open in email</a>'
+      + '<button type="button" class="ag-link" id="ag-restart">Choose another way</button></div>'
+      + '<p class="ag-muted">It goes to <span class="ag-mail">'+TO+'</span>, copying Ken, from your own email. Nothing is sent until you send it.</p></div>';
+  }
+  function callBody(){
+    function v(id){ return ($(id).value || "").trim(); }
+    return "Hi Bob and Ken,\n\nI'd like a call about how our organization thinks about AI.\n\nName: " + (v("#ag-cname") || "[your name]")
+      + "\nOrganization: " + (v("#ag-corg") || "[organization]") + "\nPhone or email: " + (v("#ag-cphone") || "[how to reach you]")
+      + "\nBest days and times: " + (v("#ag-cwhen") || "[when]") + "\n\nI'm happy to be called about this. Please ask before recording.\n\nThanks!";
+  }
+  function wireCall(){
+    function upd(){
+      var ok = $("#ag-cok").checked && ($("#ag-cphone").value || "").trim().length > 0, a = $("#ag-csend");
+      a.setAttribute("aria-disabled", ok ? "false" : "true");
+      a.style.opacity = ok ? "1" : ".45";
+      a.href = ok ? mailto("Please call me about AI", callBody()) : "#";
+    }
+    ["#ag-cname","#ag-corg","#ag-cphone","#ag-cwhen"].forEach(function(id){ $(id).addEventListener("input", upd); });
+    $("#ag-cok").addEventListener("change", upd);
+    $("#ag-csend").addEventListener("click", function(e){
+      if (!($("#ag-cphone").value || "").trim()) { e.preventDefault(); toast("Add a phone number or email so we can reach you."); $("#ag-cphone").focus(); return; }
+      if (!$("#ag-cok").checked) { e.preventDefault(); toast("Tick the box first so we know a call is okay."); }
+    });
+    upd();
+  }
+  function recordForm(){
+    return say("Easy. Record a voice memo on your phone answering these, in your own words. Two or three minutes is plenty.")
+      + '<div class="ag-turn ag-card"><ol class="ag-olist">' + STEPS.map(function(st){ return '<li>'+esc(st.q)+'</li>'; }).join("") + '</ol>'
+      + '<p class="ag-muted">Please leave out names, finances and anything confidential.</p>'
+      + '<div class="ag-actions"><a class="ag-btn ag-btn--solid" href="'+esc(mailto("My AI voice memo", "Hi Bob and Ken,\n\nMy voice memo is attached. It answers the seven questions from the AI guide.\n\nName:\nOrganization:\n\nThanks!"))+'" data-ev="Guide: Recording email">Email it to Bob</a>'
+      + '<button type="button" class="ag-btn" data-copy-text="'+TO+'" data-ev="Guide: Copy address">Copy the address</button>'
+      + '<button type="button" class="ag-link" id="ag-restart">Choose another way</button></div>'
+      + '<p class="ag-muted">Attach the memo in your email app. It goes to <span class="ag-mail">'+TO+'</span>, copying Ken (<span class="ag-mail">'+CC+'</span>).</p></div>';
+  }
+
+  function focusTurn(){ var t = chat.querySelector('[tabindex="-1"]'); if (t) t.focus({ preventScroll:true }); var last = chat.lastElementChild; if (last && last.scrollIntoView) last.scrollIntoView({ block:"nearest" }); }
+  function advance(){ idx++; pick = (STEPS[idx] && STEPS[idx].type === "multi" && Array.isArray(ans[STEPS[idx].id])) ? ans[STEPS[idx].id].slice() : []; render(); focusTurn(); }
+
+  chat.addEventListener("click", function(e){
+    var t;
+    if ((t = e.target.closest("[data-mode]"))) { mode = t.dataset.mode; idx = 0; render(); focusTurn(); return; }
+    if ((t = e.target.closest("[data-one]"))) { ans[STEPS[idx].id] = t.dataset.one; advance(); return; }
+    if ((t = e.target.closest("[data-multi]"))) {
+      var k = t.dataset.multi, i = pick.indexOf(k), max = STEPS[idx].max || 9;
+      if (i > -1) pick.splice(i, 1); else if (pick.length < max) pick.push(k); else { toast("Two is the most. Untick one first."); return; }
+      $$("[data-multi]").forEach(function(b){ b.setAttribute("aria-pressed", pick.indexOf(b.dataset.multi) > -1 ? "true" : "false"); });
+      $("#ag-multigo").disabled = !pick.length; return;
+    }
+    if (e.target.closest("#ag-multigo")) { ans[STEPS[idx].id] = pick.slice(); advance(); return; }
+    if (e.target.closest("#ag-notego")) { ans.note = ($("#ag-note").value || "").trim(); advance(); return; }
+    if (e.target.closest("#ag-skip")) { ans.note = ""; advance(); return; }
+    if (e.target.closest("#ag-back")) { idx = Math.max(0, idx - 1); var st = STEPS[idx]; pick = st.type === "multi" && Array.isArray(ans[st.id]) ? ans[st.id].slice() : []; render(); focusTurn(); return; }
+    if (e.target.closest("#ag-restart")) { mode = null; idx = 0; render(); focusTurn(); return; }
+    if (e.target.closest("#ag-again")) { mode = "steps"; idx = 0; ans = {}; pick = []; render(); focusTurn(); return; }
+    if (e.target.closest("#ag-copy")) { copy(summaryText() + freeText()); return; }
+    if ((t = e.target.closest("[data-copy-text]"))) { copy(t.dataset.copyText); return; }
+  });
+  chat.addEventListener("input", function(e){
+    if (e.target.id === "ag-free") $("#ag-freesend").href = mailto("Our AI next step", summaryText() + freeText());
+  });
+  function freeText(){ var f = $("#ag-free"); var v = f ? (f.value || "").trim() : ""; return v ? "\n\nWhat we need: " + v : ""; }
+
+  /* ---------- copy, toast, analytics ---------- */
+  var tt;
+  function toast(m){ var t = $("#ag-toast"); t.textContent = m; t.hidden = false; clearTimeout(tt); tt = setTimeout(function(){ t.hidden = true; }, 2400); }
+  function copy(text){
+    try {
+      var p = navigator.clipboard && navigator.clipboard.writeText(text);
+      if (!p) throw new Error("no clipboard");
+      p.then(function(){ toast("Copied"); }, function(){ toast("Copy isn't available here. Select the text instead."); });
+    } catch (_) { toast("Copy isn't available here. Select the text instead."); }
+  }
+  document.addEventListener("click", function(e){
+    var ev = e.target.closest("[data-ev]");
+    if (ev && window.plausible) { try { window.plausible(ev.dataset.ev); } catch (_) {} }
+  });
+
+  render();
+})();
+</script>
+<!-- art:js:end -->
+</body>
+</html>
