@@ -1,5 +1,5 @@
 {
-  "updated": "2026-10-31T07:03:44Z",
+  "updated": "2026-11-01T07:04:14Z",
   "feed_health": {
     "bob": {
       "ok": true,
@@ -15,6 +15,22 @@
     }
   },
   "bob": [
+    {
+      "title": "Confidence is not evidence; vague labels invite over-reliance. Problem: Calibrate to observed accuracy; withhold material uncertai...",
+      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7522417665601105920-CTSH",
+      "date": "Sat, 31 Oct 2026 22:02:11 GMT",
+      "summary": "Confidence is not evidence; vague labels invite over-reliance. Problem: Calibrate to observed accuracy; withhold material uncertainty; below threshold, escalate and log confidence with the decision. Solution—Three-Yes: Safe/NIST AI RMF: calibration and harm. Compliant/EU AI Act +",
+      "image": null,
+      "author": "Bob Rapp"
+    },
+    {
+      "title": "AI rights are not fulfilled by closing a ticket. PROBLEM One request can span source records, training and evaluation sets, retrie...",
+      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7522281475535192064-Q58-",
+      "date": "Sat, 31 Oct 2026 13:01:01 GMT",
+      "summary": "AI rights are not fulfilled by closing a ticket. PROBLEM One request can span source records, training and evaluation sets, retrieval indexes, embeddings, prompt logs, fine-tuning jobs and processors. A trained model may not permit technical deletion. Never claim what cannot be p",
+      "image": null,
+      "author": "Bob Rapp"
+    },
     {
       "title": "Labels govern AI; labelers are often invisible. PROBLEM: Name an owner; qualify/domain-train annotators; version guidelines; set g...",
       "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7522055210249342976-5mko",
@@ -76,22 +92,6 @@
       "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7520832480703135744-5mv-",
       "date": "Tue, 27 Oct 2026 13:03:14 GMT",
       "summary": "Decide AI incident severity before the incident—not during the scramble. Problem: Without a written Sev-1/2/3 rubric, debate can outpace harm. Score harm to people, scope, reversibility, and regulatory exposure. Name a 24/7 triage owner and backup; keep a standing channel; log ev",
-      "image": null,
-      "author": "Bob Rapp"
-    },
-    {
-      "title": "Risk appetite is not “low, medium, or high.” It is a deployment boundary. Problem If teams cannot answer when to stop, who decides...",
-      "link": "https://www.linkedin.com/posts/bobrapp_risk-appetite-is-not-low-medium-or-high-activity-7520605658526830593-cng8",
-      "date": "Mon, 26 Oct 2026 22:01:55 GMT",
-      "summary": "Risk appetite is not “low, medium, or high.” It is a deployment boundary. Problem If teams cannot answer when to stop, who decides, or how fast to escalate, tolerance is a slogan. Solution Set rules: • Permit: require override, monitoring, evidence, and rollback. • Escalate: paus",
-      "image": null,
-      "author": "Bob Rapp"
-    },
-    {
-      "title": "Scope is the first impact decision. / दायरा पहला प्रभाव-निर्णय है। PROBLEM / समस्या Unnamed people, rights, risks, or evidence leave “comple...",
-      "link": "https://www.linkedin.com/posts/bobrapp_scope-is-the-first-impact-decision-%E0%A4%A6%E0%A4%AF%E0%A4%B0-activity-7520470481284669440-Du6o",
-      "date": "Mon, 26 Oct 2026 13:04:46 GMT",
-      "summary": "Scope is the first impact decision. / दायरा पहला प्रभाव-निर्णय है। PROBLEM / समस्या Unnamed people, rights, risks, or evidence leave “complete” reviews blind. / नाम न हों तो “पूर्ण” समीक्षा अंधी रहती है। SOLUTION / समाधान Ask: PEOPLE—who is affected? RIGHTS—what is at stake? RISK",
       "image": null,
       "author": "Bob Rapp"
     }
