@@ -241,12 +241,15 @@
 .rr-input{width:100%;border:1.5px solid var(--wc-line);border-radius:10px;padding:10px 12px;min-height:44px;font-size:16px;background:var(--wc-cream);color:var(--wc-charcoal)}
 .rr-input:focus{border-color:var(--wc-green)}
 .rr-preview{white-space:pre-wrap;overflow-wrap:anywhere;font-family:var(--wc-mono);font-size:13.5px;line-height:1.5;background:var(--wc-cream);border:1px dashed var(--wc-line);border-radius:10px;padding:12px 14px;color:var(--wc-charcoal);max-height:260px;overflow:auto}
+.rr-msghead{color:var(--wc-ink-soft)}
 .rr-sendto{font-size:15px;color:var(--wc-ink-soft)}
 .rr-give{background:var(--wc-deep-cream);border-radius:14px;padding:18px 20px;display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;justify-content:space-between;margin-top:14px}
 .rr-give p{max-width:52ch;min-width:0}
 
 /* closing */
 .rr-closing{margin-top:48px;display:flex;flex-direction:column;gap:16px;max-width:720px}
+.rr-nextstep{background:var(--wc-deep-cream);border-radius:14px;padding:18px 20px;display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;justify-content:space-between}
+.rr-nextstep p{max-width:52ch;min-width:0}
 .rr-ask{padding:16px 18px;border:1.5px dashed var(--wc-line);border-radius:14px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between}
 .rr-ask p{min-width:0}
 .rr-fine{display:flex;flex-direction:column;gap:8px;color:var(--wc-ink-soft);font-size:14.5px}
@@ -382,9 +385,9 @@
           <h2 class="rr-h2">Label it</h2>
           <p class="rr-sub">Disclose when AI played a significant role, such as writing the text or creating images or designs. <span class="rr-sec">§10</span></p>
           <div class="rr-labels">
-            <div class="rr-labelcard rr-card"><span class="rr-tag" id="rr-lab1">Generated with AI assistance</span><button type="button" class="rr-btn" data-copy="rr-lab1">Copy</button></div>
-            <div class="rr-labelcard rr-card"><span class="rr-tag" id="rr-lab2">Created using AI tools</span><button type="button" class="rr-btn" data-copy="rr-lab2">Copy</button></div>
-            <div class="rr-labelcard rr-card"><span class="rr-tag" id="rr-lab3">AI-generated content — verified by human reviewer</span><button type="button" class="rr-btn" data-copy="rr-lab3">Copy</button></div>
+            <div class="rr-labelcard rr-card"><span class="rr-tag" id="rr-lab1">Generated with AI assistance</span><button type="button" class="rr-btn" data-copy="rr-lab1" data-ev="Rotarians: Copy label 1">Copy</button></div>
+            <div class="rr-labelcard rr-card"><span class="rr-tag" id="rr-lab2">Created using AI tools</span><button type="button" class="rr-btn" data-copy="rr-lab2" data-ev="Rotarians: Copy label 2">Copy</button></div>
+            <div class="rr-labelcard rr-card"><span class="rr-tag" id="rr-lab3">AI-generated content — verified by human reviewer</span><button type="button" class="rr-btn" data-copy="rr-lab3" data-ev="Rotarians: Copy label 3">Copy</button></div>
           </div>
           <div class="rr-need">
             <div class="is-yes">
@@ -432,7 +435,7 @@
 
       <div class="rr-secshead">
         <h3 class="rr-h3">Section by section</h3>
-        <button type="button" class="rr-btn" id="rr-expand">Open all</button>
+        <button type="button" class="rr-btn" id="rr-expand" data-ev="Rotarians: Open all sections">Open all</button>
       </div>
       <div class="rr-secs" id="rr-secs">
         <details class="rr-s"><summary><span class="rr-snum">§1</span><span class="rr-stitle">Definitions</span><span class="rr-chev" aria-hidden="true"></span></summary>
@@ -550,7 +553,7 @@
               <p class="rr-mail" id="rr-mail-bob">bob.rapp@aigovops.community</p>
               <div class="rr-actions">
                 <a class="rr-btn rr-btn--solid" href="mailto:bob.rapp@aigovops.community?subject=AI%20for%20Rotarians%20%E2%80%94%20let's%20chat" data-ev="Rotarians: Email Bob">Email Bob</a>
-                <button type="button" class="rr-btn" data-copy="rr-mail-bob">Copy address</button>
+                <button type="button" class="rr-btn" data-copy="rr-mail-bob" data-ev="Rotarians: Copy Bob address">Copy address</button>
               </div>
             </div>
             <div class="rr-person rr-card">
@@ -559,7 +562,7 @@
               <p class="rr-mail" id="rr-mail-ken">ken.johnston@aigovops.community</p>
               <div class="rr-actions">
                 <a class="rr-btn rr-btn--solid" href="mailto:ken.johnston@aigovops.community?subject=AI%20for%20Rotarians%20%E2%80%94%20let's%20chat" data-ev="Rotarians: Email Ken">Email Ken</a>
-                <button type="button" class="rr-btn" data-copy="rr-mail-ken">Copy address</button>
+                <button type="button" class="rr-btn" data-copy="rr-mail-ken" data-ev="Rotarians: Copy Ken address">Copy address</button>
               </div>
             </div>
           </div>
@@ -609,12 +612,12 @@
             </div>
             <div class="rr-field">
               <span class="rr-label">Your message</span>
-              <pre class="rr-preview" id="rr-msg" aria-live="polite"></pre>
+              <pre class="rr-preview" aria-live="polite"><span class="rr-msghead" id="rr-msg-head"></span><span id="rr-msg"></span></pre>
             </div>
             <p class="rr-sendto">It goes to <span class="rr-mail">bob.rapp@aigovops.community</span>, copying Ken.</p>
             <div class="rr-actions">
               <a class="rr-btn rr-btn--solid" id="rr-send" href="mailto:bob.rapp@aigovops.community" data-ev="Rotarians: Request">Open in email</a>
-              <button type="button" class="rr-btn" data-copy="rr-msg">Copy message</button>
+              <button type="button" class="rr-btn" data-copy="rr-msg" data-ev="Rotarians: Copy request">Copy message</button>
             </div>
           </form>
           <div class="rr-give">
@@ -630,7 +633,7 @@
             <p class="rr-mail" id="rr-home-url">https://www.aigovops-foundation.com/learning/ai-for-rotarians/</p>
             <div class="rr-actions" style="margin-top:0">
               <button type="button" class="rr-btn" data-copy="rr-home-url" data-ev="Rotarians: Copy link">Copy link</button>
-              <a class="rr-btn" href="https://www.aigovops-foundation.com/learning/ai-for-rotarians/" target="_blank" rel="noopener">Open it</a>
+              <a class="rr-btn" href="https://www.aigovops-foundation.com/learning/ai-for-rotarians/" target="_blank" rel="noopener" data-ev="Rotarians: Open guide">Open it</a>
             </div>
           </div>
         </div>
@@ -638,9 +641,13 @@
     </section>
 
     <div class="rr-closing">
+      <div class="rr-nextstep">
+        <p><span class="rr-label">One next step</span><br><strong>Thursday at 15:00 Pacific.</strong> Join the Foundation's free weekly session, ask your club's AI question, and see the guidelines put to work.</p>
+        <a class="rr-btn rr-btn--solid" href="https://www.aigovops-foundation.com/community.html" target="_blank" rel="noopener" data-ev="Rotarians: Thursday">Come on Thursday</a>
+      </div>
       <div class="rr-ask">
         <p><strong>Still unsure?</strong> Ask the Rotary Support Center:<br><span class="rr-mail" id="rr-support">rotarysupportcenter@rotary.org</span></p>
-        <button type="button" class="rr-btn" data-copy="rr-support">Copy address</button>
+        <button type="button" class="rr-btn" data-copy="rr-support" data-ev="Rotarians: Copy support address">Copy address</button>
       </div>
       <div class="rr-fine">
         <span class="rr-aitag">Created using AI tools</span>
@@ -690,6 +697,7 @@
     ["ideas","Project ideas"],
     ["analyze","Data analysis"],
     ["design","Image, flyer or design"],
+    ["brandgfx","A Rotary logo or branded graphic"],
     ["notes","Meeting notes or transcript"],
     ["bot","A chatbot or assistant"]
   ];
@@ -727,6 +735,7 @@
     ideas: ["ok","Brainstorming ideas for projects and outreach is a listed good use.","§2"],
     analyze: ["ok","Analyzing publicly available data is a listed good use. Keep member and club records out.","§2"],
     design: ["ok","Flyers and posts are fine. Don't ask AI to make Rotary logos or branded graphics, and follow the Brand Center for logo color, placement and size.","§7"],
+    brandgfx: ["stop","Don't use AI to create Rotary-branded logos, graphics or other trademarked materials, or to alter a club or district logo. Make the design with AI if you like, then add your club logo yourself from the Brand Center.","§7"],
     notes: ["check","Don't use AI to record or transcribe meetings on private or sensitive topics, and keep auto-join note-taker plug-ins off.","§5 §6"],
     bot: ["check","Name it after your club or district, and make clear that Rotary International doesn't run or endorse it.","§7"]
   };
@@ -791,7 +800,9 @@
   function evaluate(s){
     var R = [];
     function add(l, t, sec){ R.push({ l:l, t:t, sec:sec }); }
-    if (!s.inputs.length) return { level:"none", R:[], todos:[], consented:false };
+    var T = TASK_R[s.task];
+    var taskStop = !!T && T[0] === "stop";
+    if (!s.inputs.length && !taskStop) return { level:"none", R:[], todos:[], consented:false };
 
     Object.keys(HARD).forEach(function(k){ if (has(k)) add("stop", HARD[k][0], HARD[k][1]); });
 
@@ -805,7 +816,6 @@
     if (has("web")) add("check","Being online doesn't make it free to use. Check the source's terms and copyright before you paste it in.","§7");
     if (consented && s.tool !== "licensed") add("check","Personal details belong in a licensed tool whose terms bar training on your data. Assume a free tool keeps what you type.","§5");
 
-    var T = TASK_R[s.task];
     if (T) add(T[0], T[1], T[2]);
     if (has("public")) add("ok","Public, nonconfidential material is the right kind of input.","§2");
 
@@ -814,14 +824,16 @@
     var level = R.some(function(r){ return r.l === "stop"; }) ? "stop" : R.some(function(r){ return r.l === "check"; }) ? "check" : "go";
 
     var todos = [];
-    if (level === "stop") todos.push({ tip:true, t:"Take out the items marked Don't. You can often still get help by describing the task in general terms, with placeholder names and made-up numbers." });
+    var inputStops = R.filter(function(r){ return r.l === "stop"; }).length - (taskStop ? 1 : 0);
+    if (taskStop) todos.push({ tip:true, t:"Change what you're making. Use AI for the rest of the design if you like, then add your club logo yourself from the Brand Center." });
+    if (inputStops > 0) todos.push({ tip:true, t:"Take out the items marked Don't. You can often still get help by describing the task in general terms, with placeholder names and made-up numbers." });
     todos.push({ t:"Fact-check names, dates, figures and any sources the AI cites.", sec:"§9" });
     todos.push({ t:'Add a disclosure label if AI wrote, drew or designed a real part of it. <a href="#share">Get a label</a>', sec:"§10" });
     todos.push({ t:"Turn off chat history in the tool's settings where you can.", sec:"§5" });
     todos.push({ t:"Use a trusted network, not public Wi-Fi, and sign in with multifactor authentication.", sec:"§6" });
     if (s.tool !== "licensed" && !consented) todos.push({ t:"When you can, use a licensed tool whose terms bar training on your data.", sec:"§5" });
 
-    return { level:level, R:R, todos:todos, consented:consented };
+    return { level:level, R:R, todos:todos, consented:consented, taskStop:taskStop, inputStops:inputStops };
   }
 
   var verdictEl = $("#rr-verdict"), bar = $("#rr-bar");
@@ -844,7 +856,7 @@
     bar.dataset.level = r.level;
     $$(".rr-lamp").forEach(function(l){ l.classList.toggle("is-on", l.dataset.l === r.level); });
     $("#rr-vword").textContent = V[r.level][0];
-    $("#rr-vsub").textContent = V[r.level][1];
+    $("#rr-vsub").textContent = (r.level === "stop" && r.taskStop && !r.inputStops) ? "AI can't be used to make this. Change what you're making, then check again." : V[r.level][1];
 
     $("#rr-reasons").innerHTML = r.R.length ? r.R.map(function(x){
       return '<li data-l="'+x.l+'"><span class="rr-dot" aria-hidden="true"></span><span><span class="rr-sr">'+LVL_WORD[x.l]+': </span>'+x.t+' <span class="rr-sec">'+x.sec+'</span></span></li>';
@@ -855,9 +867,8 @@
       return '<li'+(t.tip ? ' class="is-tip"' : '')+'><span>'+t.t+(t.sec ? ' <span class="rr-sec">'+t.sec+'</span>' : '')+'</span></li>';
     }).join("");
 
-    var stops = r.R.filter(function(x){ return x.l === "stop"; }).length;
     var checks = r.R.filter(function(x){ return x.l === "check"; }).length;
-    var note = r.level === "stop" ? stops + (stops === 1 ? " item must" : " items must") + " stay out"
+    var note = r.level === "stop" ? (r.taskStop && !r.inputStops ? "Not something to make with AI" : r.inputStops + (r.inputStops === 1 ? " item must" : " items must") + " stay out")
       : r.level === "check" ? checks + (checks === 1 ? " condition" : " conditions") + " to meet"
       : r.level === "go" ? "Fact-check before you share"
       : "Pick at least one item in step 2";
@@ -921,6 +932,8 @@
     var open = ds.some(function(d){ return !d.open; });
     ds.forEach(function(d){ d.open = open; });
     this.textContent = open ? "Close all" : "Open all";
+    /* the page-level analytics listener runs after this one, so name the action just taken */
+    this.dataset.ev = open ? "Rotarians: Open all sections" : "Rotarians: Close all sections";
   });
 
   /* ---------- Quiz ---------- */
@@ -932,20 +945,24 @@
       var msg = score === QUIZ.length ? "Spot on. You could run this at the next club meeting."
         : score >= 7 ? "Solid. The Rules tab covers the ones you missed."
         : "Worth a second pass. The Rules tab has the plain-language version.";
-      box.innerHTML = '<div class="rr-scenario rr-card"><p class="rr-label">Your score</p><p class="rr-score">'+score+' of '+QUIZ.length+'</p><p style="margin-top:10px">'+msg+'</p>'
+      box.innerHTML = '<div class="rr-scenario rr-card"><p class="rr-label">Your score</p><p class="rr-score" tabindex="-1">'+score+' of '+QUIZ.length+'</p><p style="margin-top:10px">'+msg+'</p>'
         + (missed.length ? '<p class="rr-label" style="margin-top:20px">Ones to review</p><ul class="rr-list rr-missed">' + missed.map(function(i){
             var q = QUIZ[i]; return '<li>'+q.c+' <strong>'+ansName(q.a)+'.</strong> <span class="rr-sec">'+q.s+'</span></li>';
           }).join("") + '</ul>' : '')
         + '<div style="margin-top:20px"><button type="button" class="rr-btn rr-btn--solid" id="rr-qrestart">Start over</button></div></div>';
-      $("#rr-qrestart").addEventListener("click", function(){ qi = 0; score = 0; missed = []; renderQuiz(); });
+      $("#rr-qrestart").addEventListener("click", function(){ qi = 0; score = 0; missed = []; renderQuiz(); focusQuiz(); });
       return;
     }
     var q = QUIZ[qi];
     box.innerHTML = '<div class="rr-progress"><span>'+(qi + 1)+' of '+QUIZ.length+'</span><span class="rr-track"><i style="width:'+(qi / QUIZ.length * 100)+'%"></i></span><span>'+score+' right</span></div>'
-      + '<div class="rr-scenario rr-card"><p class="rr-case">'+q.c+'</p>'
+      + '<div class="rr-scenario rr-card"><p class="rr-case" tabindex="-1">'+q.c+'</p>'
       + '<div class="rr-answers" role="group" aria-label="Your call">' + ANS.map(function(a){
           return '<button type="button" class="rr-ans" id="rr-ans-'+a[0]+'" data-a="'+a[0]+'"><i data-l="'+a[0]+'" aria-hidden="true"></i>'+a[1]+'</button>';
         }).join("") + '</div><div id="rr-fb"></div></div>';
+  }
+  function focusQuiz(){
+    var t = document.querySelector("#rr-quiz .rr-case, #rr-quiz .rr-score");
+    if (t) t.focus({ preventScroll:true });
   }
   $("#rr-quiz").addEventListener("click", function(e){
     var b = e.target.closest(".rr-ans");
@@ -962,7 +979,7 @@
       $("#rr-qnext").focus({ preventScroll:true });
       return;
     }
-    if (e.target.closest("#rr-qnext")) { qi++; renderQuiz(); }
+    if (e.target.closest("#rr-qnext")) { qi++; renderQuiz(); focusQuiz(); }
   });
 
   /* ---------- Connect: request email ---------- */
@@ -983,7 +1000,8 @@
     lines.push("", "Name: " + (name || "[your name]"), "Club or district: " + (club || "[your club]"), "", "Thanks!");
     var body = lines.join("\n");
     var subject = "AI for Rotarians: " + (wantS && wantT ? "translation and a session" : wantS ? "a session" : wantT ? "a translation" : "let's chat") + (club ? " (" + club + ")" : "");
-    $("#rr-msg").textContent = "To: " + TO + "\nCc: " + CC + "\nSubject: " + subject + "\n\n" + body;
+    $("#rr-msg-head").textContent = "To: " + TO + "\nCc: " + CC + "\nSubject: " + subject + "\n\n";
+    $("#rr-msg").textContent = body;
     $("#rr-send").href = "mailto:" + TO + "?cc=" + encodeURIComponent(CC) + "&subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
   }
   ["#rr-want-translate","#rr-want-session"].forEach(function(id){ $(id).addEventListener("change", compose); });
@@ -993,13 +1011,16 @@
   /* ---------- Connect: next event (on the Foundation site, from the daily Luma snapshot) ---------- */
   try {
     fetch("/data/next-meeting.json", { cache:"no-store" }).then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
-      if (!d || typeof d.url !== "string" || !/^https:\/\/(luma\.com|lu\.ma)\//.test(d.url) || !d.start || !d.title) return;
+      if (!d || typeof d.url !== "string" || !d.start || !d.title) return;
+      var u;
+      try { u = new URL(d.url); } catch (_) { return; }
+      if (u.protocol !== "https:" || !/^(www\.)?(luma\.com|lu\.ma)$/.test(u.hostname) || u.username || u.password) return;
       var when = new Date(d.start);
       if (isNaN(when) || when < new Date()) return;
       var el = $("#rr-next");
       el.textContent = "Next: " + String(d.title) + " · " + when.toLocaleDateString(undefined, { weekday:"short", month:"short", day:"numeric" }) + ", " + when.toLocaleTimeString(undefined, { hour:"numeric", minute:"2-digit" });
       el.hidden = false;
-      $("#rr-event-link").href = d.url;
+      $("#rr-event-link").href = u.href;
     }).catch(function(){});
   } catch (_) {}
 
