@@ -339,7 +339,7 @@
       return;
     }
     if (e.target.closest("#lq-next")) { qi++; render(); focusQ(); return; }
-    if (e.target.closest("#lq-restart")) { qi = 0; score = 0; missed = []; render(); focusQ(); }
+    if (e.target.closest("#lq-restart")) { qi = 0; score = 0; missed = []; seen = Q.map(function(){ return false; }); showAll = false; render(); renderLines(); focusQ(); }
   });
 
   $("#lq-showall").addEventListener("click", function(){ showAll = true; renderLines(); });
