@@ -414,7 +414,7 @@ textarea.ag-input{min-height:96px;resize:vertical}
 
   chat.addEventListener("click", function(e){
     var t;
-    if ((t = e.target.closest("[data-mode]"))) { mode = t.dataset.mode; idx = 0; if (mode === "chat" || mode === "talk") resetLive(); render(); focusTurn(); return; }
+    if ((t = e.target.closest("[data-mode]"))) { resetRec(); mode = t.dataset.mode; idx = 0; if (mode === "chat" || mode === "talk") resetLive(); render(); focusTurn(); return; }
     if ((t = e.target.closest("[data-one]"))) { ans[STEPS[idx].id] = t.dataset.one; advance(); return; }
     if ((t = e.target.closest("[data-multi]"))) {
       var k = t.dataset.multi, i = pick.indexOf(k), max = STEPS[idx].max || 9;
@@ -426,7 +426,7 @@ textarea.ag-input{min-height:96px;resize:vertical}
     if (e.target.closest("#ag-notego")) { ans.note = ($("#ag-note").value || "").trim(); advance(); return; }
     if (e.target.closest("#ag-skip")) { ans.note = ""; advance(); return; }
     if (e.target.closest("#ag-back")) { idx = Math.max(0, idx - 1); var st = STEPS[idx]; pick = st.type === "multi" && Array.isArray(ans[st.id]) ? ans[st.id].slice() : []; render(); focusTurn(); return; }
-    if (e.target.closest("#ag-restart")) { live.gen = (live.gen || 0) + 1; stopRec(); try { recog && recog.abort(); window.speechSynthesis && window.speechSynthesis.cancel(); } catch (_) {} live.listening = false; mode = null; idx = 0; render(); focusTurn(); return; }
+    if (e.target.closest("#ag-restart")) { live.gen = (live.gen || 0) + 1; resetRec(); try { recog && recog.abort(); window.speechSynthesis && window.speechSynthesis.cancel(); } catch (_) {} live.listening = false; mode = null; idx = 0; render(); focusTurn(); return; }
     if (e.target.closest("#ag-again")) { mode = "steps"; idx = 0; ans = {}; pick = []; render(); focusTurn(); return; }
     if (e.target.closest("#ag-copy")) { copy(summaryText() + freeText()); return; }
     if ((t = e.target.closest("[data-copy-text]"))) { copy(t.dataset.copyText); return; }
@@ -564,7 +564,22 @@ textarea.ag-input{min-height:96px;resize:vertical}
   }
 
   /* recordings */
-  var rec = { mr:null, chunks:[], blob:null, timer:null, t0:0, url:"" };
+  // One upload session per visit to the form: leaving it ends the session, so a memo, a pending
+  // microphone prompt or an in-flight upload from an earlier visit can never reach a fresh form.
+  var rec = { mr:null, chunks:[], blob:null, timer:null, t0:0, url:"", stream:null, session:0 };
+  function endStream(st){ try { st && st.getTracks().forEach(function(t){ t.stop(); }); } catch (_) {} if (rec.stream === st) rec.stream = null; }
+  function resetRec(){
+    rec.session++;
+    clearInterval(rec.timer);
+    try { if (rec.mr && rec.mr.state !== "inactive") rec.mr.stop(); } catch (_) {}
+    endStream(rec.stream);
+    try { if (rec.url) URL.revokeObjectURL(rec.url); } catch (_) {}
+    rec.mr = null; rec.chunks = []; rec.blob = null; rec.url = "";
+  }
+  function clearPick(msg){
+    rec.blob = null; var a = $("#ag-preview"); if (a) { a.removeAttribute("src"); a.hidden = true; }
+    var st = $("#ag-recstate"); if (st) st.textContent = "Up to 10 minutes or 10 MB."; updUpload(); if (msg) toast(msg);
+  }
   function pickType(){
     var c = ["audio/webm;codecs=opus", "audio/webm", "audio/mp4", "audio/ogg;codecs=opus"];
     if (!window.MediaRecorder || !MediaRecorder.isTypeSupported) return "";
@@ -591,7 +606,7 @@ textarea.ag-input{min-height:96px;resize:vertical}
       + 'Prefer email? <a href="'+esc(mailto("My AI voice memo", "Hi Bob and Ken,\n\nMy voice memo is attached. It answers the questions from the AI guide.\n\nName:\nOrganization:\n\nThanks!"))+'" data-ev="Guide: Recording email">Email the memo instead</a>.</p></div>';
   }
   function updUpload(){
-    var b = $("#ag-usend"); if (b) b.disabled = !(rec.blob && $("#ag-uok").checked);
+    var b = $("#ag-usend"); if (b) b.disabled = !(rec.blob && $("#ag-uok") && $("#ag-uok").checked);
   }
   function showPreview(){
     try { if (rec.url) URL.revokeObjectURL(rec.url); rec.url = URL.createObjectURL(rec.blob); var a = $("#ag-preview"); a.src = rec.url; a.hidden = false; } catch (_) {}
@@ -601,26 +616,36 @@ textarea.ag-input{min-height:96px;resize:vertical}
   }
   function stopRec(){ if (rec.mr && rec.mr.state === "recording") rec.mr.stop(); }
   function startRec(){
+    var my = rec.session;
     navigator.mediaDevices.getUserMedia({ audio:true }).then(function(stream){
-      var type = pickType();
-      rec.chunks = []; rec.mr = type ? new MediaRecorder(stream, { mimeType:type }) : new MediaRecorder(stream);
-      rec.mr.ondataavailable = function(e){ if (e.data && e.data.size) rec.chunks.push(e.data); };
-      rec.mr.onstop = function(){
-        clearInterval(rec.timer); stream.getTracks().forEach(function(t){ t.stop(); });
-        rec.blob = new Blob(rec.chunks, { type:(rec.mr.mimeType || type || "audio/webm") });
-        var rb = $("#ag-rec"); if (!rb) return;   // they chose another way while recording
-        rb.textContent = "Record again"; showPreview();
-      };
-      rec.mr.start(); rec.t0 = Date.now(); $("#ag-rec").textContent = "Stop recording";
+      if (my !== rec.session || !$("#ag-rec")) { endStream(stream); return; }   // they left while the prompt was open
+      rec.stream = stream;
+      var type = pickType(), mr;
+      try {
+        mr = type ? new MediaRecorder(stream, { mimeType:type }) : new MediaRecorder(stream);
+        rec.chunks = []; rec.mr = mr;
+        mr.ondataavailable = function(e){ if (e.data && e.data.size && my === rec.session) rec.chunks.push(e.data); };
+        mr.onstop = function(){
+          clearInterval(rec.timer); endStream(stream);
+          if (my !== rec.session) return;   // this form is gone; the memo goes nowhere
+          rec.blob = new Blob(rec.chunks, { type:(mr.mimeType || type || "audio/webm") });
+          var rb = $("#ag-rec"); if (rb) rb.textContent = "Record again";
+          showPreview();
+        };
+        mr.start();
+      } catch (_) { endStream(stream); rec.mr = null; toast("Recording isn't available in this browser. Choose a file instead."); return; }
+      rec.t0 = Date.now(); $("#ag-rec").textContent = "Stop recording";
       rec.timer = setInterval(function(){
         var s = Math.floor((Date.now() - rec.t0) / 1000);
-        var rs = $("#ag-recstate"); if (!rs) { stopRec(); return; }
+        var rs = $("#ag-recstate"); if (!rs || my !== rec.session) { clearInterval(rec.timer); stopRec(); return; }
         rs.textContent = "Recording… " + Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0") + " (tap Stop when you're done)";
         if (s >= 600) stopRec();
       }, 500);
-    }).catch(function(){ toast("The microphone isn't available here. Choose a file instead."); });
+    }, function(){ if (my === rec.session) toast("The microphone isn't available here. Choose a file instead."); });
   }
   function sendUpload(){
+    if (!rec.blob) return;
+    var my = rec.session, contact = ($("#ag-ucontact").value || "").trim();
     var b = $("#ag-usend"); b.disabled = true; b.textContent = "Sending…";
     var ext = /mp4|m4a|aac/.test(rec.blob.type) ? "m4a" : /ogg/.test(rec.blob.type) ? "ogg" : /mpeg|mp3/.test(rec.blob.type) ? "mp3" : /wav/.test(rec.blob.type) ? "wav" : "webm";
     var fd = new FormData();
@@ -630,13 +655,14 @@ textarea.ag-input{min-height:96px;resize:vertical}
     fetch(API + "/recording", { method:"POST", body:fd })
       .then(function(r){ return r.json().then(function(d){ return { ok:r.ok, d:d }; }, function(){ return { ok:false, d:{} }; }); })
       .then(function(res){
+        if (my !== rec.session) return;   // they left the form while it uploaded
         if (!res.ok) { b.disabled = false; b.textContent = "Send to Bob and Ken"; toast((res.d && res.d.error) || "That didn't go through. You can email it instead."); return; }
-        chat.insertAdjacentHTML("beforeend", say("Got it, thank you. Bob and Ken will listen and reply" + (($("#ag-ucontact").value || "").trim() ? "." : ". Add a way to reach you next time so they can answer.")
+        chat.insertAdjacentHTML("beforeend", say("Got it, thank you. Bob and Ken will listen and reply" + (contact ? "." : ". Add a way to reach you next time so they can answer.")
           + " While you wait, the quick questions will suggest three next steps.")
           + '<div class="ag-turn ag-card"><div class="ag-actions"><button type="button" class="ag-btn ag-btn--solid" data-mode="steps">Answer quick questions</button></div></div>');
         b.textContent = "Sent"; rec.blob = null;
       })
-      .catch(function(){ b.disabled = false; b.textContent = "Send to Bob and Ken"; toast("That didn't go through. You can email it instead."); });
+      .catch(function(){ if (my !== rec.session) return; b.disabled = false; b.textContent = "Send to Bob and Ken"; toast("That didn't go through. You can email it instead."); });
   }
 
   chat.addEventListener("click", function(e){
@@ -651,9 +677,9 @@ textarea.ag-input{min-height:96px;resize:vertical}
     if (e.target.id === "ag-uok") updUpload();
     if (e.target.id === "ag-file" && e.target.files && e.target.files[0]) {
       var f = e.target.files[0];
-      if (f.size > 10 * 1024 * 1024) { toast("That file is over 10 MB. Try a shorter memo."); return; }
+      if (f.size > 10 * 1024 * 1024) { clearPick("That file is over 10 MB. Try a shorter memo."); return; }
       var ty = f.type || ({ m4a:"audio/mp4", mp4:"audio/mp4", mp3:"audio/mpeg", wav:"audio/wav", ogg:"audio/ogg", webm:"audio/webm", aac:"audio/aac" })[(f.name.split(".").pop() || "").toLowerCase()] || "";
-      if (!/^audio\/|^video\/webm/.test(ty)) { toast("Please choose an audio file, such as a voice memo."); return; }
+      if (!/^audio\/|^video\/webm/.test(ty)) { clearPick("Please choose an audio file, such as a voice memo."); return; }
       rec.blob = f.type ? f : new Blob([f], { type:ty }); showPreview();
     }
   });
