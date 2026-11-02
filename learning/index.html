@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https:; script-src 'self' 'unsafe-inline' https://plausible.io https://www.aigovops-foundation.com https://community.aigovops-foundation.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https:; frame-src https://aigovops-foundation.github.io https://buy.stripe.com; connect-src 'self' https://plausible.io https://community.aigovops-foundation.com https://raw.githubusercontent.com; object-src 'none'; base-uri 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>AI Guides for Clubs and Community Groups | AiGovOps Foundation</title>
+  <link rel="canonical" href="https://www.aigovops-foundation.com/learning/" />
+  <meta name="description" content="Free AI guides for Rotary clubs and other community groups: check an AI use against Rotary's guidelines, or talk it through with Wren and get three next steps." />
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png" />
+  <meta property="og:title" content="AI Guides for Clubs and Community Groups | AiGovOps Foundation" />
+  <meta property="og:description" content="Free AI guides for Rotary clubs and other community groups, from the AiGovOps Foundation." />
+  <meta property="og:image" content="https://www.aigovops-foundation.com/images/wren/cafe-og.jpg" />
+  <meta property="og:url" content="https://www.aigovops-foundation.com/learning/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="/css/style.css?v=20261011b" />
+  <link rel="stylesheet" href="/fonts/fonts.css?v=20261011b" />
+  <link rel="stylesheet" href="/css/garden.css?v=20261011b" />
+  <link rel="stylesheet" href="/css/wren-cafe.css?v=20261011b" />
+  <script defer data-domain="aigovops-foundation.com" src="https://plausible.io/js/script.js"></script>
+<style>
+/* ── Learning front door — one question, two doors, in the Wren Café layer.
+   Layout: a short intro, the question, two equal choice cards (Rotary club / another group),
+   the other guide, then one next step. Every class carries the ld- prefix. ── */
+.ld{
+  --ld-card:#FFFFFF; --ld-stop:#A2352B;
+  display:block;background:var(--wc-cream);color:var(--wc-charcoal);
+  font-family:var(--wc-sans);font-size:17px;line-height:1.6;padding-bottom:56px;
+}
+.ld :where(*,*::before,*::after){box-sizing:border-box}
+.ld :where(p,h1,h2,h3,ul,li){margin:0;padding:0}
+.ld :where(a){color:var(--wc-green-ink);text-decoration:underline;text-underline-offset:3px}
+.ld :focus-visible{outline:var(--wc-focus);outline-offset:var(--wc-focus-offset)}
+.ld-wrap{max-width:960px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.ld-intro{padding-block:40px 8px}
+.ld-eyebrow{font-family:var(--wc-mono);font-weight:600;font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--wc-green-ink)}
+.ld-h1{font-family:var(--wc-serif);font-weight:560;font-size:clamp(2.2rem,5vw,3.6rem);line-height:1.08;letter-spacing:-.015em;margin-top:12px;text-wrap:balance}
+.ld-lede{margin-top:14px;color:var(--wc-ink-soft);font-size:1.12rem;max-width:62ch}
+.ld-q{font-family:var(--wc-serif);font-weight:600;font-size:clamp(1.4rem,3vw,1.9rem);line-height:1.2;margin-top:34px;text-wrap:balance}
+.ld-doors{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:18px}
+.ld-door{background:var(--ld-card);border:1px solid var(--wc-card-line);border-radius:16px;box-shadow:var(--wc-shadow-sm);padding:22px 22px 20px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.ld-door h3{font-family:var(--wc-serif);font-weight:600;font-size:1.5rem;line-height:1.2}
+.ld-tag{font-family:var(--wc-mono);font-weight:600;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--wc-ink-soft)}
+.ld-door p{color:var(--wc-ink-soft)}
+.ld-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:auto;padding-top:6px}
+.ld-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:9px 18px;border-radius:999px;border:1.5px solid var(--wc-green);background:var(--wc-green);color:#FFFFFF!important;font-weight:600;font-size:15.5px;line-height:1.2;text-decoration:none!important;transition:background .15s,border-color .15s}
+.ld-btn:hover{background:var(--wc-green-deep);border-color:var(--wc-green-deep)}
+.ld-card-link{font-size:15px}
+.ld-also{margin-top:34px;display:flex;flex-direction:column;gap:8px}
+.ld-also h2{font-family:var(--wc-mono);font-weight:600;font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--wc-ink-soft)}
+.ld-also p{max-width:62ch}
+.ld-next{margin-top:34px;border-top:1px solid var(--wc-line);padding-top:22px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px}
+.ld-next p{font-family:var(--wc-serif);font-size:1.2rem;max-width:44ch}
+.ld-fine{margin-top:22px;color:var(--wc-ink-soft);font-size:14.5px;display:flex;flex-direction:column;gap:8px}
+.ld-aitag{align-self:flex-start;font-family:var(--wc-mono);font-size:.75rem;font-weight:600;letter-spacing:.06em;padding:4px 9px;border:1.5px solid var(--wc-ink-soft);border-radius:6px}
+@media (prefers-reduced-motion: reduce){.ld *{transition:none!important}}
+</style>
+</head>
+<body>
+<a href="#main-content" class="skip-link">Skip to main content</a>
+<header class="site-header">
+  <div class="container nav-inner">
+    <a href="/index.html" class="logo-link">
+      <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" style="height:38px;width:38px;flex-shrink:0">
+        <title>AiGovOps Foundation</title>
+        <circle cx="100" cy="100" r="96" fill="#071a12"/>
+        <circle cx="100" cy="100" r="96" fill="none" stroke="#1d9e75" stroke-width="1.5"/>
+        <rect x="78" y="41" width="44" height="52" rx="1.5" fill="#0a3d2a"/>
+        <ellipse cx="100" cy="60" rx="7" ry="9" fill="#5dcaa5" opacity="0.75"/>
+        <ellipse cx="100" cy="57" rx="4" ry="6" fill="#9fe1cb" opacity="0.95"/>
+        <path d="M78 93 L84 111 L116 111 L122 93 Z" fill="#0f6e56"/>
+      </svg>
+    </a>
+    <nav class="main-nav">
+      <a href="/index.html">Home</a>
+      <a href="/library.html">Library</a>
+      <a href="/open-source.html">Open source</a>
+      <a href="/blog.html">Blog</a>
+      <a href="https://community.aigovops-foundation.com/signin.html" class="nav-join">Become a member</a>
+    </nav>
+    <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">&#9776;</button>
+  </div>
+</header>
+
+<main id="main-content" class="ld">
+  <div class="ld-wrap">
+    <div class="ld-intro">
+      <p class="ld-eyebrow">Learning · AiGovOps Foundation</p>
+      <h1 class="ld-h1">Using AI in your club or group</h1>
+      <p class="ld-lede">Free guides from the AiGovOps Foundation, a nonprofit. Check an AI use before anyone pastes anything in, or talk through how your group handles AI. Nothing to sign up for.</p>
+    </div>
+
+    <h2 class="ld-q" id="ld-question">Is this for a Rotary club or another group?</h2>
+    <div class="ld-doors" role="group" aria-labelledby="ld-question">
+      <section class="ld-door" aria-labelledby="ld-rotary">
+        <p class="ld-tag">One minute</p>
+        <h3 id="ld-rotary">A Rotary club</h3>
+        <p>Check one AI use against Rotary International's <cite>AI Guidelines for Members</cite> (February 2026): what can go in, what needs permission, and what stays out. You get Proceed, Change, Ask or Don't, with the section that says so.</p>
+        <div class="ld-actions">
+          <a class="ld-btn" href="/learning/ai-for-rotarians/" data-ev="Learning: Rotary">Open the AI guide for Rotary members</a>
+          <a class="ld-card-link" href="/learning/ai-for-rotarians/qr-card.pdf" target="_blank" rel="noopener" data-ev="Learning: Rotary card">Print the club card (PDF)</a>
+        </div>
+      </section>
+      <section class="ld-door" aria-labelledby="ld-group">
+        <p class="ld-tag">About five minutes</p>
+        <h3 id="ld-group">Another group</h3>
+        <p>Nonprofits, schools, teams, faith groups and neighborhood associations. Wren, the Foundation's AI guide, talks it through with you, then suggests three next steps. Type, talk out loud, or answer quick questions.</p>
+        <div class="ld-actions">
+          <a class="ld-btn" href="/learning/ai-guide/" data-ev="Learning: Wren">Talk it through with Wren</a>
+          <a class="ld-card-link" href="/learning/ai-guide/qr-card.pdf" target="_blank" rel="noopener" data-ev="Learning: Any-group card">Print the do's and don'ts card (PDF)</a>
+        </div>
+      </section>
+    </div>
+
+    <div class="ld-also">
+      <h2>Also here</h2>
+      <p><a href="/learning/ai-policy-10-questions/" data-ev="Learning: Policy quiz">10 Questions About Your AI Policy</a>. Each answer adds a line, and you finish with a ten-line AI policy and a printable workbook.</p>
+    </div>
+
+    <div class="ld-next">
+      <p>Not sure which fits? Start with Wren. She'll point you to the Rotary guide if it's the right one.</p>
+      <a class="ld-btn" href="/learning/ai-guide/" data-ev="Learning: Not sure">Start with Wren</a>
+    </div>
+
+    <div class="ld-fine">
+      <span class="ld-aitag">Created using AI tools</span>
+      <p>General guidance, not your organization's approval: your board or club decides your rules. The AI guide for Rotary members is independent, and not operated or endorsed by Rotary International. How these pages handle your data is on the <a href="/privacy.html">privacy page</a>.</p>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer site-footer--line">
+  <div class="footer-bottom">
+    <div class="container">
+      <p>© 2026 AiGovOps Foundation. All rights reserved. · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a> · <a href="mailto:bob.rapp@aigovops.community">Contact</a></p>
+    </div>
+  </div>
+</footer>
+<script>
+(function(){
+  var t = document.querySelector('.nav-toggle'), n = document.querySelector('.main-nav');
+  if (t && n) t.addEventListener('click', function(){ var o = n.classList.toggle('open'); t.setAttribute('aria-expanded', o); });
+  document.addEventListener('click', function(e){
+    var a = e.target.closest && e.target.closest('[data-ev]');
+    if (a && window.plausible) { try { window.plausible(a.getAttribute('data-ev')); } catch (_) {} }
+  });
+})();
+</script>
+</body>
+</html>

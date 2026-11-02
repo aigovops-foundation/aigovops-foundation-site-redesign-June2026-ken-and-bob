@@ -117,6 +117,10 @@ textarea.ag-input{min-height:96px;resize:vertical}
 .ag-next li{counter-increment:nx;display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:start;padding:16px 18px}
 .ag-next li::before{content:counter(nx);width:30px;height:30px;border-radius:50%;background:var(--wc-green);color:#FFFFFF;display:grid;place-items:center;font-family:var(--wc-mono);font-weight:600;font-size:13px}
 .ag-next .ag-actions{margin-top:8px}
+.ag-remember{margin-top:12px}
+.ag-last{padding:16px 18px;margin-bottom:18px;display:flex;flex-direction:column;gap:10px}
+.ag-last .ag-next li{box-shadow:none}
+.ag-lasthead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
 .ag-own{padding:18px 20px;display:flex;flex-direction:column;gap:12px}
 
 .ag-fine{margin-top:32px;padding-bottom:40px;display:flex;flex-direction:column;gap:8px;color:var(--wc-ink-soft);font-size:14.5px}
@@ -162,11 +166,12 @@ textarea.ag-input{min-height:96px;resize:vertical}
   </div>
 
   <div class="ag-wrap">
+    <div class="ag-last ag-card" id="ag-last" hidden></div>
     <div class="ag-chat" id="ag-chat" aria-live="polite"></div>
 
     <div class="ag-fine">
       <span class="ag-aitag">Created using AI tools</span>
-      <p>Chatting or talking with Wren uses Claude, an AI from Anthropic, through the Foundation's server. We don't store the conversation; it stays in your browser until you close the page, and a count of turns (no words) is logged to keep costs in check. Talking uses your browser's own speech service, which may send your voice to Google, Apple or Microsoft. Voice memos go to the Foundation's server for Bob and Ken, may be transcribed by ElevenLabs, and are deleted after 14 days. The quick questions stay entirely in your browser. If live chat is unavailable, Wren switches to the quick questions. A starting point, not legal advice. See also the <a href="https://www.aigovops-foundation.com/learning/ai-for-rotarians/" target="_blank" rel="noopener">AI guide for Rotary members</a> and <a href="https://www.aigovops-foundation.com/learning/ai-policy-10-questions/" target="_blank" rel="noopener">10 Questions About Your AI Policy</a>.</p>
+      <p>Chatting or talking with Wren uses Claude, an AI from Anthropic, through the Foundation's server. We don't store the conversation; it stays in your browser until you close the page, and a count of turns (no words) is logged to keep costs in check. If you tick Remember, this browser keeps only the next steps Wren suggested, never your words, until you press Forget. Talking uses your browser's own speech service, which may send your voice to Google, Apple or Microsoft. Voice memos go to the Foundation's server for Bob and Ken, may be transcribed by ElevenLabs, and are deleted after 14 days. The quick questions stay entirely in your browser. If live chat is unavailable, Wren switches to the quick questions. A starting point, not legal advice. See also the <a href="https://www.aigovops-foundation.com/learning/ai-for-rotarians/" target="_blank" rel="noopener">AI guide for Rotary members</a> and <a href="https://www.aigovops-foundation.com/learning/ai-policy-10-questions/" target="_blank" rel="noopener">10 Questions About Your AI Policy</a>.</p>
       <p>Leading a group? <a href="https://www.aigovops-foundation.com/learning/ai-guide/qr-card.pdf" target="_blank" rel="noopener" data-ev="Guide: QR cards">Print do's and don'ts cards</a> (four to a page, with Wren's QR code on the front) for a meeting or a noticeboard, or use the <a href="https://www.aigovops-foundation.com/learning/ai-guide/qr.svg" target="_blank" rel="noopener" data-ev="Guide: QR code">QR code alone</a> in a newsletter or slide.</p>
     </div>
   </div>
@@ -357,6 +362,7 @@ textarea.ag-input{min-height:96px;resize:vertical}
     var h = '<div class="ag-stage"><p class="ag-label">Where you are</p><p class="ag-stage-name">'+esc(sg[0])+'</p><p>'+esc(sg[1])+'</p></div>'
       + say("<b>Three next steps</b>, best first:")
       + '<ol class="ag-next">' + top.map(function(k){ return '<li class="ag-card">' + stepCard(k) + '</li>'; }).join("") + '</ol>'
+      + '<label class="ag-consent ag-remember" for="ag-remember"><input type="checkbox" id="ag-remember" data-keys="'+esc(top.join(","))+'"'+(sameAsSaved(top) ? ' checked' : '')+'><span>Remember these next steps on this device. Only the three suggestions are kept, in this browser, never your words.</span></label>'
       + say("Or choose your own, or tell us what you need in your own words.")
       + '<div class="ag-own ag-card"><div class="ag-chips" role="group" aria-label="Other next steps">'
       + Object.keys(NEXT).filter(function(k){ return top.indexOf(k) === -1 && (!NEXT[k].rotary || isRotary); }).map(function(k){
@@ -372,13 +378,56 @@ textarea.ag-input{min-height:96px;resize:vertical}
       + '<p class="ag-muted">General guidance, not your organization\u2019s approval. Wren is free; if she helped, <a href="https://buy.stripe.com/bJedR8adY8xe12lgo15J606" target="_blank" rel="noopener" data-ev="Guide: Give">support the Foundation\u2019s work</a>.</p></div>';
     return h;
   }
-  function stepCard(k){
+  // mailBody: what a "talk" card's email carries. Defaults to this session's answers; a card shown from a
+  // remembered visit passes its own text, because only the step keys were kept, not the answers.
+  function stepCard(k, mailBody){
     var n = NEXT[k];
     var btn = n.mail
-      ? '<a class="ag-btn ag-btn--solid" href="'+esc(mailto("Let's talk about AI", summaryText()))+'" data-ev="Guide: Next '+k+'">'+esc(n.cta)+'</a>'
+      ? '<a class="ag-btn ag-btn--solid" href="'+esc(mailto("Let's talk about AI", mailBody || summaryText()))+'" data-ev="Guide: Next '+k+'">'+esc(n.cta)+'</a>'
       : '<a class="ag-btn ag-btn--solid" href="'+esc(n.href)+'" target="_blank" rel="noopener" data-ev="Guide: Next '+k+'">'+esc(n.cta)+'</a>';
     return '<div><p class="ag-h3">'+esc(n.t)+'</p><p class="ag-muted" style="margin-top:4px">'+esc(n.w)+'</p><div class="ag-actions">'+btn+'</div></div>';
   }
+
+  /* ---------- returning visitors: opt-in, next-step keys only ---------- */
+  var MEM_KEY = "ag-next-v1";
+  function readSaved(){
+    var o = null;
+    try { o = JSON.parse(window.localStorage.getItem(MEM_KEY) || "null"); } catch (_) { return null; }
+    if (!o || !Array.isArray(o.k) || typeof o.d !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(o.d)) return null;
+    var keys = o.k.filter(function(k){ return typeof k === "string" && Object.prototype.hasOwnProperty.call(NEXT, k); }).slice(0, 3);
+    return keys.length ? { k:keys, d:o.d } : null;
+  }
+  function returnNote(when, keys){
+    return ["Wren suggested on " + when + " that we talk. My earlier answers weren't kept, only these suggestions:",
+      keys.map(function(k, i){ return (i + 1) + ". " + NEXT[k].t; }).join("\n"), "",
+      "Where we are now: "].join("\n");
+  }
+  function sameAsSaved(top){ var sv = readSaved(); return !!sv && sv.k.join(",") === top.join(","); }
+  function saveSteps(keys){
+    var d = new Date(), iso = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+    var clean = keys.filter(function(k){ return Object.prototype.hasOwnProperty.call(NEXT, k); }).slice(0, 3);
+    if (!clean.length) return;
+    try { window.localStorage.setItem(MEM_KEY, JSON.stringify({ k:clean, d:iso })); } catch (_) {}
+  }
+  function forgetSteps(){ try { window.localStorage.removeItem(MEM_KEY); } catch (_) {} }
+  function renderLast(){
+    var box = $("#ag-last"), sv = readSaved();
+    if (!box) return;
+    if (!sv) { box.hidden = true; box.innerHTML = ""; return; }
+    var when = sv.d;
+    try { when = new Date(sv.d + "T12:00:00").toLocaleDateString(undefined, { day:"numeric", month:"long", year:"numeric" }); } catch (_) {}
+    box.innerHTML = '<div class="ag-lasthead"><p class="ag-label">Last time ('+esc(when)+'), Wren suggested:</p>'
+      + '<button type="button" class="ag-link" id="ag-forget" data-ev="Guide: Forget steps">Forget</button></div>'
+      + '<ol class="ag-next">' + sv.k.map(function(k){ return '<li class="ag-card">' + stepCard(k, returnNote(when, sv.k)) + '</li>'; }).join("") + '</ol>';
+    box.hidden = false;
+  }
+  var lastBox = $("#ag-last");
+  if (lastBox) lastBox.addEventListener("click", function(e){
+    if (!e.target.closest("#ag-forget")) return;
+    forgetSteps(); renderLast();
+    var cb = $("#ag-remember"); if (cb) cb.checked = false;
+    toast("Forgotten on this device.");
+  });
 
   function callForm(){
     return say("Happy to. Tell us how to reach you and when. Bob, Ken or a Foundation volunteer will reply to set up the call.")
@@ -698,6 +747,10 @@ textarea.ag-input{min-height:96px;resize:vertical}
   chat.addEventListener("change", function(e){
     if (e.target.id === "ag-speak") { live.speak = e.target.checked; if (!live.speak) { try { window.speechSynthesis.cancel(); } catch (_) {} } }
     if (e.target.id === "ag-uok") updUpload();
+    if (e.target.id === "ag-remember") {
+      if (e.target.checked) { saveSteps((e.target.getAttribute("data-keys") || "").split(",")); toast("Kept in this browser. Forget it any time."); }
+      else { forgetSteps(); renderLast(); toast("Forgotten on this device."); }
+    }
     if (e.target.id === "ag-file" && e.target.files && e.target.files[0]) {
       var f = e.target.files[0];
       if (f.size > 10 * 1024 * 1024) { clearPick("That file is over 10 MB. Try a shorter memo."); return; }
@@ -711,6 +764,7 @@ textarea.ag-input{min-height:96px;resize:vertical}
   });
 
   render();
+  renderLast();
 })();
 </script>
 <!-- art:js:end -->

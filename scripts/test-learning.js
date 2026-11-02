@@ -33,8 +33,8 @@ const m = page.match(/\/\* rules:start[\s\S]*?\*\/([\s\S]*?)\/\* rules:end \*\//
 if (!m) { console.log("  ❌  rules:start / rules:end block not found in " + ROTARY); process.exit(1); }
 const ctx = {};
 vm.createContext(ctx);
-vm.runInContext(m[1] + "\nthis.API = { RULESET, TASKS, INPUT_GROUPS, TOOLS, WEB, MEET_KIND, MEET_SENS, MEET_AGREE, BOT_NAME, PERM_ASK, PERSONAL, HARD, V, evaluate, record, blankState };", ctx);
-const { RULESET, TASKS, INPUT_GROUPS, TOOLS, WEB, MEET_KIND, MEET_SENS, MEET_AGREE, BOT_NAME, PERM_ASK, PERSONAL, HARD, V, evaluate, record, blankState } = ctx.API;
+vm.runInContext(m[1] + "\nthis.API = { RULESET, TASKS, INPUT_GROUPS, TOOLS, WEB, MEET_KIND, MEET_SENS, MEET_AGREE, BOT_NAME, PERM_ASK, PERSONAL, HARD, V, evaluate, record, blankState, encodeState, decodeState };", ctx);
+const { RULESET, TASKS, INPUT_GROUPS, TOOLS, WEB, MEET_KIND, MEET_SENS, MEET_AGREE, BOT_NAME, PERM_ASK, PERSONAL, HARD, V, evaluate, record, blankState, encodeState, decodeState } = ctx.API;
 
 function st(over) {
   const s = blankState();
@@ -192,7 +192,10 @@ section("[7] Self-check record (6.5)");
   const rec = record(s, evaluate(s), "2026-11-01");
   ok(/not certification, and not Rotary approval/i.test(rec), "the record says it is a self-check, not certification or Rotary approval");
   ok(rec.indexOf(RULESET.id) !== -1 && rec.indexOf("v" + RULESET.version) !== -1, "the record carries the rule-set id and version");
-  ok(!/undefined|null/.test(rec), "the record has no blanks from missing labels");
+  const recText = rec.split("\n").filter((l) => !/^Check code: /.test(l)).join("\n");
+  ok(!/undefined|null/.test(recText), "the record has no blanks from missing labels");
+  const last = rec.split("\n").pop();
+  ok(/^Check code: rr1\.[A-Za-z0-9_-]+$/.test(last), "the record ends with a check code, so it can be pasted back");
   ok(/Verdict: Proceed with these checks/.test(rec) && /Permission, the names and contacts: Yes/.test(rec), "the record lists the verdict and each permission answer");
   ok(/id="rr-record-btn"/.test(page), "the verdict offers “Copy a record of this check”");
 }
@@ -251,6 +254,122 @@ section("[10] Printable QR cards: the Rotary card and the any-group card");
   const anyGroup = builder.slice(builder.indexOf('"slug": "ai-guide"'));
   ok(!/Rotary/.test(anyGroup.slice(0, anyGroup.indexOf("},\n]"))), "the any-group card never mentions Rotary");
   ok(/no expert has checked/.test(anyGroup), "the any-group card carries the first test interview's worry: unchecked AI advice");
+}
+
+section("[11] Returning visitors: check codes and Remember on this device");
+{
+  // A seeded walk: whatever was chosen, a pasted code gives back a check that evaluates the same.
+  let seed = 20261102;
+  const rnd = () => (seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648;
+  const pick = (a) => a[Math.floor(rnd() * a.length)];
+  const inputIds = [].concat(...INPUT_GROUPS.map((g) => g[1].map((x) => x[0])));
+  const sig = (s) => { const r = evaluate(s); return JSON.stringify([r.level, r.word, r.R.map((x) => x.l + x.t + x.sec), r.missing, r.todos.map((t) => t.t), r.next]); };
+  let mismatch = 0, nulls = 0, n = 0;
+  for (let i = 0; i < 3000; i++) {
+    const s = blankState();
+    if (rnd() < 0.9) s.task = pick(TASKS)[0];
+    const k = Math.floor(rnd() * 5);
+    for (let j = 0; j < k; j++) { const id = pick(inputIds); if (s.inputs.indexOf(id) === -1) s.inputs.push(id); }
+    PERSONAL.forEach((p) => { if (s.inputs.indexOf(p) !== -1 && rnd() < 0.8) s.perm[p] = pick(PERM_ASK[p][1])[0]; });
+    if (rnd() < 0.7) s.web = pick(WEB)[0];
+    if (rnd() < 0.7) s.meet.kind = pick(MEET_KIND)[0];
+    if (rnd() < 0.7) s.meet.sens = pick(MEET_SENS)[0];
+    if (rnd() < 0.7) s.meet.agree = pick(MEET_AGREE)[0];
+    if (rnd() < 0.7) s.bot = pick(BOT_NAME)[0];
+    if (rnd() < 0.85) s.tool = pick(TOOLS)[0];
+    const back = decodeState("Some notes first\nCheck code: " + encodeState(s) + "\nmore text");
+    n++;
+    if (!back) { nulls++; continue; }
+    if (sig(back) !== sig(s)) mismatch++;
+  }
+  ok(nulls === 0 && mismatch === 0, "decode(encode(s)) evaluates exactly like s, across " + n + " random checks (" + nulls + " unreadable, " + mismatch + " different)");
+  const enc = (o) => "rr1." + Buffer.from(JSON.stringify(o)).toString("base64").replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  ok(decodeState(enc({ t: "social", i: ["public"], o: "licensed" })) !== null, "a hand-built valid code decodes (the encoder is standard base64url)");
+  const hostile = [
+    ["an unknown task", { t: "hack" }],
+    ["an unknown input", { i: ["public", "passwords"] }],
+    ["a repeated input", { i: ["public", "public"] }],
+    ["a permission for an input not chosen", { i: ["public"], p: { contacts: "yes" } }],
+    ["an unknown permission answer", { i: ["minors"], p: { minors: "maybe" } }],
+    ["a permission on a non-personal input", { i: ["donors"], p: { donors: "yes" } }],
+    ["an unknown tool", { o: "chatgpt" }],
+    ["an unknown website answer", { w: "mine" }],
+    ["a meeting with the wrong shape", { m: ["live", 0] }],
+    ["an unknown meeting answer", { m: ["live", "maybe", 0] }],
+    ["an unknown chatbot answer", { b: "sure" }],
+    ["an unexpected key", { t: "social", x: 1 }],
+    ["markup in a value", { t: "<img src=x onerror=alert(1)>" }],
+    ["a prototype key", JSON.parse('{"__proto__": {"task": "social"}}')],
+    ["an array", [1, 2, 3]],
+    ["a number", 7],
+  ];
+  hostile.forEach(([label, o]) => ok(decodeState(enc(o)) === null, "a tampered code is refused: " + label));
+  ok(decodeState("rr1.!!!!") === null && decodeState("rr1.e") === null, "a code that isn't base64url is refused");
+  ok(decodeState("rr1." + "QUFB".repeat(200)) === null, "junk that decodes to non-JSON is refused");
+  ok(decodeState("Self-check record with no code in it") === null && decodeState("") === null && decodeState(null) === null, "text with no code is refused");
+  ok(decodeState("x".repeat(20001) + encodeState(blankState())) === null, "an oversized paste is refused before parsing");
+  const ui = page.slice(page.indexOf("/* ---------- Checker UI"));
+  const setItem = ui.indexOf("localStorage.setItem");
+  const guard = ui.lastIndexOf("function rememberState", setItem);
+  ok(setItem > 0 && guard > 0 && /if \(!rememberBox \|\| !rememberBox\.checked\) return;/.test(ui.slice(guard, setItem)), "the checker writes to this browser only inside rememberState, which returns unless the box is ticked");
+  ok((ui.match(/localStorage\.setItem/g) || []).length === 1, "and nowhere else");
+  ok(/<input type="checkbox" id="rr-remember">/.test(page), "Remember my answers starts unticked");
+  ok(/id="rr-forget"/.test(page) && /localStorage\.removeItem\(MEM_KEY\)/.test(ui), "Forget this device clears it");
+  ok(/Kept only in this browser, never sent to us/.test(page), "the page says where it's kept");
+  ok(/decodeState\(\$\("#rr-paste-in"\)\.value\)/.test(ui) && /That doesn\\u2019t look like a record from this checker\./.test(ui), "pasting a record goes through decodeState, with a plain message when it isn't one");
+  ok(/saved \? decodeState\(saved\) : null/.test(ui), "what's remembered is decoded as hostile too");
+}
+{
+  const g = read(GUIDE);
+  const js = g.slice(g.indexOf("/* ---------- returning visitors"));
+  ok(/id="ag-remember" data-keys="'\+esc\(top\.join\(","\)\)\+'"/.test(g), "Wren offers Remember beside the three next steps, carrying only their keys");
+  ok(/JSON\.stringify\(\{ k:clean, d:iso \}\)/.test(js) && (g.match(/localStorage\.setItem/g) || []).length === 1, "it stores only next-step keys and a date, in one place");
+  ok(/hasOwnProperty\.call\(NEXT, k\)/.test(js) && /\^\\d\{4\}-\\d\{2\}-\\d\{2\}\$/.test(js), "saved keys are checked against the page's own list, and the date's shape too");
+  const handler = g.slice(g.indexOf('if (e.target.id === "ag-remember")'), g.indexOf('if (e.target.id === "ag-remember")') + 400);
+  ok(/if \(e\.target\.checked\) \{ saveSteps/.test(handler), "Wren saves only when the box is ticked");
+  ok(/Last time \('\+esc\(when\)\+'\), Wren suggested:/.test(js) && /id="ag-forget"/.test(js), "a returning visitor sees last time's steps, with Forget");
+  ok(/stepCard\(k, returnNote\(when, sv\.k\)\)/.test(js) && /My earlier answers weren't kept, only these suggestions/.test(js), "a remembered “talk” card emails what was kept, not an empty summary");
+  ok(/unless|If you tick Remember, this browser keeps only the next steps Wren suggested, never your words/.test(g), "the privacy line stays true: only the suggested steps, never words");
+}
+
+section("[12] The learning front door");
+{
+  const door = read("learning/index.html");
+  ok(/Is this for a Rotary club or another group\?/.test(door), "it asks one question first");
+  ok(/href="\/learning\/ai-for-rotarians\/"/.test(door) && /href="\/learning\/ai-for-rotarians\/qr-card\.pdf"/.test(door), "a Rotary club goes to the checker, with its card");
+  ok(/href="\/learning\/ai-guide\/"/.test(door) && /href="\/learning\/ai-guide\/qr-card\.pdf"/.test(door), "another group goes to Wren, with the any-group card");
+  ok(/href="\/learning\/ai-policy-10-questions\/"/.test(door), "the policy quiz is listed too");
+  const tail = door.slice(door.indexOf('class="ld-next"'), door.indexOf("</main>"));
+  ok((tail.match(/class="ld-btn"/g) || []).length === 1, "the page ends on one next step");
+  ok(/Created using AI tools/.test(door) && /not operated or endorsed by Rotary International/.test(door), "it carries the AI disclosure and the independence line");
+  ok(/<url><loc>https:\/\/www\.aigovops-foundation\.com\/learning\/<\/loc>/.test(read("sitemap.xml")), "it's in the sitemap");
+}
+
+section("[13] Delete my data (site page)");
+{
+  const dd = read("delete-my-data.html");
+  const csp = (dd.match(/http-equiv="Content-Security-Policy" content="([^"]+)"/) || [])[1] || "";
+  ok(/connect-src[^;]*https:\/\/community\.aigovops-foundation\.com/.test(csp), "its CSP lets it reach the community API");
+  ok(/var API = "https:\/\/community\.aigovops-foundation\.com\/api\/erase";/.test(dd), "it calls the erase API on the community host");
+  ok(/<meta name="robots" content="noindex" \/>/.test(dd) && !/delete-my-data/.test(read("sitemap.xml")), "it's noindex and kept out of the sitemap");
+  ok(/location\.hash/.test(dd) && /history\.replaceState\(null, "", location\.pathname\)/.test(dd), "it reads the token from the URL fragment and clears it at once");
+  ok(!/location\.search|URLSearchParams|[?&]t=/.test(dd), "it never reads or builds a token in a query string");
+  ok(/id="dd-website" name="website"/.test(dd) && /website:\$\("#dd-website"\)\.value/.test(dd), "it sends the honeypot field");
+  ok(/post\("\/request"/.test(dd) && /post\("\/preview"/.test(dd) && /post\("\/confirm"/.test(dd), "it uses the three routes: request, preview, confirm");
+  ok(/if \(res\.status === 200\) token = "";/.test(dd) && !/status === 500 && d\.deleted\)\) token/.test(dd), "the link is dropped only on a full receipt: after a partial one the server keeps it for 7 days, so the page does too");
+  ok(/id="dd-confirm">Try again</.test(dd), "a partial receipt offers Try again with the same link");
+  ok(!/Courier New/.test(dd), "it uses the design system's mono face, not Courier New");
+  const js = dd.slice(dd.indexOf('var API = "https://community'));
+  const inner = js.match(/innerHTML = [^;]+;/g) || [];
+  // Strip what's safe (esc(...), list(...) which escapes each item, and length checks), then no raw server field may remain.
+  const raw = (x) => x.replace(/esc\([^)]*\)|list\([^)]*\)/g, "").replace(/\bd\.(\w+) && d\.\1\.length/g, "");
+  ok(inner.length >= 3 && inner.every((x) => !/res\.d\.|d\.(address|error|deleted|outside|failed|message)/.test(raw(x))), "every server string reaching the page goes through esc()");
+  ok(/function list\(items\)\{[\s\S]{0,160}esc\(x\)/.test(dd), "list() escapes each item");
+  ok(/Delete all of this/.test(dd) && /Nothing happens until you press the button/.test(dd), "nothing happens until the button, and the page says so");
+  ok(/Forget me/.test(dd) && /no name or address/.test(dd), "it mentions Forget me and the signed log's anonymous entry");
+  const priv = read("privacy.html");
+  ok((priv.match(/delete-my-data\.html/g) || []).length >= 2, "the privacy page links it, including from the voice-memo bullet");
+  ok(/Remember on this device/.test(priv), "the privacy page explains Remember on this device");
 }
 
 console.log("\nLEARNING: " + pass + " passed, " + fail + " failed");

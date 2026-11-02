@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https:; script-src 'self' 'unsafe-inline' https://plausible.io https://www.aigovops-foundation.com https://community.aigovops-foundation.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https:; frame-src https://aigovops-foundation.github.io https://buy.stripe.com; connect-src 'self' https://plausible.io https://community.aigovops-foundation.com https://raw.githubusercontent.com; object-src 'none'; base-uri 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <meta name="referrer" content="no-referrer" />
+  <title>Delete My Data | AiGovOps Foundation</title>
+  <link rel="canonical" href="https://www.aigovops-foundation.com/delete-my-data.html" />
+  <meta name="description" content="Delete everything the AiGovOps Foundation holds about you: confirm your email, see what we hold, and delete it with one button." />
+  <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png" />
+  <link rel="stylesheet" href="css/style.css?v=20261011b" />
+  <link rel="stylesheet" href="/fonts/fonts.css?v=20261011b" />
+  <link rel="stylesheet" href="css/garden.css?v=20261011b" />
+  <link rel="stylesheet" href="css/wren-cafe.css?v=20261011b" />
+  <script defer data-domain="aigovops-foundation.com" src="https://plausible.io/js/script.js"></script>
+  <style>
+    .legal-hero { background: var(--garden-deep-cream); border-bottom: 1px solid var(--garden-line); padding: 56px 0 40px; }
+    .legal-hero .hero-eyebrow { font-size:.72rem;font-weight:600;font-family:var(--wc-mono, 'IBM Plex Mono', monospace);text-transform:uppercase;letter-spacing:.14em;color:var(--garden-green-ink);margin-bottom:10px; }
+    .legal-hero h1 { font-weight:600; margin:0 0 12px; }
+    .legal-body { padding: 44px 0 64px; }
+    .legal-body .container { max-width: 760px; }
+    .legal-body h2 { margin: 34px 0 12px; font-weight:600; }
+    .legal-body p, .legal-body li { color: var(--garden-charcoal); line-height: 1.7; }
+    .legal-body ul { margin: 0 0 8px 1.1em; }
+    .legal-body li { margin-bottom: 8px; }
+    .dd-panel { border:1px solid var(--garden-card-line); background:#fff; border-radius:14px; padding:22px 22px 20px; box-shadow:var(--garden-shadow-sm); display:flex; flex-direction:column; gap:14px; }
+    .dd-panel h2 { margin:0; font-size:1.35rem; }
+    .dd-field { display:flex; flex-direction:column; gap:6px; }
+    .dd-field label { font-weight:600; }
+    .dd-input { width:100%; border:1.5px solid var(--garden-line); border-radius:10px; padding:10px 12px; min-height:44px; font:inherit; font-size:16px; background:var(--garden-cream, #FAF7F0); color:var(--garden-charcoal); }
+    .dd-input:focus { border-color: var(--garden-green, #2E7D4F); outline: 2px solid transparent; }
+    .dd-hp { position:absolute; left:-10000px; width:1px; height:1px; overflow:hidden; }
+    .dd-actions { display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+    .dd-btn { display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:9px 20px; border-radius:999px; border:1.5px solid var(--garden-green, #2E7D4F); background:var(--garden-green, #2E7D4F); color:#fff; font:inherit; font-weight:600; font-size:15.5px; cursor:pointer; }
+    .dd-btn:disabled { opacity:.5; cursor:not-allowed; }
+    .dd-btn--stop { background:#A2352B; border-color:#A2352B; }
+    .dd-status { margin:0; font-size:15.5px; }
+    .dd-status[data-tone="bad"] { color:#A2352B; }
+    .dd-muted { color: var(--garden-ink-soft, #5b5a52) !important; font-size:15px; }
+    .dd-list { margin:0 0 0 1.1em; }
+    .dd-receipt h3 { margin:14px 0 6px; font-size:1.05rem; }
+    .dd-addr { font-family:var(--wc-mono, 'IBM Plex Mono', monospace); font-weight:600; }
+    .dd-panel :focus-visible { outline: 3px solid var(--garden-green-ink, #1F5E3A); outline-offset: 2px; }
+  </style>
+</head>
+<body>
+<a href="#main-content" class="skip-link">Skip to main content</a>
+<header class="site-header">
+  <div class="container nav-inner">
+    <a href="index.html" class="logo-link">
+      <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" style="height:38px;width:38px;flex-shrink:0">
+        <title>AiGovOps Foundation</title>
+        <circle cx="100" cy="100" r="96" fill="#071a12"/>
+        <circle cx="100" cy="100" r="96" fill="none" stroke="#1d9e75" stroke-width="1.5"/>
+        <rect x="78" y="41" width="44" height="52" rx="1.5" fill="#0a3d2a"/>
+        <ellipse cx="100" cy="60" rx="7" ry="9" fill="#5dcaa5" opacity="0.75"/>
+        <ellipse cx="100" cy="57" rx="4" ry="6" fill="#9fe1cb" opacity="0.95"/>
+        <path d="M78 93 L84 111 L116 111 L122 93 Z" fill="#0f6e56"/>
+      </svg>
+    </a>
+    <nav class="main-nav">
+      <a href="index.html">Home</a>
+      <a href="library.html">Library</a>
+      <a href="open-source.html">Open source</a>
+      <a href="blog.html">Blog</a>
+      <a href="https://community.aigovops-foundation.com/signin.html" class="nav-join">Become a member</a>
+    </nav>
+    <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">&#9776;</button>
+  </div>
+</header>
+
+<main id="main-content">
+<section class="legal-hero">
+  <div class="container">
+    <p class="hero-eyebrow">Privacy · your data</p>
+    <h1>Delete my data</h1>
+    <p>Delete everything the AiGovOps Foundation holds about you. First we email you a link, so we know the address is yours. Then you see what we hold, and you decide. Nothing happens until you press the button.</p>
+  </div>
+</section>
+
+<section class="legal-body">
+  <div class="container">
+    <div class="dd-panel" id="dd-panel" aria-live="polite">
+      <div id="dd-step-ask">
+        <h2 id="dd-ask-h" tabindex="-1">Start with your email address</h2>
+        <form id="dd-form" novalidate>
+          <div class="dd-field">
+            <label for="dd-email">Your email address</label>
+            <input class="dd-input" id="dd-email" name="email" type="email" autocomplete="email" inputmode="email" required>
+          </div>
+          <div class="dd-hp" aria-hidden="true">
+            <label for="dd-website">Leave this empty</label>
+            <input id="dd-website" name="website" type="text" tabindex="-1" autocomplete="off">
+          </div>
+          <div class="dd-actions" style="margin-top:12px">
+            <button type="submit" class="dd-btn" id="dd-send">Send me a link</button>
+          </div>
+        </form>
+        <p class="dd-muted" style="margin-top:10px">The link works once, for 2 hours. Only the person who can open that inbox can delete anything, so nobody can delete someone else's data.</p>
+      </div>
+      <div id="dd-step-check" hidden>
+        <h2 id="dd-check-h" tabindex="-1">Checking your link</h2>
+        <div id="dd-check-body"></div>
+      </div>
+      <p class="dd-status" id="dd-status" role="status"></p>
+    </div>
+
+    <h2>What this deletes</h2>
+    <ul>
+      <li><strong>Your community account,</strong> whether you're a member or applied to join: your profile and photo, your newsletter choice, your notifications, and every sign-in link and session.</li>
+      <li><strong>Voice memos you sent Wren</strong> that list this email address, with their transcripts and summaries.</li>
+      <li><strong>Our contact list:</strong> if we had you down as someone to contact, that entry goes.</li>
+      <li><strong>The newsletter opt-in we keep.</strong> The subscription itself lives at Substack; use the unsubscribe link in any issue.</li>
+    </ul>
+    <p>Then your address goes on our do-not-contact list, so nothing is sent to it again. If you join again later, tell us and we'll lift it.</p>
+
+    <h2>What we can't reach from here</h2>
+    <ul>
+      <li><strong>Bob's and Ken's inboxes.</strong> Summaries of voice memos and your own emails to us sit there. Pressing the button emails them to delete anything from or about you.</li>
+      <li><strong>Wajo,</strong> if our phone assistant called you. Ask us and we'll request deletion there.</li>
+      <li><strong>Substack,</strong> for the newsletter, as above.</li>
+      <li><strong>The signed record.</strong> Our community keeps a signed log so its decisions can be checked later. It can't be edited, so it keeps an entry saying a deletion happened, with no name or address in it. A few older entries, from before July 2026, can still include an email address.</li>
+    </ul>
+
+    <h2>Members</h2>
+    <p>If you have a community account, you can also delete it straight away with <strong>Forget me</strong> on your profile page. This page covers the rest, and works whether or not you ever joined.</p>
+    <p>Questions? Email <a href="mailto:bob.rapp@aigovops.community">bob.rapp@aigovops.community</a> or <a href="mailto:ken.johnston@aigovops.community">ken.johnston@aigovops.community</a>. See also the <a href="privacy.html">privacy page</a>.</p>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer site-footer--line">
+  <div class="footer-bottom">
+    <div class="container">
+      <p>© 2026 AiGovOps Foundation. All rights reserved. · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="mailto:bob.rapp@aigovops.community">Contact</a></p>
+    </div>
+  </div>
+</footer>
+<script>
+const t = document.querySelector('.nav-toggle'), n = document.querySelector('.main-nav');
+if (t && n) t.addEventListener('click', () => { const o = n.classList.toggle('open'); t.setAttribute('aria-expanded', o); });
+</script>
+<script>
+(function(){
+  var API = "https://community.aigovops-foundation.com/api/erase";
+  var $ = function(s){ return document.querySelector(s); };
+  function esc(v){ return String(v == null ? "" : v).replace(/[&<>"']/g, function(c){ return { "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]; }); }
+  function count(name){ try { if (window.plausible) window.plausible(name); } catch (_) {} }
+  var status = $("#dd-status");
+  function say(msg, tone){ status.textContent = msg || ""; status.dataset.tone = tone || ""; }
+  var OFFLINE = "We couldn’t reach our server. Try again in a minute, or email bob.rapp@aigovops.community.";
+
+  function post(path, body){
+    return fetch(API + path, { method:"POST", headers:{ "Content-Type":"application/json" }, body:JSON.stringify(body), credentials:"omit", cache:"no-store" })
+      .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(d){ return { status:r.status, d:d || {} }; }); });
+  }
+  function list(items){
+    return '<ul class="dd-list">' + (items || []).map(function(x){ return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>";
+  }
+
+  // The token arrives in the URL fragment (#t=...), which browsers never send to a server. Read it,
+  // then clear it from the address bar and history straight away, so it doesn't linger.
+  var token = "";
+  function readToken(){
+    var m = /(?:^#|&)t=([A-Za-z0-9_-]{16,200})(?:&|$)/.exec(location.hash || "");
+    if (location.hash) { try { history.replaceState(null, "", location.pathname); } catch (_) {} }
+    return m ? m[1] : "";
+  }
+  token = readToken();
+
+  $("#dd-form").addEventListener("submit", function(e){
+    e.preventDefault();
+    var email = ($("#dd-email").value || "").trim(), btn = $("#dd-send");
+    if (email.split("@").length !== 2 || /[\s,]/.test(email)) { say("Please enter one email address.", "bad"); $("#dd-email").focus(); return; }
+    btn.disabled = true; say("Sending…");
+    post("/request", { email:email, website:$("#dd-website").value || "" }).then(function(res){
+      btn.disabled = false;
+      if (res.status === 200 && res.d.ok) { say(res.d.message || "Check your email for a link. It works once, for 2 hours.", ""); count("Delete my data: link requested"); return; }
+      say(res.d.error || OFFLINE, "bad");
+    }).catch(function(){ btn.disabled = false; say(OFFLINE, "bad"); });
+  });
+
+  function showCheck(){
+    $("#dd-step-ask").hidden = true;
+    $("#dd-step-check").hidden = false;
+    $("#dd-check-h").focus();
+  }
+  function startOver(msg){
+    $("#dd-step-check").hidden = true;
+    $("#dd-step-ask").hidden = false;
+    say(msg, "bad");
+  }
+
+  function preview(){
+    showCheck();
+    var body = $("#dd-check-body");
+    body.innerHTML = '<p class="dd-muted">One moment…</p>';
+    post("/preview", { token:token }).then(function(res){
+      if (res.status !== 200 || !res.d.ok) { startOver(res.d.error || "That link has expired or was already used. Ask for a new one below."); return; }
+      var d = res.d, holds = (d.holds || []).map(function(h){ return h && h.label; }).filter(Boolean);
+      $("#dd-check-h").textContent = "What we hold";
+      body.innerHTML = '<p>For <span class="dd-addr">' + esc(d.address) + '</span>:</p>'
+        + (d.nothing || !holds.length
+            ? '<p>We don’t hold anything under this address. Pressing the button still adds it to our do-not-contact list, and asks Bob and Ken to check their inboxes.</p>'
+            : list(holds))
+        + '<p class="dd-muted">Nothing happens until you press the button. This can’t be undone.</p>'
+        + '<div class="dd-actions"><button type="button" class="dd-btn dd-btn--stop" id="dd-confirm">Delete all of this</button></div>';
+      $("#dd-confirm").addEventListener("click", confirmDelete);
+    }).catch(function(){ startOver(OFFLINE); });
+  }
+
+  function confirmDelete(){
+    var btn = $("#dd-confirm");
+    btn.disabled = true; say("Deleting…");
+    post("/confirm", { token:token }).then(function(res){
+      var d = res.d || {};
+      // The link is spent only on a full receipt (200). After a partial one (500) the server keeps the same
+      // link working for 7 days, so the page keeps it too and offers Try again; any other error retries as well.
+      if (res.status === 200) token = "";
+      if (res.status === 200 && d.ok) {
+        say("Done.", ""); count("Delete my data: confirmed");
+        $("#dd-check-h").textContent = "Your receipt";
+        $("#dd-check-body").innerHTML = '<div class="dd-receipt">'
+          + '<h3>Deleted</h3>' + (d.deleted && d.deleted.length ? list(d.deleted) : '<p>Nothing was held under this address.</p>')
+          + (d.outside && d.outside.length ? '<h3>Not something we can reach from here</h3>' + list(d.outside) : '')
+          + '<p class="dd-muted">Keep this page or take a screenshot if you’d like a record.</p></div>';
+        $("#dd-check-h").focus();
+        return;
+      }
+      if (res.status === 500 && d.deleted) {
+        say(d.error || "Some of it couldn’t be deleted.", "bad");
+        $("#dd-check-body").innerHTML = '<div class="dd-receipt"><h3>Deleted</h3>' + list(d.deleted)
+          + '<h3>Not deleted yet</h3>' + list(d.failed) + '<p>' + esc(d.error || "") + '</p>'
+          + '<div class="dd-actions"><button type="button" class="dd-btn dd-btn--stop" id="dd-confirm">Try again</button></div>'
+          + '<p class="dd-muted">Your emailed link keeps working for 7 days, so you can also come back to it later, or email bob.rapp@aigovops.community.</p></div>';
+        $("#dd-confirm").addEventListener("click", confirmDelete);
+        return;
+      }
+      btn.disabled = false;
+      say(d.error || OFFLINE, "bad");
+    }).catch(function(){ btn.disabled = false; say(OFFLINE, "bad"); });
+  }
+
+  if (token) preview();
+  // The page may already be open when the emailed link is followed in the same tab.
+  window.addEventListener("hashchange", function(){ var t = readToken(); if (t) { token = t; say(""); preview(); } });
+})();
+</script>
+</body>
+</html>
