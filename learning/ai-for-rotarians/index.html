@@ -92,6 +92,16 @@
 .rr-examples{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:16px}
 .rr-ex{font-size:15px;background:transparent;border:1.5px dashed var(--wc-green-ink);color:var(--wc-green-ink);border-radius:999px;padding:7px 15px;min-height:40px;cursor:pointer}
 .rr-ex:hover{background:var(--rr-go-soft)}
+.rr-memory{display:flex;flex-direction:column;gap:12px;margin-top:16px}
+.rr-paste summary{cursor:pointer;color:var(--wc-green-ink);font-weight:600;font-size:15.5px;min-height:44px;display:flex;align-items:center}
+.rr-pastebox{display:flex;flex-direction:column;gap:10px;margin-top:6px}
+.rr-pastein{font-family:var(--wc-mono);font-size:13.5px;line-height:1.5;resize:vertical}
+.rr-pastemsg{font-size:15px;color:var(--wc-ink-soft)}
+.rr-pastemsg[data-bad="true"]{color:var(--rr-stop)}
+.rr-remember{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px}
+.rr-remember .rr-opt{flex:1 1 300px}
+.rr-btn--quiet{border-color:var(--wc-line);color:var(--wc-ink-soft);font-weight:500}
+.rr-btn--quiet:hover{background:var(--wc-deep-cream);color:var(--wc-charcoal)}
 .rr-grid{display:grid;gap:30px;margin-top:28px}
 .rr-steps{display:flex;flex-direction:column;gap:28px;min-width:0}
 .rr-qhead{display:flex;align-items:center;gap:10px;margin-bottom:12px}
@@ -387,6 +397,25 @@
         <h2 class="rr-h2">Can I use AI for this?</h2>
         <p class="rr-sub">Tap what you're making and what you'd paste in. The verdict updates as you go.</p>
         <div class="rr-examples" id="rr-examples"><span class="rr-label">Try</span></div>
+        <div class="rr-memory">
+          <details class="rr-paste" id="rr-paste">
+            <summary>Paste a record you copied before</summary>
+            <div class="rr-pastebox">
+              <label class="rr-sr" for="rr-paste-in">Your copied record</label>
+              <textarea class="rr-input rr-pastein" id="rr-paste-in" rows="4" placeholder="Paste the whole record, or just its last line: Check code: rr1&hellip;"></textarea>
+              <div class="rr-actions"><button type="button" class="rr-btn" id="rr-paste-load" data-ev="Rotarians: Load record">Load</button></div>
+              <p class="rr-pastemsg" id="rr-paste-msg" role="status" aria-live="polite"></p>
+            </div>
+          </details>
+          <div class="rr-remember">
+            <label class="rr-opt" for="rr-remember">
+              <input type="checkbox" id="rr-remember">
+              <span><strong>Remember my answers on this device</strong>
+              <span class="rr-optd">Kept only in this browser, never sent to us. Off unless you tick it.</span></span>
+            </label>
+            <button type="button" class="rr-btn rr-btn--quiet" id="rr-forget" data-ev="Rotarians: Forget device">Forget this device</button>
+          </div>
+        </div>
       </div>
 
       <div class="rr-grid">
@@ -984,7 +1013,92 @@
     r.R.forEach(function(x){ lines.push("- " + x.t + " (" + x.sec + ")"); });
     if (r.next && r.next.t) lines.push("Next step: " + r.next.t);
     lines.push("A record of a self-check based on these selections. Not certification, and not Rotary approval.");
+    lines.push("Check code: " + encodeState(s));
     return lines.join("\n");
+  }
+
+  // A check code carries the selections (keys only, never anything typed) so a copied record can be
+  // pasted back, and so "Remember on this device" has something small to keep. decodeState treats
+  // its input as hostile: anything outside the rule set's own vocabulary makes it return null.
+  var B64 = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
+  function b64e(str){
+    var out = "";
+    for (var i = 0; i < str.length; i += 3) {
+      var a = str.charCodeAt(i), b = str.charCodeAt(i + 1), c = str.charCodeAt(i + 2);
+      var n = (a << 16) | ((b || 0) << 8) | (c || 0);
+      out += B64[(n >> 18) & 63] + B64[(n >> 12) & 63] + (i + 1 < str.length ? B64[(n >> 6) & 63] : "") + (i + 2 < str.length ? B64[n & 63] : "");
+    }
+    return out;
+  }
+  function b64d(str){
+    if (str.length % 4 === 1) return null;
+    var out = "", bits = 0, val = 0;
+    for (var i = 0; i < str.length; i++) {
+      var v = B64.indexOf(str[i]);
+      if (v < 0) return null;
+      val = (val << 6) | v; bits += 6;
+      if (bits >= 8) { bits -= 8; out += String.fromCharCode((val >> bits) & 255); }
+    }
+    return out;
+  }
+  function keysOf(list){ return list.map(function(x){ return x[0]; }); }
+  function encodeState(s){
+    var o = {};
+    if (s.task) o.t = s.task;
+    if (s.inputs && s.inputs.length) o.i = s.inputs.slice();
+    var p = {};
+    PERSONAL.forEach(function(k){ if (s.inputs.indexOf(k) !== -1 && s.perm && s.perm[k]) p[k] = s.perm[k]; });
+    if (Object.keys(p).length) o.p = p;
+    if (s.web) o.w = s.web;
+    var m = s.meet || {};
+    if (m.kind || m.sens || m.agree) o.m = [m.kind || 0, m.sens || 0, m.agree || 0];
+    if (s.bot) o.b = s.bot;
+    if (s.tool) o.o = s.tool;
+    return "rr1." + b64e(JSON.stringify(o));
+  }
+  function decodeState(text){
+    if (typeof text !== "string" || text.length > 20000) return null;
+    var hit = /rr1\.([A-Za-z0-9_-]{2,800})/.exec(text);
+    if (!hit) return null;
+    var raw = b64d(hit[1]), o;
+    if (raw === null) return null;
+    try { o = JSON.parse(raw); } catch (_) { return null; }
+    if (!o || typeof o !== "object" || Array.isArray(o)) return null;
+    var allowed = { t:1, i:1, p:1, w:1, m:1, b:1, o:1 };
+    for (var key in o) if (!Object.prototype.hasOwnProperty.call(allowed, key)) return null;
+    var inList = function(list, v){ return typeof v === "string" && keysOf(list).indexOf(v) !== -1; };
+    var inputIds = [];
+    INPUT_GROUPS.forEach(function(g){ inputIds = inputIds.concat(keysOf(g[1])); });
+    var s = blankState();
+    if ("t" in o) { if (!inList(TASKS, o.t)) return null; s.task = o.t; }
+    if ("i" in o) {
+      if (!Array.isArray(o.i) || o.i.length > inputIds.length) return null;
+      for (var j = 0; j < o.i.length; j++) {
+        if (typeof o.i[j] !== "string" || inputIds.indexOf(o.i[j]) === -1 || s.inputs.indexOf(o.i[j]) !== -1) return null;
+        s.inputs.push(o.i[j]);
+      }
+    }
+    if ("p" in o) {
+      if (!o.p || typeof o.p !== "object" || Array.isArray(o.p)) return null;
+      for (var pk in o.p) {
+        if (!Object.prototype.hasOwnProperty.call(o.p, pk)) continue;
+        if (PERSONAL.indexOf(pk) === -1 || s.inputs.indexOf(pk) === -1 || !inList(PERM_ASK[pk][1], o.p[pk])) return null;
+        s.perm[pk] = o.p[pk];
+      }
+    }
+    if ("w" in o) { if (!inList(WEB, o.w)) return null; s.web = o.w; }
+    if ("m" in o) {
+      if (!Array.isArray(o.m) || o.m.length !== 3) return null;
+      var lists = [MEET_KIND, MEET_SENS, MEET_AGREE], names = ["kind", "sens", "agree"];
+      for (var q = 0; q < 3; q++) {
+        if (o.m[q] === 0) continue;
+        if (!inList(lists[q], o.m[q])) return null;
+        s.meet[names[q]] = o.m[q];
+      }
+    }
+    if ("b" in o) { if (!inList(BOT_NAME, o.b)) return null; s.bot = o.b; }
+    if ("o" in o) { if (!inList(TOOLS, o.o)) return null; s.tool = o.o; }
+    return s;
   }
   /* rules:end */
 
@@ -1105,6 +1219,22 @@
     $("#rr-barword").textContent = r.word;
     $("#rr-barnote").textContent = note;
     countCheck(r);
+    rememberState();
+  }
+
+  // "Remember my answers on this device": opt-in only. Nothing is written unless the box is ticked,
+  // and then only the check code (selection keys), in this browser. "Forget this device" clears it.
+  var MEM_KEY = "rr-check-v1", rememberBox = $("#rr-remember");
+  function rememberState(){
+    if (!rememberBox || !rememberBox.checked) return;
+    try { window.localStorage.setItem(MEM_KEY, encodeState(state)); } catch (_) {}
+  }
+  function forgetDevice(){
+    try { window.localStorage.removeItem(MEM_KEY); } catch (_) {}
+  }
+  function loadState(s){
+    state = s;
+    update();
   }
 
   // Privacy-safe counting for the PRD's "checks per org" metric: one event per distinct settled check,
@@ -1155,6 +1285,32 @@
     update();
     toast("Loaded: " + EXAMPLES[+b.dataset.ex].label);
   });
+
+  rememberBox.addEventListener("change", function(){
+    if (rememberBox.checked) { rememberState(); toast("Your answers will be kept in this browser."); }
+    else { forgetDevice(); toast("Forgotten on this device."); }
+  });
+  $("#rr-forget").addEventListener("click", function(){
+    forgetDevice();
+    rememberBox.checked = false;
+    toast("Forgotten on this device.");
+  });
+  $("#rr-paste-load").addEventListener("click", function(){
+    var msg = $("#rr-paste-msg"), s = decodeState($("#rr-paste-in").value);
+    if (!s) { msg.textContent = "That doesn\u2019t look like a record from this checker."; msg.dataset.bad = "true"; return; }
+    loadState(s);
+    msg.textContent = "Loaded. Your earlier answers are back, checked against today\u2019s rules.";
+    msg.dataset.bad = "false";
+    toast("Record loaded");
+  });
+  (function restoreRemembered(){
+    var saved = null;
+    try { saved = window.localStorage.getItem(MEM_KEY); } catch (_) {}
+    var s = saved ? decodeState(saved) : null;
+    if (!s) return;
+    rememberBox.checked = true;
+    loadState(s);
+  })();
 
   $("#rr-record-btn").addEventListener("click", function(){
     var r = evaluate(state);

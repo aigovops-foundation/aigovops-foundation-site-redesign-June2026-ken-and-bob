@@ -217,6 +217,7 @@ The front door offers six actions: become a member, give, join a meeting, read t
   - H1: Your privacy
   - H2: What we collect
   - H2: The learning pages: the Rotary checker, Wren and voice memos
+  - H2: Delete everything we hold about you
   - H2: What we never do
   - H2: Links out, and things we load
   - H2: Your information is yours
