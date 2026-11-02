@@ -4,12 +4,12 @@
   <meta charset="UTF-8" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self' https:; script-src 'self' 'unsafe-inline' https://plausible.io https://www.aigovops-foundation.com https://community.aigovops-foundation.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https:; frame-src https://aigovops-foundation.github.io https://buy.stripe.com; connect-src 'self' https://plausible.io https://community.aigovops-foundation.com https://raw.githubusercontent.com; object-src 'none'; base-uri 'self'">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>AI for Rotarians | AiGovOps Foundation</title>
+  <title>AI Guide for Rotary Members | AiGovOps Foundation</title>
   <link rel="canonical" href="https://www.aigovops-foundation.com/learning/ai-for-rotarians/" />
   <meta name="description" content="A pocket guide to Rotary International's AI Guidelines for Members (February 2026): check an AI use before you paste anything in, label AI help, read the rules in plain language, and quiz yourself." />
   <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png" />
-  <meta property="og:title" content="AI for Rotarians | AiGovOps Foundation" />
+  <meta property="og:title" content="AI Guide for Rotary Members | AiGovOps Foundation" />
   <meta property="og:description" content="Check an AI use against Rotary International's AI Guidelines for Members before you paste anything in." />
   <meta property="og:image" content="https://www.aigovops-foundation.com/images/founders.jpg" />
   <meta property="og:url" content="https://www.aigovops-foundation.com/learning/ai-for-rotarians/" />
@@ -21,7 +21,7 @@
   <script defer data-domain="aigovops-foundation.com" src="https://plausible.io/js/script.js"></script>
 <!-- art:css:start -->
 <style>
-/* ── AI for Rotarians — a learning page in the Wren Café layer.
+/* ── AI guide for Rotary members — a learning page in the Wren Café layer.
    Layout: a pocket field guide. One question up top, a three-lamp verdict that updates as you tap,
    the rulebook filed by section number, then the people to talk to.
    Every class carries the rr- prefix so the site's base styles never reach in. ── */
@@ -105,6 +105,18 @@
 .rr-multi .rr-chip[aria-pressed="true"]::before{content:"✓\00a0";font-weight:700}
 .rr-cgroups{display:flex;flex-direction:column;gap:14px}
 .rr-cglabel{margin-bottom:7px}
+.rr-follow{margin-top:14px;padding:14px 16px;border-left:3px solid var(--wc-gold);background:var(--rr-card);border-radius:0 12px 12px 0;display:flex;flex-direction:column;gap:12px}
+.rr-followq{font-weight:600;font-size:16px}
+.rr-follow .rr-qhint{margin:-8px 0 0}
+.rr-permlist{display:flex;flex-direction:column;gap:12px}
+.rr-permq{font-size:15.5px;margin-bottom:7px}
+.rr-permfor{display:block;font-family:var(--wc-mono);font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--wc-ink-soft)}
+.rr-vlimit{margin-top:8px;font-size:14.5px;font-weight:600;color:var(--wc-charcoal)}
+.rr-vnext{padding:12px 14px;border-radius:10px;background:var(--lvl-soft)}
+.rr-vnext p:last-child{font-weight:600}
+.rr-vrec{display:flex;flex-direction:column;gap:8px;align-items:flex-start;border-top:1px solid var(--wc-card-line);padding-top:14px}
+.rr-vrecnote{font-size:14px;color:var(--wc-ink-soft)}
+.rr-btn:disabled{opacity:.45;cursor:not-allowed}
 
 .rr [data-level="go"]{--lvl:var(--wc-green-ink);--lvl-soft:var(--rr-go-soft)}
 .rr [data-level="check"]{--lvl:var(--wc-orange-ink);--lvl-soft:var(--rr-check-soft)}
@@ -350,9 +362,9 @@
     <p class="rr-eyebrow">Learning · AiGovOps Foundation</p>
     <div class="rr-brand">
       <span class="rr-mark" aria-hidden="true"><i></i><i></i><i></i></span>
-      <h1 class="rr-h1">AI for Rotarians</h1>
+      <h1 class="rr-h1">AI guide for Rotary members</h1>
     </div>
-    <p class="rr-lede">A pocket guide to Rotary International's <cite>AI Guidelines for Members</cite> (February 2026). Check a use before you paste anything in. Made by the AiGovOps Foundation, whose co-founder Bob Rapp is a long-time Rotarian. <a href="#connect">Talk with us</a>, or <a href="https://www.aigovops-foundation.com/learning/ai-guide/" target="_blank" rel="noopener" data-ev="Rotarians: Wren guide">let Wren guide you</a> to your next three steps.</p>
+    <p class="rr-lede">An independent pocket guide to Rotary International's <cite>AI Guidelines for Members</cite> (February 2026), by the AiGovOps Foundation. Check a use before you paste anything in. The Foundation's co-founder Bob Rapp is a long-time Rotarian. <a href="#connect">Talk with us</a>, or <a href="https://www.aigovops-foundation.com/learning/ai-guide/" target="_blank" rel="noopener" data-ev="Rotarians: Wren guide">let Wren guide you</a> to your next three steps.</p>
   </div>
 
   <nav class="rr-nav" aria-label="Guide sections">
@@ -382,34 +394,53 @@
           <div role="group" aria-labelledby="rr-q1t">
             <div class="rr-qhead"><span class="rr-qnum">1</span><span class="rr-qtitle" id="rr-q1t">What are you making?</span></div>
             <div class="rr-chips" id="rr-chips-task"></div>
+            <div class="rr-follow" id="rr-q-meet" hidden>
+              <div role="group" aria-labelledby="rr-qm1"><p class="rr-followq" id="rr-qm1">What kind of notes?</p><div class="rr-chips" id="rr-chips-mkind"></div></div>
+              <div role="group" aria-labelledby="rr-qm2"><p class="rr-followq" id="rr-qm2">Is the topic private or sensitive?</p><div class="rr-chips" id="rr-chips-msens"></div></div>
+              <div role="group" aria-labelledby="rr-qm3" id="rr-q-magree" hidden><p class="rr-followq" id="rr-qm3">Has everyone agreed to AI note-taking?</p><div class="rr-chips" id="rr-chips-magree"></div></div>
+            </div>
+            <div class="rr-follow" id="rr-q-bot" role="group" aria-labelledby="rr-qb" hidden>
+              <p class="rr-followq" id="rr-qb">Does its name make clear it's your club's, not Rotary International's?</p>
+              <div class="rr-chips" id="rr-chips-bot"></div>
+            </div>
           </div>
           <div role="group" aria-labelledby="rr-q2t">
             <div class="rr-qhead"><span class="rr-qnum">2</span><span class="rr-qtitle" id="rr-q2t">What would you put into the AI tool?</span></div>
-            <p class="rr-qhint">Pick everything that applies.</p>
+            <p class="rr-qhint">Pick everything that applies. For existing notes, pick what's in them; for live meeting notes, the meeting itself is the input.</p>
             <div class="rr-cgroups" id="rr-chips-input"></div>
-          </div>
-          <div id="rr-q-consent" role="group" aria-labelledby="rr-q3t" hidden>
-            <div class="rr-qhead"><span class="rr-qnum">3</span><span class="rr-qtitle" id="rr-q3t">Do you have the people's permission?</span></div>
-            <p class="rr-qhint">Names, photos, likenesses and project participants all need it. Minors need a guardian's written approval.</p>
-            <div class="rr-chips" id="rr-chips-consent"></div>
+            <div class="rr-follow" id="rr-q-web" role="group" aria-labelledby="rr-qw" hidden>
+              <p class="rr-followq" id="rr-qw">Whose is the website material, and may you use it this way?</p>
+              <p class="rr-qhint">Being online doesn't make it free to use.</p>
+              <div class="rr-chips" id="rr-chips-web"></div>
+            </div>
+            <div class="rr-follow" id="rr-q-perm" hidden>
+              <p class="rr-followq">Permission for this AI use</p>
+              <p class="rr-qhint">Asked for each kind of personal detail. Children need each guardian's approval in writing.</p>
+              <div class="rr-permlist" id="rr-perm-list"></div>
+            </div>
           </div>
           <div role="group" aria-labelledby="rr-q4t">
-            <div class="rr-qhead"><span class="rr-qnum" id="rr-qn-tool">3</span><span class="rr-qtitle" id="rr-q4t">Which kind of AI tool?</span></div>
+            <div class="rr-qhead"><span class="rr-qnum">3</span><span class="rr-qtitle" id="rr-q4t">Which kind of AI tool?</span></div>
             <div class="rr-chips" id="rr-chips-tool"></div>
           </div>
         </div>
 
-        <aside class="rr-verdict rr-card" id="rr-verdict" data-level="go" aria-labelledby="rr-vword">
+        <aside class="rr-verdict rr-card" id="rr-verdict" data-level="none" aria-labelledby="rr-vword">
           <div class="rr-vtop">
             <div class="rr-signal" aria-hidden="true">
-              <span class="rr-lamp" data-l="go"><i></i>Go</span>
-              <span class="rr-lamp" data-l="check"><i></i>Check first</span>
+              <span class="rr-lamp" data-l="go"><i></i>Proceed</span>
+              <span class="rr-lamp" data-l="check"><i></i>Change or ask</span>
               <span class="rr-lamp" data-l="stop"><i></i>Don't</span>
             </div>
             <p class="rr-vword" id="rr-vword" aria-live="polite"></p>
             <p class="rr-vsub" id="rr-vsub"></p>
+            <p class="rr-vlimit">Based on your selections; not Rotary approval.</p>
           </div>
           <div class="rr-vbody">
+            <div class="rr-vnext">
+              <p class="rr-label rr-vh">Do this next</p>
+              <p id="rr-next-step"></p>
+            </div>
             <div>
               <p class="rr-label rr-vh">Why</p>
               <ul class="rr-reasons" id="rr-reasons"></ul>
@@ -417,6 +448,11 @@
             <div>
               <p class="rr-label rr-vh" id="rr-todo-h">Before you use it</p>
               <ul class="rr-todos" id="rr-todos"></ul>
+            </div>
+            <div class="rr-vrec">
+              <button type="button" class="rr-btn" id="rr-record-btn" data-ev="Rotarians: Copy record">Copy a record of this check</button>
+              <p class="rr-vrecnote">A record of a self-check for your club's notes: what you chose, the verdict and the rule-set version. Not certification.</p>
+              <pre class="rr-preview" id="rr-record-out" hidden></pre>
             </div>
           </div>
         </aside>
@@ -710,7 +746,7 @@
 
     <div class="rr-closing">
       <div class="rr-nextstep">
-        <p><span class="rr-label">One next step</span><br><strong>Thursday at 15:00 Pacific.</strong> Join the Foundation's free weekly session, ask your club's AI question, and see the guidelines put to work.</p>
+        <p><span class="rr-label">Want help?</span><br><strong>Thursdays at 15:00 Pacific<span id="rr-local"></span>.</strong> Join the Foundation's free weekly session, ask your club's AI question, and see the guidelines put to work.</p>
         <a class="rr-btn rr-btn--solid" href="https://www.aigovops-foundation.com/community.html" target="_blank" rel="noopener" data-ev="Rotarians: Thursday">Come on Thursday</a>
       </div>
       <div class="rr-ask">
@@ -720,11 +756,12 @@
       <div class="rr-fine">
         <span class="rr-aitag">Created using AI tools</span>
         <p>An independent learning guide from the AiGovOps Foundation, based on Rotary International's <cite>AI Guidelines for Members</cite> (February 2026). It isn't operated or endorsed by Rotary International, and a verdict here isn't an official ruling. Check the official guidelines before relying on it. The guidelines and Rotary's marks belong to Rotary International.</p>
+        <p>Rule set v0.2 (rotary-2026-02), reviewed 1 November 2026 against the February 2026 guidelines, and maintained by the AiGovOps Foundation. When Rotary revises its guidelines, this guide is reviewed before any verdict changes.</p>
       </div>
     </div>
   </div>
 
-  <div class="rr-bar" id="rr-bar" data-level="go" hidden>
+  <div class="rr-bar" id="rr-bar" data-level="none" hidden>
     <div class="rr-wrap rr-barin">
       <span class="rr-barlamp" aria-hidden="true"></span>
       <div class="rr-bartext"><b id="rr-barword"></b><span id="rr-barnote"></span></div>
@@ -757,6 +794,11 @@
   var root = $(".rr");
 
   /* ---------- Data ---------- */
+  /* rules:start — the Rotary rule set: plain data and pure functions, no DOM. scripts/test-learning.js
+     loads exactly this block in Node and runs PRD Appendix A's acceptance tests against evaluate(). */
+  var RULESET = { id:"rotary-2026-02", version:"0.2", reviewed:"2026-11-01",
+    source:"Rotary International, AI Guidelines for Members (February 2026)", maintainer:"AiGovOps Foundation" };
+
   var TASKS = [
     ["social","Social post or invitation"],
     ["newsletter","Newsletter or article"],
@@ -765,62 +807,185 @@
     ["ideas","Project ideas"],
     ["analyze","Data analysis"],
     ["design","Image, flyer or design"],
-    ["brandgfx","A Rotary logo or branded graphic"],
+    ["brandgfx","Make or change a logo or Rotary-branded graphic"],
     ["notes","Meeting notes or transcript"],
-    ["bot","A chatbot or assistant"]
+    ["bot","A chatbot or assistant"],
+    ["other","Something else"]
   ];
   var INPUT_GROUPS = [
-    ["Public material", [["public","Only public, nonconfidential info"],["web","Articles or images from websites"]]],
-    ["People", [["contacts","Names, emails or phone numbers"],["photos","Photos or video of real people"],["minors","Anything about minors"],["partners","Project participants or partners"],["likeness","A real person's likeness or style"]]],
+    ["Public material", [["public","Public details our club wrote, like an event's date and place"],["web","Articles, images or pages from other websites"]]],
+    ["People", [["contacts","Names, emails or phone numbers"],["photos","Photos or video of real people"],["minors","Photos, names or details of specific children or teens"],["youth","A general mention of youth programs, no child named"],["partners","Project participants or partners"],["likeness","A real person's likeness or style"]]],
     ["Club business", [["records","Club or district database records"],["money","Budgets, dues or finances"],["donors","Donor names, gifts or giving history"],["grants","Grant applications, Cadre reports or audits"],["foundation","Club or district Foundation info"],["contracts","Contracts or agreements"]]],
-    ["Brand", [["logos","Rotary, club or district logos or branded content"]]]
+    ["Brand", [["logos","Upload a Rotary, club or district logo or branded content"],["addlogo","Our official logo, added by hand afterward, outside the AI tool"]]],
+    ["Not sure", [["unsure","Not sure what's in it"]]]
   ];
-  var CONSENT = [["written","Yes, in writing"],["yes","Yes, they said so"],["no","No, or not sure"]];
   var TOOLS = [["licensed","Licensed tool that doesn't train on our data"],["free","Free or personal account"],["unsure","Not sure"]];
+  var WEB = [["own","Our club made it"],["rotary","Rotary International's: rotary.org, the Brand Center or a publication"],["allowed","Someone else's, and we have permission"],["unknown","Someone else's, with no permission, or not sure"]];
+  var MEET_KIND = [["existing","Summarize notes we already wrote"],["live","AI records, transcribes or takes notes in the meeting"]];
+  var MEET_SENS = [["no","No, a routine or public meeting"],["yes","Yes: hardship, health, discipline, money or similar"],["unsure","Not sure"]];
+  var MEET_AGREE = [["yes","Everyone agreed, and no one objected"],["objected","Someone objected"],["notasked","Not asked yet"]];
+  var BOT_NAME = [["clear","Yes: it names our club or district and says who runs it"],["unclear","No, or not yet (like \u201cRotary Helper\u201d)"]];
+  // One permission question per kind of personal input. The first option is the only one that clears it.
+  var PERM_ASK = {
+    contacts: ["Did each person agree to this AI use?", [["yes","Yes"],["no","No, or not sure"]], "the names and contacts"],
+    photos:   ["Did everyone shown agree to this AI use?", [["yes","Yes"],["no","No, or not sure"]], "the photos or video"],
+    minors:   ["Do you have each guardian's approval for this AI use?", [["written","Yes, in writing"],["verbal","Only spoken"],["no","No, or not sure"]], "the children's details"],
+    partners: ["Did they give informed consent that covers this use?", [["yes","Yes"],["no","No, or not sure"]], "the participants' details"],
+    likeness: ["Did the person agree?", [["yes","Yes"],["no","No, or not sure"]], "the likeness or style"]
+  };
   var PERSONAL = ["contacts","photos","minors","partners","likeness"];
 
+  var LABEL = {};
+  INPUT_GROUPS.forEach(function(g){ g[1].forEach(function(it){ LABEL[it[0]] = it[1]; }); });
+  function labelOf(list, id){ for (var i = 0; i < list.length; i++) if (list[i][0] === id) return list[i][1]; return ""; }
+
+  var GENERAL_FIX = "Take it out. Describe the task in general terms, with placeholder names and made-up numbers.";
   var HARD = {
-    records: ["Club and district database records stay out of AI tools.","§4"],
-    money: ["Budgets, dues and other financial records stay out of AI tools.","§4"],
-    donors: ["Donor names, gift amounts, giving history and recognition levels stay out of AI tools.","§4"],
-    grants: ["Grant applications, Cadre of Technical Advisers reports and audit letters stay out of AI tools.","§4"],
-    foundation: ["Club and district Foundation information stays out of AI tools.","§4"],
-    contracts: ["Contracts and agreements stay out of AI tools.","§4"],
-    logos: ["Don't upload Rotary, club or district logos or branded content without Rotary International's explicit permission. You can add your club logo yourself afterward, outside the AI tool.","§7"]
+    records:    ["Club and district database records stay out of AI tools.","§4", GENERAL_FIX],
+    money:      ["Budgets, dues and other financial records stay out of AI tools.","§4", GENERAL_FIX],
+    donors:     ["Donor names, gift amounts, giving history and recognition levels stay out of AI tools, whatever the tool's settings.","§4", "Take the donor details out. Ask AI for a thank-you template with placeholders, then finish it outside the tool."],
+    grants:     ["Grant applications, Cadre of Technical Advisers reports and audit letters stay out of AI tools.","§4", GENERAL_FIX],
+    foundation: ["Club and district Foundation information stays out of AI tools.","§4", GENERAL_FIX],
+    contracts:  ["Contracts and agreements stay out of AI tools.","§4", GENERAL_FIX],
+    logos:      ["Don't upload Rotary, club or district logos or branded content into an AI tool without Rotary International's explicit permission.","§7", "Make the design without the logo, then add your official logo by hand, outside the AI tool."]
   };
-  var CONS = {
-    contacts: ["Names and contact details need each person's explicit permission first.","You have permission. Share only the details the task needs.","§4 §5"],
-    photos: ["Photos or video of identifiable people need explicit permission from everyone shown.","Permission covers uploading. Changing or animating anyone's likeness needs their consent too.","§8"],
-    minors: ["Anything involving minors needs a guardian's written approval before it goes into an AI tool.","Written guardian approval is on file. Use only what the task needs.","§8"],
-    partners: ["Project participants and partners must give informed consent for how their data will be used.","They've given informed consent. Stay within what they agreed to.","§4"],
-    likeness: ["Don't mimic a real person's likeness or creative style without permission. That includes Paul Harris.","Permission given. Make nothing beyond what they agreed to, such as deepfakes or composites.","§7 §8"]
+  var PERM_RULE = {   // [cleared text, refused text, section, fix]
+    contacts: ["You have their permission. Share only the details the task needs.", "Names and contact details need each person's explicit permission for this AI use.", "§4 §5", "Use placeholder names, or ask each person first."],
+    photos:   ["Everyone shown agreed. Changing or animating anyone's likeness needs their consent too.", "Photos or video of identifiable people need explicit permission from everyone shown. Being public or online isn't permission.", "§7 §8", "Ask everyone shown first, or use a photo you have permission for."],
+    minors:   ["Written guardian approval is on file. Use only what the task needs.", "Anything that identifies a child needs each guardian's written approval before it goes into an AI tool.", "§8", "Get written approval from each guardian, or leave the child out and keep it general."],
+    partners: ["They've given informed consent. Stay within what they agreed to.", "Project participants and partners must give informed consent for how their data will be used.", "§4", "Get informed consent that covers this use, or leave their details out."],
+    likeness: ["Permission given. Make nothing beyond what they agreed to, such as deepfakes or composites.", "Don't mimic a real person's likeness or creative style without permission. That includes Paul Harris.", "§7 §8", "Ask the person first, or make something original."]
   };
   var TASK_R = {
-    social: ["ok","Social posts and event invitations are a listed good use.","§2"],
+    social:     ["ok","Social posts and event invitations are a listed good use.","§2"],
     newsletter: ["ok","Public newsletters are a listed good use.","§2"],
-    talk: ["ok","Presentations and talking points are a listed good use.","§2"],
-    translate: ["ok","Translating public content is a listed good use. Have a fluent speaker check that it fits the culture and context.","§2"],
-    ideas: ["ok","Brainstorming ideas for projects and outreach is a listed good use.","§2"],
-    analyze: ["ok","Analyzing publicly available data is a listed good use. Keep member and club records out.","§2"],
-    design: ["ok","Flyers and posts are fine. Don't ask AI to make Rotary logos or branded graphics, and follow the Brand Center for logo color, placement and size.","§7"],
-    brandgfx: ["stop","Don't use AI to create Rotary-branded logos, graphics or other trademarked materials, or to alter a club or district logo. Make the design with AI if you like, then add your club logo yourself from the Brand Center.","§7"],
-    notes: ["check","Don't use AI to record or transcribe meetings on private or sensitive topics, and keep auto-join note-taker plug-ins off.","§5 §6"],
-    bot: ["check","Name it after your club or district, and make clear that Rotary International doesn't run or endorse it.","§7"]
+    talk:       ["ok","Presentations and talking points are a listed good use.","§2"],
+    translate:  ["ok","Translating public content is a listed good use. Have a fluent speaker check that it fits the culture and context.","§2"],
+    ideas:      ["ok","Brainstorming ideas for projects and outreach is a listed good use.","§2"],
+    analyze:    ["ok","Analyzing publicly available data is a listed good use. Keep member and club records out.","§2"],
+    design:     ["ok","Flyers and posts are fine. Don't ask AI to make or change a logo.","§2 §7"],
+    brandgfx:   ["dont","Don't use AI to create Rotary-branded logos, graphics or other trademarked materials, or to alter a club or district logo.","§7", "Make the rest of the design with AI if you like, then add your official logo by hand from the Brand Center."],
+    bot:        ["ok","A chatbot can be fine when it's clearly your club's, not Rotary International's.","§7"],   // plus the name question below
+    other:      ["ask","This guide doesn't cover that kind of task yet.","§11", "Ask your club president or AI contact, or email the Rotary Support Center."]
   };
   var V = {
-    go: ["Good to go","Public, nonconfidential work. Go ahead, then check it before you share."],
-    check: ["Check first","Allowed with conditions. Sort out the orange items first."],
-    stop: ["Don't upload this","Something here has to stay out of AI tools. Take it out, then check again."],
-    none: ["Pick what you'd put in","Choose at least one item in step 2 to get a verdict."]
+    proceed: ["Proceed with these checks", "Nothing here has to change. Run the checks below before you share it."],
+    change:  ["Change this, then proceed", "Allowed once you make the change below."],
+    ask:     ["Ask this person", "Something here needs a person's answer before you go ahead."],
+    dont:    ["Don't use this workflow", "Something here has to stay out of AI tools. There's a safe way to get the help, below."],
+    none:    ["Answer the questions", "Answer the remaining questions to get a verdict."]
   };
-  var LVL_WORD = { stop:"Don't", check:"Check first", ok:"OK", none:"" };
+  var SR_WORD = { dont:"Don't", ask:"Ask", change:"Change", ok:"OK" };
+  var CSS_LEVEL = { proceed:"go", change:"check", ask:"check", dont:"stop", none:"none" };
+  var PROCEED_STEP = { t:"Fact-check names, dates and figures, then add a disclosure label if AI did a real part of the work.", sec:"§9 §10" };
 
-  var EXAMPLES = [
-    { label:"Event invite", task:"social", inputs:["public"], consent:"no", tool:"unsure" },
-    { label:"Club FAQ chatbot", task:"bot", inputs:["public"], consent:"no", tool:"licensed" },
-    { label:"Donor thank-you post", task:"social", inputs:["donors","contacts"], consent:"no", tool:"free" },
-    { label:"Flyer with our logo", task:"design", inputs:["logos"], consent:"no", tool:"unsure" }
-  ];
+  function blankState(){ return { task:null, inputs:[], perm:{}, web:null, meet:{ kind:null, sens:null, agree:null }, bot:null, tool:null }; }
+
+  function evaluate(s){
+    var R = [], missing = [], todos = [];
+    var has = function(k){ return s.inputs.indexOf(k) !== -1; };
+    function add(l, t, sec, fix){ R.push({ l:l, t:t, sec:sec, fix:fix || "" }); }
+
+    if (!s.task) missing.push("what you're making");
+    else if (s.task === "notes") {
+      var m = s.meet || {};
+      if (!m.kind) missing.push("what kind of notes");
+      if (!m.sens) missing.push("whether the meeting topic is sensitive");
+      if (m.sens === "unsure") add("ask","Ask the meeting chair whether the topic is private or sensitive.","§5","Ask the chair first. If in doubt, take notes by hand.");
+      if (m.kind === "live" && m.sens === "yes") add("dont","Don't use AI to record or transcribe meetings on private or sensitive topics. Everyone agreeing doesn't change that.","§5","Turn AI recording and note-takers off, and take notes by hand.");
+      if (m.kind === "existing" && m.sens === "yes") add("change","Notes from a private or sensitive meeting are confidential.","§4 §5","Take the private parts out first, or summarize them by hand.");
+      if (m.kind === "live" && m.sens === "no") {
+        if (!m.agree) missing.push("whether everyone agreed to AI note-taking");
+        else if (m.agree === "objected") add("dont","Someone objected to AI note-taking. Respect the objection.","§5 · FAQ Q10","Turn the note-taker off, or meet on a platform that doesn't allow one.");
+        else if (m.agree === "notasked") add("change","Ask everyone first whether AI note-taking is OK.","§5","Ask at the start of the meeting, and turn it off if anyone objects.");
+        else add("ok","A routine meeting where everyone agreed.","§5");
+        if (m.agree === "yes") todos.push({ t:"Keep auto-join note-taker plug-ins off in your email, calendar and messaging apps.", sec:"§6" });
+      }
+      if (m.kind === "existing" && m.sens === "no") add("ok","Summarizing notes from a routine meeting is a reasonable use. Keep personal details out.","§2 §5");
+    } else {
+      var T = TASK_R[s.task];
+      if (T) add(T[0], T[1], T[2], T[3]);
+      if (s.task === "bot") {
+        if (!s.bot) missing.push("whether the chatbot's name shows it's your club's");
+        else if (s.bot === "unclear") add("change","A chatbot's name can't suggest Rotary International runs or endorses it.","§7","Rename it after your club or district, such as \u201cRiverside Rotary Club Helper,\u201d and say who operates it.");
+        else add("ok","It's named for your club or district, and says who runs it.","§7");
+      }
+    }
+    // Only live meeting notes take the meeting itself as their input; everything else, existing notes
+    // included, has to say what goes in.
+    if (!(s.task === "notes" && s.meet && s.meet.kind === "live") && !s.inputs.length) missing.push("what you'd put in");
+
+    Object.keys(HARD).forEach(function(k){ if (has(k)) add("dont", HARD[k][0], HARD[k][1], HARD[k][2]); });
+
+    var consented = false;
+    PERSONAL.forEach(function(k){
+      if (!has(k)) return;
+      var a = (s.perm || {})[k], P = PERM_RULE[k];
+      if (!a) { missing.push("the permission question for " + PERM_ASK[k][2]); return; }
+      var cleared = a === PERM_ASK[k][1][0][0];
+      if (cleared) { add("ok", P[0], P[2]); consented = true; }
+      else if (k === "minors" && a === "verbal") add("change","Spoken approval isn't enough for children. Get each guardian's approval in writing.","§8","Ask each guardian to approve in writing, then check again.");
+      else add("dont", P[1], P[2], P[3]);
+    });
+    if (has("youth")) add("ok","A general mention of youth programs is fine. Keep children's names and images out.","§8");
+
+    if (has("web")) {
+      if (!s.web) missing.push("who owns the website material");
+      else if (s.web === "own") add("ok","Your club's own material is fine to use.","§7");
+      else if (s.web === "rotary") add("dont","Rotary International's articles, images and other content need its explicit permission before they go into an AI tool.","§7","Use your club's own words and images, or ask Rotary International for permission.");
+      else if (s.web === "allowed") add("ok","You have permission. Stay within its terms.","§7");
+      else add("change","Being online doesn't make it free to use. Check the source's terms, or ask the owner.","§7","Use your own material, or get the owner's permission first.");
+    }
+    if (has("unsure")) add("ask","If in doubt, don't upload it. Check exactly what's in it first.","§5","Check what's in it. If it may hold names, photos, finances or donor details, ask your club president or AI contact before you paste it in.");
+    if (has("public")) add("ok","Public details your club wrote are the right kind of input.","§2");
+    if (has("addlogo")) {
+      add("ok","You may add your club or district logo to AI-made materials yourself. Don't alter it with AI.","§7");
+      todos.push({ t:"Add the logo by hand from the Brand Center, and follow its color, placement and size rules.", sec:"§7" });
+    }
+
+    if (!s.tool) missing.push("which kind of AI tool");
+    else if (consented && s.tool !== "licensed") add("change","Personal details belong in a licensed tool whose terms bar training on your data. Assume a free tool keeps what you type.","§5","Switch to a licensed tool that doesn't train on your data, or take the personal details out.");
+
+    var rank = { dont:0, ask:1, change:2, ok:3 };
+    R.sort(function(a, b){ return rank[a.l] - rank[b.l]; });
+    var worst = R.length ? R[0].l : "ok";
+    var level = worst === "dont" ? "dont" : missing.length ? "none" : worst === "ask" ? "ask" : worst === "change" ? "change" : "proceed";
+
+    var next;
+    if (level === "none") next = { t:"Still to answer: " + missing[0] + ".", sec:"" };
+    else if (level === "proceed") next = PROCEED_STEP;
+    else next = { t:R[0].fix, sec:R[0].sec };
+
+    todos.push({ t:"Fact-check names, dates, figures and any sources the AI cites.", sec:"§9" });
+    todos.push({ t:"Add a disclosure label if AI wrote, drew or designed a real part of it.", sec:"§10", share:true });
+    todos.push({ t:"Turn off chat history in the tool's settings where you can.", sec:"§5" });
+    todos.push({ t:"Use a trusted network, not public Wi-Fi, and sign in with multifactor authentication.", sec:"§6" });
+    if (s.tool && s.tool !== "licensed" && !consented) todos.push({ t:"When you can, use a licensed tool whose terms bar training on your data.", sec:"§5" });
+
+    var count = function(l){ return R.filter(function(r){ return r.l === l; }).length; };
+    return { level:level, cssLevel:CSS_LEVEL[level], word:V[level][0], sub:V[level][1], R:R, next:next, todos:todos, missing:missing,
+             dontCount:count("dont"), changeCount:count("change"), consented:consented };
+  }
+
+  // A record of the self-check: selections, verdict, reasons and rule-set version. Built only from
+  // fixed labels, so it can never carry anything a member typed or pasted.
+  function record(s, r, dateISO){
+    var lines = ["Self-check record · AI guide for Rotary members, by the AiGovOps Foundation",
+      "Date: " + dateISO,
+      "Rule set: " + RULESET.id + " v" + RULESET.version + ", reviewed " + RULESET.reviewed + ", based on " + RULESET.source,
+      "Making: " + (labelOf(TASKS, s.task) || "not answered")];
+    if (s.task === "notes") lines.push("Meeting: " + [labelOf(MEET_KIND, s.meet.kind), labelOf(MEET_SENS, s.meet.sens), labelOf(MEET_AGREE, s.meet.agree)].filter(Boolean).join("; "));
+    if (s.task === "bot" && s.bot) lines.push("Chatbot name: " + labelOf(BOT_NAME, s.bot));
+    lines.push("Putting in: " + (s.inputs.length ? s.inputs.map(function(k){ return LABEL[k]; }).join("; ") : "nothing selected"));
+    PERSONAL.forEach(function(k){ if (s.inputs.indexOf(k) !== -1 && s.perm[k]) lines.push("Permission, " + PERM_ASK[k][2] + ": " + labelOf(PERM_ASK[k][1], s.perm[k])); });
+    if (s.inputs.indexOf("web") !== -1 && s.web) lines.push("Website material: " + labelOf(WEB, s.web));
+    lines.push("Tool: " + (labelOf(TOOLS, s.tool) || "not answered"), "Verdict: " + r.word);
+    r.R.forEach(function(x){ lines.push("- " + x.t + " (" + x.sec + ")"); });
+    if (r.next && r.next.t) lines.push("Next step: " + r.next.t);
+    lines.push("A record of a self-check based on these selections. Not certification, and not Rotary approval.");
+    return lines.join("\n");
+  }
+  /* rules:end */
 
   var QUIZ = [
     { c:"You ask an AI tool to draft a post for the pancake breakfast, using the date, place and price already on the club website.", a:"go",
@@ -846,9 +1011,16 @@
   ];
   var ANS = [["go","Go"],["check","Check first"],["stop","Don't"]];
 
-  /* ---------- Checker ---------- */
-  var state = { task:"social", inputs:["public"], consent:"no", tool:"unsure" };
+  /* ---------- Checker UI ---------- */
+  var state = blankState();
   function has(k){ return state.inputs.indexOf(k) !== -1; }
+  var EXAMPLES = [
+    { label:"Event invite", s:{ task:"social", inputs:["public"], tool:"unsure" } },
+    { label:"Club FAQ chatbot", s:{ task:"bot", inputs:["public"], bot:"clear", tool:"licensed" } },
+    { label:"Donor thank-you post", s:{ task:"social", inputs:["donors","contacts"], perm:{ contacts:"no" }, tool:"free" } },
+    { label:"Flyer, logo added after", s:{ task:"design", inputs:["public","addlogo"], tool:"unsure" } },
+    { label:"Note-taker in a sensitive meeting", s:{ task:"notes", meet:{ kind:"live", sens:"yes" }, tool:"licensed" } }
+  ];
 
   function chipsHTML(list, group){
     return list.map(function(it){
@@ -859,89 +1031,94 @@
   $("#rr-chips-input").innerHTML = INPUT_GROUPS.map(function(g){
     return '<div><p class="rr-label rr-cglabel">'+g[0]+'</p><div class="rr-chips rr-multi">'+chipsHTML(g[1], "input")+'</div></div>';
   }).join("");
-  $("#rr-chips-consent").innerHTML = chipsHTML(CONSENT, "consent");
   $("#rr-chips-tool").innerHTML = chipsHTML(TOOLS, "tool");
+  $("#rr-chips-web").innerHTML = chipsHTML(WEB, "web");
+  $("#rr-chips-mkind").innerHTML = chipsHTML(MEET_KIND, "mkind");
+  $("#rr-chips-msens").innerHTML = chipsHTML(MEET_SENS, "msens");
+  $("#rr-chips-magree").innerHTML = chipsHTML(MEET_AGREE, "magree");
+  $("#rr-chips-bot").innerHTML = chipsHTML(BOT_NAME, "bot");
   $("#rr-examples").insertAdjacentHTML("beforeend", EXAMPLES.map(function(ex, i){
     return '<button type="button" class="rr-ex" id="rr-ex-'+i+'" data-ex="'+i+'">'+ex.label+'</button>';
   }).join(""));
 
-  function evaluate(s){
-    var R = [];
-    function add(l, t, sec){ R.push({ l:l, t:t, sec:sec }); }
-    var T = TASK_R[s.task];
-    var taskStop = !!T && T[0] === "stop";
-    if (!s.inputs.length && !taskStop) return { level:"none", R:[], todos:[], consented:false };
-
-    Object.keys(HARD).forEach(function(k){ if (has(k)) add("stop", HARD[k][0], HARD[k][1]); });
-
-    var consented = false;
-    PERSONAL.forEach(function(k){
-      if (!has(k)) return;
-      var pass = k === "minors" ? s.consent === "written" : s.consent !== "no";
-      if (pass) { add("check", CONS[k][1], CONS[k][2]); consented = true; }
-      else add("stop", CONS[k][0], CONS[k][2]);
-    });
-    if (has("web")) add("check","Being online doesn't make it free to use. Check the source's terms and copyright before you paste it in.","§7");
-    if (consented && s.tool !== "licensed") add("check","Personal details belong in a licensed tool whose terms bar training on your data. Assume a free tool keeps what you type.","§5");
-
-    if (T) add(T[0], T[1], T[2]);
-    if (has("public")) add("ok","Public, nonconfidential material is the right kind of input.","§2");
-
-    var rank = { stop:0, check:1, ok:2 };
-    R.sort(function(a, b){ return rank[a.l] - rank[b.l]; });
-    var level = R.some(function(r){ return r.l === "stop"; }) ? "stop" : R.some(function(r){ return r.l === "check"; }) ? "check" : "go";
-
-    var todos = [];
-    var inputStops = R.filter(function(r){ return r.l === "stop"; }).length - (taskStop ? 1 : 0);
-    if (taskStop) todos.push({ tip:true, t:"Change what you're making. Use AI for the rest of the design if you like, then add your club logo yourself from the Brand Center." });
-    if (inputStops > 0) todos.push({ tip:true, t:"Take out the items marked Don't. You can often still get help by describing the task in general terms, with placeholder names and made-up numbers." });
-    todos.push({ t:"Fact-check names, dates, figures and any sources the AI cites.", sec:"§9" });
-    todos.push({ t:'Add a disclosure label if AI wrote, drew or designed a real part of it. <a href="#share">Get a label</a>', sec:"§10" });
-    todos.push({ t:"Turn off chat history in the tool's settings where you can.", sec:"§5" });
-    todos.push({ t:"Use a trusted network, not public Wi-Fi, and sign in with multifactor authentication.", sec:"§6" });
-    if (s.tool !== "licensed" && !consented) todos.push({ t:"When you can, use a licensed tool whose terms bar training on your data.", sec:"§5" });
-
-    return { level:level, R:R, todos:todos, consented:consented, taskStop:taskStop, inputStops:inputStops };
+  function renderPerm(){
+    var want = PERSONAL.filter(has), box = $("#rr-perm-list");
+    if (box.dataset.keys !== want.join(",")) {   // re-render only when the set of questions changes, so focus stays put
+      box.dataset.keys = want.join(",");
+      box.innerHTML = want.map(function(k){
+        var q = PERM_ASK[k];
+        return '<div class="rr-permrow" role="group" aria-labelledby="rr-permq-'+k+'"><p class="rr-permq" id="rr-permq-'+k+'"><span class="rr-permfor">'+LABEL[k]+'</span>'+q[0]+'</p><div class="rr-chips">'+chipsHTML(q[1], "perm-"+k)+'</div></div>';
+      }).join("");
+    }
+    $("#rr-q-perm").hidden = !want.length;
   }
 
   var verdictEl = $("#rr-verdict"), bar = $("#rr-bar");
 
   function update(){
+    $("#rr-q-meet").hidden = state.task !== "notes";
+    $("#rr-q-bot").hidden = state.task !== "bot";
+    $("#rr-q-magree").hidden = !(state.meet.kind === "live" && state.meet.sens === "no");
+    $("#rr-q-web").hidden = !has("web");
+    renderPerm();
     $$("#rr-steps .rr-chip").forEach(function(b){
       var g = b.dataset.group, id = b.dataset.id, on;
       if (g === "task") on = state.task === id;
-      else if (g === "consent") on = state.consent === id;
       else if (g === "tool") on = state.tool === id;
+      else if (g === "web") on = state.web === id;
+      else if (g === "mkind") on = state.meet.kind === id;
+      else if (g === "msens") on = state.meet.sens === id;
+      else if (g === "magree") on = state.meet.agree === id;
+      else if (g === "bot") on = state.bot === id;
+      else if (g.indexOf("perm-") === 0) on = state.perm[g.slice(5)] === id;
       else on = has(id);
       b.setAttribute("aria-pressed", on ? "true" : "false");
     });
-    var needConsent = PERSONAL.some(has);
-    $("#rr-q-consent").hidden = !needConsent;
-    $("#rr-qn-tool").textContent = needConsent ? "4" : "3";
 
     var r = evaluate(state);
-    verdictEl.dataset.level = r.level;
-    bar.dataset.level = r.level;
-    $$(".rr-lamp").forEach(function(l){ l.classList.toggle("is-on", l.dataset.l === r.level); });
-    $("#rr-vword").textContent = V[r.level][0];
-    $("#rr-vsub").textContent = (r.level === "stop" && r.taskStop && !r.inputStops) ? "AI can't be used to make this. Change what you're making, then check again." : V[r.level][1];
+    verdictEl.dataset.level = r.cssLevel;
+    bar.dataset.level = r.cssLevel;
+    $$(".rr-lamp").forEach(function(l){ l.classList.toggle("is-on", l.dataset.l === r.cssLevel); });
+    $("#rr-vword").textContent = r.word;
+    $("#rr-vsub").textContent = r.sub;
+    $("#rr-next-step").innerHTML = r.next.t + (r.next.sec ? ' <span class="rr-sec">'+r.next.sec+'</span>' : '');
 
-    $("#rr-reasons").innerHTML = r.R.length ? r.R.map(function(x){
-      return '<li data-l="'+x.l+'"><span class="rr-dot" aria-hidden="true"></span><span><span class="rr-sr">'+LVL_WORD[x.l]+': </span>'+x.t+' <span class="rr-sec">'+x.sec+'</span></span></li>';
-    }).join("") : '<li data-l="none"><span class="rr-dot" aria-hidden="true"></span><span>Nothing selected in step 2 yet.</span></li>';
+    var items = r.R.map(function(x){
+      return '<li data-l="'+x.l+'"><span class="rr-dot" aria-hidden="true"></span><span><span class="rr-sr">'+SR_WORD[x.l]+': </span>'+x.t+' <span class="rr-sec">'+x.sec+'</span></span></li>';
+    });
+    if (r.missing.length) items.push('<li data-l="none"><span class="rr-dot" aria-hidden="true"></span><span>Still to answer: '+r.missing.join("; ")+'.</span></li>');
+    $("#rr-reasons").innerHTML = items.join("");
 
-    $("#rr-todo-h").textContent = r.level === "stop" ? "To fix it, then before you use it" : "Before you use it";
+    $("#rr-todo-h").textContent = r.level === "dont" ? "Once that's fixed, before you use it" : "Before you use it";
     $("#rr-todos").innerHTML = r.todos.map(function(t){
-      return '<li'+(t.tip ? ' class="is-tip"' : '')+'><span>'+t.t+(t.sec ? ' <span class="rr-sec">'+t.sec+'</span>' : '')+'</span></li>';
+      return '<li><span>'+t.t+(t.share ? ' <a href="#share">Get a label</a>' : '')+(t.sec ? ' <span class="rr-sec">'+t.sec+'</span>' : '')+'</span></li>';
     }).join("");
+    $("#rr-record-btn").disabled = r.level === "none";
+    $("#rr-record-out").hidden = true;
 
-    var checks = r.R.filter(function(x){ return x.l === "check"; }).length;
-    var note = r.level === "stop" ? (r.taskStop && !r.inputStops ? "Not something to make with AI" : r.inputStops + (r.inputStops === 1 ? " item must" : " items must") + " stay out")
-      : r.level === "check" ? checks + (checks === 1 ? " condition" : " conditions") + " to meet"
-      : r.level === "go" ? "Fact-check before you share"
-      : "Pick at least one item in step 2";
-    $("#rr-barword").textContent = V[r.level][0];
+    var note = r.level === "dont" ? (r.dontCount === 1 ? "One thing can't go into AI as it is" : r.dontCount + " things can't go into AI as they are")
+      : r.level === "change" ? (r.changeCount === 1 ? "One change first" : r.changeCount + " changes first")
+      : r.level === "ask" ? "Ask before you go ahead"
+      : r.level === "proceed" ? "Fact-check before you share"
+      : (r.missing.length === 1 ? "One question left" : r.missing.length + " questions left");
+    $("#rr-barword").textContent = r.word;
     $("#rr-barnote").textContent = note;
+    countCheck(r);
+  }
+
+  // Privacy-safe counting for the PRD's "checks per org" metric: one event per distinct settled check,
+  // carrying only the verdict and the chosen categories, never answers about people and never a record.
+  var counted = {}, countTimer;
+  function countCheck(r){
+    clearTimeout(countTimer);
+    if (r.level === "none") return;
+    countTimer = setTimeout(function(){
+      var props = { verdict:r.level, task:state.task || "", inputs:state.inputs.slice().sort().join("+") || "none", tool:state.tool || "" };
+      var key = JSON.stringify(props);
+      if (counted[key] || !window.plausible) return;
+      counted[key] = 1;
+      try { window.plausible("Rotary check", { props: props }); } catch (_) {}
+    }, 2500);
   }
 
   $("#rr-steps").addEventListener("click", function(e){
@@ -949,15 +1126,19 @@
     if (!b) return;
     var g = b.dataset.group, id = b.dataset.id;
     if (g === "task") state.task = id;
-    else if (g === "consent") state.consent = id;
     else if (g === "tool") state.tool = id;
+    else if (g === "web") state.web = id;
+    else if (g === "mkind") state.meet.kind = id;
+    else if (g === "msens") state.meet.sens = id;
+    else if (g === "magree") state.meet.agree = id;
+    else if (g === "bot") state.bot = id;
+    else if (g.indexOf("perm-") === 0) state.perm[g.slice(5)] = id;
     else if (g === "input") {
-      if (id === "public") state.inputs = has("public") ? [] : ["public"];
-      else {
-        state.inputs = state.inputs.filter(function(k){ return k !== "public"; });
-        if (has(id)) state.inputs = state.inputs.filter(function(k){ return k !== id; });
-        else state.inputs.push(id);
-      }
+      if (has(id)) {
+        state.inputs = state.inputs.filter(function(k){ return k !== id; });
+        if (PERM_ASK[id]) delete state.perm[id];
+        if (id === "web") state.web = null;
+      } else state.inputs.push(id);
     }
     update();
   });
@@ -965,11 +1146,45 @@
   $("#rr-examples").addEventListener("click", function(e){
     var b = e.target.closest("[data-ex]");
     if (!b) return;
-    var ex = EXAMPLES[+b.dataset.ex];
-    state = { task:ex.task, inputs:ex.inputs.slice(), consent:ex.consent, tool:ex.tool };
+    var ex = EXAMPLES[+b.dataset.ex].s;
+    state = blankState();
+    state.task = ex.task; state.tool = ex.tool; state.inputs = (ex.inputs || []).slice(); state.bot = ex.bot || null;
+    state.perm = JSON.parse(JSON.stringify(ex.perm || {}));
+    if (ex.meet) { state.meet.kind = ex.meet.kind || null; state.meet.sens = ex.meet.sens || null; state.meet.agree = ex.meet.agree || null; }
     update();
-    toast("Loaded: " + ex.label);
+    toast("Loaded: " + EXAMPLES[+b.dataset.ex].label);
   });
+
+  $("#rr-record-btn").addEventListener("click", function(){
+    var r = evaluate(state);
+    if (r.level === "none") return;
+    var d = new Date();
+    var iso = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+    var text = record(state, r, iso), out = $("#rr-record-out");
+    out.textContent = text;
+    copyText(text, "Record copied. Paste it into your club's notes.", out);
+  });
+
+  // "Want help?": show the Thursday 15:00 Pacific session in the viewer's own time.
+  (function(){
+    var el = $("#rr-local");
+    try {
+      if (!el || !window.Intl) return;
+      var mine = Intl.DateTimeFormat().resolvedOptions().timeZone;
+      if (mine === "America/Los_Angeles") return;
+      var la = function(t, o){ return new Intl.DateTimeFormat("en-US", Object.assign({ timeZone:"America/Los_Angeles" }, o)).format(t); };
+      var now = new Date();
+      for (var i = 0; i < 8; i++) {
+        var noonUTC = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + i, 12));
+        var off = (+la(noonUTC, { hour:"numeric", hourCycle:"h23" })) - 12;          // Pacific offset that day: -8 or -7
+        var start = new Date(noonUTC.getTime() + (15 - off - 12) * 3600000);
+        if (la(start, { weekday:"short" }) === "Thu" && start > now) {
+          el.textContent = " (" + start.toLocaleString(undefined, { weekday:"long", hour:"numeric", minute:"2-digit" }) + " where you are)";
+          return;
+        }
+      }
+    } catch (_) {}
+  })();
 
   $("#rr-barbtn").addEventListener("click", function(){
     verdictEl.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block:"start" });
@@ -1148,15 +1363,15 @@
     var lang = val("#rr-lang"), name = val("#rr-name"), club = val("#rr-club");
     var lines = ["Hi Bob and Ken,", ""];
     if (wantT || wantS) {
-      lines.push("I found the AI for Rotarians guide and I'd like:");
+      lines.push("I found the AI guide for Rotary members and I'd like:");
       if (wantT) lines.push("- The guide translated into " + (lang || "[my language]") + ", with AI tools and a fluent Rotarian's review");
       if (wantS) lines.push("- A free session with AI-friendly Rotarians (Bob, Hana or Marisol) on how an AI team could help our club with social media");
     } else {
-      lines.push("I found the AI for Rotarians guide and I'd like to chat about AI in our club.");
+      lines.push("I found the AI guide for Rotary members and I'd like to chat about AI in our club.");
     }
     lines.push("", "Name: " + (name || "[your name]"), "Club or district: " + (club || "[your club]"), "", "Thanks!");
     var body = lines.join("\n");
-    var subject = "AI for Rotarians: " + (wantS && wantT ? "translation and a session" : wantS ? "a session" : wantT ? "a translation" : "let's chat") + (club ? " (" + club + ")" : "");
+    var subject = "AI guide for Rotary members: " + (wantS && wantT ? "translation and a session" : wantS ? "a session" : wantT ? "a translation" : "let's chat") + (club ? " (" + club + ")" : "");
     $("#rr-msg-head").textContent = "To: " + TO + "\nCc: " + CC + "\nSubject: " + subject + "\n\n";
     $("#rr-msg").textContent = body;
     $("#rr-send").href = "mailto:" + TO + "?cc=" + encodeURIComponent(CC) + "&subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
@@ -1187,6 +1402,13 @@
     var t = $("#rr-toast");
     t.textContent = m; t.hidden = false;
     clearTimeout(tt); tt = setTimeout(function(){ t.hidden = true; }, 2200);
+  }
+  function copyText(text, msg, fallbackEl){
+    try {
+      var p = navigator.clipboard && navigator.clipboard.writeText(text);
+      if (!p) throw new Error("no clipboard");
+      p.then(function(){ toast(msg); }, function(){ fallbackEl.hidden = false; selectEl(fallbackEl); });
+    } catch (_) { fallbackEl.hidden = false; selectEl(fallbackEl); }
   }
   function selectEl(el){
     try {
