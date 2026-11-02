@@ -115,13 +115,13 @@ Security issues should be reported to:
 
 Response SLA: acknowledge within 48 hours, patch within 14 days for high severity.
 
-**Note:** The site has no user data, no authentication, and no payment processing. The primary security concern is API key protection and supply chain integrity.
+**Note:** The static site has no accounts and no payment processing. Two things on it do touch personal data, and both run outside this repository: Wren's chat and voice memos (the Omni API at `community.aigovops-foundation.com`; memos are deleted after 14 days, and a visitor can delete theirs at once, see `privacy.html`), and donations (a Stripe Payment Link; card data never reaches the Foundation). For this repository the main concerns remain secret protection and supply-chain integrity. *(Updated 1 November 2026; was "no user data".)*
 
 ---
 
 ## 9. Compliance notes (501(c)(3) context)
 
-- No PII collected or stored on-site (cookieless analytics, mailto: forms only)
+- No PII stored by the static site (cookieless analytics, mailto: forms). Wren's voice memos are held by the Omni API for at most 14 days (`privacy.html`)
 - GDPR: Plausible is EU-based, cookieless, no consent banner required
 - CCPA: No sale of personal data; no data collected
-- Donation links route to GitHub Sponsors and Open Collective — payment processing handled by those platforms (PCI DSS scope is theirs, not ours)
+- Donations go through a Stripe Payment Link, the Foundation's one donation platform (decision 11 in `docs/community-ai-guide/DECISIONS.md`). Payment processing and PCI DSS scope are Stripe's, not ours

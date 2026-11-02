@@ -51,6 +51,27 @@ check_file "docs/version-control/PR-TEMPLATE.md"          "PR Template exists"
 check_file "docs/README.md"                               "Docs README exists"
 
 echo ""
+echo "  [Project files GitHub shows: contributing, conduct, security]"
+check_file "CONTRIBUTING.md"                              "Contributing guide"
+check_file "CODE_OF_CONDUCT.md"                           "Code of conduct"
+check_file "SECURITY.md"                                  "Security policy"
+check_contains "SECURITY.md"        "Security policy names the private reporting contacts"  "bob.rapp@aigovops.community"
+check_contains "SECURITY.md"        "Security policy names Ken as a reporting contact"      "ken.johnston@aigovops.community"
+check_contains "SECURITY.md"        "Security policy keeps the SLA in step with the plan"   "48 hours"
+check_contains "docs/security/SECURITY.md" "Security plan carries the same SLA"             "48 hours"
+check_contains "CODE_OF_CONDUCT.md" "Code of conduct names the Contributor Covenant"        "Contributor Covenant, version 2.1"
+check_contains "CONTRIBUTING.md"    "Contributing runs the learning-page tests"             "node scripts/test-learning.js"
+check_contains "CONTRIBUTING.md"    "Contributing runs the publish-contract guard"          "python3 scripts/test-publish-contract.py"
+check_contains "CONTRIBUTING.md"    "Contributing warns never to rename a published slug"   "Never rename a story's"
+check_contains "CONTRIBUTING.md"    "Contributing states the licence position honestly"     "no licence file yet"
+# Every test command CLAUDE.md lists must also be in CONTRIBUTING.md, so the two can't drift apart.
+missing=""
+for cmd in $(grep -oE '(node|python3|bash) scripts/test-[a-z0-9-]+\.(js|py|sh)' "$REPO/CLAUDE.md" | sed 's/ /:/' | sort -u); do
+  grep -qF -- "${cmd/:/ }" "$REPO/CONTRIBUTING.md" || missing="$missing ${cmd/:/ }"
+done
+if [ -z "$missing" ]; then check "Contributing lists every test command CLAUDE.md lists" "ok"; else check "Contributing lists every test command CLAUDE.md lists" "missing:$missing"; fi
+
+echo ""
 echo "  [PRD content checks]"
 check_contains "docs/prd/PRD.md"               "PRD has personas section"        "Personas"
 check_contains "docs/prd/PRD.md"               "PRD has success metrics"         "Success metrics"
