@@ -550,7 +550,7 @@ textarea.ag-input{min-height:96px;resize:vertical}
     if (!hasConsent()) {
       h = say(esc(GREET))
         + '<div class="ag-turn ag-card ag-wren-consent">'
-        + '<h2 class="ag-h3">Before you use Wren</h2>'
+        + '<h2 class="ag-h3" tabindex="-1">Before you use Wren</h2>'
         + '<p><strong>Recipient:</strong> Your messages go to Claude, an AI from Anthropic, through the AiGovOps Foundation&#39;s server.</p>'
         + '<p><strong>What is shared, and why:</strong> Each message you send, plus the earlier messages in this conversation, so Wren can reply in context and suggest three next steps.</p>'
         + '<p>Leave out names, finances, personal and confidential details.</p>'
