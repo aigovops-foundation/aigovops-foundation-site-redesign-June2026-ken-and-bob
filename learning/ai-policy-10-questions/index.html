@@ -195,7 +195,7 @@
 
     <div class="lq-fine">
       <span class="lq-aitag">Created using AI tools</span>
-      <p>A starting point drawn from the AiGovOps Foundation's open-source practice, the Policy Foundry and the Library. It isn't legal advice or a certification. For Rotary clubs, see <a href="https://www.aigovops-foundation.com/learning/ai-for-rotarians/" target="_blank" rel="noopener">AI for Rotarians</a>.</p>
+      <p>A starting point drawn from the AiGovOps Foundation's open-source practice, the Policy Foundry and the Library. It isn't legal advice or a certification. For Rotary clubs, see the <a href="https://www.aigovops-foundation.com/learning/ai-for-rotarians/" target="_blank" rel="noopener">AI guide for Rotary members</a>.</p>
     </div>
   </div>
   <div class="lq-toast" id="lq-toast" role="status" aria-live="polite" hidden></div>
@@ -309,7 +309,8 @@
             return '<li>'+esc(Q[i].q)+' <strong>'+esc(Q[i].opts[Q[i].a])+'.</strong></li>';
           }).join("") + '</ul>' : '')
         + '<div class="lq-actions" style="margin-top:20px"><button type="button" class="lq-btn lq-btn--solid" id="lq-restart" data-ev="Policy quiz: Restart">Start over</button>'
-        + '<a class="lq-btn" href="https://www.aigovops-foundation.com/learning/ai-policy-10-questions/10-questions-ai-policy.pdf" target="_blank" rel="noopener" data-ev="Policy quiz: PDF end">Get the PDF</a></div></div>';
+        + '<a class="lq-btn" href="https://www.aigovops-foundation.com/learning/ai-policy-10-questions/10-questions-ai-policy.pdf" target="_blank" rel="noopener" data-ev="Policy quiz: PDF end">Get the PDF</a></div>'
+        + '<p class="lq-muted" style="margin-top:16px">This guide is free and always will be. If it helped, <a href="https://buy.stripe.com/bJedR8adY8xe12lgo15J606" target="_blank" rel="noopener" data-ev="Policy quiz: Give">support the Foundation\u2019s work</a>.</p></div>';
       return;
     }
     var q = Q[qi];

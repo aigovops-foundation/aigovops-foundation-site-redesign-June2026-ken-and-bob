@@ -102,7 +102,7 @@ carries a comment about having learned the same lesson.
 ## How to verify a change
 
 ```bash
-node scripts/test-unit.js && node scripts/test-unit-v3.js
+node scripts/test-unit.js && node scripts/test-unit-v3.js && node scripts/test-learning.js
 node scripts/test-xss.js && python3 scripts/test-fetch-sanitise.py
 python3 scripts/test-publish-contract.py && python3 scripts/test-personas.py
 python3 scripts/test-message.py && bash scripts/test-a11y.sh

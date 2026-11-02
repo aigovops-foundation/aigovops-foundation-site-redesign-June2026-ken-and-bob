@@ -58,6 +58,7 @@
 .ag-intro{padding-block:36px 20px}
 .ag-h1{margin-top:12px;font-family:var(--wc-serif);font-weight:560;font-size:clamp(2.3rem,5.4vw,3.8rem);line-height:1.08;letter-spacing:-.015em;text-wrap:balance}
 .ag-lede{margin-top:16px;color:var(--wc-ink-soft);font-size:1.12rem;max-width:58ch}
+.ag-scope{margin-top:12px;display:inline-block;font-size:14.5px;font-weight:600;padding:5px 12px;border-radius:999px;background:var(--wc-deep-cream);color:var(--wc-charcoal)}
 
 /* conversation */
 .ag-chat{display:flex;flex-direction:column;gap:16px;padding-bottom:12px}
@@ -157,6 +158,7 @@ textarea.ag-input{min-height:96px;resize:vertical}
     <p class="ag-eyebrow">Learning · AiGovOps Foundation</p>
     <h1 class="ag-h1">How Your Organization Thinks About AI</h1>
     <p class="ag-lede">Wren, the Foundation's AI guide, talks it through with you in about five minutes, then suggests three next steps. Chat, talk out loud, answer quick questions, send a voice memo, or ask for a call.</p>
+    <p class="ag-scope">General guidance, not your organization's approval. Your board or club decides your rules.</p>
   </div>
 
   <div class="ag-wrap">
@@ -164,7 +166,7 @@ textarea.ag-input{min-height:96px;resize:vertical}
 
     <div class="ag-fine">
       <span class="ag-aitag">Created using AI tools</span>
-      <p>Chatting or talking with Wren uses Claude, an AI from Anthropic, through the Foundation's server. We don't store the conversation; it stays in your browser until you close the page, and a count of turns (no words) is logged to keep costs in check. Talking uses your browser's own speech service, which may send your voice to Google, Apple or Microsoft. Voice memos go to the Foundation's server for Bob and Ken, may be transcribed by ElevenLabs, and are deleted after 14 days. The quick questions stay entirely in your browser. If live chat is unavailable, Wren switches to the quick questions. A starting point, not legal advice. See also <a href="https://www.aigovops-foundation.com/learning/ai-for-rotarians/" target="_blank" rel="noopener">AI for Rotarians</a> and <a href="https://www.aigovops-foundation.com/learning/ai-policy-10-questions/" target="_blank" rel="noopener">10 Questions About Your AI Policy</a>.</p>
+      <p>Chatting or talking with Wren uses Claude, an AI from Anthropic, through the Foundation's server. We don't store the conversation; it stays in your browser until you close the page, and a count of turns (no words) is logged to keep costs in check. Talking uses your browser's own speech service, which may send your voice to Google, Apple or Microsoft. Voice memos go to the Foundation's server for Bob and Ken, may be transcribed by ElevenLabs, and are deleted after 14 days. The quick questions stay entirely in your browser. If live chat is unavailable, Wren switches to the quick questions. A starting point, not legal advice. See also the <a href="https://www.aigovops-foundation.com/learning/ai-for-rotarians/" target="_blank" rel="noopener">AI guide for Rotary members</a> and <a href="https://www.aigovops-foundation.com/learning/ai-policy-10-questions/" target="_blank" rel="noopener">10 Questions About Your AI Policy</a>.</p>
     </div>
   </div>
   <div class="ag-toast" id="ag-toast" role="status" aria-live="polite" hidden></div>
@@ -365,7 +367,8 @@ textarea.ag-input{min-height:96px;resize:vertical}
       + '<div class="ag-actions"><a class="ag-btn ag-btn--solid" id="ag-freesend" href="'+esc(mailto("Our AI next step", summaryText()))+'" data-ev="Guide: Free-form send">Send to Bob and Ken</a>'
       + '<button type="button" class="ag-btn" id="ag-copy" data-ev="Guide: Copy summary">'+(isLive ? 'Copy our conversation' : 'Copy my answers')+'</button>'
       + (isLive ? '' : '<button type="button" class="ag-btn" id="ag-again" data-ev="Guide: Start over">Start over</button>') + '</div>'
-      + '<p class="ag-muted">Emails go to <span class="ag-mail">'+TO+'</span>, copying Ken, from your own account. Nothing is sent until you send it.</p></div>';
+      + '<p class="ag-muted">Emails go to <span class="ag-mail">'+TO+'</span>, copying Ken, from your own account. Nothing is sent until you send it.</p>'
+      + '<p class="ag-muted">General guidance, not your organization\u2019s approval. Wren is free; if she helped, <a href="https://buy.stripe.com/bJedR8adY8xe12lgo15J606" target="_blank" rel="noopener" data-ev="Guide: Give">support the Foundation\u2019s work</a>.</p></div>';
     return h;
   }
   function stepCard(k){
@@ -643,6 +646,22 @@ textarea.ag-input{min-height:96px;resize:vertical}
       }, 500);
     }, function(){ if (my === rec.session) toast("The microphone isn't available here. Choose a file instead."); });
   }
+  // The visitor can delete what they just sent. The server returned a one-time token with the upload;
+  // only this page holds it, so only the person who sent the memo can delete it this way.
+  function deleteMemo(btn){
+    var sent = rec.sent;
+    if (!sent) return;
+    btn.disabled = true; btn.textContent = "Deleting\u2026";
+    fetch(API + "/recording/delete", { method:"POST", headers:{ "Content-Type":"application/json" }, body: JSON.stringify({ id:sent.id, delete_token:sent.token }) })
+      .then(function(r){ return r.json().then(function(d){ return { ok:r.ok, d:d }; }, function(){ return { ok:false, d:{} }; }); })
+      .then(function(res){
+        if (!res.ok) { btn.disabled = false; btn.textContent = "Changed your mind? Delete it now"; toast((res.d && res.d.error) || "That didn't work. Email Bob and he'll delete it."); return; }
+        rec.sent = null;
+        btn.replaceWith(document.createTextNode(""));
+        chat.insertAdjacentHTML("beforeend", say("Deleted. The recording and its transcript are gone. Bob and Ken already have an email with your name and a short summary; reply to it if you'd like that deleted too."));
+      })
+      .catch(function(){ btn.disabled = false; btn.textContent = "Changed your mind? Delete it now"; toast("That didn't work. Email Bob and he'll delete it."); });
+  }
   function sendUpload(){
     if (!rec.blob) return;
     var my = rec.session, contact = ($("#ag-ucontact").value || "").trim();
@@ -657,9 +676,11 @@ textarea.ag-input{min-height:96px;resize:vertical}
       .then(function(res){
         if (my !== rec.session) return;   // they left the form while it uploaded
         if (!res.ok) { b.disabled = false; b.textContent = "Send to Bob and Ken"; toast((res.d && res.d.error) || "That didn't go through. You can email it instead."); return; }
+        rec.sent = (res.d && res.d.id && res.d.delete_token) ? { id:res.d.id, token:res.d.delete_token } : null;
         chat.insertAdjacentHTML("beforeend", say("Got it, thank you. Bob and Ken will listen and reply" + (contact ? "." : ". Add a way to reach you next time so they can answer.")
           + " While you wait, the quick questions will suggest three next steps.")
-          + '<div class="ag-turn ag-card"><div class="ag-actions"><button type="button" class="ag-btn ag-btn--solid" data-mode="steps">Answer quick questions</button></div></div>');
+          + '<div class="ag-turn ag-card"><div class="ag-actions"><button type="button" class="ag-btn ag-btn--solid" data-mode="steps">Answer quick questions</button>'
+          + (rec.sent ? '<button type="button" class="ag-link" id="ag-undo" data-ev="Guide: Delete memo">Changed your mind? Delete it now</button>' : '') + '</div></div>');
         b.textContent = "Sent"; rec.blob = null;
       })
       .catch(function(){ if (my !== rec.session) return; b.disabled = false; b.textContent = "Send to Bob and Ken"; toast("That didn't go through. You can email it instead."); });
@@ -671,6 +692,7 @@ textarea.ag-input{min-height:96px;resize:vertical}
     if (e.target.closest("#ag-mic")) { toggleMic(); return; }
     if (e.target.closest("#ag-rec")) { if (rec.mr && rec.mr.state === "recording") stopRec(); else startRec(); return; }
     if (e.target.closest("#ag-usend")) { sendUpload(); return; }
+    if (e.target.closest("#ag-undo")) { deleteMemo(e.target.closest("#ag-undo")); return; }
   });
   chat.addEventListener("change", function(e){
     if (e.target.id === "ag-speak") { live.speak = e.target.checked; if (!live.speak) { try { window.speechSynthesis.cancel(); } catch (_) {} } }

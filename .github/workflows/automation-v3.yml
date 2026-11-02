@@ -40,6 +40,10 @@ jobs:
         run: node scripts/test-unit.js
       - name: Run unit tests v3
         run: node scripts/test-unit-v3.js
+      # The Rotary checker's rule set, loaded from the page itself, against the Community AI Guide
+      # PRD's Appendix A acceptance tests, plus contracts on all three learning pages.
+      - name: Learning pages (Rotary checker acceptance tests)
+        run: node scripts/test-learning.js
       # Two suites, one for each half of the feed-injection defence (review council,
       # 2026-09-30). They are deliberately separate from the unit lanes: the inner half
       # is JS at the innerHTML sink, the outer half is Python in the fetcher, and

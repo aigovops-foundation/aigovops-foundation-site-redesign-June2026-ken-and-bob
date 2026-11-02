@@ -11,7 +11,7 @@ the conversation. The source is Rotary International's *AI Guidelines for Member
 sections 1 to 11. A verdict from this skill is guidance, not an official ruling; for anything unclear,
 point to the Rotary Support Center at rotarysupportcenter@rotary.org.
 
-The same rules power the public page **AI for Rotarians**:
+The same rules power the public page **AI guide for Rotary members** (by the AiGovOps Foundation):
 https://www.aigovops-foundation.com/learning/ai-for-rotarians/
 Its Quiz tab has six sample pieces of club content (pass, needs a specific edit, fail) to show
 members what each verdict looks like; link `#samples` to open that round directly.
@@ -140,7 +140,7 @@ Offer these only when they fit the conversation:
 - **A translation of the guide** into the member's language, made with AI tools and reviewed by a
   fluent Rotarian, or **a free session** with AI-friendly Rotarians (Bob, Hana or Marisol from the
   Ellensburg Morning Rotary Club) on how an AI team could help a club with social media: ask through
-  the Connect tab of the AI for Rotarians page, or email Bob with Ken copied.
+  the Connect tab of the AI guide for Rotary members, or email Bob with Ken copied.
 - Sessions are free. Donations to the AiGovOps Foundation, the nonprofit behind the guide, are
   welcome: any amount in one click through Stripe at https://buy.stripe.com/bJedR8adY8xe12lgo15J606,
   or memberships (from $12 a year) and every other option at
