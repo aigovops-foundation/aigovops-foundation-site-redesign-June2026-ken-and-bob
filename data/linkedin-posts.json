@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-01T07:04:14Z",
+  "updated": "2026-11-02T07:05:37Z",
   "feed_health": {
     "bob": {
       "ok": true,
@@ -15,6 +15,22 @@
     }
   },
   "bob": [
+    {
+      "title": "Voice AI needs a human escape hatch. Problem — Disclose AI at greeting. Log recording/transcription consent, purpose, retention li...",
+      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7522795203859058688-Btrr",
+      "date": "Sun, 01 Nov 2026 23:02:23 GMT",
+      "summary": "Voice AI needs a human escape hatch. Problem — Disclose AI at greeting. Log recording/transcription consent, purpose, retention limits and withdrawal. Offer a human on request. Detect distress, vulnerability, medical urgency and safety emergencies, then transfer within a stated S",
+      "image": null,
+      "author": "Bob Rapp"
+    },
+    {
+      "title": "Oversight without capacity is theatre. ENGLISH PROBLEM: Unfunded queues rubber-stamp. Reconcile volume/minutes across peaks, holid...",
+      "link": "https://fr.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7522659610109857792-MBsM",
+      "date": "Sun, 01 Nov 2026 14:03:35 GMT",
+      "summary": "Oversight without capacity is theatre. ENGLISH PROBLEM: Unfunded queues rubber-stamp. Reconcile volume/minutes across peaks, holidays and absence. Track time, fatigue, overrides, escalations and disagreement. Name the owner; set a pause threshold. SOLUTION: Budget minutes/decisio",
+      "image": null,
+      "author": "Bob Rapp"
+    },
     {
       "title": "Confidence is not evidence; vague labels invite over-reliance. Problem: Calibrate to observed accuracy; withhold material uncertai...",
       "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7522417665601105920-CTSH",
@@ -76,22 +92,6 @@
       "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7521194331110567936-a3fq",
       "date": "Wed, 28 Oct 2026 13:01:06 GMT",
       "summary": "Generated data is not automatically anonymous. PROBLEM / 問題 Synthetic records can memorize real people or confidential rows—and distort fairness testing. 合成レコードは実在人物や機密記録を記憶し、公平性テストを歪める可能性があります。 SOLUTION / 解決策 Assign a named Data Governance Owner. Log generator/base-model version",
-      "image": null,
-      "author": "Bob Rapp"
-    },
-    {
-      "title": "Resolved is not closed. PROBLEM: A fix may remove the symptom while the root cause remains. SOLUTION: For every root cause, assign...",
-      "link": "https://www.linkedin.com/posts/bobrapp_resolved-is-not-closed-problem-a-fix-may-activity-7520968478191763456-Vs59",
-      "date": "Tue, 27 Oct 2026 22:03:38 GMT",
-      "summary": "Resolved is not closed. PROBLEM: A fix may remove the symptom while the root cause remains. SOLUTION: For every root cause, assign an owner and due date. Before closure, require a same-condition re-test, a regression test, an adjacent-behaviour check, an affected-team walkthrough",
-      "image": null,
-      "author": "Bob Rapp"
-    },
-    {
-      "title": "Decide AI incident severity before the incident—not during the scramble. Problem: Without a written Sev-1/2/3 rubric, debate can o...",
-      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7520832480703135744-5mv-",
-      "date": "Tue, 27 Oct 2026 13:03:14 GMT",
-      "summary": "Decide AI incident severity before the incident—not during the scramble. Problem: Without a written Sev-1/2/3 rubric, debate can outpace harm. Score harm to people, scope, reversibility, and regulatory exposure. Name a 24/7 triage owner and backup; keep a standing channel; log ev",
       "image": null,
       "author": "Bob Rapp"
     }
