@@ -19,6 +19,11 @@ A change to any of these is a new dated entry below, not an edit.
 | 11 | Donations | **One platform on every page: the Foundation's Stripe links**, asked for after the value is delivered. | All three learning pages; `scripts/test-learning.js` asserts it. |
 | 12 | One Tier 0 flow | Merge Wren's quick questions and *10 Questions About Your AI Policy* into a single Tier 0 that produces a starter rule set and a checker link. | Phase 1 engine work. |
 
+## Dated entries
+
+- **1 November 2026, decision 3:** no DNS change needed. aigovopsfoundation.org and www.aigovopsfoundation.org
+  already answer 301 to aigovops-foundation.com with the path kept (checked over HTTPS).
+
 ## Rotary checker changes (PRD Appendix A), shipped with these decisions
 
 - Verdicts use the PRD's four phrases: *Proceed with these checks · Change this, then proceed · Ask this person ·
