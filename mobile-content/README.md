@@ -29,7 +29,7 @@ node mobile-content/test/validate.mjs
   (`blankState()`) so the validator can prove each one produces `expectedLevel` / `expectedWord` under
   the current evaluator. Display them as “if…, the checker says…”; never load them into the checker.
 - **Fail closed on rule-set drift.** Every file pins `ruleset {id, version}`. The validator fails when
-  it differs from `RULESET` in `learning/ai-for-rotarians/index.html`; a consumer must refuse to show
+  it differs from the SRI/hash-pinned browser engine's `rotary.RULESET`; a consumer must refuse to show
   case outcomes whose rule set differs from its bundled evaluator and fall back to the checker alone.
 - **Offline.** No file references a remote asset. Source URLs are links for the reader to open, not
   fetched content. No Rotary mark is bundled.

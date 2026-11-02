@@ -4,6 +4,7 @@ import { dirname, basename, extname, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import vm from "node:vm";
 import { isDeepStrictEqual } from "node:util";
+import syncEngine from "../../scripts/sync-engine.js";
 
 const SCRIPT_DIR = dirname(fileURLToPath(import.meta.url));
 const CONTENT_DIR = resolve(SCRIPT_DIR, "..");
@@ -252,17 +253,21 @@ function runSchemaSelfTests(schemas) {
 }
 
 function loadRules() {
-  const checkerPath = resolve(ROOT, "learning/ai-for-rotarians/index.html");
-  const page = readFileSync(checkerPath, "utf8");
-  const match = page.match(/\/\* rules:start[\s\S]*?\*\/([\s\S]*?)\/\* rules:end \*\//);
-  if (!match) throw new Error("rules:start / rules:end block not found in learning/ai-for-rotarians/index.html");
+  syncEngine.check();
+  const vendor = resolve(ROOT, "js/vendor/community-ai-guide-engine");
+  const lock = JSON.parse(readFileSync(resolve(vendor, "engine.lock.json"), "utf8"));
   const context = {};
   vm.createContext(context);
   vm.runInContext(
-    match[1] + "\nthis.API = { RULESET, TASKS, INPUT_GROUPS, TOOLS, WEB, MEET_KIND, MEET_SENS, MEET_AGREE, BOT_NAME, PERM_ASK, PERSONAL, V, evaluate, blankState };",
-    context
+    readFileSync(resolve(vendor, "community-ai-guide-engine.js"), "utf8"),
+    context,
+    { timeout: 1000 }
   );
-  return context.API;
+  const engine = context.CommunityAIGuideEngine;
+  if (!engine?.rotary || engine.ENGINE_VERSION !== lock.version) {
+    throw new Error("pinned browser engine API or version does not match its lock");
+  }
+  return engine.rotary;
 }
 
 function safeContentPath(relativePath) {
