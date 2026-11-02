@@ -372,5 +372,19 @@ section("[13] Delete my data (site page)");
   ok(/Remember on this device/.test(priv), "the privacy page explains Remember on this device");
 }
 
+section("[14] App prototype");
+{
+  const proto = path.join(ROOT, "design/app-prototype/index.html");
+  ok(fs.existsSync(proto), "the app prototype is built");
+  const html = fs.readFileSync(proto, "utf8");
+  const rx = /\/\* rules:start[\s\S]*?\/\* rules:end \*\//;
+  ok(html.match(rx) && html.match(rx)[0] === page.match(rx)[0], "the prototype runs exactly the checker's current rules (rebuild with design/app-prototype/build.py)");
+  ok(/<meta name="robots" content="noindex">/.test(html), "the prototype is noindex");
+  ok(/Not in the App Store or Google Play yet/.test(html) && /Sample reply for this demo/.test(html), "the prototype says it's a prototype and labels Wren's sample reply");
+  const js = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1]).join("\n");
+  let parses = true; try { new Function(js); } catch (e) { parses = false; }
+  ok(parses, "the prototype's script parses");
+}
+
 console.log("\nLEARNING: " + pass + " passed, " + fail + " failed");
 process.exit(fail ? 1 : 0);
