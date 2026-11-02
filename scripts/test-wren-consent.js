@@ -5,14 +5,27 @@ const assert = require("assert");
 const fs = require("fs");
 const path = require("path");
 const vm = require("vm");
-const { execFileSync } = require("child_process");
+const { createHash } = require("crypto");
 
 const ROOT = path.join(__dirname, "..");
 const PAGE_PATH = path.join(ROOT, "learning/ai-guide/index.html");
 const PAGE = fs.readFileSync(PAGE_PATH, "utf8");
 const SCRIPT = PAGE.match(/<!-- art:js:start -->\s*<script>([\s\S]*?)<\/script>\s*<!-- art:js:end -->/);
 const GREETING = PAGE.match(/var GREET = "([^"]+)";/)[1];
-const BASE_PAGE = execFileSync("git", ["show", "393f4b7:learning/ai-guide/index.html"], { cwd: ROOT, encoding: "utf8" });
+// Protected-flow bytes from 393f4b7; available even in a shallow CI checkout.
+const BASE_HASHES = {
+  callForm: "6b99b806992d20128b633b966ba979795271b3c6f9227a59f0f0bde6baca398d",
+  callBody: "898ea37372075f7ca0cf53ed08e86f5a8e9f822ba953aea0109564c1b5340a7b",
+  wireCall: "84706cc2027218a1f0d95a95aaf04f6f9fc52ccfda40a053fb827052fbc274f2",
+  uploadForm: "3a70ea5287bd9bddc301a03316be474d5f02249228eb09298a391802e51771ec",
+  startRec: "523614f30f027709ce5b5beaadadd12fa69d1f82f19fe3c768c72fec098f38a9",
+  stopRec: "bd145229283cdcedd0cec1f5f1334c9ca490bcf908eaadc8ccad7c52e10dfd08",
+  sendUpload: "f4d97f6d0f428280c22e976327f13b3e143db5d6fe0b3988618e23b81449456b",
+  deleteMemo: "0694843ea733115d3e6e007a0d93a1b9558fd6dd152da6ff309719e0c0490cbb",
+  request: "c12d0e3e7448e286a4cf79015e30e72c1b73d69e491b37668dd7199a8864961c",
+  callButton: "520ac7aa2038af96dcdf52240147ab6ba85b4a6b8a5493e1ece087be786029b0",
+  donation: "5bc8b9722d85acb37d7b0a40eb7f44f2853786f3f99e1d3866da76497ea1bb8d"
+};
 let passed = 0;
 let failed = 0;
 
@@ -281,9 +294,9 @@ function startRecognition(env) {
 function finalResult(recognition, text) {
   if (recognition.onresult) recognition.onresult({ resultIndex: 0, results: [{ isFinal: true, 0: { transcript: text } }] });
 }
-function baseFunctions(name) {
-  const match = BASE_PAGE.match(new RegExp("  function " + name + "\\([\\s\\S]*?\\n  \\}"));
-  return match && match[0];
+function assertUnchanged(name, text) {
+  assert.ok(typeof text === "string", name + " is present");
+  assert.strictEqual(createHash("sha256").update(text).digest("hex"), BASE_HASHES[name], name + " is unchanged");
 }
 function pageFunctions(name) {
   const match = PAGE.match(new RegExp("  function " + name + "\\([\\s\\S]*?\\n  \\}"));
@@ -544,18 +557,15 @@ async function main() {
     assert.ok(/function hasConsent\(\)[\s\S]*?WREN_CONSENT_VERSION[\s\S]*?live\.consent\.mode === mode[\s\S]*?live\.consent\.gen === live\.gen[\s\S]*?isLive\(\)/.test(PAGE));
     assert.ok(!/(?:localStorage|sessionStorage)\.(?:setItem|removeItem)\s*\([^)]*consent/i.test(PAGE));
     assert.ok(PAGE.includes('body: JSON.stringify({ history: prior, message: text })'));
-    const baseRequest = BASE_PAGE.match(/fetch\(API \+ "\/chat", \{ method:"POST", headers:\{ "Content-Type":"application\/json" \}, signal: ctrl \? ctrl\.signal : undefined,\s*body: JSON\.stringify\(\{ history: prior, message: text \}\) \}\)/);
     const currentRequest = PAGE.match(/fetch\(API \+ "\/chat", \{ method:"POST", headers:\{ "Content-Type":"application\/json" \}, signal: ctrl \? ctrl\.signal : undefined,\s*body: JSON\.stringify\(\{ history: prior, message: text \}\) \}\)/);
-    assert.ok(baseRequest && currentRequest);
-    assert.strictEqual(currentRequest[0], baseRequest[0]);
+    assertUnchanged("request", currentRequest && currentRequest[0]);
     ["callForm", "callBody", "wireCall", "uploadForm", "startRec", "stopRec", "sendUpload", "deleteMemo"].forEach(function (name) {
-      assert.ok(baseFunctions(name), "base function found: " + name);
-      assert.strictEqual(pageFunctions(name), baseFunctions(name), name + " flow is unchanged");
+      assertUnchanged(name, pageFunctions(name));
     });
     const callButton = /<button type="button" class="ag-way" data-mode="call"[^>]*>[\s\S]*?<\/button>/;
-    assert.strictEqual(PAGE.match(callButton)[0], BASE_PAGE.match(callButton)[0]);
+    assertUnchanged("callButton", PAGE.match(callButton)[0]);
     const donation = /<a href="https:\/\/buy\.stripe\.com[^"]+"[^>]*>support the Foundation[^<]*<\/a>/;
-    assert.strictEqual(PAGE.match(donation)[0], BASE_PAGE.match(donation)[0]);
+    assertUnchanged("donation", PAGE.match(donation)[0]);
     assert.ok(PAGE.includes('id="ag-cok"'));
     assert.ok(/var WREN_CONSENT_VERSION = "web-wren-2026-11-1"/.test(PAGE));
     assert.ok(PAGE.includes("Chat and Talk ask for your agreement first and can be stopped at any time."));
