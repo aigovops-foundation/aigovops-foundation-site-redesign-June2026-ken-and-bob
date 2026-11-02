@@ -7,13 +7,13 @@
       "title": "AI Guidelines for Members (February 2026)",
       "publisher": "Rotary International",
       "kind": "rule-source",
-      "url": null,
-      "urlStatus": "unverified",
+      "url": "https://rotary7680.org/wp-content/uploads/2026/03/rotary-ai-guidelines-for-members-en.pdf",
+      "urlStatus": "reachable",
       "usedFor": "The rule source behind rule set rotary-2026-02 and every lesson's § references. Lessons paraphrase in original words; no text is copied.",
       "ourUse": "link-and-paraphrase",
       "copiedText": false,
       "rightsStatus": "pending-review",
-      "notes": "No canonical public URL confirmed: www.rotary.org/en/ai-guidelines returned HTTP 429 and my.rotary.org/en/document/ai-guidelines-members redirected to a 404 on 2026-11-02. A reviewer must supply the canonical link and confirm § numbering before release; do not invent one."
+      "notes": "Public PDF hosted by Rotary District 7680 (HTTP 200, application/pdf, checked 2026-11-02). This is a district mirror, not a confirmed Rotary International canonical URL. A reviewer must confirm the edition, section numbering, rights and canonical link before release."
     },
     {
       "id": "site-rotary-checker",
