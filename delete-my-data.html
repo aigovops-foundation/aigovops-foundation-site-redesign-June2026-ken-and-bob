@@ -216,9 +216,9 @@ if (t && n) t.addEventListener('click', () => { const o = n.classList.toggle('op
     btn.disabled = true; say("Deleting…");
     post("/confirm", { token:token }).then(function(res){
       var d = res.d || {};
-      // The link is spent only once the server says so: a receipt (200), or a partial one (500 with "deleted").
-      // Any other failure keeps it, so pressing the button again retries with the same link.
-      if (res.status === 200 || (res.status === 500 && d.deleted)) token = "";
+      // The link is spent only on a full receipt (200). After a partial one (500) the server keeps the same
+      // link working for 7 days, so the page keeps it too and offers Try again; any other error retries as well.
+      if (res.status === 200) token = "";
       if (res.status === 200 && d.ok) {
         say("Done.", ""); count("Delete my data: confirmed");
         $("#dd-check-h").textContent = "Your receipt";
@@ -233,7 +233,9 @@ if (t && n) t.addEventListener('click', () => { const o = n.classList.toggle('op
         say(d.error || "Some of it couldn’t be deleted.", "bad");
         $("#dd-check-body").innerHTML = '<div class="dd-receipt"><h3>Deleted</h3>' + list(d.deleted)
           + '<h3>Not deleted yet</h3>' + list(d.failed) + '<p>' + esc(d.error || "") + '</p>'
-          + '<p class="dd-muted">That link is used up. To try again, <a href="delete-my-data.html">ask for a new one</a>, or email bob.rapp@aigovops.community.</p></div>';
+          + '<div class="dd-actions"><button type="button" class="dd-btn dd-btn--stop" id="dd-confirm">Try again</button></div>'
+          + '<p class="dd-muted">Your emailed link keeps working for 7 days, so you can also come back to it later, or email bob.rapp@aigovops.community.</p></div>';
+        $("#dd-confirm").addEventListener("click", confirmDelete);
         return;
       }
       btn.disabled = false;
