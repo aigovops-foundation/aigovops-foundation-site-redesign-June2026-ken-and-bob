@@ -3,8 +3,9 @@
 **Status: preparation for founder and legal review. Not legal advice, not approval, not a privacy policy.**
 The live `privacy.html` keeps its “Draft for founder & legal review” warning and is not changed by this work.
 
-Columns: **Verified** = read in source at Site `d00e4fb` / Omni `3205e11` or in `mobile-content/` at this
-branch. **Unknown** = not verifiable from source; needs the named owner. A row's gate is **open** until
+Columns: **Verified** = source evidence, not deployed behavior. The original baseline was Site `d00e4fb` /
+Omni `3205e11`; shared-engine and mobile-API evidence below is from the review branches, not production.
+**Unknown** = not verifiable from source; needs the named owner. A row's gate is **open** until
 its unknowns are answered *and* founder/legal sign it off. Nothing here is marked passed.
 
 ## Mobile v1 (organization policy packs; no account, no payments, no voice, Wren off)
@@ -15,8 +16,8 @@ invalid or absent packs issue no verdict. Pack import must not execute code or c
 
 | # | Flow | Data | Where it goes | Verified (evidence) | Unknown / pending | Owner | Decision needed | Gate |
 |---|---|---|---|---|---|---|---|---|
-| M1 | Bundled checker, local imported packs and lessons | Answers stay in memory; imported packs can contain organization-supplied text and contacts | Device only, subject to OS backups | Rotary content is bundled; its `manifest.json` has `offlineRequired: true`, `remoteFetch: false`; schema forbids remote fetch. Legacy Rotary checker evaluator is pure (`rules:start..end`). | Mobile implementation must prove no network in this path, safe local pack import, no cross-organization rules or citations, and backup behavior. | Mobile lead | None beyond test evidence | Open |
-| M2 | Optional local records | Fixed labels, selections, reasons, rule-set version, check code; no free text | Device storage, opt-in | Web checker record shape (`learning/ai-for-rotarians/index.html`, record builder) has no free text; web stores only after “Remember on this device”. | Mobile storage location, OS backup inclusion (iCloud/Google backup), at-rest protection, delete-all behaviour. | Mobile lead | Exclude records from OS backup or disclose it | Open |
+| M1 | Bundled checker, local imported packs and lessons | Answers stay in memory; imported packs can contain organization-supplied text and contacts | Device only, subject to OS backups | Rotary content is bundled; its `manifest.json` has `offlineRequired: true`, `remoteFetch: false`. Pinned engine v0.4.1 is dependency-free and pure; its declarative import boundary excludes executable policy code and remote fetch. Source/golden tests are not device network evidence. | Mobile implementation must prove no network in this path, safe local pack import, no cross-organization rules or citations, and backup behavior. | Mobile lead | None beyond test evidence | Open |
+| M2 | Optional local records | Selected answers, labels, reasons, policy/content identity and check code; no typed case narrative. Imported labels and contacts may still contain identifying or confidential text | Device storage, opt-in | Web checker record shape (`learning/ai-for-rotarians/index.html`, record builder) has no typed narrative; web stores only after “Remember on this device”. An organization-authored pack is not a guarantee of PII-free text. | Mobile storage location, OS backup inclusion (iCloud/Google backup), at-rest protection, delete-all behaviour. | Mobile lead | Exclude records from OS backup or disclose it; review imported content | Open |
 | M3 | Native sharing | The text the person chooses to share | OS share sheet → app the person picks | Share is person-initiated (plan T05/T06). | Exact shared text; must exclude anything not on screen. | Mobile lead | Approve the share text | Open |
 | M4 | Club kit recap | Recap text with date and rule-set version only | Share sheet, person-initiated | `club-kit.json` recap names no one; validator checks placeholders. | — | Content reviewer | Content review | Open |
 | M5 | Analytics | None | — | No analytics SDK is part of mobile v1 scope. | Mobile build must show no analytics/crash SDK in its dependency list. Store forms depend on this. | Mobile lead | Keep “no analytics” or redo the forms | Open |
@@ -28,13 +29,14 @@ invalid or absent packs issue no verdict. Pack import must not execute code or c
 
 | # | Flow | Data | Where it goes | Verified (evidence) | Unknown / pending | Owner | Decision needed | Gate |
 |---|---|---|---|---|---|---|---|---|
-| W1 | Wren chat | Message + client-held history | App → Omni `/api/wren/chat` → Anthropic | `core/wren.py chat()` sends history and message via `llm.complete_claude`; server keeps no conversation; ledger gets `{kind:"wren", event:"turn", turn, suggested}` only. Daily caps and request-size limits in `core/public_routes.py`. | Anthropic retention period, training use and zero-data-retention status **for the Foundation's account**; which terms (commercial vs other) bind it; sub-processors; region. | Founders + counsel | Confirm terms/settings in the Anthropic console and contract | Open |
+| W1 | Wren chat | Message, up to 12 client-held history items, exact registered pack identity; checker level/rule ids only if attached | App → staged Omni `/api/mobile/v1/wren/chat` → Anthropic | Review-branch `core/mobile_wren.py` and `docs/API-MOBILE-WREN-V1.md`: default off; exact consent version/digest, registered pack fingerprint and operator acknowledgement required; no chat text persisted by this module; metadata-only receipts, request/daily/concurrency caps. Focused tests stub providers. Legacy website `/api/wren/chat` is a different contract, not the mobile endpoint. | Mobile consent UI and end-to-end evidence; Anthropic retention, training use and zero-data-retention status **for the Foundation's account**; binding terms, sub-processors and region. | Founders + counsel | Confirm account terms/settings before enabling any client | Open |
 | W2 | Server access logs | IP, path, time | Omni host | `scripts/control_room_serve.py log_message` is a no-op (no access log in the app). Error logging separate. | Reverse proxy / host / CDN logs and their retention (not in repo). | Operator | Document host log retention | Open |
-| W3 | Backups | Ledger metadata and stores | Droplet backups | Wren writes metadata only to the ledger. | Backup schedule, retention, location, encryption. | Operator | Document | Open |
+| W3 | Backups | Ledger metadata and report queue; not chat text or opted-in snippets | Droplet backups | Review-branch report snippets are stored separately and excluded by `scripts/backup.py`; synthetic backup tests verify exclusion. Pseudonymous steward references in report metadata are not anonymous data. | Production backup schedule, retention, location, encryption, restoration behavior and real-host verification. | Operator | Document and verify deployed backup/restore behavior | Open |
 | W4 | AI-generated content | Wren replies | Shown in app | Wren framed as general guidance, never approval (DECISIONS.md). | Play AI-generated-content reporting mechanism if Wren ships. | Mobile lead | In-app report path | Open |
-| W5 | Missing config | — | — | Must fail closed: if Wren endpoint, key or consent copy is missing, Wren is hidden and the offline checker still works. Existing Omni Wren is Rotary-contextual and must not silently answer for an unrelated imported organization pack. | Mobile/API implementation evidence. | Mobile/API lead | Test evidence | Open |
+| W5 | Missing config | — | — | Staged API tests verify default-off gates, stale/missing/declined consent and wrong organization/ruleset/hash all produce zero provider calls. Only exact iOS/Android local WebView origins receive public-route CORS grants; operator routes require steward sessions. Custom organization Wren is unavailable without a separately reviewed server registry entry; no Rotary fallback. | Mobile client integration, configuration, deployed behavior and independent provider-safety evaluation. | Mobile/API lead | Keep Wren out of v1 until every gate is evidenced | Open |
+| W6 | Answer reports | Metadata by default; one message snippet only with separate opt-in | Staged report API → steward-only queue; snippet in a separate private file | `core/mobile_wren_reports.py`: personal-data-looking snippets refused; snippet deleted on closure or after 30 days; closed report metadata purged after 90 days. Clock-driven sweep wired into fleet tick; snippet contents absent from routine ledger/board/backups in synthetic tests. | In-app reporting UI, appointed operator, approved retention, actual timer/deletion behavior on host; heuristic filtering does not prove snippets contain no personal data. | Founders + safety operator | Approve retention/incident process and prove client/host behavior before enabling | Open |
 
-## Website and Omni flows outside mobile v1 (context only; unchanged)
+## Website and Omni flows outside mobile v1 (context; not a deployment claim)
 
 | # | Flow | Verified | Unknown / pending |
 |---|---|---|---|
@@ -44,7 +46,8 @@ invalid or absent packs issue no verdict. Pack import must not execute code or c
 | S4 | Email | Magic-link and notification mail via Microsoft Graph (Omni). | Mailbox retention policy. |
 
 `docs/data-flow/DATA-FLOW.md` describes an older chatbot architecture (direct/proxy Anthropic calls); treat
-Omni `core/wren.py` as current for W1 and reconcile that doc separately.
+Omni `core/wren.py` as the legacy website source. The staged mobile contract is
+`docs/API-MOBILE-WREN-V1.md`; neither an old diagram nor passing mock-provider tests proves live readiness.
 
 ## Deletion completion evidence (when accounts or Wren ship)
 
