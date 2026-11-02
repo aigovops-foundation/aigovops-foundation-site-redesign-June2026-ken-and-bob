@@ -399,10 +399,14 @@
               <div role="group" aria-labelledby="rr-qm2"><p class="rr-followq" id="rr-qm2">Is the topic private or sensitive?</p><div class="rr-chips" id="rr-chips-msens"></div></div>
               <div role="group" aria-labelledby="rr-qm3" id="rr-q-magree" hidden><p class="rr-followq" id="rr-qm3">Has everyone agreed to AI note-taking?</p><div class="rr-chips" id="rr-chips-magree"></div></div>
             </div>
+            <div class="rr-follow" id="rr-q-bot" role="group" aria-labelledby="rr-qb" hidden>
+              <p class="rr-followq" id="rr-qb">Does its name make clear it's your club's, not Rotary International's?</p>
+              <div class="rr-chips" id="rr-chips-bot"></div>
+            </div>
           </div>
           <div role="group" aria-labelledby="rr-q2t">
             <div class="rr-qhead"><span class="rr-qnum">2</span><span class="rr-qtitle" id="rr-q2t">What would you put into the AI tool?</span></div>
-            <p class="rr-qhint">Pick everything that applies. For live meeting notes, the meeting itself is the input.</p>
+            <p class="rr-qhint">Pick everything that applies. For existing notes, pick what's in them; for live meeting notes, the meeting itself is the input.</p>
             <div class="rr-cgroups" id="rr-chips-input"></div>
             <div class="rr-follow" id="rr-q-web" role="group" aria-labelledby="rr-qw" hidden>
               <p class="rr-followq" id="rr-qw">Whose is the website material, and may you use it this way?</p>
@@ -820,6 +824,7 @@
   var MEET_KIND = [["existing","Summarize notes we already wrote"],["live","AI records, transcribes or takes notes in the meeting"]];
   var MEET_SENS = [["no","No, a routine or public meeting"],["yes","Yes: hardship, health, discipline, money or similar"],["unsure","Not sure"]];
   var MEET_AGREE = [["yes","Everyone agreed, and no one objected"],["objected","Someone objected"],["notasked","Not asked yet"]];
+  var BOT_NAME = [["clear","Yes: it names our club or district and says who runs it"],["unclear","No, or not yet (like \u201cRotary Helper\u201d)"]];
   // One permission question per kind of personal input. The first option is the only one that clears it.
   var PERM_ASK = {
     contacts: ["Did each person agree to this AI use?", [["yes","Yes"],["no","No, or not sure"]], "the names and contacts"],
@@ -860,7 +865,7 @@
     analyze:    ["ok","Analyzing publicly available data is a listed good use. Keep member and club records out.","§2"],
     design:     ["ok","Flyers and posts are fine. Don't ask AI to make or change a logo.","§2 §7"],
     brandgfx:   ["dont","Don't use AI to create Rotary-branded logos, graphics or other trademarked materials, or to alter a club or district logo.","§7", "Make the rest of the design with AI if you like, then add your official logo by hand from the Brand Center."],
-    bot:        ["ok","A chatbot can be fine when it's clearly your club's, not Rotary International's.","§7"],
+    bot:        ["ok","A chatbot can be fine when it's clearly your club's, not Rotary International's.","§7"],   // plus the name question below
     other:      ["ask","This guide doesn't cover that kind of task yet.","§11", "Ask your club president or AI contact, or email the Rotary Support Center."]
   };
   var V = {
@@ -874,7 +879,7 @@
   var CSS_LEVEL = { proceed:"go", change:"check", ask:"check", dont:"stop", none:"none" };
   var PROCEED_STEP = { t:"Fact-check names, dates and figures, then add a disclosure label if AI did a real part of the work.", sec:"§9 §10" };
 
-  function blankState(){ return { task:null, inputs:[], perm:{}, web:null, meet:{ kind:null, sens:null, agree:null }, tool:null }; }
+  function blankState(){ return { task:null, inputs:[], perm:{}, web:null, meet:{ kind:null, sens:null, agree:null }, bot:null, tool:null }; }
 
   function evaluate(s){
     var R = [], missing = [], todos = [];
@@ -900,9 +905,15 @@
     } else {
       var T = TASK_R[s.task];
       if (T) add(T[0], T[1], T[2], T[3]);
-      if (s.task === "bot") todos.push({ t:"Name it after your club or district, and say that Rotary International doesn't run or endorse it.", sec:"§7" });
+      if (s.task === "bot") {
+        if (!s.bot) missing.push("whether the chatbot's name shows it's your club's");
+        else if (s.bot === "unclear") add("change","A chatbot's name can't suggest Rotary International runs or endorses it.","§7","Rename it after your club or district, such as \u201cRiverside Rotary Club Helper,\u201d and say who operates it.");
+        else add("ok","It's named for your club or district, and says who runs it.","§7");
+      }
     }
-    if (s.task !== "notes" && !s.inputs.length) missing.push("what you'd put in");
+    // Only live meeting notes take the meeting itself as their input; everything else, existing notes
+    // included, has to say what goes in.
+    if (!(s.task === "notes" && s.meet && s.meet.kind === "live") && !s.inputs.length) missing.push("what you'd put in");
 
     Object.keys(HARD).forEach(function(k){ if (has(k)) add("dont", HARD[k][0], HARD[k][1], HARD[k][2]); });
 
@@ -964,6 +975,7 @@
       "Rule set: " + RULESET.id + " v" + RULESET.version + ", reviewed " + RULESET.reviewed + ", based on " + RULESET.source,
       "Making: " + (labelOf(TASKS, s.task) || "not answered")];
     if (s.task === "notes") lines.push("Meeting: " + [labelOf(MEET_KIND, s.meet.kind), labelOf(MEET_SENS, s.meet.sens), labelOf(MEET_AGREE, s.meet.agree)].filter(Boolean).join("; "));
+    if (s.task === "bot" && s.bot) lines.push("Chatbot name: " + labelOf(BOT_NAME, s.bot));
     lines.push("Putting in: " + (s.inputs.length ? s.inputs.map(function(k){ return LABEL[k]; }).join("; ") : "nothing selected"));
     PERSONAL.forEach(function(k){ if (s.inputs.indexOf(k) !== -1 && s.perm[k]) lines.push("Permission, " + PERM_ASK[k][2] + ": " + labelOf(PERM_ASK[k][1], s.perm[k])); });
     if (s.inputs.indexOf("web") !== -1 && s.web) lines.push("Website material: " + labelOf(WEB, s.web));
@@ -1004,7 +1016,7 @@
   function has(k){ return state.inputs.indexOf(k) !== -1; }
   var EXAMPLES = [
     { label:"Event invite", s:{ task:"social", inputs:["public"], tool:"unsure" } },
-    { label:"Club FAQ chatbot", s:{ task:"bot", inputs:["public"], tool:"licensed" } },
+    { label:"Club FAQ chatbot", s:{ task:"bot", inputs:["public"], bot:"clear", tool:"licensed" } },
     { label:"Donor thank-you post", s:{ task:"social", inputs:["donors","contacts"], perm:{ contacts:"no" }, tool:"free" } },
     { label:"Flyer, logo added after", s:{ task:"design", inputs:["public","addlogo"], tool:"unsure" } },
     { label:"Note-taker in a sensitive meeting", s:{ task:"notes", meet:{ kind:"live", sens:"yes" }, tool:"licensed" } }
@@ -1024,6 +1036,7 @@
   $("#rr-chips-mkind").innerHTML = chipsHTML(MEET_KIND, "mkind");
   $("#rr-chips-msens").innerHTML = chipsHTML(MEET_SENS, "msens");
   $("#rr-chips-magree").innerHTML = chipsHTML(MEET_AGREE, "magree");
+  $("#rr-chips-bot").innerHTML = chipsHTML(BOT_NAME, "bot");
   $("#rr-examples").insertAdjacentHTML("beforeend", EXAMPLES.map(function(ex, i){
     return '<button type="button" class="rr-ex" id="rr-ex-'+i+'" data-ex="'+i+'">'+ex.label+'</button>';
   }).join(""));
@@ -1044,6 +1057,7 @@
 
   function update(){
     $("#rr-q-meet").hidden = state.task !== "notes";
+    $("#rr-q-bot").hidden = state.task !== "bot";
     $("#rr-q-magree").hidden = !(state.meet.kind === "live" && state.meet.sens === "no");
     $("#rr-q-web").hidden = !has("web");
     renderPerm();
@@ -1055,6 +1069,7 @@
       else if (g === "mkind") on = state.meet.kind === id;
       else if (g === "msens") on = state.meet.sens === id;
       else if (g === "magree") on = state.meet.agree === id;
+      else if (g === "bot") on = state.bot === id;
       else if (g.indexOf("perm-") === 0) on = state.perm[g.slice(5)] === id;
       else on = has(id);
       b.setAttribute("aria-pressed", on ? "true" : "false");
@@ -1116,6 +1131,7 @@
     else if (g === "mkind") state.meet.kind = id;
     else if (g === "msens") state.meet.sens = id;
     else if (g === "magree") state.meet.agree = id;
+    else if (g === "bot") state.bot = id;
     else if (g.indexOf("perm-") === 0) state.perm[g.slice(5)] = id;
     else if (g === "input") {
       if (has(id)) {
@@ -1132,7 +1148,7 @@
     if (!b) return;
     var ex = EXAMPLES[+b.dataset.ex].s;
     state = blankState();
-    state.task = ex.task; state.tool = ex.tool; state.inputs = (ex.inputs || []).slice();
+    state.task = ex.task; state.tool = ex.tool; state.inputs = (ex.inputs || []).slice(); state.bot = ex.bot || null;
     state.perm = JSON.parse(JSON.stringify(ex.perm || {}));
     if (ex.meet) { state.meet.kind = ex.meet.kind || null; state.meet.sens = ex.meet.sens || null; state.meet.agree = ex.meet.agree || null; }
     update();

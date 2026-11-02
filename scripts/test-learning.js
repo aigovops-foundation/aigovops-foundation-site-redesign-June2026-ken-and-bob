@@ -33,8 +33,8 @@ const m = page.match(/\/\* rules:start[\s\S]*?\*\/([\s\S]*?)\/\* rules:end \*\//
 if (!m) { console.log("  ❌  rules:start / rules:end block not found in " + ROTARY); process.exit(1); }
 const ctx = {};
 vm.createContext(ctx);
-vm.runInContext(m[1] + "\nthis.API = { RULESET, TASKS, INPUT_GROUPS, TOOLS, WEB, MEET_KIND, MEET_SENS, MEET_AGREE, PERM_ASK, PERSONAL, HARD, V, evaluate, record, blankState };", ctx);
-const { RULESET, TASKS, INPUT_GROUPS, TOOLS, WEB, MEET_KIND, MEET_SENS, MEET_AGREE, PERM_ASK, PERSONAL, HARD, V, evaluate, record, blankState } = ctx.API;
+vm.runInContext(m[1] + "\nthis.API = { RULESET, TASKS, INPUT_GROUPS, TOOLS, WEB, MEET_KIND, MEET_SENS, MEET_AGREE, BOT_NAME, PERM_ASK, PERSONAL, HARD, V, evaluate, record, blankState };", ctx);
+const { RULESET, TASKS, INPUT_GROUPS, TOOLS, WEB, MEET_KIND, MEET_SENS, MEET_AGREE, BOT_NAME, PERM_ASK, PERSONAL, HARD, V, evaluate, record, blankState } = ctx.API;
 
 function st(over) {
   const s = blankState();
@@ -124,6 +124,7 @@ section("[3] No green while answers are missing; restrictive rules always win (6
     if (rnd() < 0.8) s.meet.kind = pick(MEET_KIND)[0];
     if (rnd() < 0.8) s.meet.sens = pick(MEET_SENS)[0];
     if (rnd() < 0.8) s.meet.agree = pick(MEET_AGREE)[0];
+    if (rnd() < 0.8) s.bot = pick(BOT_NAME)[0];
     if (rnd() < 0.85) s.tool = pick(TOOLS)[0];
     const r = evaluate(s); n++;
     if (r.missing.length && (r.level === "proceed" || r.level === "change" || r.level === "ask")) greenWithMissing++;
@@ -149,10 +150,21 @@ ok(evaluate(st({ task: "social", inputs: ["minors"], tool: "licensed" })).level 
 ok(evaluate(st({ task: "social", inputs: ["contacts"], perm: { contacts: "yes" }, tool: "free" })).level === "change", "permission plus a free tool → change to a licensed tool");
 ok(evaluate(st({ task: "notes", meet: { kind: "live", sens: "no", agree: "notasked" }, tool: "licensed" })).level === "change", "live note-taking nobody was asked about → change: ask first");
 ok(evaluate(st({ task: "notes", meet: { kind: "live", sens: "no", agree: "yes" }, tool: "licensed" })).level === "proceed", "routine meeting, everyone agreed → proceed");
-ok(evaluate(st({ task: "notes", meet: { kind: "existing", sens: "yes" }, tool: "licensed" })).level === "change", "existing notes of a sensitive meeting → take the private parts out");
+ok(evaluate(st({ task: "notes", meet: { kind: "existing", sens: "yes" }, inputs: ["contacts"], perm: { contacts: "yes" }, tool: "licensed" })).level === "change", "existing notes of a sensitive meeting → take the private parts out");
 ok(evaluate(st({ task: "notes", meet: { kind: "live", sens: "unsure" }, tool: "licensed" })).level === "ask", "sensitivity unknown → ask the chair");
 ok(evaluate(st({ task: "notes", meet: { kind: "live", sens: "no" }, tool: "licensed" })).level === "none", "live notes with the agreement question unanswered → no verdict yet");
 ok(evaluate(st({ task: "design", inputs: ["web"], web: "rotary", tool: "licensed" })).level === "dont", "Rotary International's own web content → needs its permission");
+ok(evaluate(st({ task: "notes", meet: { kind: "existing", sens: "no" }, tool: "licensed" })).level === "none", "existing notes still have to say what goes in (Devin #202)");
+ok(evaluate(st({ task: "notes", meet: { kind: "existing", sens: "no" }, inputs: ["public"], tool: "licensed" })).level === "proceed", "existing routine notes with their input answered → proceed");
+ok(evaluate(st({ task: "bot", inputs: ["public"], tool: "licensed" })).level === "none", "a chatbot's name question unanswered → no verdict yet (Devin #202)");
+ok(evaluate(st({ task: "bot", inputs: ["public"], bot: "unclear", tool: "licensed" })).level === "change", "a chatbot named like \u201cRotary Helper\u201d → change, matching the quiz");
+ok(evaluate(st({ task: "bot", inputs: ["public"], bot: "clear", tool: "licensed" })).level === "proceed", "a chatbot named for the club, operator stated → proceed");
+{
+  const skill = read("skills/rotary-ai-guidelines/SKILL.md");
+  ok(["Proceed with these checks", "Change this, then proceed", "Ask this person", "Don't use this workflow"].every((w) => skill.indexOf(w) !== -1) && !/Check first|\bGo\b\./.test(skill),
+    "the Rotary skill uses the checker's four verdicts, not the old Go / Check first ladder (Devin #202)");
+  ok(/someone objected → \*\*Don't\*\*/i.test(skill) && /spoken only → \*\*Change\*\*/.test(skill), "the skill's meeting and consent branches match the checker");
+}
 ok(evaluate(st({ task: "design", inputs: ["web"], web: "own", tool: "licensed" })).level === "proceed", "the club's own web material → fine");
 
 section("[5] “Something else” and “Not sure” pause with a next action (6.1)");
