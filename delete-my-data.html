@@ -121,7 +121,7 @@
       <li><strong>Bob's and Ken's inboxes.</strong> Summaries of voice memos and your own emails to us sit there. Pressing the button emails them to delete anything from or about you.</li>
       <li><strong>Wajo,</strong> if our phone assistant called you. Ask us and we'll request deletion there.</li>
       <li><strong>Substack,</strong> for the newsletter, as above.</li>
-      <li><strong>The signed record.</strong> Our community keeps a signed log so its decisions can be checked later. It can't be edited, so it keeps an entry saying a deletion happened, with no name or address in it.</li>
+      <li><strong>The signed record.</strong> Our community keeps a signed log so its decisions can be checked later. It can't be edited, so it keeps an entry saying a deletion happened, with no name or address in it. A few older entries, from before July 2026, can still include an email address.</li>
     </ul>
 
     <h2>Members</h2>
@@ -221,7 +221,7 @@ if (t && n) t.addEventListener('click', () => { const o = n.classList.toggle('op
       if (res.status === 200 || (res.status === 500 && d.deleted)) token = "";
       if (res.status === 200 && d.ok) {
         say("Done.", ""); count("Delete my data: confirmed");
-        $("#dd-check-h").textContent = "Deleted";
+        $("#dd-check-h").textContent = "Your receipt";
         $("#dd-check-body").innerHTML = '<div class="dd-receipt">'
           + '<h3>Deleted</h3>' + (d.deleted && d.deleted.length ? list(d.deleted) : '<p>Nothing was held under this address.</p>')
           + (d.outside && d.outside.length ? '<h3>Not something we can reach from here</h3>' + list(d.outside) : '')
