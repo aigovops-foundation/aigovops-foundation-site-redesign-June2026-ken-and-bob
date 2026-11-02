@@ -1,7 +1,9 @@
-# mobile-content — bundled English content for the Rotary AI guide
+# mobile-content — Rotary example pack for Community AI Guide
 
-Source-referenced, offline content for **AI guide for Rotary members, by the AiGovOps Foundation**
-(mobile v1 and any later web reuse). Everything here is **draft pending content review, rights review
+Source-referenced, offline content for the **Rotary example** of the reusable Community AI Guide
+(mobile v1 and any later web reuse). It is not a policy for other organizations: select it explicitly,
+and never load its Rotary rules or citations for a different organization's pack. Everything here is
+**draft pending content review, rights review
 and legal approval** (`manifest.json → gates`). It is an independent guide: never Rotary approval,
 certification or endorsement.
 
