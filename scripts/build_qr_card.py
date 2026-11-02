@@ -3,8 +3,11 @@
 
 Writes, next to the page:
   learning/ai-for-rotarians/qr.svg       the QR code alone (for newsletters and slides)
-  learning/ai-for-rotarians/qr-card.pdf  a Letter sheet of four cards to print and cut
-                                         (clubhouse wall, tables at a club program)
+  learning/ai-for-rotarians/qr-card.pdf  two Letter pages: four QR cards, then four matching backs
+                                         with the guidelines' do's and don'ts. Print double-sided
+                                         and cut (clubhouse wall, tables at a club program). The
+                                         back answers the first test interview's request for "an
+                                         index-card-sized do's and don'ts guide".
 
 The code points at the guide with utm_source=qr-card, so Plausible can count scans without
 collecting anything about the person scanning.
@@ -54,7 +57,40 @@ h1 { font-family: "Fraunces", Georgia, serif; font-weight: 600; font-size: 19pt;
 .lamps { display: flex; gap: 5pt; justify-content: center; }
 .lamps i { width: 8pt; height: 8pt; border-radius: 50%; display: block; }
 .fine { font-size: 6.8pt; line-height: 1.3; color: #4C4A42; max-width: 3in; margin-top: auto; }
+.page2 { break-before: page; }
+.back { text-align: left; align-items: stretch; gap: 10pt; }
+.back h2 { font-family: "Fraunces", Georgia, serif; font-weight: 600; font-size: 16pt; line-height: 1.1; text-align: center; }
+.cols { display: grid; grid-template-columns: 1fr; gap: 10pt; }
+.col h3 { font-family: "IBM Plex Mono", monospace; font-weight: 600; font-size: 7.5pt; letter-spacing: .12em;
+  text-transform: uppercase; margin-bottom: 3pt; }
+.do h3 { color: #1F5E3A; } .dont h3 { color: #A2352B; }
+.col ul { list-style: none; display: flex; flex-direction: column; gap: 4pt; }
+.col li { font-size: 9.8pt; line-height: 1.32; padding-left: 13pt; position: relative; }
+.do li::before { content: "✓"; position: absolute; left: 0; color: #2E7D4F; font-weight: 700; }
+.dont li::before { content: "✕"; position: absolute; left: 0; color: #A2352B; font-weight: 700; }
+.rule { font-family: "Fraunces", Georgia, serif; font-style: italic; font-size: 12pt; text-align: center; color: #2B2B28; }
 """
+
+BACK = """<div class="card back">
+  <h2>Before you paste anything into AI</h2>
+  <div class="cols">
+    <div class="col do"><h3>Do</h3><ul>
+      <li>Use it for public club details: event posts, newsletters, translations</li>
+      <li>Fact-check names, dates and figures</li>
+      <li>Label it when AI did real work: \u201cCreated using AI tools\u201d</li>
+      <li>Use a licensed tool that doesn't train on your data</li>
+      <li>Add your club logo by hand, afterward</li>
+    </ul></div>
+    <div class="col dont"><h3>Don't</h3><ul>
+      <li>Paste donor, dues, member, grant or contract details</li>
+      <li>Upload photos of people without their OK; children need a guardian's written approval</li>
+      <li>Let AI record or transcribe a sensitive meeting</li>
+      <li>Make or change a logo with AI</li>
+    </ul></div>
+  </div>
+  <p class="rule">If in doubt, don't upload it.</p>
+  <p class="fine">From Rotary International's AI Guidelines for Members (February 2026), sections 2 to 10. Check any use in a minute: scan the front.</p>
+</div>"""
 
 
 def card(svg):
@@ -75,7 +111,8 @@ async def main():
     (DIR / "qr.svg").write_text(svg, encoding="utf-8")
     fonts = (ROOT / "fonts" / "fonts.css").as_uri()
     html_doc = (f'<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="{fonts}">'
-                f'<style>{CSS}</style></head><body><div class="sheet">' + card(svg) * 4 + "</div></body></html>")
+                f'<style>{CSS}</style></head><body><div class="sheet">' + card(svg) * 4 + "</div>"
+                '<div class="sheet page2">' + BACK * 4 + "</div></body></html>")
     from playwright.async_api import async_playwright
     with tempfile.TemporaryDirectory() as d:
         tmp = pathlib.Path(d) / "card.html"
