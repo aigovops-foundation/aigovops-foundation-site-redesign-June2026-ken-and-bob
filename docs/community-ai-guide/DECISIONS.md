@@ -8,7 +8,7 @@ A change to any of these is a new dated entry below, not an edit.
 |---|---|---|---|
 | 1 | Name | Program and product keep their working names. The Rotary instance is **"AI guide for Rotary members, by the AiGovOps Foundation"**. One trademark review, reused for every instance. | `learning/ai-for-rotarians/` title, heading and copy (URL kept so shared links still work). Trademark review: Bob to book. Sponsoring club: to be named once a club agrees. |
 | 2 | Engine licence | **Apache-2.0** | When the engine is extracted in Phase 1 (its own repo). |
-| 3 | Canonical domain | **aigovops-foundation.com** for the web; **aigovops.community** for email; redirect aigovopsfoundation.org. | Pages already canonical. Checked 1 November: aigovopsfoundation.org and www already answer 301 to aigovops-foundation.com with the path kept, so nothing to change. |
+| 3 | Canonical domain | **aigovops-foundation.com** for the web; **aigovops.community** for email; redirect aigovopsfoundation.org. | Pages already canonical. The .org redirect is a DNS change for Bob. |
 | 4 | Rotary channel | **District governor first**, asking for acknowledgment and a listing, never endorsement of verdicts. | Bob, November plan. |
 | 5 | Phase 1 cohort | Name the ten by 1 December. Schedule the tribal session only once its payment is funded. | Ken. |
 | 6 | Cohort sponsor price | A new **Community Cohort** tier, priced in February from measured effort; quote "from $15,000" until then. | Ken. |
@@ -18,6 +18,11 @@ A change to any of these is a new dated entry below, not an edit.
 | 10 | Phone calls | **Park** the "Wren Calls You" spec until the Phase 2 gate. Nothing bought. | Spec doc marked parked. |
 | 11 | Donations | **One platform on every page: the Foundation's Stripe links**, asked for after the value is delivered. | All three learning pages; `scripts/test-learning.js` asserts it. |
 | 12 | One Tier 0 flow | Merge Wren's quick questions and *10 Questions About Your AI Policy* into a single Tier 0 that produces a starter rule set and a checker link. | Phase 1 engine work. |
+
+## Dated entries
+
+- **1 November 2026, decision 3:** no DNS change needed. aigovopsfoundation.org and www.aigovopsfoundation.org
+  already answer 301 to aigovops-foundation.com with the path kept (checked over HTTPS).
 
 ## Rotary checker changes (PRD Appendix A), shipped with these decisions
 
