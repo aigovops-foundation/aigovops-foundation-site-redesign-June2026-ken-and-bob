@@ -11,6 +11,7 @@ const ROOT = path.join(__dirname, "..");
 const PAGE_PATH = path.join(ROOT, "learning/ai-guide/index.html");
 const PAGE = fs.readFileSync(PAGE_PATH, "utf8");
 const SCRIPT = PAGE.match(/<!-- art:js:start -->\s*<script>([\s\S]*?)<\/script>\s*<!-- art:js:end -->/);
+const GREETING = PAGE.match(/var GREET = "([^"]+)";/)[1];
 const BASE_PAGE = execFileSync("git", ["show", "393f4b7:learning/ai-guide/index.html"], { cwd: ROOT, encoding: "utf8" });
 let passed = 0;
 let failed = 0;
@@ -237,6 +238,7 @@ function makeEnv(savedSteps) {
     keydown: function (id, value) { return dispatch("keydown", { id: id, value: value, key: "Enter", shiftKey: false }); },
     resolve: function (index, body, ok) { fetchCalls[index].resolve(body, ok); },
     pagehide: function () { if (pageListeners.pagehide) pageListeners.pagehide({ type: "pagehide" }); },
+    pageshow: function (persisted) { if (pageListeners.pageshow) pageListeners.pageshow({ type: "pageshow", persisted: persisted }); },
     runTimer: function (delay) {
       for (const [id, timer] of timers) {
         if (delay === undefined || timer.delay === delay) {
@@ -476,6 +478,65 @@ async function main() {
     assert.ok(env.text().includes("Here are three steps."));
     assert.strictEqual(env.counts.speak, 1);
     assert.strictEqual(env.counts.srStart, 1);
+  });
+
+  await runCase("fallback during active talk ends the session and requires fresh consent", async function () {
+    const env = makeEnv();
+    approveTalk(env);
+    const old = startRecognition(env);
+    finalResult(old, "Please suggest next steps");
+    if (old.onend) old.onend();
+    assert.strictEqual(env.counts.fetch, 1);
+    env.resolve(0, {}, false);
+    await flush();
+    assert.ok(env.text().includes("switch to quick questions"));
+    assert.ok(env.runTimer(1600));
+    assert.ok(env.chat.innerHTML.includes('data-one='));
+    assert.ok(!env.chat.innerHTML.includes('id="ag-msg"'));
+    assert.strictEqual(env.counts.srAbort, 1);
+    assert.strictEqual(env.counts.cancel, 3);
+    finalResult(old, "late talk after fallback");
+    if (old.onend) old.onend();
+    assert.strictEqual(env.counts.fetch, 1);
+    env.mode("talk");
+    assert.ok(hasId(env.chat.innerHTML, "ag-consent-yes"));
+    env.click("ag-mic");
+    send(env, "blocked until renewed");
+    assert.strictEqual(env.counts.fetch, 1);
+    assert.strictEqual(env.counts.srConstruct, 1);
+    env.click("ag-consent-yes");
+    env.click("ag-mic");
+    assert.strictEqual(env.counts.srConstruct, 2);
+  });
+
+  await runCase("pagehide and persisted pageshow scrub restored live conversation text", async function () {
+    const env = makeEnv();
+    approveChat(env);
+    send(env, "private visitor phrase");
+    env.resolve(0, { reply: "private reply phrase", next_steps: [], done: false });
+    await flush();
+    const restoredMarkup = env.chat.innerHTML;
+    assert.ok(restoredMarkup.includes("private visitor phrase"));
+    assert.ok(restoredMarkup.includes("private reply phrase"));
+    env.pagehide();
+    assert.ok(!env.chat.innerHTML.includes("private visitor phrase"));
+    assert.ok(!env.chat.innerHTML.includes("private reply phrase"));
+    assert.ok(hasId(env.chat.innerHTML, "ag-consent-yes"));
+    assert.ok(!env.chat.innerHTML.includes('id="ag-msg"'));
+    env.chat.innerHTML = restoredMarkup;
+    env.pageshow(true);
+    assert.ok(!env.chat.innerHTML.includes("private visitor phrase"));
+    assert.ok(!env.chat.innerHTML.includes("private reply phrase"));
+    assert.ok(hasId(env.chat.innerHTML, "ag-consent-yes"));
+    assert.ok(!env.chat.innerHTML.includes('id="ag-msg"'));
+    send(env, "blocked after restore");
+    env.click("ag-send");
+    assert.strictEqual(env.counts.fetch, 1);
+    env.click("ag-consent-yes");
+    send(env, "new conversation after restore");
+    assert.strictEqual(env.counts.fetch, 2);
+    const history = JSON.parse(env.fetchCalls[1].options.body).history;
+    assert.deepStrictEqual(history, [{ role: "wren", text: GREETING }]);
   });
 
   await runCase("static permission, storage, wire, and protected-flow contracts hold", function () {

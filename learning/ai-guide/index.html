@@ -479,7 +479,7 @@ textarea.ag-input{min-height:96px;resize:vertical}
     if (e.target.closest("#ag-notego")) { ans.note = ($("#ag-note").value || "").trim(); advance(); return; }
     if (e.target.closest("#ag-skip")) { ans.note = ""; advance(); return; }
     if (e.target.closest("#ag-back")) { idx = Math.max(0, idx - 1); var st = STEPS[idx]; pick = st.type === "multi" && Array.isArray(ans[st.id]) ? ans[st.id].slice() : []; render(); focusTurn(); return; }
-    if (e.target.closest("#ag-consent-yes")) { live.consent = { version: WREN_CONSENT_VERSION, mode: mode, gen: live.gen }; liveRender(); focusTurn(); return; }
+    if (e.target.closest("#ag-consent-yes")) { if (!live.history.length) live.history = [{ role:"wren", text:GREET }]; live.consent = { version: WREN_CONSENT_VERSION, mode: mode, gen: live.gen }; liveRender(); focusTurn(); return; }
     if (e.target.closest("#ag-consent-no")) { endLive(); mode = null; idx = 0; render(); focusTurn(); toast("No problem. Quick questions stay in your browser."); return; }
     if (e.target.closest("#ag-withdraw")) { endLive(); resetRec(); mode = null; idx = 0; render(); focusTurn(); toast("Stopped. Nothing more will be sent."); return; }
     if (e.target.closest("#ag-restart")) { endLive(); resetRec(); mode = null; idx = 0; render(); focusTurn(); return; }
@@ -595,13 +595,15 @@ textarea.ag-input{min-height:96px;resize:vertical}
     live.history.push({ role:"wren", text:"My live mode isn't available just now, so let's switch to quick questions. Same three next steps at the end." });
     liveRender();
     var gen = live.gen;
-    setTimeout(function(){ if (gen !== live.gen || !isLive()) return; mode = "steps"; idx = 0; render(); focusTurn(); }, 1600);
+    setTimeout(function(){ if (gen !== live.gen || !isLive()) return; endLive(); mode = "steps"; idx = 0; render(); focusTurn(); }, 1600);
   }
   function isLive(){ return mode === "chat" || mode === "talk"; }
   function hasConsent(){
     return !!(live.consent && live.consent.version === WREN_CONSENT_VERSION && live.consent.mode === mode && live.consent.gen === live.gen && isLive());
   }
-  window.addEventListener("pagehide", endLive);
+  function onPageHide(){ var wasLive = isLive(); endLive(); if (wasLive) liveRender(); }
+  window.addEventListener("pagehide", onPageHide);
+  window.addEventListener("pageshow", function(e){ if (e && e.persisted && isLive() && !hasConsent()) liveRender(); });
   function sendLive(text){
     if (!hasConsent()) return;
     text = String(text || "").trim();
