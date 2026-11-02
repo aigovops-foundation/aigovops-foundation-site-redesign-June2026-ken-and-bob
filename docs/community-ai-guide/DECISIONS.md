@@ -8,7 +8,7 @@ A change to any of these is a new dated entry below, not an edit.
 |---|---|---|---|
 | 1 | Name | Program and product keep their working names. The Rotary instance is **"AI guide for Rotary members, by the AiGovOps Foundation"**. One trademark review, reused for every instance. | `learning/ai-for-rotarians/` title, heading and copy (URL kept so shared links still work). Trademark review: Bob to book. Sponsoring club: to be named once a club agrees. |
 | 2 | Engine licence | **Apache-2.0** | When the engine is extracted in Phase 1 (its own repo). |
-| 3 | Canonical domain | **aigovops-foundation.com** for the web; **aigovops.community** for email; redirect aigovopsfoundation.org. | Pages already canonical. The .org redirect is a DNS change for Bob. |
+| 3 | Canonical domain | **aigovops-foundation.com** for the web; **aigovops.community** for email; redirect aigovopsfoundation.org. | Pages already canonical. Checked 1 November: aigovopsfoundation.org and www already answer 301 to aigovops-foundation.com with the path kept, so nothing to change. |
 | 4 | Rotary channel | **District governor first**, asking for acknowledgment and a listing, never endorsement of verdicts. | Bob, November plan. |
 | 5 | Phase 1 cohort | Name the ten by 1 December. Schedule the tribal session only once its payment is funded. | Ken. |
 | 6 | Cohort sponsor price | A new **Community Cohort** tier, priced in February from measured effort; quote "from $15,000" until then. | Ken. |
