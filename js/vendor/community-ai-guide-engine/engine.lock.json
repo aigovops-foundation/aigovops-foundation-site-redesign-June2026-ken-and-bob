@@ -1,8 +1,8 @@
 {
   "package": "community-ai-guide-engine",
-  "version": "0.4.1",
+  "version": "0.4.2",
   "repo": "aigovops-foundation/community-ai-guide-engine",
-  "commit": "b3d298057779ab5f6bb3fa25bd4b0fae65671adf",
+  "commit": "cafa414011ceb3e563a2ce68d8acf342e9decdcb",
   "ruleset": {
     "id": "rotary-2026-02",
     "version": "0.2",
@@ -11,7 +11,7 @@
   "files": {
     "community-ai-guide-engine.js": {
       "source": "dist/community-ai-guide-engine.js",
-      "sha256": "115a4b64746e4239a79de8ffc1a3d4d0b6e67befa31c745861ca7ffa8f685558"
+      "sha256": "8f34e5a9b81b7c2a70b80b4b29668e2300ad32065bf4ca7d211ce8a2ab109407"
     },
     "rotary-2026-02.golden.json": {
       "source": "fixtures/rotary-2026-02.golden.json",
@@ -26,6 +26,6 @@
       "sha256": "dc2e678ef3693c9ff92c21ad4ac2191a47e9e33c94d09cbf0be455d15098e875"
     }
   },
-  "sri": "sha384-lhJBHpfX4gzvmIXas+Ke3D3o17YZ8vJPyuZPJKXWGUeox6YKsAxkfb963q+Gp5g3",
+  "sri": "sha384-sqOXQMSU8U8Smv7Pqghu0MNYDYBI9Pjan1+sfks4iVn0AiuPu4e3Vwjr4Eumn/OW",
   "syncedBy": "node scripts/sync-engine.js"
 }
