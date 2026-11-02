@@ -1,0 +1,147 @@
+{
+  "schemaVersion": 1,
+  "id": "existing-meeting-notes",
+  "order": 2,
+  "title": "Notes you already wrote",
+  "summary": "Asking AI to tidy or summarize meeting notes a member already took by hand.",
+  "status": "draft-pending-content-review",
+  "ruleset": {
+    "id": "rotary-2026-02",
+    "version": "0.2"
+  },
+  "lesson": {
+    "scenario": "The club secretary typed up last week's board meeting and wants AI to turn the notes into a short summary for members. Most of it was routine, but one item was about a member's request for hardship help.",
+    "keyPoints": [
+      {
+        "text": "Summarizing notes from a routine meeting is a reasonable use. Keep personal details out.",
+        "sections": [
+          "§2",
+          "§5"
+        ],
+        "sourceIds": [
+          "rotary-ai-guidelines-2026",
+          "site-rotary-checker"
+        ]
+      },
+      {
+        "text": "Notes from a private or sensitive meeting, such as hardship, health, discipline or money, are confidential. Take those parts out first, or summarize them by hand.",
+        "sections": [
+          "§4",
+          "§5"
+        ],
+        "sourceIds": [
+          "rotary-ai-guidelines-2026",
+          "site-rotary-checker"
+        ]
+      },
+      {
+        "text": "If you're not sure whether a topic was sensitive, the meeting chair decides, not the AI tool.",
+        "sections": [
+          "§5"
+        ],
+        "sourceIds": [
+          "rotary-ai-guidelines-2026",
+          "site-rotary-checker"
+        ]
+      }
+    ],
+    "whyItMatters": "Members speak openly in a board meeting because they expect the notes to stay in the club. Pasting a hardship discussion into an AI tool breaks that expectation."
+  },
+  "safeAlternative": {
+    "title": "Summarize the routine parts only",
+    "steps": [
+      "Remove any sensitive item and anyone's name before you paste.",
+      "Ask AI to summarize the routine items only.",
+      "Write the sensitive item's summary yourself, or leave it out.",
+      "Ask the chair if you're unsure whether a topic was sensitive."
+    ]
+  },
+  "checkerEntry": {
+    "task": "notes",
+    "meetKind": "existing",
+    "prompt": "Opens the checker on meeting notes you already wrote. You answer whether the topic was sensitive and what goes in."
+  },
+  "outcomes": [
+    {
+      "if": "The meeting was routine and the notes hold only public club details.",
+      "selections": {
+        "task": "notes",
+        "meet": {
+          "kind": "existing",
+          "sens": "no"
+        },
+        "inputs": [
+          "public"
+        ],
+        "tool": "licensed"
+      },
+      "expectedLevel": "proceed",
+      "expectedWord": "Proceed with these checks",
+      "takeaway": "Allowed. Keep personal details out and check the summary."
+    },
+    {
+      "if": "One item was about a member's hardship request.",
+      "selections": {
+        "task": "notes",
+        "meet": {
+          "kind": "existing",
+          "sens": "yes"
+        },
+        "inputs": [
+          "public"
+        ],
+        "tool": "licensed"
+      },
+      "expectedLevel": "change",
+      "expectedWord": "Change this, then proceed",
+      "takeaway": "Take the private parts out first, or summarize them by hand."
+    },
+    {
+      "if": "You're not sure whether the topic was sensitive.",
+      "selections": {
+        "task": "notes",
+        "meet": {
+          "kind": "existing",
+          "sens": "unsure"
+        },
+        "inputs": [
+          "public"
+        ],
+        "tool": "licensed"
+      },
+      "expectedLevel": "ask",
+      "expectedWord": "Ask this person",
+      "takeaway": "Ask the meeting chair before you paste anything."
+    },
+    {
+      "if": "The notes list members' names and phone numbers, and nobody agreed.",
+      "selections": {
+        "task": "notes",
+        "meet": {
+          "kind": "existing",
+          "sens": "no"
+        },
+        "inputs": [
+          "contacts"
+        ],
+        "perm": {
+          "contacts": "no"
+        },
+        "tool": "licensed"
+      },
+      "expectedLevel": "dont",
+      "expectedWord": "Don't use this workflow",
+      "takeaway": "Take the names out or use placeholders."
+    }
+  ],
+  "sourceIds": [
+    "rotary-ai-guidelines-2026",
+    "site-rotary-checker"
+  ],
+  "ambiguities": [],
+  "review": {
+    "contentReviewer": null,
+    "reviewedOn": null,
+    "status": "pending"
+  }
+}

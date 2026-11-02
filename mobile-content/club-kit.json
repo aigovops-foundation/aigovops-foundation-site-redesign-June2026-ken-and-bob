@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "id": "club-session-kit",
+  "title": "Thirty minutes on AI at your club",
+  "status": "draft-pending-content-review",
+  "ruleset": {
+    "id": "rotary-2026-02",
+    "version": "0.2"
+  },
+  "durationMinutes": 30,
+  "groupSize": "4 to 30 members, in pairs",
+  "offline": true,
+  "materials": [
+    "One phone per pair with the app installed. No signal or account needed.",
+    "This script, on the facilitator's phone or printed.",
+    "Fictional details only. Nobody uses a real donor list, photo or meeting notes."
+  ],
+  "steps": [
+    {
+      "minutes": 3,
+      "title": "Open with a real task",
+      "facilitatorSays": "Most of us have been tempted to let AI write the newsletter. Today we'll check one real club task together. This is an independent guide from the AiGovOps Foundation, based on Rotary's AI guidelines. It isn't Rotary approval, and nobody here is being tested.",
+      "activity": "Read the newsletter case's scenario aloud.",
+      "caseId": "public-newsletter"
+    },
+    {
+      "minutes": 7,
+      "title": "Talk it through",
+      "facilitatorSays": "Before we open the app, what would you paste in, and what would you keep out? There are no wrong answers yet.",
+      "activity": "Pairs discuss two of the questions below, then share one answer each."
+    },
+    {
+      "minutes": 10,
+      "title": "Run the checker",
+      "facilitatorSays": "Now let's check a meeting note-taker. Each pair opens the case, taps ‘Try it in the checker’ and answers for a meeting you invent. Compare your verdicts.",
+      "activity": "Pairs run the checker exercise below on one phone.",
+      "caseId": "live-ai-transcription"
+    },
+    {
+      "minutes": 6,
+      "title": "Find the safe way",
+      "facilitatorSays": "Every verdict ends with one next step. What was yours, and what would you do differently next week?",
+      "activity": "Each pair reads out their next step. The facilitator reads the case's safe alternative."
+    },
+    {
+      "minutes": 4,
+      "title": "Recap",
+      "facilitatorSays": "Here's a short recap to paste into the club's notes. It names no one and isn't a certificate.",
+      "activity": "Share the recap text below from the facilitator's phone, if the club wants it."
+    }
+  ],
+  "discussionQuestions": [
+    "Which club tasks would you happily hand to AI, and which never?",
+    "What's the difference between public details the club wrote and material that's merely online?",
+    "Who would you ask if you weren't sure a meeting topic was sensitive?",
+    "How would you tell readers that AI helped write something?"
+  ],
+  "checkerExercise": {
+    "caseId": "live-ai-transcription",
+    "instructions": [
+      "Invent a meeting: decide whether its topic is routine or sensitive.",
+      "Open the case and tap ‘Try it in the checker’. Answer every question yourself; nothing is filled in for you.",
+      "Read the verdict and its one next step aloud.",
+      "Change one answer, such as someone objecting, and see what changes and why."
+    ]
+  },
+  "recap": {
+    "title": "Club session recap: AI and our club",
+    "placeholders": [
+      "{date}",
+      "{rulesetId}",
+      "{rulesetVersion}"
+    ],
+    "lines": [
+      "Club session recap · AI guide for Rotary members, by the AiGovOps Foundation",
+      "Date: {date}",
+      "We practiced checking a club task before using AI.",
+      "1. Public details the club wrote are the right input. Online isn't the same as free to use.",
+      "2. Donor details, club records, finances and contracts stay out of AI tools.",
+      "3. Names, photos and anything about a child need permission first; for children, written guardian approval.",
+      "4. No AI note-takers in sensitive meetings. For routine ones, ask everyone first.",
+      "5. No AI-made or AI-changed Rotary logos. Add the official logo by hand afterward.",
+      "6. Fact-check everything and label AI help.",
+      "Rule set {rulesetId} v{rulesetVersion}. Not certification, and not Rotary approval.",
+      "Questions about a use: rotarysupportcenter@rotary.org"
+    ]
+  },
+  "notThis": [
+    "Not certification: nobody passes or fails, and no certificate is issued.",
+    "No attendance list, sign-in or participant tracking.",
+    "Not a substitute for asking your club president, the meeting chair or the Rotary Support Center."
+  ],
+  "review": {
+    "contentReviewer": null,
+    "reviewedOn": null,
+    "status": "pending"
+  }
+}

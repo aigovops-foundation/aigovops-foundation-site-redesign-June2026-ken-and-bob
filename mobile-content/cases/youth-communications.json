@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "id": "youth-communications",
+  "order": 5,
+  "title": "Posts about youth programs",
+  "summary": "Writing about Interact, Rotaract, youth exchange or a scholarship with AI help.",
+  "status": "draft-pending-content-review",
+  "ruleset": {
+    "id": "rotary-2026-02",
+    "version": "0.2"
+  },
+  "lesson": {
+    "scenario": "Your club hosts a youth exchange student and runs an Interact club. You want AI to help write a post about their service day, and you have a great photo of the students.",
+    "keyPoints": [
+      {
+        "text": "A general mention of youth programs is fine. Keep children's names and images out.",
+        "sections": [
+          "§8"
+        ],
+        "sourceIds": [
+          "rotary-ai-guidelines-2026",
+          "site-rotary-checker"
+        ]
+      },
+      {
+        "text": "Anything that identifies a child or teen needs each guardian's approval in writing before it goes into an AI tool. Spoken approval isn't enough.",
+        "sections": [
+          "§8"
+        ],
+        "sourceIds": [
+          "rotary-ai-guidelines-2026",
+          "site-rotary-checker"
+        ]
+      },
+      {
+        "text": "Being public or online isn't permission, and changing or animating anyone's likeness needs consent too.",
+        "sections": [
+          "§7",
+          "§8"
+        ],
+        "sourceIds": [
+          "rotary-ai-guidelines-2026",
+          "site-rotary-checker"
+        ]
+      }
+    ],
+    "whyItMatters": "Young people can't always speak up for themselves online, and an AI tool may keep what you upload. The guardian decides, in writing."
+  },
+  "safeAlternative": {
+    "title": "Tell the story without identifying anyone",
+    "steps": [
+      "Describe the program and what it achieved, with no names or faces.",
+      "Write the draft with AI from those general details.",
+      "Add any approved photo yourself afterward, outside the AI tool.",
+      "Your district may have its own youth protection rules. Check them too."
+    ]
+  },
+  "checkerEntry": {
+    "task": "social",
+    "prompt": "Opens the checker with ‘Social post or invitation’ chosen. You say what goes in, including any young people, and the checker asks the follow-ups."
+  },
+  "outcomes": [
+    {
+      "if": "You mention the youth program in general, with no child named.",
+      "selections": {
+        "task": "social",
+        "inputs": [
+          "youth",
+          "public"
+        ],
+        "tool": "unsure"
+      },
+      "expectedLevel": "proceed",
+      "expectedWord": "Proceed with these checks",
+      "takeaway": "Allowed. Keep names and images out."
+    },
+    {
+      "if": "You'd upload a named student's photo, with only spoken approval from the guardian.",
+      "selections": {
+        "task": "social",
+        "inputs": [
+          "minors"
+        ],
+        "perm": {
+          "minors": "verbal"
+        },
+        "tool": "licensed"
+      },
+      "expectedLevel": "change",
+      "expectedWord": "Change this, then proceed",
+      "takeaway": "Get each guardian's approval in writing, then check again."
+    },
+    {
+      "if": "You'd upload the students' photo and haven't asked their guardians.",
+      "selections": {
+        "task": "social",
+        "inputs": [
+          "minors"
+        ],
+        "perm": {
+          "minors": "no"
+        },
+        "tool": "licensed"
+      },
+      "expectedLevel": "dont",
+      "expectedWord": "Don't use this workflow",
+      "takeaway": "Leave the children out and keep it general, or get written approval first."
+    }
+  ],
+  "sourceIds": [
+    "rotary-ai-guidelines-2026",
+    "site-rotary-checker",
+    "rotary-youth-protection"
+  ],
+  "ambiguities": [
+    {
+      "question": "Rotary's youth protection policies and district rules may set requirements beyond the AI guidelines. Which should the checker reflect?",
+      "currentCheckerBehaviour": "The checker encodes only the AI guidelines' rule: written guardian approval for anything identifying a minor. The lesson points to district rules without restating them.",
+      "escalateTo": "Content reviewer and a district youth protection officer"
+    }
+  ],
+  "review": {
+    "contentReviewer": null,
+    "reviewedOn": null,
+    "status": "pending"
+  }
+}

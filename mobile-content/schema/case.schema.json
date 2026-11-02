@@ -1,0 +1,118 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aigovops-foundation.com/mobile-content/schema/case.schema.json",
+  "title": "Learning case",
+  "description": "One task-led learning case. Lesson text explains the checker; it never replaces it. checkerEntry opens the checker on a task and never preselects a safety answer. outcomes are illustrations verified against the checker by test/validate.mjs and must never be loaded into the checker.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "id", "order", "title", "summary", "status", "ruleset", "lesson", "safeAlternative", "checkerEntry", "outcomes", "sourceIds", "ambiguities", "review"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "id": { "type": "string", "pattern": "^[a-z][a-z0-9-]{2,40}$" },
+    "order": { "type": "integer", "minimum": 1, "maximum": 6 },
+    "title": { "type": "string", "minLength": 4, "maxLength": 60 },
+    "summary": { "type": "string", "minLength": 20, "maxLength": 160 },
+    "status": { "enum": ["draft-pending-content-review"] },
+    "ruleset": { "$ref": "#/$defs/ruleset" },
+    "lesson": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["scenario", "keyPoints", "whyItMatters"],
+      "properties": {
+        "scenario": { "type": "string", "minLength": 40, "maxLength": 420 },
+        "keyPoints": {
+          "type": "array", "minItems": 2, "maxItems": 4,
+          "items": {
+            "type": "object", "additionalProperties": false,
+            "required": ["text", "sections", "sourceIds"],
+            "properties": {
+              "text": { "type": "string", "minLength": 20, "maxLength": 240 },
+              "sections": { "type": "array", "minItems": 1, "items": { "type": "string", "pattern": "^§([1-9]|1[01])$" } },
+              "sourceIds": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/sourceId" } }
+            }
+          }
+        },
+        "whyItMatters": { "type": "string", "minLength": 20, "maxLength": 300 }
+      }
+    },
+    "safeAlternative": {
+      "type": "object", "additionalProperties": false,
+      "required": ["title", "steps"],
+      "properties": {
+        "title": { "type": "string", "minLength": 4, "maxLength": 80 },
+        "steps": { "type": "array", "minItems": 2, "maxItems": 5, "items": { "type": "string", "minLength": 10, "maxLength": 220 } }
+      }
+    },
+    "checkerEntry": {
+      "type": "object", "additionalProperties": false,
+      "required": ["task", "prompt"],
+      "properties": {
+        "task": { "type": "string", "pattern": "^[a-z]+$" },
+        "meetKind": { "enum": ["existing", "live"] },
+        "prompt": { "type": "string", "minLength": 20, "maxLength": 200 }
+      }
+    },
+    "outcomes": {
+      "type": "array", "minItems": 3, "maxItems": 5,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["if", "selections", "expectedLevel", "expectedWord", "takeaway"],
+        "properties": {
+          "if": { "type": "string", "minLength": 15, "maxLength": 200 },
+          "selections": { "$ref": "#/$defs/selections" },
+          "expectedLevel": { "enum": ["proceed", "change", "ask", "dont"] },
+          "expectedWord": { "enum": ["Proceed with these checks", "Change this, then proceed", "Ask this person", "Don't use this workflow"] },
+          "takeaway": { "type": "string", "minLength": 15, "maxLength": 220 }
+        }
+      }
+    },
+    "sourceIds": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/sourceId" } },
+    "ambiguities": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["question", "currentCheckerBehaviour", "escalateTo"],
+        "properties": {
+          "question": { "type": "string", "minLength": 20, "maxLength": 300 },
+          "currentCheckerBehaviour": { "type": "string", "minLength": 20, "maxLength": 300 },
+          "escalateTo": { "type": "string", "minLength": 5, "maxLength": 120 }
+        }
+      }
+    },
+    "review": { "$ref": "#/$defs/pendingReview" }
+  },
+  "$defs": {
+    "sourceId": { "type": "string", "pattern": "^[a-z][a-z0-9-]{2,60}$" },
+    "ruleset": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "version"],
+      "properties": { "id": { "type": "string" }, "version": { "type": "string" } }
+    },
+    "pendingReview": {
+      "type": "object", "additionalProperties": false,
+      "required": ["contentReviewer", "reviewedOn", "status"],
+      "properties": {
+        "contentReviewer": { "type": "null" },
+        "reviewedOn": { "type": "null" },
+        "status": { "const": "pending" }
+      }
+    },
+    "selections": {
+      "description": "The checker's own state shape (learning/ai-for-rotarians/index.html blankState()). Values are checked against the checker's vocabulary by test/validate.mjs.",
+      "type": "object", "additionalProperties": false,
+      "required": ["task"],
+      "properties": {
+        "task": { "type": "string" },
+        "inputs": { "type": "array", "items": { "type": "string" } },
+        "perm": { "type": "object" },
+        "web": { "type": "string" },
+        "meet": {
+          "type": "object", "additionalProperties": false,
+          "properties": { "kind": { "type": "string" }, "sens": { "type": "string" }, "agree": { "type": "string" } }
+        },
+        "bot": { "type": "string" },
+        "tool": { "type": "string" }
+      }
+    }
+  }
+}

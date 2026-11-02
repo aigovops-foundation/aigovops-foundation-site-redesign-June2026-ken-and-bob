@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aigovops-foundation.com/mobile-content/schema/manifest.schema.json",
+  "title": "Mobile content bundle manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "contentVersion", "language", "ruleset", "status", "offlineRequired", "remoteFetch", "cases", "clubKit", "sources", "gates"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "contentVersion": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+(-[a-z0-9.]+)?$" },
+    "language": { "const": "en" },
+    "ruleset": { "$ref": "case.schema.json#/$defs/ruleset" },
+    "status": { "enum": ["draft-pending-content-review"] },
+    "offlineRequired": { "const": true },
+    "remoteFetch": { "const": false },
+    "cases": { "type": "array", "minItems": 6, "maxItems": 6, "items": { "type": "string", "pattern": "^cases/[a-z0-9-]+\\.json$" } },
+    "clubKit": { "const": "club-kit.json" },
+    "sources": { "const": "sources.json" },
+    "gates": {
+      "type": "object", "additionalProperties": false,
+      "required": ["contentReview", "rightsReview", "legalApproval", "trademarkReview"],
+      "properties": {
+        "contentReview": { "const": "pending" },
+        "rightsReview": { "const": "pending" },
+        "legalApproval": { "const": "pending" },
+        "trademarkReview": { "const": "pending" }
+      }
+    }
+  }
+}

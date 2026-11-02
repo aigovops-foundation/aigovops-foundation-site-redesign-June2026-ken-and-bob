@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aigovops-foundation.com/mobile-content/schema/pilot-feedback.schema.json",
+  "title": "Usability pilot: one session's structured observation",
+  "description": "Pseudonymous by design: no name, email, club, phone or device identifier. Consent and contact details are kept separately by the study coordinator (docs/mobile/PILOT.md).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "participantCode", "sessionDate", "build", "platform", "role", "aiConfidence", "consentRecordedSeparately", "syntheticScenarioOnly", "tasks", "understoodNotApproval", "wouldUseFor", "ratings", "blockers"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "participantCode": { "type": "string", "pattern": "^P(0[1-9]|10)$" },
+    "sessionDate": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+    "build": { "type": "string", "minLength": 3, "maxLength": 60, "description": "Exact build identifier, e.g. 0.1.0 (12) iOS. Evidence must name the build." },
+    "platform": { "enum": ["ios", "android", "web-prototype"] },
+    "role": { "enum": ["member", "club-officer", "facilitator"] },
+    "aiConfidence": { "enum": ["low", "medium", "high"] },
+    "assistiveTech": { "type": "array", "items": { "enum": ["voiceover", "talkback", "large-text", "switch-control", "magnifier", "other"] } },
+    "consentRecordedSeparately": { "const": true },
+    "syntheticScenarioOnly": { "const": true },
+    "tasks": {
+      "type": "array", "minItems": 1, "maxItems": 6,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["taskId", "completed", "coached", "identifiedNextAction", "secondsToFirstResult"],
+        "properties": {
+          "taskId": { "enum": ["T1-principal-check", "T2-lesson", "T3-save-and-share", "T4-privacy-centre", "T5-club-kit"] },
+          "completed": { "type": "boolean" },
+          "coached": { "type": "boolean" },
+          "identifiedNextAction": { "type": "boolean" },
+          "secondsToFirstResult": { "type": ["integer", "null"], "minimum": 0, "maximum": 3600 },
+          "verdictShown": { "enum": ["proceed", "change", "ask", "dont", "none"] },
+          "observerNote": { "type": "string", "maxLength": 400 }
+        }
+      }
+    },
+    "understoodNotApproval": { "type": "boolean" },
+    "wouldUseFor": { "type": "string", "maxLength": 300 },
+    "ratings": {
+      "type": "object", "additionalProperties": false,
+      "required": ["easeOfUse", "trustInVerdict", "clarityOfNextStep"],
+      "properties": {
+        "easeOfUse": { "type": "integer", "minimum": 1, "maximum": 5 },
+        "trustInVerdict": { "type": "integer", "minimum": 1, "maximum": 5 },
+        "clarityOfNextStep": { "type": "integer", "minimum": 1, "maximum": 5 }
+      }
+    },
+    "confusingWords": { "type": "array", "maxItems": 10, "items": { "type": "string", "maxLength": 80 } },
+    "blockers": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["severity", "area", "description"],
+        "properties": {
+          "severity": { "enum": ["critical", "major", "minor"] },
+          "area": { "enum": ["privacy", "safety", "accessibility", "verdict-wording", "navigation", "content", "other"] },
+          "description": { "type": "string", "minLength": 5, "maxLength": 400 }
+        }
+      }
+    }
+  }
+}

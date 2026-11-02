@@ -1,0 +1,70 @@
+# Release preparation checklist: accounts, rights, SDK, store forms (T12)
+
+**Status: preparation only. Nothing here is passed.** No credential was requested, no account
+enrolment or paid enrolment started, no store form submitted, no platform attestation made.
+Every store answer must describe **the actual binary submitted**, verified on that build.
+
+Legend: ☐ open · ⏸ held (Bob's instruction) · ✖ missing (known not to exist)
+
+## A. Developer accounts (existing Foundation organization accounts)
+
+Bob confirmed both organization developer accounts **exist**. Existence is the only verified fact.
+Read-only browser checks by the parent opened Apple at `/login` and Google at `/console/signup`
+in the current profile; that proves neither presence nor absence.
+
+| # | Item | Apple | Google Play | Status |
+|---|---|---|---|---|
+| A1 | Account exists | Yes (Bob) | Yes (Bob) | Stated, not inspected |
+| A2 | Organization verification complete | Unverified | Unverified | ☐ |
+| A3 | Exact legal entity name on the account | Unverified | Unverified | ☐ must match the listing's seller/developer name |
+| A4 | Team ID / Developer account ID | Unverified | Unverified | ☐ |
+| A5 | D-U-N-S number | **Missing** | **Missing** (if Play requires it for the organization) | ✖ ⏸ — Bob: no D-U-N-S; anything that depends on it is on hold |
+| A6 | Who holds Admin / Account Holder; least-privilege roles for others | Unverified | Unverified | ☐ |
+| A7 | App record registered | Unverified | Unverified | ☐ |
+| A8 | Bundle ID / application ID | Proposed only: `org.aigovops.rotaryguide` | Proposed only: `org.aigovops.rotaryguide` | ☐ decide; irreversible once published |
+| A9 | Signing: Apple distribution certificate/profile; Play App Signing + upload key custody | Unverified | Unverified | ☐ keys in 1Password, never in a repo |
+| A10 | Paid agreements / banking / tax forms | Not needed for a free, no-payment v1 | Not needed for a free, no-payment v1 | ⏸ |
+| A11 | Play personal-account testing rule (12 testers, 14 days) | n/a | Applies to **new personal** accounts; confirm it does not apply to this organization account | ☐ verify account type (A2/A3) |
+
+## B. Name, icon and rights
+
+| # | Item | Status |
+|---|---|---|
+| R1 | Trademark review of “AI guide for Rotary members, by the AiGovOps Foundation” — use of “Rotary” in the store name and subtitle | ☐ counsel |
+| R2 | Icon is original Foundation artwork, unlike the Rotary wheel or any Rotary mark | ☐ not designed |
+| R3 | No Rotary logo, wheel, Masterbrand or club logo in the binary, screenshots or listing (`mobile-content/sources.json` → excluded) | ☐ verify on build |
+| R4 | Fonts: OFL 1.1; add each family's copyright/RFN notice to the in-app licences screen | ☐ |
+| R5 | Rotary AI guideline source: canonical URL and § numbering confirmed by a reviewer | ☐ unresolved (see `sources.json`) |
+| R6 | Content licence for Foundation text (engine direction is Apache-2.0; content licence undecided) | ☐ founders |
+| R7 | Every screen and the listing say: independent, not operated or endorsed by Rotary International, not approval | ☐ verify on build |
+
+## C. SDK, API and build
+
+| # | Item | Status |
+|---|---|---|
+| S1 | iOS: built with the Xcode/SDK minimum Apple requires on the submission date ([Upcoming Requirements](https://developer.apple.com/news/upcoming-requirements/)) | ☐ check at build time |
+| S2 | Android: target API level meets Play's requirement on the submission date ([Target API level](https://support.google.com/googleplay/android-developer/answer/11926878)) | ☐ check at build time |
+| S3 | Third-party SDK inventory from the lockfile; any SDK that collects data changes the forms below | ☐ |
+| S4 | Apple privacy manifest (`PrivacyInfo.xcprivacy`) consistent with S3 and required-reason APIs | ☐ |
+| S5 | No network call in the offline path (M1) — automated test in the mobile repo | ☐ |
+| S6 | Wren absent or hidden unless configured; fails closed (W5) | ☐ |
+| S7 | Build number and commit SHA recorded with every submitted binary | ☐ |
+
+## D. Store forms (draft answers for the v1 scope; re-verify on the actual binary)
+
+| Form | Draft answer if the binary matches v1 scope | Depends on |
+|---|---|---|
+| Apple App Privacy | “Data Not Collected” — only if S3 shows no collecting SDK, no analytics, no crash reporting to the developer, Wren off | M1–M6, S3 |
+| Play Data safety | No data collected or shared; same conditions | M1–M6, S3 |
+| Play account deletion | Not applicable: no accounts | M7 |
+| Apple age rating / Play content rating (IARC) | Questionnaire answered from the build; expected low rating, no user-generated content | Build |
+| Play AI-generated content | Not applicable while Wren is off; required in-app reporting if Wren ships | W4 |
+| Privacy policy URL | Required by both stores. The live page is a draft for founder/legal review and must not be published as final without sign-off | Founders + counsel |
+| Support URL / contact | Foundation-owned contact | Founders |
+| Apple export compliance | Expected: standard HTTPS only, or none in v1 | Build |
+| Pricing | Free, no in-app purchases | ⏸ funding gates |
+
+## E. Listing and reviewer notes
+
+Draft text: [`STORE-LISTING-DRAFT.md`](STORE-LISTING-DRAFT.md). Pilot: [`PILOT.md`](PILOT.md).
+Funding: [`FUNDING-GATES.md`](FUNDING-GATES.md). Data: [`DATA-MAP.md`](DATA-MAP.md).
