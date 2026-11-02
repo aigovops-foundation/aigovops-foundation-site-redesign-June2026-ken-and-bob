@@ -46,5 +46,6 @@ The live `privacy.html` keeps its draft warning.
 10. Content reviewer for the six cases and four open ambiguities; district youth-protection input.
 11. Volunteer availability, coordinator and consent form for the pilot.
 12. Store review outcome for the actual binary.
-13. Versioned policy-pack schema, import validation, Rotary parity and non-Rotary isolation tests
-    against the exact engine/mobile builds.
+13. Physical-device verification of offline import, Rotary parity and non-Rotary isolation;
+    versioned pack schemas and source-level tests are present on the review branches, but are
+    not a substitute for real iOS/Android and independent organization-content review.

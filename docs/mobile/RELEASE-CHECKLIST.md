@@ -1,7 +1,7 @@
 # Release preparation checklist: accounts, rights, SDK, store forms (T12)
 
-**Status: preparation only. Nothing here is passed.** No credential was requested, no account
-enrolment or paid enrolment started, no store form submitted, no platform attestation made.
+**Status: preparation only. Source checks are not store approval.** No credential was requested,
+no account enrolment or paid enrolment started, no store form submitted, no platform attestation made.
 Every store answer must describe **the actual binary submitted**, verified on that build.
 
 Legend: ☐ open · ⏸ held (Bob's instruction) · ✖ missing (known not to exist)
@@ -31,9 +31,9 @@ in the current profile; that proves neither presence nor absence.
 | # | Item | Status |
 |---|---|---|
 | R1 | Trademark review of the generic working name “Community AI Guide”; separately review Rotary example wording, without implying it owns or endorses the app | ☐ counsel |
-| R2 | Icon is original Foundation artwork, unlike the Rotary wheel or any Rotary mark | ☐ original book/next-step draft generated; build and rights review pending |
+| R2 | Icon is original Foundation artwork, unlike the Rotary wheel or any Rotary mark | Book/next-step artwork is present in the iOS and Android asset sets; ☐ rights review and review of the final packaged assets |
 | R3 | No Rotary logo, wheel, Masterbrand or club logo in the binary, screenshots or listing (`mobile-content/sources.json` → excluded) | ☐ verify on build |
-| R4 | Fonts: OFL 1.1; add each family's copyright/RFN notice to the in-app licences screen | ☐ |
+| R4 | Fonts: OFL 1.1; add each family's copyright/RFN notice to the in-app licences screen | Source: the app's About screen names the OFL and shows each font's copyright/RFN notice; the full licence is bundled separately. ☐ confirm on the submitted build |
 | R5 | Rotary AI guideline source: canonical URL and § numbering confirmed by a reviewer | ☐ unresolved (see `sources.json`) |
 | R6 | Content licence for Foundation text (engine direction is Apache-2.0; content licence undecided) | ☐ founders |
 | R7 | Rotary example views and listing references disclose independence, no Rotary International endorsement, and no approval. Custom-organization views use their own identity and disclaimers, never Rotary wording by fallback | ☐ verify on build |
@@ -42,13 +42,13 @@ in the current profile; that proves neither presence nor absence.
 
 | # | Item | Status |
 |---|---|---|
-| S1 | iOS: built with the Xcode/SDK minimum Apple requires on the submission date ([Upcoming Requirements](https://developer.apple.com/news/upcoming-requirements/)) | ☐ check at build time |
-| S2 | Android: target API level meets Play's requirement on the submission date ([Target API level](https://support.google.com/googleplay/android-developer/answer/11926878)) | ☐ check at build time |
-| S3 | Third-party SDK inventory from the lockfile; any SDK that collects data changes the forms below | ☐ |
-| S4 | Apple privacy manifest (`PrivacyInfo.xcprivacy`) consistent with S3 and required-reason APIs | ☐ |
-| S5 | No network call in the offline path (M1) — automated test in the mobile repo | ☐ |
-| S6 | Wren absent or hidden unless configured; fails closed (W5) | ☐ |
-| S7 | Build number and commit SHA recorded with every submitted binary | ☐ |
+| S1 | iOS: built with the Xcode/SDK minimum Apple requires on the submission date ([Upcoming Requirements](https://developer.apple.com/news/upcoming-requirements/)) | Since April 28, 2026: Xcode 26+ with iOS 26+ SDK. A local **unsigned** Release archive built with Xcode 26.6/iOS 26.5 SDK; ☐ confirm the signed submission binary and re-check the requirement on submission day |
+| S2 | Android: target API level meets Play's requirement on the submission date ([Target API level](https://support.google.com/googleplay/android-developer/answer/11926878)) | Since August 31, 2026: new apps target API 36+. Source targets 36; ☐ check the actual release bundle and re-check the requirement on submission day |
+| S3 | Third-party SDK inventory from the lockfile; any SDK that collects data changes the forms below | Source: only Capacitor App/Core/Preferences/Share and `@noble/hashes` are runtime dependencies; audit reports no runtime advisories. ☐ inspect the exact packaged SDK inventory and re-evaluate store forms |
+| S4 | Apple privacy manifest (`PrivacyInfo.xcprivacy`) consistent with S3 and required-reason APIs | Source manifest declares `UserDefaults` reason `CA92.1`, no tracking or collected data; the unsigned archive contains the byte-identical app manifest and the Capacitor/Cordova framework manifests. ☐ audit all packaged SDK usage and final signed build |
+| S5 | No network call in the offline path (M1) — automated test in the mobile repo | Automated source tests stub network and assert no calls; default build uses `connect-src 'none'`. ☐ independently capture device traffic and check source-link navigation |
+| S6 | Wren absent or hidden unless configured; fails closed (W5) | Automated tests assert no Wren UI/chunk/route in the default build; preview remains disabled unless explicitly configured. ☐ verify on actual device; provider/governance approvals remain open |
+| S7 | Build number and commit SHA recorded with every submitted binary | The unsigned iOS archive is version `1.0 (1)` from mobile source commit `263ee7a81081186bd1d38a3cbfc8e35a151814e6`; its app privacy manifest and engine bundle match source exactly. It is **not** a signed or submitted build. ☐ record the final Android/iOS artifact hashes, version/build and exact commit before any submission |
 
 ## D. Store forms (draft answers for the v1 scope; re-verify on the actual binary)
 
