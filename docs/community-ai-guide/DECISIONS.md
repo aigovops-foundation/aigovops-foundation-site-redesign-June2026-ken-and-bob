@@ -21,6 +21,7 @@ A change to any of these is a new dated entry below, not an edit.
 
 ## Dated entries
 
+- **2 November 2026, legacy web Wren:** Chat and Talk require versioned, in-memory agreement; this is web-only and does not satisfy mobile, backend-attestation, legal, rollout or upstream-retention gates.
 - **1 November 2026, decision 3:** no DNS change needed. aigovopsfoundation.org and www.aigovopsfoundation.org
   already answer 301 to aigovops-foundation.com with the path kept (checked over HTTPS).
 - **1 November 2026, mobile product scope:** Bob requested: “make rotary just the example - fully

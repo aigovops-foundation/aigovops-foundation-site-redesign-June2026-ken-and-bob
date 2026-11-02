@@ -460,5 +460,16 @@ section("[13] Delete my data (site page)");
   ok(/Remember on this device/.test(priv), "the privacy page explains Remember on this device");
 }
 
+section("[14] Legacy Wren consent gate");
+{
+  const result = spawnSync(process.execPath, [path.join(ROOT, "scripts/test-wren-consent.js")], {
+    cwd: ROOT, encoding: "utf8", maxBuffer: 2 * 1024 * 1024
+  });
+  if (result.stdout) process.stdout.write(result.stdout);
+  if (result.stderr) process.stderr.write(result.stderr);
+  ok(!result.error && result.status === 0, "the Wren consent VM suite passes" +
+    (result.error ? " (" + result.error.message + ")" : result.status !== 0 ? " (exit " + result.status + ")" : ""));
+}
+
 console.log("\nLEARNING: " + pass + " passed, " + fail + " failed");
 process.exit(fail ? 1 : 0);
