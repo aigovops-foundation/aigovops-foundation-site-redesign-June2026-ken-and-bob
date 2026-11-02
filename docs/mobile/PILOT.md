@@ -18,10 +18,13 @@ approval, a named coordinator, a consent form reviewed by counsel, and an instal
   iOS and Android represented.
 - Voluntary; can stop at any time; no payment; no youth participants.
 - Recruitment wording must not imply Rotary International sponsorship.
+- This first script tests the selected Rotary example pack; a separate non-Rotary organization
+  must supply its own approved policy pack before a real-world pilot of that configuration.
 
 ## Session rules
 
-- Fresh offline install of an identified build (record version, build number, commit SHA). Airplane
+- Fresh offline install of an identified build (record version, build number, commit SHA). Choose
+  the Rotary example pack explicitly; verify an invalid or missing pack gives no verdict. Airplane
   mode on for T1–T3 to prove offline use.
 - **Fictional scenarios only.** Participants never enter or show real donor lists, photos, minutes or
   member details. The observer stops the task if they start to.

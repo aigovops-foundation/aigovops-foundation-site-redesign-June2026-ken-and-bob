@@ -1,8 +1,16 @@
 # docs/mobile — release, privacy and pilot preparation
 
-For **AI guide for Rotary members, by the AiGovOps Foundation** (mobile v1: offline checker, six
-lessons, club kit, optional local records and native sharing; no account, no payments, no voice;
-Wren off until configured and separately gated). Content lives in [`mobile-content/`](../../mobile-content/README.md).
+For **Community AI Guide** (working name), an independent, offline-first guide for any organization
+to use with its own versioned, locally installed policy and content pack. The Rotary pack is the
+fully populated example (six lessons and club kit); its rules must never apply to a different
+organization by default. Without a selected, valid pack, there can be no policy verdict. Mobile
+v1 uses no account, payments or voice; Wren is off until separately configured and gated. Rotary
+example content lives in [`mobile-content/`](../../mobile-content/README.md).
+
+An organization must provide and review its own rules, source references, task questions, learning
+content and escalation contacts. V1 pack import is on-device and offline; an online multi-tenant
+admin service is not part of this release. The shared engine and mobile app must prove that an
+independently configured organization receives only its own results and citations.
 
 | Doc | Plan task | Covers |
 |---|---|---|
@@ -30,9 +38,12 @@ The live `privacy.html` keeps its draft warning.
    are on hold.
 7. Whether the Play personal-account 12-tester/14-day rule applies (expected not, for an organization
    account; verify the account type).
-8. Trademark review of the name; original icon; content licence decision.
-9. Canonical public URL and § numbering of Rotary's AI Guidelines for Members (Feb 2026): not resolved
-   (HTTP 429 / 404 on 2026-11-02).
+8. Trademark review of the generic app name and separately of Rotary example wording; original
+   icon; content licence decision.
+9. Canonical public URL and § numbering of Rotary's AI Guidelines for Members (Feb 2026): not
+   resolved. A reachable District 7680 mirror exists; it is not a confirmed canonical edition.
 10. Content reviewer for the six cases and four open ambiguities; district youth-protection input.
 11. Volunteer availability, coordinator and consent form for the pilot.
 12. Store review outcome for the actual binary.
+13. Versioned policy-pack schema, import validation, Rotary parity and non-Rotary isolation tests
+    against the exact engine/mobile builds.

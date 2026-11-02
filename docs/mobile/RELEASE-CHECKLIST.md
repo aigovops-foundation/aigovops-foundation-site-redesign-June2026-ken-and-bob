@@ -21,7 +21,7 @@ in the current profile; that proves neither presence nor absence.
 | A5 | D-U-N-S number | **Missing** | **Missing** (if Play requires it for the organization) | ✖ ⏸ — Bob: no D-U-N-S; anything that depends on it is on hold |
 | A6 | Who holds Admin / Account Holder; least-privilege roles for others | Unverified | Unverified | ☐ |
 | A7 | App record registered | Unverified | Unverified | ☐ |
-| A8 | Bundle ID / application ID | Proposed only: `org.aigovops.rotaryguide` | Proposed only: `org.aigovops.rotaryguide` | ☐ decide; irreversible once published |
+| A8 | Bundle ID / application ID | Proposed only: `org.aigovops.communityaiguide` | Proposed only: `org.aigovops.communityaiguide` | ☐ decide; irreversible once published |
 | A9 | Signing: Apple distribution certificate/profile; Play App Signing + upload key custody | Unverified | Unverified | ☐ keys in 1Password, never in a repo |
 | A10 | Paid agreements / banking / tax forms | Not needed for a free, no-payment v1 | Not needed for a free, no-payment v1 | ⏸ |
 | A11 | Play personal-account testing rule (12 testers, 14 days) | n/a | Applies to **new personal** accounts; confirm it does not apply to this organization account | ☐ verify account type (A2/A3) |
