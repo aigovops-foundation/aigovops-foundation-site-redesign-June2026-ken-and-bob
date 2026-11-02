@@ -328,6 +328,7 @@ section("[11] Returning visitors: check codes and Remember on this device");
   const handler = g.slice(g.indexOf('if (e.target.id === "ag-remember")'), g.indexOf('if (e.target.id === "ag-remember")') + 400);
   ok(/if \(e\.target\.checked\) \{ saveSteps/.test(handler), "Wren saves only when the box is ticked");
   ok(/Last time \('\+esc\(when\)\+'\), Wren suggested:/.test(js) && /id="ag-forget"/.test(js), "a returning visitor sees last time's steps, with Forget");
+  ok(/stepCard\(k, returnNote\(when, sv\.k\)\)/.test(js) && /My earlier answers weren't kept, only these suggestions/.test(js), "a remembered “talk” card emails what was kept, not an empty summary");
   ok(/unless|If you tick Remember, this browser keeps only the next steps Wren suggested, never your words/.test(g), "the privacy line stays true: only the suggested steps, never words");
 }
 
@@ -355,6 +356,8 @@ section("[13] Delete my data (site page)");
   ok(!/location\.search|URLSearchParams|[?&]t=/.test(dd), "it never reads or builds a token in a query string");
   ok(/id="dd-website" name="website"/.test(dd) && /website:\$\("#dd-website"\)\.value/.test(dd), "it sends the honeypot field");
   ok(/post\("\/request"/.test(dd) && /post\("\/preview"/.test(dd) && /post\("\/confirm"/.test(dd), "it uses the three routes: request, preview, confirm");
+  ok(/if \(res\.status === 200 \|\| \(res\.status === 500 && d\.deleted\)\) token = "";/.test(dd), "the link is dropped only once the server says it was used, so other errors can be retried");
+  ok(!/Courier New/.test(dd), "it uses the design system's mono face, not Courier New");
   const js = dd.slice(dd.indexOf('var API = "https://community'));
   const inner = js.match(/innerHTML = [^;]+;/g) || [];
   // Strip what's safe (esc(...), list(...) which escapes each item, and length checks), then no raw server field may remain.

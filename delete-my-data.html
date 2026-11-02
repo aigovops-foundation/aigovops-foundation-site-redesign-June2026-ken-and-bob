@@ -17,7 +17,7 @@
   <script defer data-domain="aigovops-foundation.com" src="https://plausible.io/js/script.js"></script>
   <style>
     .legal-hero { background: var(--garden-deep-cream); border-bottom: 1px solid var(--garden-line); padding: 56px 0 40px; }
-    .legal-hero .hero-eyebrow { font-size:.72rem;font-weight:600;font-family:'Courier New',monospace;text-transform:uppercase;letter-spacing:.14em;color:var(--garden-green-ink);margin-bottom:10px; }
+    .legal-hero .hero-eyebrow { font-size:.72rem;font-weight:600;font-family:var(--wc-mono, 'IBM Plex Mono', monospace);text-transform:uppercase;letter-spacing:.14em;color:var(--garden-green-ink);margin-bottom:10px; }
     .legal-hero h1 { font-weight:600; margin:0 0 12px; }
     .legal-body { padding: 44px 0 64px; }
     .legal-body .container { max-width: 760px; }
@@ -41,7 +41,7 @@
     .dd-muted { color: var(--garden-ink-soft, #5b5a52) !important; font-size:15px; }
     .dd-list { margin:0 0 0 1.1em; }
     .dd-receipt h3 { margin:14px 0 6px; font-size:1.05rem; }
-    .dd-addr { font-family:'Courier New',monospace; font-weight:600; }
+    .dd-addr { font-family:var(--wc-mono, 'IBM Plex Mono', monospace); font-weight:600; }
     .dd-panel :focus-visible { outline: 3px solid var(--garden-green-ink, #1F5E3A); outline-offset: 2px; }
   </style>
 </head>
@@ -216,7 +216,9 @@ if (t && n) t.addEventListener('click', () => { const o = n.classList.toggle('op
     btn.disabled = true; say("Deleting…");
     post("/confirm", { token:token }).then(function(res){
       var d = res.d || {};
-      if (res.status === 200 || res.status === 500) token = "";   // the link is spent either way
+      // The link is spent only once the server says so: a receipt (200), or a partial one (500 with "deleted").
+      // Any other failure keeps it, so pressing the button again retries with the same link.
+      if (res.status === 200 || (res.status === 500 && d.deleted)) token = "";
       if (res.status === 200 && d.ok) {
         say("Done.", ""); count("Delete my data: confirmed");
         $("#dd-check-h").textContent = "Deleted";
@@ -230,7 +232,8 @@ if (t && n) t.addEventListener('click', () => { const o = n.classList.toggle('op
       if (res.status === 500 && d.deleted) {
         say(d.error || "Some of it couldn’t be deleted.", "bad");
         $("#dd-check-body").innerHTML = '<div class="dd-receipt"><h3>Deleted</h3>' + list(d.deleted)
-          + '<h3>Not deleted yet</h3>' + list(d.failed) + '<p>' + esc(d.error || "") + '</p></div>';
+          + '<h3>Not deleted yet</h3>' + list(d.failed) + '<p>' + esc(d.error || "") + '</p>'
+          + '<p class="dd-muted">That link is used up. To try again, <a href="delete-my-data.html">ask for a new one</a>, or email bob.rapp@aigovops.community.</p></div>';
         return;
       }
       btn.disabled = false;
