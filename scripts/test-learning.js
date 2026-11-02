@@ -231,17 +231,26 @@ section("[9] All learning pages");
 }
 ok(fs.existsSync(path.join(ROOT, "docs/community-ai-guide/DECISIONS.md")), "the twelve agreed decisions are recorded in docs/community-ai-guide/DECISIONS.md");
 
-section("[10] Club-program kit: the QR card");
+section("[10] Printable QR cards: the Rotary card and the any-group card");
 {
-  const pdf = path.join(ROOT, "learning/ai-for-rotarians/qr-card.pdf"), svg = path.join(ROOT, "learning/ai-for-rotarians/qr.svg");
-  ok(fs.existsSync(pdf) && fs.statSync(pdf).size > 20000 && fs.readFileSync(pdf).slice(0, 5).toString() === "%PDF-", "the printable QR card PDF is there");
-  ok(fs.existsSync(svg) && /<svg[\s\S]*<path/.test(fs.readFileSync(svg, "utf8")), "the QR code is there as a vector SVG");
-  const pdfText = fs.readFileSync(pdf, "latin1");
-  ok((pdfText.match(/\/Type\s*\/Page[^s]/g) || []).length === 2, "the card has a back page (do's and don'ts) for double-sided printing");
-  ok(/If in doubt, don't upload it/.test(read("scripts/build_qr_card.py")), "the back closes on the guidelines' own rule of thumb");
   const builder = read("scripts/build_qr_card.py");
-  ok(/TARGET = "https:\/\/www\.aigovops-foundation\.com\/learning\/ai-for-rotarians\/\?utm_source=qr-card"/.test(builder), "the card points at the canonical guide URL, tagged so scans can be counted");
-  ok(/qr-card\.pdf/.test(page) && /qr\.svg/.test(page), "the guide links the card and the code for club programs");
+  ok(/If in doubt, don't upload it/.test(builder), "the backs close on the guidelines' own rule of thumb");
+  ok(/SITE = "https:\/\/www\.aigovops-foundation\.com"/.test(builder) && /utm_source=qr-card/.test(builder), "each card points at the canonical site, tagged so scans can be counted");
+  ok(/scrollHeight > el\.clientHeight/.test(builder) && /raise SystemExit/.test(builder), "the build fails rather than clip or spill a card whose text no longer fits");
+  for (const [slug, pagePath, label] of [["ai-for-rotarians", ROTARY, "the Rotary guide"], ["ai-guide", GUIDE, "Wren's guide"]]) {
+    const pdf = path.join(ROOT, "learning", slug, "qr-card.pdf"), svg = path.join(ROOT, "learning", slug, "qr.svg");
+    ok(fs.existsSync(pdf) && fs.statSync(pdf).size > 20000 && fs.readFileSync(pdf).slice(0, 5).toString() === "%PDF-", slug + ": the printable card PDF is there");
+    ok(fs.existsSync(svg) && /<svg[\s\S]*<path/.test(fs.readFileSync(svg, "utf8")), slug + ": the QR code is there as a vector SVG");
+    const pages = (fs.readFileSync(pdf, "latin1").match(/\/Type\s*\/Page[^s]/g) || []).length;
+    ok(pages === 2, slug + ": exactly two pages, fronts then do's-and-don'ts backs (got " + pages + ")");
+    ok(new RegExp('"slug": "' + slug + '"').test(builder), slug + ": the builder renders this card");
+    const html = read(pagePath);
+    ok(html.includes("learning/" + slug + "/qr-card.pdf") && html.includes("learning/" + slug + "/qr.svg"), label + " links its card and its code");
+  }
+  // The any-group card is general guidance: it must not borrow Rotary's name or claim to be its rules.
+  const anyGroup = builder.slice(builder.indexOf('"slug": "ai-guide"'));
+  ok(!/Rotary/.test(anyGroup.slice(0, anyGroup.indexOf("},\n]"))), "the any-group card never mentions Rotary");
+  ok(/no expert has checked/.test(anyGroup), "the any-group card carries the first test interview's worry: unchecked AI advice");
 }
 
 console.log("\nLEARNING: " + pass + " passed, " + fail + " failed");
