@@ -1,0 +1,31 @@
+{
+  "package": "community-ai-guide-engine",
+  "version": "0.1.0",
+  "repo": "aigovops-foundation/community-ai-guide-engine",
+  "commit": "ab83f6c350b8c28a42bd45fd8170e0973cdf05e0",
+  "ruleset": {
+    "id": "rotary-2026-02",
+    "version": "0.2",
+    "reviewed": "2026-11-01"
+  },
+  "files": {
+    "community-ai-guide-engine.js": {
+      "source": "dist/community-ai-guide-engine.js",
+      "sha256": "7ae20a128cbeb7eb0512e6a3f2fa69f63e39a61147ce5eb0bc0c961592eaece1"
+    },
+    "rotary-2026-02.golden.json": {
+      "source": "fixtures/rotary-2026-02.golden.json",
+      "sha256": "dabdec7ff16c492e37eb978d5dcdbacc6d92e777e07cf2477ad4a7f33ef660e0"
+    },
+    "LICENSE": {
+      "source": "LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    "NOTICE": {
+      "source": "NOTICE",
+      "sha256": "dc2e678ef3693c9ff92c21ad4ac2191a47e9e33c94d09cbf0be455d15098e875"
+    }
+  },
+  "sri": "sha384-aseDKpRuzt7+o/GtOviak/GqKpwuQumO+C9Dy0kcUAfEYfzmB+T4/myIRdNIly0J",
+  "syncedBy": "node scripts/sync-engine.js"
+}

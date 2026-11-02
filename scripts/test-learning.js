@@ -5,14 +5,14 @@
  *
  *   node scripts/test-learning.js
  *
- * The checker's rules live in learning/ai-for-rotarians/index.html between `rules:start` and
- * `rules:end` as plain data and pure functions. This test loads exactly that block in a Node vm,
- * so it exercises the code the page runs, not a copy of it.
+ * The Rotary checker uses the pinned Community AI Guide engine. This test runs the vendored
+ * classic-script artifact and proves the page adapter aliases that API without duplicating rules.
  */
 "use strict";
 const fs = require("fs");
 const path = require("path");
 const vm = require("vm");
+const { spawnSync } = require("child_process");
 
 const ROOT = path.join(__dirname, "..");
 const read = (p) => fs.readFileSync(path.join(ROOT, p), "utf8");
@@ -28,13 +28,100 @@ const GUIDE = "learning/ai-guide/index.html";
 const POLICY = "learning/ai-policy-10-questions/index.html";
 const page = read(ROTARY);
 
-// ── load the rule set ───────────────────────────────────────────────────────────────────────────
+// ── load the vendored engine and the page adapter ───────────────────────────────────────────────
 const m = page.match(/\/\* rules:start[\s\S]*?\*\/([\s\S]*?)\/\* rules:end \*\//);
 if (!m) { console.log("  ❌  rules:start / rules:end block not found in " + ROTARY); process.exit(1); }
-const ctx = {};
+const engineContext = {};
+vm.createContext(engineContext);
+vm.runInContext(read("js/vendor/community-ai-guide-engine/community-ai-guide-engine.js"), engineContext);
+const communityAIGuideEngine = engineContext.CommunityAIGuideEngine;
+const ENGINE = communityAIGuideEngine.rotary;
+const ctx = { window: { CommunityAIGuideEngine: communityAIGuideEngine } };
 vm.createContext(ctx);
-vm.runInContext(m[1] + "\nthis.API = { RULESET, TASKS, INPUT_GROUPS, TOOLS, WEB, MEET_KIND, MEET_SENS, MEET_AGREE, BOT_NAME, PERM_ASK, PERSONAL, HARD, V, evaluate, record, blankState, encodeState, decodeState };", ctx);
-const { RULESET, TASKS, INPUT_GROUPS, TOOLS, WEB, MEET_KIND, MEET_SENS, MEET_AGREE, BOT_NAME, PERM_ASK, PERSONAL, HARD, V, evaluate, record, blankState, encodeState, decodeState } = ctx.API;
+vm.runInContext(m[1], ctx);
+const { RULESET, TASKS, INPUT_GROUPS, TOOLS, WEB, MEET_KIND, MEET_SENS, MEET_AGREE, BOT_NAME, PERM_ASK, PERSONAL, HARD, V,
+  evaluate, record, blankState, encodeState, decodeState } = ENGINE;
+
+section("[0] Shared engine: pinned, vendored, not duplicated");
+{
+  const lock = JSON.parse(read("js/vendor/community-ai-guide-engine/engine.lock.json"));
+  const check = require("./sync-engine").check;
+  let syncCheckPassed = false, syncCheckError = "";
+  try { syncCheckPassed = check() === true; } catch (error) { syncCheckError = error.message; }
+  ok(syncCheckPassed, "the in-process sync check verifies vendored hashes, SRI, lock, and page tag" +
+    (syncCheckError ? " (" + syncCheckError + ")" : ""));
+  ok(!Object.prototype.hasOwnProperty.call(engineContext, "module"), "the vendored browser artifact loads as a classic script without module");
+  ok(lock.version === communityAIGuideEngine.ENGINE_VERSION, "lock version matches the vendored artifact header");
+  const aliases = ["TASKS", "INPUT_GROUPS", "TOOLS", "WEB", "MEET_KIND", "MEET_SENS", "MEET_AGREE", "BOT_NAME",
+    "PERM_ASK", "PERSONAL", "LABEL", "SR_WORD", "blankState", "evaluate", "record", "encodeState", "decodeState"];
+  aliases.forEach((name) => ok(ctx[name] === ENGINE[name], "page adapter " + name + " is the engine's exact member"));
+  const tags = [...page.matchAll(/<script\b[^>]*community-ai-guide-engine[^>]*><\/script>/g)];
+  ok(tags.length === 1 && tags[0].index < page.indexOf("<!-- art:js:start -->") &&
+    tags[0][0].includes('?v=' + lock.version) && tags[0][0].includes('integrity="sha384-'),
+  "one SRI-pinned engine script loads before the inline checker");
+  ok(!/function evaluate\(|function decodeState\(|function encodeState\(|function record\(|TASK_R|PERM_RULE|GENERAL_FIX|var HARD = \{|function b64/.test(page),
+    "the Rotary page contains no copied evaluator or encoding rules");
+  const reviewed = new Date(ENGINE.RULESET.reviewed + "T00:00:00Z").toLocaleDateString("en-GB", {
+    day: "numeric", month: "long", year: "numeric", timeZone: "UTC"
+  });
+  ok(page.includes("Rule set v" + ENGINE.RULESET.version) && page.includes("reviewed " + reviewed),
+    "visible ruleset version and review date match the engine");
+  ok(fs.existsSync(path.join(ROOT, "js/vendor/community-ai-guide-engine/LICENSE")) &&
+    fs.existsSync(path.join(ROOT, "js/vendor/community-ai-guide-engine/NOTICE")),
+  "Apache-2.0 LICENSE and NOTICE are vendored beside the artifact");
+  const ignored = spawnSync("git", ["check-ignore", "-q", "js/vendor/community-ai-guide-engine/community-ai-guide-engine.js"], { cwd: ROOT });
+  ok(ignored.status !== 0, "the vendored engine is not excluded by .gitignore");
+
+  const golden = JSON.parse(read("js/vendor/community-ai-guide-engine/rotary-2026-02.golden.json"));
+  let fixtureFailures = 0;
+  golden.cases.forEach((fixture) => {
+    const result = ENGINE.evaluate(fixture.selections);
+    const actual = {
+      level: result.level, word: result.word, sub: result.sub, missing: result.missing,
+      reasons: result.R.map((r) => ({ l: r.l, t: r.t, sec: r.sec, fix: r.fix })),
+      next: result.next, todos: result.todos, dontCount: result.dontCount,
+      changeCount: result.changeCount, consented: result.consented
+    };
+    const expected = fixture.expect;
+    const parity = JSON.stringify(actual) === JSON.stringify({
+      level: expected.level, word: expected.word, sub: expected.sub, missing: expected.missing,
+      reasons: expected.reasons, next: expected.next, todos: expected.todos, dontCount: expected.dontCount,
+      changeCount: expected.changeCount, consented: expected.consented
+    }) && ENGINE.encodeState(fixture.selections) === expected.code &&
+      ENGINE.record(fixture.selections, null, golden.recordDate) === expected.record;
+    if (!parity) fixtureFailures++;
+  });
+  ok(fixtureFailures === 0, golden.cases.length + " golden cases match results, reasons, codes, and records (" + fixtureFailures + " failed)");
+  const hostileFailures = golden.hostileCodes.filter((entry) => ENGINE.decodeState(entry.text) !== null).length;
+  ok(hostileFailures === 0, golden.hostileCodes.length + " hostile codes are rejected (" + hostileFailures + " accepted)");
+
+  const examplesMatch = page.match(/var EXAMPLES = (\[[\s\S]*?\n  \]);/);
+  const examples = examplesMatch && vm.runInNewContext("(" + examplesMatch[1] + ")");
+  let exampleFailures = 0;
+  if (examples) examples.forEach((example) => {
+    const selection = blankState();
+    Object.keys(example.s).forEach((key) => {
+      if (key === "meet") Object.keys(example.s.meet).forEach((meetKey) => { selection.meet[meetKey] = example.s.meet[meetKey]; });
+      else selection[key] = example.s[key];
+    });
+    const validation = ENGINE.validateSelections(selection);
+    if (!validation.valid) {
+      exampleFailures++;
+      console.log("  ❌  example " + example.label + " has invalid selections: " + validation.errors.join("; "));
+    }
+  });
+  ok(!!examples && exampleFailures === 0, "all " + (examples ? examples.length : 0) + " hard-coded examples pass rotary.validateSelections (" + exampleFailures + " failed)");
+
+  const stubContext = { window: {} };
+  vm.createContext(stubContext);
+  vm.runInContext(m[1], stubContext);
+  const stubValidCode = ENGINE.encodeState(ENGINE.blankState());
+  ok(stubContext.evaluate(stubContext.blankState()).level === "none" &&
+    stubContext.evaluate(stubContext.blankState()).word === "Checker unavailable" &&
+    stubContext.decodeState(stubValidCode) === null && stubContext.encodeState(stubContext.blankState()) === "" &&
+    stubContext.record(stubContext.blankState(), null, golden.recordDate) === "",
+  "missing engine fails closed: no verdict, codes, or record");
+}
 
 function st(over) {
   const s = blankState();
@@ -312,6 +399,7 @@ section("[11] Returning visitors: check codes and Remember on this device");
   const setItem = ui.indexOf("localStorage.setItem");
   const guard = ui.lastIndexOf("function rememberState", setItem);
   ok(setItem > 0 && guard > 0 && /if \(!rememberBox \|\| !rememberBox\.checked\) return;/.test(ui.slice(guard, setItem)), "the checker writes to this browser only inside rememberState, which returns unless the box is ticked");
+  ok(/if \(!rememberBox \|\| !rememberBox\.checked\) return;\s*if \(!ENGINE_OK\) return;/.test(ui.slice(guard, setItem)), "rememberState stores nothing if the shared engine is unavailable");
   ok((ui.match(/localStorage\.setItem/g) || []).length === 1, "and nowhere else");
   ok(/<input type="checkbox" id="rr-remember">/.test(page), "Remember my answers starts unticked");
   ok(/id="rr-forget"/.test(page) && /localStorage\.removeItem\(MEM_KEY\)/.test(ui), "Forget this device clears it");

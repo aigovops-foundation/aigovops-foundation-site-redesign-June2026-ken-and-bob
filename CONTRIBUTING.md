@@ -56,9 +56,11 @@ nothing there.
 
 ## Learning pages
 
-- The Rotary checker's rules sit between `/* rules:start` and `/* rules:end */` and must stay pure:
-  data and functions, no DOM. `scripts/test-learning.js` loads them and walks thousands of answer
-  combinations.
+- The Rotary rules live in
+  [aigovops-foundation/community-ai-guide-engine](https://github.com/aigovops-foundation/community-ai-guide-engine).
+  The page holds only an adapter between `/* rules:start` and `/* rules:end */`. Update the pin with
+  `node scripts/sync-engine.js --engine ../community-ai-guide-engine --ref <commit>`; never hand-edit
+  `js/vendor/community-ai-guide-engine/`. `node scripts/test-learning.js` runs the acceptance tests.
 - Rebuild the printable cards with `python3 scripts/build_qr_card.py`. It fails if any card's text
   stops fitting.
 - When AI did real work on a page, the page says "Created using AI tools".
