@@ -30,13 +30,13 @@ in the current profile; that proves neither presence nor absence.
 
 | # | Item | Status |
 |---|---|---|
-| R1 | Trademark review of “AI guide for Rotary members, by the AiGovOps Foundation” — use of “Rotary” in the store name and subtitle | ☐ counsel |
-| R2 | Icon is original Foundation artwork, unlike the Rotary wheel or any Rotary mark | ☐ not designed |
+| R1 | Trademark review of the generic working name “Community AI Guide”; separately review Rotary example wording, without implying it owns or endorses the app | ☐ counsel |
+| R2 | Icon is original Foundation artwork, unlike the Rotary wheel or any Rotary mark | ☐ original book/next-step draft generated; build and rights review pending |
 | R3 | No Rotary logo, wheel, Masterbrand or club logo in the binary, screenshots or listing (`mobile-content/sources.json` → excluded) | ☐ verify on build |
 | R4 | Fonts: OFL 1.1; add each family's copyright/RFN notice to the in-app licences screen | ☐ |
 | R5 | Rotary AI guideline source: canonical URL and § numbering confirmed by a reviewer | ☐ unresolved (see `sources.json`) |
 | R6 | Content licence for Foundation text (engine direction is Apache-2.0; content licence undecided) | ☐ founders |
-| R7 | Every screen and the listing say: independent, not operated or endorsed by Rotary International, not approval | ☐ verify on build |
+| R7 | Rotary example views and listing references disclose independence, no Rotary International endorsement, and no approval. Custom-organization views use their own identity and disclaimers, never Rotary wording by fallback | ☐ verify on build |
 
 ## C. SDK, API and build
 

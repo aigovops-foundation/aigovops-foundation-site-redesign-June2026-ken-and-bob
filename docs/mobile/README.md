@@ -7,8 +7,9 @@ organization by default. Without a selected, valid pack, there can be no policy 
 v1 uses no account, payments or voice; Wren is off until separately configured and gated. Rotary
 example content lives in [`mobile-content/`](../../mobile-content/README.md).
 
-An organization must provide and review its own rules, source references, task questions, learning
-content and escalation contacts. V1 pack import is on-device and offline; an online multi-tenant
+An organization must provide and review its own rules, source references, task questions and
+escalation contacts; its own reviewed learning content is optional. V1 pack import is on-device
+and offline; an online multi-tenant
 admin service is not part of this release. The shared engine and mobile app must prove that an
 independently configured organization receives only its own results and citations.
 

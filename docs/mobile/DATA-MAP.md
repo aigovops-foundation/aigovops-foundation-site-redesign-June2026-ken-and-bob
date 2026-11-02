@@ -10,7 +10,7 @@ its unknowns are answered *and* founder/legal sign it off. Nothing here is marke
 ## Mobile v1 (organization policy packs; no account, no payments, no voice, Wren off)
 
 The Rotary example is not a policy for other organizations. A locally selected/imported pack must
-contain the organization's own reviewed sources, rules, learning content and escalation contacts;
+contain the organization's own reviewed sources, rules and escalation contacts; learning content is optional;
 invalid or absent packs issue no verdict. Pack import must not execute code or contact a server.
 
 | # | Flow | Data | Where it goes | Verified (evidence) | Unknown / pending | Owner | Decision needed | Gate |

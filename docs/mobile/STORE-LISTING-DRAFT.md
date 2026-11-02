@@ -20,7 +20,8 @@ and get one clear next step: proceed with checks, change something first, ask so
 that workflow. Without a selected, valid pack, the app does not issue a policy verdict.
 
 - Works offline. No account, no sign-in.
-- Import a versioned policy and learning pack on this device (only after the build proves it works).
+- Import a versioned policy pack on this device; organizations may also supply their own learning
+  content (only after the build proves each supported import works).
 - Explore the Rotary example pack: six task-led lessons and a 30-minute club session kit.
 - Optionally save a check on this device. Review OS backup settings before saying whether
   locally saved data might leave it in an iCloud or Google backup.
@@ -51,7 +52,8 @@ No Rotary marks, real names, real photos or real club data in any screenshot.
   can be deleted in its privacy center. Do not claim no data collection until SDK/API review passes.
 - No payments, purchases or donations in this version.
 - [Only if Wren ships] Wren is an optional AI helper sending typed messages to our server and
-  Anthropic; it is off by default, shows a consent step before first use, and has a report button.
+  Anthropic; it is off by default, requires explicit AI-sharing consent for every provider-sharing
+  request, makes no provider call without it, and has a report button.
 - The app is an independent educational guide for organization-supplied rules. Rotary is only an
   example; it does not claim Rotary International approval and includes no Rotary logos.
 - Contact for review: Foundation review contact (to be named by founders).

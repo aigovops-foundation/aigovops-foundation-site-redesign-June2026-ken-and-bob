@@ -1,6 +1,6 @@
 # Community AI Guide engine pin
 
-The Rotary checker uses the Apache-2.0 `community-ai-guide-engine` v0.3.0 browser artifact. Its
+The Rotary checker uses the Apache-2.0 `community-ai-guide-engine` v0.4.1 browser artifact. Its
 vendored bundle, golden fixtures, licence notices, and deterministic pin metadata are in
 `js/vendor/community-ai-guide-engine/`; `engine.lock.json` records the full source commit, file
 hashes, SRI, and Rotary ruleset version.
@@ -14,6 +14,12 @@ rules, sharing, and routing remain available.
 The page explicitly uses `CommunityAIGuideEngine.rotary`; the engine's declarative model is available
 for other organizations to define packs for their own needs. The engine result contract is
 `community-ai-guide.result/1`.
+
+Untrusted organization-policy imports must use `createPackChecker(pack)`, which accepts only the
+bounded `declarative/1` model. `createChecker()` retains a trusted legacy Rotary adapter for
+compatibility; it is not an import boundary. The Site selects the bundled Rotary checker rather
+than loading policies from visitors. Generic codes bind the exact policy ID, SHA-256 fingerprint
+and ruleset. A fingerprint identifies content; it does not authenticate its author or approve it.
 
 ## Updating and checking the pin
 
@@ -34,7 +40,7 @@ the files with the pinned Git objects in the engine checkout.
 
 The rules were extracted from the Rotary page's `rules:start` / `rules:end` block at Site commit
 `d00e4fb` and pinned to engine commit
-`12113a8b700c2f8853c3f2fb30d647f20b8a8d61` (engine v0.3.0). The vendored golden fixtures preserve the original
+`b3d298057779ab5f6bb3fa25bd4b0fae65671adf` (engine v0.4.1). The vendored golden fixtures preserve the original
 outcomes for parity checks.
 
 ### Pending external gates
