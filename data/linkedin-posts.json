@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-02T07:05:37Z",
+  "updated": "2026-11-03T07:05:29Z",
   "feed_health": {
     "bob": {
       "ok": true,
@@ -15,6 +15,22 @@
     }
   },
   "bob": [
+    {
+      "title": "The governance gap is often a person, not a model. PROBLEM Contractors, temps, consultants, interns and vendor personnel may touch...",
+      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7523157562016313344-MOfO",
+      "date": "Mon, 02 Nov 2026 23:02:16 GMT",
+      "summary": "The governance gap is often a person, not a model. PROBLEM Contractors, temps, consultants, interns and vendor personnel may touch AI, data or outputs while employee controls exclude them. No named sponsor means no accountable owner. SOLUTION Before access: name a sponsor; bind A",
+      "image": null,
+      "author": "Bob Rapp"
+    },
+    {
+      "title": "AI media is evidence only when its chain of custody is visible. / AI媒体は、明確な証跡があって初めて証拠になる。 Problem / 問題 Synthetic images, voices a...",
+      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7523021817318563841-tIWW",
+      "date": "Mon, 02 Nov 2026 14:02:52 GMT",
+      "summary": "AI media is evidence only when its chain of custody is visible. / AI媒体は、明確な証跡があって初めて証拠になる。 Problem / 問題 Synthetic images, voices and video now enter enterprise communications, marketing, training and investigations. Unverified files are not proof. This is asset governance—not pla",
+      "image": null,
+      "author": "Bob Rapp"
+    },
     {
       "title": "Voice AI needs a human escape hatch. Problem — Disclose AI at greeting. Log recording/transcription consent, purpose, retention li...",
       "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7522795203859058688-Btrr",
@@ -76,22 +92,6 @@
       "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7521556824253341696-EXpB",
       "date": "Thu, 29 Oct 2026 13:01:31 GMT",
       "summary": "Post 5/16 Problem: “EU-hosted” ≠ every inference, log, retrieval, support or review region. Solution: Map each step → region/provider; name subprocessors and review queues; document transfer basis; evidence residency settings; test failover; block unapproved routes; assign an own",
-      "image": null,
-      "author": "Bob Rapp"
-    },
-    {
-      "title": "Freeze windows must be controls, not suggestions. PROBLEM / PROBLÈME During financial close, peak season, regulated reporting, maj...",
-      "link": "https://fr.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7521330561685200896-ZnTm",
-      "date": "Wed, 28 Oct 2026 22:02:25 GMT",
-      "summary": "Freeze windows must be controls, not suggestions. PROBLEM / PROBLÈME During financial close, peak season, regulated reporting, major public events or active incidents, freeze model, prompt, data, policy, threshold, dependency, feature and configuration changes. / Pendant ces péri",
-      "image": null,
-      "author": "Bob Rapp"
-    },
-    {
-      "title": "Generated data is not automatically anonymous. PROBLEM / 問題 Synthetic records can memorize real people or confidential rows—and di...",
-      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7521194331110567936-a3fq",
-      "date": "Wed, 28 Oct 2026 13:01:06 GMT",
-      "summary": "Generated data is not automatically anonymous. PROBLEM / 問題 Synthetic records can memorize real people or confidential rows—and distort fairness testing. 合成レコードは実在人物や機密記録を記憶し、公平性テストを歪める可能性があります。 SOLUTION / 解決策 Assign a named Data Governance Owner. Log generator/base-model version",
       "image": null,
       "author": "Bob Rapp"
     }
