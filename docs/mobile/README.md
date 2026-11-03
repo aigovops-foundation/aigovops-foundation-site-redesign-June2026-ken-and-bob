@@ -1,6 +1,6 @@
 # docs/mobile — release, privacy and pilot preparation
 
-For **Community AI Guide** (working name), an independent, offline-first guide for any organization
+For **Get To Yes** / **Can I Use AI at Work?** (approved development branding, not name clearance), an independent, offline-first guide for any organization
 to use with its own versioned, locally installed policy and content pack. The Rotary pack is the
 fully populated example (six lessons and club kit); its rules must never apply to a different
 organization by default. Without a selected, valid pack, there can be no policy verdict. Mobile
@@ -39,10 +39,12 @@ The live `privacy.html` keeps its draft warning.
    are on hold.
 7. Whether the Play personal-account 12-tester/14-day rule applies (expected not, for an organization
    account; verify the account type).
-8. Trademark review of the generic app name and separately of Rotary example wording; original
+8. Trademark review of Get To Yes and separately of Rotary example wording; original
    icon; content licence decision.
-9. Canonical public URL and § numbering of Rotary's AI Guidelines for Members (Feb 2026): not
-   resolved. A reachable District 7680 mirror exists; it is not a confirmed canonical edition.
+9. Content-review confirmation of Rotary's February 2026 edition/sections and
+   interpretations. Official announcement/document links are now located in
+   `RELEASE-CHECKLIST.md`; bundled district-mirror parity and any source migration
+   remain unverified. Do not change the pack hash as a documentation shortcut.
 10. Content reviewer for the six cases and four open ambiguities; district youth-protection input.
 11. Volunteer availability, coordinator and consent form for the pilot.
 12. Store review outcome for the actual binary.

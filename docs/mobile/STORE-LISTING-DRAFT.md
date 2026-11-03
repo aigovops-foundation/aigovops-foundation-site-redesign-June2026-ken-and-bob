@@ -3,14 +3,14 @@
 > **DRAFT for the eventual actual binary. Not submitted. Not approved.** Every sentence must be
 > re-checked against the exact build submitted (record its version, build number and commit SHA).
 > If the build differs — Wren on, analytics added, any account or payment — rewrite this first.
-> The generic name, pack-import feature, privacy and exact wording are pending verification on the
+> The working brand is selected for development; name clearance, privacy and exact wording remain pending. Verify features on the
 > actual build. Do not publish this draft or claim an organization pack has been approved by us.
 
 ## Listing
 
-**Name (≤30):** Community AI Guide
-**Subtitle (Apple, ≤30):** Check tasks, choose next steps
-**Short description (Play, ≤80):** An offline guide for checking AI tasks against your organization's policies.
+**Name (≤30):** Get To Yes
+**Subtitle (Apple, ≤30):** Can I Use AI at Work?
+**Short description (Play, ≤80):** Check a real task against your organization's AI guidance, offline.
 **Developer / seller:** must be the exact legal entity on the account (A3, unverified).
 
 **Description:**
@@ -18,6 +18,11 @@
 Use your organization's own reviewed policy pack to check an AI task. Answer a few plain questions
 and get one clear next step: proceed with checks, change something first, ask someone, or don't use
 that workflow. Without a selected, valid pack, the app does not issue a policy verdict.
+
+This is guidance, not legal/employment advice, certification, employer approval or
+a guarantee of job protection. “Get To Yes” never overrides a change, ask or stop
+verdict. The longer “Can I Use AI and Not Get Fired?” is marketing inspiration,
+not a store subtitle or protection promise.
 
 - Works offline. No account, no sign-in.
 - Import a versioned policy pack on this device; organizations may also supply their own learning
@@ -44,6 +49,11 @@ selected organization when the result calls for it.
 5. A lesson (public newsletter) with its safe alternative.
 6. Club session kit recap.
 No Rotary marks, real names, real photos or real club data in any screenshot.
+Capture from the exact reviewed candidate and record its build/hash. The earlier
+simulator/emulator video does not establish the identity or physical-device
+behavior of the final signed binary. Friday FailFest drafts are not shipped:
+Ken's reuse approval is reported by Bob, while each adaptation and third-party
+rights still need review. Do not advertise them, Wren or hosted pack administration.
 
 ## Reviewer notes (App Review / Play review)
 
@@ -51,9 +61,15 @@ No Rotary marks, real names, real photos or real club data in any screenshot.
 - Data collection and OS backup behavior must be verified on the built app; selected local records
   can be deleted in its privacy center. Do not claim no data collection until SDK/API review passes.
 - No payments, purchases or donations in this version.
-- [Only if Wren ships] Wren is an optional AI helper sending typed messages to our server and
-  Anthropic; it is off by default, requires explicit AI-sharing consent for every provider-sharing
-  request, makes no provider call without it, and has a report button.
+- Wren/live AI chat is not part of this offline candidate. No AI-provider login,
+  consent or review credentials are needed. Any future Wren release requires new
+  provider/privacy/operator approval and rewritten build-specific declarations.
 - The app is an independent educational guide for organization-supplied rules. Rotary is only an
   example; it does not claim Rotary International approval and includes no Rotary logos.
 - Contact for review: Foundation review contact (to be named by founders).
+
+The mobile repository also contains an app-specific privacy-policy **draft** and
+repeatable release-preparation commands. A reachable website privacy URL is not
+proof that its wording covers this offline app or has received final legal review.
+Support/privacy URLs, audience, countries, seller identity, age/data/export forms,
+screenshots and final submission remain explicit founder/platform gates.

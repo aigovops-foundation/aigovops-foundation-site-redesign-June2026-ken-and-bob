@@ -9,7 +9,7 @@ approval, a named coordinator, a consent form reviewed by counsel, and an instal
 |---|---|---|
 | Purpose | Learn whether members can use the app and understand its result | A condition for production access on personal accounts |
 | Size and length | 10 adults, one ~40-minute session each | 12 opted-in testers continuously for 14 days ([source](https://support.google.com/googleplay/android-developer/answer/14151465)) |
-| Applies to the Foundation? | Our choice | The Foundation uses an existing **organization** account; confirm its type (`RELEASE-CHECKLIST.md` A11). If it were ever a personal account, that rule would need its own plan. |
+| Applies to the Foundation? | Our choice | Bob reports an existing **organization** account; console verification/type remain pending (`RELEASE-CHECKLIST.md` A11). If personal, that rule needs its own plan. |
 
 ## Participants (target mix, adults 18+)
 
@@ -40,8 +40,10 @@ approval, a named coordinator, a consent form reviewed by counsel, and an instal
    made-up article from another website. Find out whether that's OK and what to do next.”
 3. **T2 Lesson (6 min).** “Find the lesson about AI note-takers. What would you do at your next
    board meeting?”
-4. **T3 Save and share (5 min).** “Save that result on this phone, then share it with yourself.”
-   Then: “Delete what you saved.”
+4. **T3 Save and share (5 min).** “Save that fictional result on this phone, preview
+   its text, open the native share sheet and cancel without choosing a recipient.”
+   Then, with agreement: “Delete the fictional check you saved.” Actual delivery
+   needs a separately approved isolated test destination, never a real contact.
 5. **T4 Privacy centre (4 min).** “Where would you check what this app keeps about you?”
 6. **T5 Club kit (5 min).** “You're leading a 30-minute club session. Find what you'd read out first.”
 7. **Debrief (9 min).** Ratings 1–5 (ease, trust in the result, clarity of the next step); “In your own
@@ -71,3 +73,13 @@ from the schema; transcribe into JSON after the session.
 Founder approval · coordinator named · counsel-reviewed consent form · installable build on both
 platforms (TestFlight / Play internal testing, which depends on account readiness A2–A9) · volunteer
 availability (unknown).
+
+## Physical-device execution kit
+
+The [mobile app review](https://github.com/aigovops-foundation/rotary-ai-guide-mobile/pull/1)
+includes `docs/DEVICE-PILOT.md` and `docs/DEVICE-RESULTS.template.json` for exact
+signed-candidate identity, physical starting states, accessibility, native sharing,
+offline/storage/interruption, backup/transfer and device-network observations.
+All result lanes start UNTESTED. Simulator/emulator demonstrations, a source
+preflight or a coordinator's checkbox cannot replace this evidence. Do not install,
+recruit, record, send or reset a personal device based on this proposal.
