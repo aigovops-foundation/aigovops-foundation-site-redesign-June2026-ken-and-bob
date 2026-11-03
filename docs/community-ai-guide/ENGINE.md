@@ -1,6 +1,6 @@
 # Community AI Guide engine pin
 
-The Rotary checker uses the Apache-2.0 `community-ai-guide-engine` v0.4.1 browser artifact. Its
+The Rotary checker uses the Apache-2.0 `community-ai-guide-engine` v0.4.2 browser artifact. Its
 vendored bundle, golden fixtures, licence notices, and deterministic pin metadata are in
 `js/vendor/community-ai-guide-engine/`; `engine.lock.json` records the full source commit, file
 hashes, SRI, and Rotary ruleset version.
@@ -33,19 +33,20 @@ node scripts/test-learning.js
 ```
 
 Only `scripts/sync-engine.js` writes the vendored files. Do not hand-edit them. The in-repository
-check validates the lock hashes, SRI, and page tag. The cross-repository check additionally compares
+check validates the lock hashes, SRI, and hash-prefixed page cache key. The cross-repository check additionally compares
 the files with the pinned Git objects in the engine checkout.
 
 ## Provenance and pending external gates
 
 The rules were extracted from the Rotary page's `rules:start` / `rules:end` block at Site commit
 `d00e4fb` and pinned to engine commit
-`b3d298057779ab5f6bb3fa25bd4b0fae65671adf` (engine v0.4.1). The vendored golden fixtures preserve the original
+`cafa414011ceb3e563a2ce68d8acf342e9decdcb` (engine v0.4.2). The vendored golden fixtures preserve the original
 outcomes for parity checks.
 
 ### Pending external gates
 
 - Rotary content-reviewer sign-off on expected outcomes.
 - Legal, licence, and trademark review.
-- The engine repository is private, so Site CI verifies only in-repository consistency. The
-  cross-repository `--check --engine` check must run in an environment with the engine checkout.
+- The engine repository is private, so Site CI verifies only in-repository consistency. A local
+  `--check --engine ../community-ai-guide-engine` compared against the pinned commit successfully;
+  a maintainer must still confirm source provenance before approving the release.

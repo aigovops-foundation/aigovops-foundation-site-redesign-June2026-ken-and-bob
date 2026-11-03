@@ -39,7 +39,7 @@ function check(enginePath) {
   });
   if ("sha384-" + crypto.createHash("sha384").update(artifact).digest("base64") !== lock.sri) throw new Error("SRI does not match engine.lock.json");
   const tag = new RegExp('<script src="/js/vendor/community-ai-guide-engine/community-ai-guide-engine\\.js\\?v=' +
-    lock.version.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + '" integrity="' + lock.sri.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + '"></script>');
+    lock.files["community-ai-guide-engine.js"].sha256.slice(0, 16) + '" integrity="' + lock.sri.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + '"></script>');
   if (!tag.test(page) || page.indexOf(tag.exec(page)[0]) > page.indexOf("<!-- art:js:start -->")) throw new Error("Rotary engine script tag is missing, mismatched, or misplaced");
   return true;
 }
@@ -79,7 +79,7 @@ function main(argv) {
   };
   fs.writeFileSync(path.join(VENDOR, "engine.lock.json"), JSON.stringify(lock, null, 2) + "\n");
   let page = fs.readFileSync(PAGE, "utf8");
-  const tag = '<script src="/js/vendor/community-ai-guide-engine/community-ai-guide-engine.js?v=' + pkg.version +
+  const tag = '<script src="/js/vendor/community-ai-guide-engine/community-ai-guide-engine.js?v=' + files["community-ai-guide-engine.js"].sha256.slice(0, 16) +
     '" integrity="' + lock.sri + '"></script>\n';
   page = page.replace(/<script src="\/js\/vendor\/community-ai-guide-engine\/community-ai-guide-engine\.js\?v=[^"]*" integrity="[^"]*"><\/script>\n?/, "");
   page = page.replace("<!-- art:js:start -->", tag + "<!-- art:js:start -->");

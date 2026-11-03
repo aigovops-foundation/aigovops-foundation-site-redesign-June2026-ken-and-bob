@@ -183,7 +183,7 @@ def main():
     engine_lock = json.loads(
         (ROOT / "js" / "vendor" / "community-ai-guide-engine" / "engine.lock.json").read_text(encoding="utf-8")
     )
-    engine_version = engine_lock["version"]
+    engine_version = engine_lock["files"]["community-ai-guide-engine.js"]["sha256"][:16]
     engine_asset = "/js/vendor/community-ai-guide-engine/community-ai-guide-engine.js"
     attr_re = re.compile(r"""([:\w-]+)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))""")
     asset_tag_re = re.compile(r"<(?:link|script)\b[^>]*>", re.I | re.S)
@@ -210,7 +210,7 @@ def main():
             engine_references += 1
             engine_versions.add(values[0])
             if values[0] != engine_version:
-                asset_errors.append(f"{page.relative_to(ROOT)}: pinned engine version {values[0]} != {engine_version}")
+                asset_errors.append(f"{page.relative_to(ROOT)}: pinned engine hash prefix {values[0]} != {engine_version}")
         else:
             asset_versions.add(values[0])
 
@@ -252,7 +252,7 @@ def main():
         f"site version(s): {sorted(asset_versions)}; engine version(s): {sorted(engine_versions)} "
         f"(expected {engine_version}); missing/duplicate: {asset_errors[:5]}"
     )
-    check(f"all {asset_references - engine_references} local CSS/JS and @import references across {len(html_files)} HTML and {len(css_files)} CSS files share one ?v= cache version; the pinned engine uses its package version",
+    check(f"all {asset_references - engine_references} local CSS/JS and @import references across {len(html_files)} HTML and {len(css_files)} CSS files share one ?v= cache version; the pinned engine uses its artifact hash",
           versioned, version_detail)
 
     publish_workflow = WORKFLOW.read_text(encoding="utf-8")

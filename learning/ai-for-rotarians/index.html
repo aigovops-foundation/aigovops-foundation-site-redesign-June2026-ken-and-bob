@@ -815,7 +815,7 @@
   if (t && n) t.addEventListener('click', function(){ var o = n.classList.toggle('open'); t.setAttribute('aria-expanded', o); });
 })();
 </script>
-<script src="/js/vendor/community-ai-guide-engine/community-ai-guide-engine.js?v=0.4.2" integrity="sha384-sqOXQMSU8U8Smv7Pqghu0MNYDYBI9Pjan1+sfks4iVn0AiuPu4e3Vwjr4Eumn/OW"></script>
+<script src="/js/vendor/community-ai-guide-engine/community-ai-guide-engine.js?v=8f34e5a9b81b7c2a" integrity="sha384-sqOXQMSU8U8Smv7Pqghu0MNYDYBI9Pjan1+sfks4iVn0AiuPu4e3Vwjr4Eumn/OW"></script>
 <!-- art:js:start -->
 <script>
 (function(){
@@ -882,6 +882,23 @@
   var ANS = [["go","Go"],["check","Check first"],["stop","Don't"]];
 
   /* ---------- Checker UI ---------- */
+  function esc(s){
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+      return { "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c];
+    });
+  }
+  var checkerReady = ENGINE_OK;
+  function validState(s){
+    if (!checkerReady || !s || !Array.isArray(s.inputs) || !s.perm || !s.meet) return false;
+    try { return ENGINE.validateSelections(s).valid === true; } catch (_) { return false; }
+  }
+  function unavailableResult(){
+    return { level:"none", cssLevel:"none", word:"Checker unavailable",
+      sub:"The checker's rules couldn't run. Reload the page to try again.", R:[],
+      next:{ t:"No check, record or saved answers are available until the checker reloads.", sec:"" },
+      todos:[], missing:["the checker's rules"], missingIds:["engine"],
+      dontCount:0, changeCount:0, consented:false };
+  }
   var state = blankState();
   function has(k){ return state.inputs.indexOf(k) !== -1; }
   var EXAMPLES = [
@@ -894,12 +911,12 @@
 
   function chipsHTML(list, group){
     return list.map(function(it){
-      return '<button type="button" class="rr-chip" id="rr-'+group+'-'+it[0]+'" data-group="'+group+'" data-id="'+it[0]+'" aria-pressed="false">'+it[1]+'</button>';
+      return '<button type="button" class="rr-chip" id="rr-'+esc(group)+'-'+esc(it[0])+'" data-group="'+esc(group)+'" data-id="'+esc(it[0])+'" aria-pressed="false">'+esc(it[1])+'</button>';
     }).join("");
   }
   $("#rr-chips-task").innerHTML = chipsHTML(TASKS, "task");
   $("#rr-chips-input").innerHTML = INPUT_GROUPS.map(function(g){
-    return '<div><p class="rr-label rr-cglabel">'+g[0]+'</p><div class="rr-chips rr-multi">'+chipsHTML(g[1], "input")+'</div></div>';
+    return '<div><p class="rr-label rr-cglabel">'+esc(g[0])+'</p><div class="rr-chips rr-multi">'+chipsHTML(g[1], "input")+'</div></div>';
   }).join("");
   $("#rr-chips-tool").innerHTML = chipsHTML(TOOLS, "tool");
   $("#rr-chips-web").innerHTML = chipsHTML(WEB, "web");
@@ -917,7 +934,7 @@
       box.dataset.keys = want.join(",");
       box.innerHTML = want.map(function(k){
         var q = PERM_ASK[k];
-        return '<div class="rr-permrow" role="group" aria-labelledby="rr-permq-'+k+'"><p class="rr-permq" id="rr-permq-'+k+'"><span class="rr-permfor">'+LABEL[k]+'</span>'+q[0]+'</p><div class="rr-chips">'+chipsHTML(q[1], "perm-"+k)+'</div></div>';
+        return '<div class="rr-permrow" role="group" aria-labelledby="rr-permq-'+esc(k)+'"><p class="rr-permq" id="rr-permq-'+esc(k)+'"><span class="rr-permfor">'+esc(LABEL[k])+'</span>'+esc(q[0])+'</p><div class="rr-chips">'+chipsHTML(q[1], "perm-"+k)+'</div></div>';
       }).join("");
     }
     $("#rr-q-perm").hidden = !want.length;
@@ -926,6 +943,7 @@
   var verdictEl = $("#rr-verdict"), bar = $("#rr-bar");
 
   function update(){
+    if (checkerReady && !validState(state)) state = blankState();
     $("#rr-q-meet").hidden = state.task !== "notes";
     $("#rr-q-bot").hidden = state.task !== "bot";
     $("#rr-q-magree").hidden = !(state.meet.kind === "live" && state.meet.sens === "no");
@@ -945,23 +963,32 @@
       b.setAttribute("aria-pressed", on ? "true" : "false");
     });
 
-    var r = evaluate(state);
+    var r;
+    try { r = checkerReady ? evaluate(state) : unavailableResult(); }
+    catch (_) { checkerReady = false; r = unavailableResult(); }
+    if (!checkerReady) {
+      $("#rr-paste-load").disabled = true;
+      $("#rr-remember").checked = false;
+      $("#rr-remember").disabled = true;
+      $("#rr-paste-msg").textContent = "Checker unavailable. Reload before loading a record.";
+      $$("#rr-examples .rr-ex").forEach(function(b){ b.disabled = true; });
+    }
     verdictEl.dataset.level = r.cssLevel;
     bar.dataset.level = r.cssLevel;
     $$(".rr-lamp").forEach(function(l){ l.classList.toggle("is-on", l.dataset.l === r.cssLevel); });
     $("#rr-vword").textContent = r.word;
     $("#rr-vsub").textContent = r.sub;
-    $("#rr-next-step").innerHTML = r.next.t + (r.next.sec ? ' <span class="rr-sec">'+r.next.sec+'</span>' : '');
+    $("#rr-next-step").innerHTML = esc(r.next.t) + (r.next.sec ? ' <span class="rr-sec">'+esc(r.next.sec)+'</span>' : '');
 
     var items = r.R.map(function(x){
-      return '<li data-l="'+x.l+'"><span class="rr-dot" aria-hidden="true"></span><span><span class="rr-sr">'+SR_WORD[x.l]+': </span>'+x.t+' <span class="rr-sec">'+x.sec+'</span></span></li>';
+      return '<li data-l="'+esc(x.l)+'"><span class="rr-dot" aria-hidden="true"></span><span><span class="rr-sr">'+esc(SR_WORD[x.l])+': </span>'+esc(x.t)+' <span class="rr-sec">'+esc(x.sec)+'</span></span></li>';
     });
-    if (r.missing.length) items.push('<li data-l="none"><span class="rr-dot" aria-hidden="true"></span><span>Still to answer: '+r.missing.join("; ")+'.</span></li>');
+    if (r.missing.length) items.push('<li data-l="none"><span class="rr-dot" aria-hidden="true"></span><span>Still to answer: '+r.missing.map(esc).join("; ")+'.</span></li>');
     $("#rr-reasons").innerHTML = items.join("");
 
     $("#rr-todo-h").textContent = r.level === "dont" ? "Once that's fixed, before you use it" : "Before you use it";
     $("#rr-todos").innerHTML = r.todos.map(function(t){
-      return '<li><span>'+t.t+(t.share ? ' <a href="#share">Get a label</a>' : '')+(t.sec ? ' <span class="rr-sec">'+t.sec+'</span>' : '')+'</span></li>';
+      return '<li><span>'+esc(t.t)+(t.share ? ' <a href="#share">Get a label</a>' : '')+(t.sec ? ' <span class="rr-sec">'+esc(t.sec)+'</span>' : '')+'</span></li>';
     }).join("");
     $("#rr-record-btn").disabled = r.level === "none";
     $("#rr-record-out").hidden = true;
@@ -981,16 +1008,23 @@
   // and then only the check code (selection keys), in this browser. "Forget this device" clears it.
   var MEM_KEY = "rr-check-v1", rememberBox = $("#rr-remember");
   function rememberState(){
-    if (!rememberBox || !rememberBox.checked) return;
-    if (!ENGINE_OK) return;
-    try { window.localStorage.setItem(MEM_KEY, encodeState(state)); } catch (_) {}
+    if (!rememberBox || !rememberBox.checked) return false;
+    if (!checkerReady) return false;
+    try {
+      var code = encodeState(state);
+      if (!code) return false;
+      window.localStorage.setItem(MEM_KEY, code);
+      return true;
+    } catch (_) { return false; }
   }
   function forgetDevice(){
     try { window.localStorage.removeItem(MEM_KEY); } catch (_) {}
   }
   function loadState(s){
-    state = s;
-    update();
+    if (!validState(s)) return false;
+    var previous = state;
+    try { state = s; update(); return checkerReady; }
+    catch (_) { state = previous; return false; }
   }
 
   // Privacy-safe counting for the PRD's "checks per org" metric: one event per distinct settled check,
@@ -1031,6 +1065,7 @@
   });
 
   $("#rr-examples").addEventListener("click", function(e){
+    if (!checkerReady) return;
     var b = e.target.closest("[data-ex]");
     if (!b) return;
     var ex = EXAMPLES[+b.dataset.ex].s;
@@ -1043,7 +1078,10 @@
   });
 
   rememberBox.addEventListener("change", function(){
-    if (rememberBox.checked) { rememberState(); toast("Your answers will be kept in this browser."); }
+    if (rememberBox.checked) {
+      if (rememberState()) toast("Your answers will be kept in this browser.");
+      else { rememberBox.checked = false; toast("Answers could not be saved on this device."); }
+    }
     else { forgetDevice(); toast("Forgotten on this device."); }
   });
   $("#rr-forget").addEventListener("click", function(){
@@ -1052,30 +1090,45 @@
     toast("Forgotten on this device.");
   });
   $("#rr-paste-load").addEventListener("click", function(){
-    var msg = $("#rr-paste-msg"), s = decodeState($("#rr-paste-in").value);
-    if (!s) { msg.textContent = "That doesn\u2019t look like a record from this checker."; msg.dataset.bad = "true"; return; }
-    loadState(s);
+    var msg = $("#rr-paste-msg"), s = null;
+    if (!checkerReady) { msg.textContent = "Checker unavailable. Reload before loading a record."; return; }
+    try { s = decodeState($("#rr-paste-in").value); } catch (_) {}
+    if (!s || !loadState(s)) {
+      msg.textContent = checkerReady ? "That doesn\u2019t look like a record from this checker." : "Checker unavailable. Reload before loading a record.";
+      msg.dataset.bad = "true";
+      return;
+    }
     msg.textContent = "Loaded. Your earlier answers are back, checked against today\u2019s rules.";
     msg.dataset.bad = "false";
     toast("Record loaded");
   });
   (function restoreRemembered(){
+    if (!checkerReady) return;
     var saved = null;
-    try { saved = window.localStorage.getItem(MEM_KEY); } catch (_) {}
-    var s = saved ? decodeState(saved) : null;
-    if (!s) return;
-    rememberBox.checked = true;
-    loadState(s);
+    try {
+      saved = window.localStorage.getItem(MEM_KEY);
+      var s = saved ? decodeState(saved) : null;
+      if (!s || !loadState(s)) { if (saved && checkerReady) forgetDevice(); return; }
+      rememberBox.checked = true;
+    } catch (_) { forgetDevice(); }
   })();
 
   $("#rr-record-btn").addEventListener("click", function(){
-    var r = evaluate(state);
-    if (r.level === "none") return;
-    var d = new Date();
-    var iso = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
-    var text = record(state, r, iso), out = $("#rr-record-out");
-    out.textContent = text;
-    copyText(text, "Record copied. Paste it into your club's notes.", out);
+    if (!checkerReady) return;
+    try {
+      var r = evaluate(state);
+      if (r.level === "none") return;
+      var d = new Date();
+      var iso = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+      var text = record(state, r, iso), out = $("#rr-record-out");
+      if (!text) throw new Error("No record");
+      out.textContent = text;
+      copyText(text, "Record copied. Paste it into your club's notes.", out);
+    } catch (_) {
+      checkerReady = false;
+      update();
+      toast("Checker unavailable. No record was copied.");
+    }
   });
 
   // "Want help?": show the Thursday 15:00 Pacific session in the viewer's own time.

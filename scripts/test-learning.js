@@ -57,10 +57,14 @@ section("[0] Shared engine: pinned, vendored, not duplicated");
   aliases.forEach((name) => ok(ctx[name] === ENGINE[name], "page adapter " + name + " is the engine's exact member"));
   const tags = [...page.matchAll(/<script\b[^>]*community-ai-guide-engine[^>]*><\/script>/g)];
   ok(tags.length === 1 && tags[0].index < page.indexOf("<!-- art:js:start -->") &&
-    tags[0][0].includes('?v=' + lock.version) && tags[0][0].includes('integrity="sha384-'),
+    tags[0][0].includes('?v=' + lock.files["community-ai-guide-engine.js"].sha256.slice(0, 16)) && tags[0][0].includes('integrity="sha384-'),
   "one SRI-pinned engine script loads before the inline checker");
   ok(!/function evaluate\(|function decodeState\(|function encodeState\(|function record\(|TASK_R|PERM_RULE|GENERAL_FIX|var HARD = \{|function b64/.test(page),
     "the Rotary page contains no copied evaluator or encoding rules");
+  ok(/pure data\/functions with no DOM/.test(read("CONTRIBUTING.md")) &&
+    !/\bdocument\b|querySelector|innerHTML|createElement|addEventListener/.test(m[1]) &&
+    !/\bdocument\b|querySelector|innerHTML|createElement|addEventListener/.test(read("js/vendor/community-ai-guide-engine/community-ai-guide-engine.js")),
+  "the documented purity rule keeps the vendored rules and rule adapter free of DOM operations");
   const reviewed = new Date(ENGINE.RULESET.reviewed + "T00:00:00Z").toLocaleDateString("en-GB", {
     day: "numeric", month: "long", year: "numeric", timeZone: "UTC"
   });
@@ -398,14 +402,90 @@ section("[11] Returning visitors: check codes and Remember on this device");
   const ui = page.slice(page.indexOf("/* ---------- Checker UI"));
   const setItem = ui.indexOf("localStorage.setItem");
   const guard = ui.lastIndexOf("function rememberState", setItem);
-  ok(setItem > 0 && guard > 0 && /if \(!rememberBox \|\| !rememberBox\.checked\) return;/.test(ui.slice(guard, setItem)), "the checker writes to this browser only inside rememberState, which returns unless the box is ticked");
-  ok(/if \(!rememberBox \|\| !rememberBox\.checked\) return;\s*if \(!ENGINE_OK\) return;/.test(ui.slice(guard, setItem)), "rememberState stores nothing if the shared engine is unavailable");
+  ok(setItem > 0 && guard > 0 && /if \(!rememberBox \|\| !rememberBox\.checked\) return false;/.test(ui.slice(guard, setItem)), "the checker writes to this browser only inside rememberState, which returns unless the box is ticked");
+  ok(/if \(!rememberBox \|\| !rememberBox\.checked\) return false;\s*if \(!checkerReady\) return false;/.test(ui.slice(guard, setItem)), "rememberState stores nothing if the shared engine is unavailable");
   ok((ui.match(/localStorage\.setItem/g) || []).length === 1, "and nowhere else");
   ok(/<input type="checkbox" id="rr-remember">/.test(page), "Remember my answers starts unticked");
   ok(/id="rr-forget"/.test(page) && /localStorage\.removeItem\(MEM_KEY\)/.test(ui), "Forget this device clears it");
   ok(/Kept only in this browser, never sent to us/.test(page), "the page says where it's kept");
   ok(/decodeState\(\$\("#rr-paste-in"\)\.value\)/.test(ui) && /That doesn\\u2019t look like a record from this checker\./.test(ui), "pasting a record goes through decodeState, with a plain message when it isn't one");
   ok(/saved \? decodeState\(saved\) : null/.test(ui), "what's remembered is decoded as hostile too");
+}
+
+section("[4a] Shipped checker UI: escaping and failure recovery");
+{
+  const ui = page.slice(page.indexOf("/* ---------- Checker UI"), page.indexOf('// "Want help?":'));
+  function fixture({ engine = ENGINE, saved = null } = {}) {
+    const nodes = new Map(), writes = [], notices = [], copied = [];
+    let removed = false;
+    function node(selector) {
+      if (!nodes.has(selector)) nodes.set(selector, {
+        dataset: {}, handlers: {}, innerHTML: "", textContent: "", checked: false,
+        addEventListener(type, handler) { this.handlers[type] = handler; },
+        insertAdjacentHTML(position, html) { this.innerHTML += html; }
+      });
+      return nodes.get(selector);
+    }
+    const sandbox = {
+      window: { CommunityAIGuideEngine: engine ? { rotary: engine } : undefined, localStorage: {
+        getItem() { return saved; }, setItem(key, value) { writes.push([key, value]); },
+        removeItem() { removed = true; }
+      } },
+      $: node, $$: () => [], clearTimeout() {}, setTimeout() { return 0; },
+      toast(text) { notices.push(text); }, copyText(text) { copied.push(text); }
+    };
+    vm.createContext(sandbox);
+    vm.runInContext(m[1] + ui, sandbox, { timeout: 1000 });
+    sandbox.update();
+    return { sandbox, node, writes, notices, copied, wasRemoved: () => removed };
+  }
+  const payload = '<img src=x onerror="alert(1)">&\'';
+  const hostileResult = { ...ENGINE.evaluate(blankState()),
+    R: [{ l: "ask", t: payload, sec: payload }], missing: [payload],
+    next: { t: payload, sec: payload }, todos: [{ t: payload, sec: payload, share: true }]
+  };
+  const hostile = fixture({ engine: { ...ENGINE, evaluate: () => hostileResult,
+    TASKS: [[payload, payload]], INPUT_GROUPS: [[payload, []]],
+    SR_WORD: { ...ENGINE.SR_WORD, ask: payload }, LABEL: { ...ENGINE.LABEL, contacts: payload },
+    PERM_ASK: { ...ENGINE.PERM_ASK, contacts: [payload, [[payload, payload]]] }
+  } });
+  hostile.sandbox.state.inputs = ["contacts"];
+  hostile.sandbox.update();
+  ["#rr-chips-task", "#rr-chips-input", "#rr-perm-list", "#rr-next-step", "#rr-reasons", "#rr-todos"].forEach((selector) => {
+    const html = hostile.node(selector).innerHTML;
+    ok(html.includes("&lt;img") && !html.includes("<img") && !html.includes(payload),
+      selector + " escapes hostile engine text and attributes before insertion");
+  });
+  for (const decoded of [{ task: "social" }, { ...blankState(), inputs: ["unknown"] }, { ...blankState(), meet: null }]) {
+    const f = fixture({ saved: "bad", engine: { ...ENGINE, decodeState: () => decoded } });
+    ok(f.sandbox.state.task === null && !f.node("#rr-remember").checked && f.wasRemoved(),
+      "malformed decoded state is rejected without interrupting checker startup");
+  }
+  const throws = () => { throw new Error("engine failure"); };
+  const decodeFailure = fixture({ saved: "bad", engine: { ...ENGINE, decodeState: throws } });
+  ok(decodeFailure.wasRemoved() && decodeFailure.sandbox.state.task === null,
+    "a decoder exception cannot block the rest of page startup");
+  const evaluationFailure = fixture({ saved: "good", engine: { ...ENGINE, decodeState: blankState, evaluate: throws } });
+  ok(evaluationFailure.node("#rr-vword").textContent === "Checker unavailable" &&
+    evaluationFailure.node("#rr-record-btn").disabled && !evaluationFailure.wasRemoved(),
+    "evaluation exceptions fail closed without deleting a valid remembered record");
+  const encodingFailure = fixture({ engine: { ...ENGINE, encodeState: throws } });
+  encodingFailure.node("#rr-remember").checked = true;
+  encodingFailure.node("#rr-remember").handlers.change();
+  ok(!encodingFailure.node("#rr-remember").checked && !encodingFailure.writes.length &&
+    encodingFailure.notices.at(-1).includes("could not be saved"),
+    "an encoding failure never claims that answers were saved");
+  const recordFailure = fixture({ engine: { ...ENGINE, record: throws } });
+  recordFailure.sandbox.state = { ...blankState(), task: "social", inputs: ["public"], tool: "licensed" };
+  recordFailure.node("#rr-record-btn").handlers.click();
+  ok(!recordFailure.copied.length && recordFailure.node("#rr-record-btn").disabled &&
+    recordFailure.notices.at(-1).includes("No record was copied"),
+    "a record exception disables output instead of copying an invalid record");
+  const missing = fixture({ engine: null, saved: "good" });
+  missing.node("#rr-paste-load").handlers.click();
+  ok(missing.node("#rr-paste-load").disabled && missing.node("#rr-remember").disabled &&
+    missing.node("#rr-paste-msg").textContent.includes("Checker unavailable") && !missing.wasRemoved(),
+    "an unavailable engine disables load/remember and preserves existing storage without calling a record malformed");
 }
 {
   const g = read(GUIDE);
