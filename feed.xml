@@ -5,13 +5,21 @@
     <link>https://www.aigovops-foundation.com</link>
     <description>The latest posts from Ken Johnston and Bob Rapp on AI governance, policy-as-code, and open-source compliance tooling.</description>
     <language>en-us</language>
-    <lastBuildDate>Mon, 02 Nov 2026 15:44:30 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 03 Nov 2026 06:04:48 +0000</lastBuildDate>
     <atom:link href="https://www.aigovops-foundation.com/feed.xml" rel="self" type="application/rss+xml"/>
     <image>
       <url>https://www.aigovops-foundation.com/images/logo.png</url>
       <title>AiGovOps Foundation</title>
       <link>https://www.aigovops-foundation.com</link>
     </image>
+    <item><!-- content -->
+      <title>The chatbot is the company — Air Canada, and the answer nobody checked</title>
+      <link>https://www.aigovops-foundation.com/blog/the-chatbot-is-the-company.html</link>
+      <guid isPermaLink="true">https://www.aigovops-foundation.com/blog/the-chatbot-is-the-company.html</guid>
+      <pubDate>Tue, 03 Nov 2026 09:00:00 +0000</pubDate>
+      <dc:creator>Bob Rapp</dc:creator>
+      <description>Air Canada&#x27;s website chatbot told a grieving passenger he could claim a bereavement fare after travel. The policy said the opposite. A tribunal held the airline to what its bot said. The gate is that the company stands behind every statement its AI makes, and checks policy answers against the source of truth. Level 100, the begin.</description>
+    </item>
     <item><!-- content -->
       <title>A face is not a signature — Arup, and the transfer that needed a second channel</title>
       <link>https://www.aigovops-foundation.com/blog/a-face-is-not-a-signature.html</link>
