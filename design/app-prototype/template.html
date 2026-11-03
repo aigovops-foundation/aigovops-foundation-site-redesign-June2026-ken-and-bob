@@ -224,11 +224,18 @@ mark.c{background:#D6E6F7}
 var P = (new URLSearchParams(location.search).get("p") || "ios").toLowerCase() === "android" ? "android" : "ios";
 document.documentElement.classList.add(P);
 var API = "https://community.aigovops-foundation.com/api/erase";
+/* Delete my data talks to a server only when the recorder asks (?server=1, pointed at a local test server).
+   Anywhere else, including this page on the live site, it runs on demo data and says so: a prototype
+   must never send a real deletion request. */
+var SERVER = new URLSearchParams(location.search).get("server") === "1";
+var STORE_KEY = "ai-guide-prototype-check";
 var $ = function(id){ return document.getElementById(id); };
 function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
 
 var S = blankState();
-var A = { screen:"door", tab:"check", airplane:false, consent:false, remember:true, chat:[], typed:"", quiz:null,
+function saveCheck(){ if (!A.remember) return; try { localStorage.setItem(STORE_KEY, encodeState(S)); } catch (e) {} }
+function loadCheck(){ try { var c = localStorage.getItem(STORE_KEY); var st = c && decodeState(c); if (st) { S = st; return true; } } catch (e) {} return false; }
+var A = { screen:"door", tab:"check", airplane:false, consent:false, remember:false, chat:[], typed:"", quiz:null,
           del:{ stage:"form", email:"", link:"", preview:null, receipt:null, err:"" } };
 
 var ICON = {
@@ -332,17 +339,19 @@ function renderSettings(){
 function renderDelete(){
   var d = A.del, h = '<div class="nav"><button data-act="back" style="color:var(--green);font-size:16px;margin-bottom:8px">‹ Settings</button><h1>Delete my data</h1><p>We email you a link, so we know the address is yours. Nothing happens until you press the button.</p></div>';
   if (d.stage === "form") {
-    h += '<div class="sec"><div class="field-in" id="email">'+(d.email ? esc(d.email) : '<span style="color:#9a968c">Your email address</span>')+'</div><div class="btns"><button class="btn" data-act="sendlink">Send me a link</button></div>'+(d.err?'<p class="fine" style="color:var(--red);margin:10px 4px 0">'+esc(d.err)+'</p>':'')+'</div>';
+    h += '<div class="sec"><input class="field-in" id="email" type="email" autocomplete="email" placeholder="Your email address" aria-label="Your email address" value="'+esc(d.email)+'">'+(SERVER ? '' : '<p class="fine" style="margin:10px 4px 0">Demo: this prototype doesn\u2019t send anything or delete any data.</p>')+'<div class="btns"><button class="btn" data-act="sendlink">Send me a link</button></div>'+(d.err?'<p class="fine" style="color:var(--red);margin:10px 4px 0">'+esc(d.err)+'</p>':'')+'</div>';
   } else if (d.stage === "sent") {
     h += '<div class="empty"><h2>Check your email</h2><p>If we can email that address, a link is on its way. It works once, for the next 2 hours.</p></div>';
   } else if (d.stage === "preview") {
     var p = d.preview || {};
     h += '<div class="sec"><div class="sec-h">What we hold for <span style="text-transform:none;letter-spacing:0">'+esc(p.address||"")+'</span></div><div class="group">'+((p.holds||[]).length ? p.holds.map(function(x){ return '<div class="row"><span class="t">'+esc(x.label)+'</span></div>'; }).join("") : '<div class="row"><span class="t">Nothing under this address</span></div>')+'</div>';
-    h += '<p class="fine" style="margin:10px 4px 0">This can’t be undone.</p><div class="btns"><button class="btn" style="background:var(--red)" data-act="confirm">Delete all of this</button></div></div>';
+    h += (d.err ? '<p class="fine" style="color:var(--red);margin:10px 4px 0">'+esc(d.err)+'</p>' : '') + '<p class="fine" style="margin:10px 4px 0">This can\u2019t be undone.</p><div class="btns"><button class="btn" style="background:var(--red)" data-act="confirm">Delete all of this</button></div></div>';
   } else if (d.stage === "receipt") {
     var r = d.receipt || {};
     h += sec("Deleted", (r.deleted||[]).map(function(x){ return '<div class="row"><span class="t">'+esc(x)+'</span></div>'; }).join(""));
+    if (d.partial) h += sec("Not deleted yet", (r.failed||[]).map(function(x){ return '<div class="row"><span class="t">'+esc(x)+'</span></div>'; }).join("")) + '<div class="sec"><p class="fine" style="margin:0 4px 10px">'+esc(r.error||"")+'</p><div class="btns"><button class="btn" data-act="confirm">Try again</button></div></div>';
     h += sec("Not something we can reach from here", (r.outside||[]).map(function(x){ return '<div class="row"><span class="t" style="font-size:14.5px">'+esc(x)+'</span></div>'; }).join(""));
+    if (A.demo) h += '<p class="fine">Demo receipt: nothing was deleted.</p>';
   }
   return h;
 }
@@ -379,6 +388,7 @@ function shareSheet(title, text){
 
 /* ---------- render ---------- */
 function render(){
+  saveCheck();
   var html;
   if (A.screen === "door") { html = '<div class="scroll" id="scroll">'+renderDoor()+'</div>'; }
   else if (A.screen === "scan") { html = '<div class="scroll" id="scroll">'+renderScan()+'</div>'; }
@@ -428,20 +438,28 @@ document.addEventListener("click", function(e){
   if (act === "report") { openSheet('<h2>Report this answer</h2><p>Bob and Ken read every report.</p><div class="group" style="margin-top:12px">' + ["Not accurate","Harmful or offensive","Something else"].map(function(t){ return '<button class="row" data-act="reported"><span class="t">'+t+'</span><span class="chev">›</span></button>'; }).join("") + '</div>'); return; }
   if (act === "reported") { closeSheet(); toast("Thanks. Bob and Ken will review it."); return; }
   if (act === "quiz") { A.quiz = +val; render.keep = true; render(); return; }
-  if (act === "remember") { A.remember = !A.remember; render.keep = true; render(); toast(A.remember ? "Answers will be remembered here" : "Answers won’t be remembered"); return; }
-  if (act === "forget") { toast("Forgotten on this device"); return; }
+  if (act === "remember") { A.remember = !A.remember; if (A.remember) saveCheck(); else { try { localStorage.removeItem(STORE_KEY); } catch (e) {} }
+    render.keep = true; render(); toast(A.remember ? "Answers will be remembered here" : "Answers won\u2019t be remembered"); return; }
+  if (act === "forget") { try { localStorage.removeItem(STORE_KEY); } catch (e) {} A.remember = false; S = blankState(); render.keep = true; render(); toast("Forgotten on this device"); return; }
   if (act === "delete") { A.screen = "delete"; A.del = { stage:"form", email:A.del.email, link:"", preview:null, receipt:null, err:"" }; render(); return; }
   if (act === "back") { A.screen = "app"; render(); return; }
   if (act === "sendlink") {
-    if (!A.del.email) A.del.email = "pat@example.org";
+    var inp = $("email"); if (inp) A.del.email = inp.value.trim();
+    if (!/^[^@\s,]+@[^@\s,]+\.[^@\s,]+$/.test(A.del.email)) { A.del.err = "Please enter one email address."; render(); return; }
     if (A.airplane) { A.del.err = "You\u2019re offline. Try again when you\u2019re connected."; render(); return; }
-    api("/request", { email:A.del.email }).then(function(res){ A.del.link = res.d.dev_link || "#t=demo"; })
-      .catch(function(){ A.demo = true; A.del.link = "#t=demo"; })      /* a copy with no server: the same screens, demo data */
-      .then(function(){ A.del.stage = "sent"; render(); setTimeout(function(){ document.getElementById("banner").classList.add("on"); }, 1800); });
+    A.del.err = "";
+    if (!SERVER) { A.demo = true; A.del.link = "#t=demo"; A.del.stage = "sent"; render(); setTimeout(function(){ $("banner").classList.add("on"); }, 1800); return; }
+    api("/request", { email:A.del.email }).then(function(res){
+      A.del.link = res.d.dev_link || ""; A.del.stage = "sent"; render();
+      if (A.del.link) setTimeout(function(){ $("banner").classList.add("on"); }, 1800);   // only a test server returns the link
+    }).catch(function(){ A.del.err = "Couldn\u2019t reach the server. Try again in a moment."; render(); });
     return; }
   if (act === "openlink") { $("banner").classList.remove("on"); var t = (A.del.link.split("#t=")[1] || "");
     (A.demo ? Promise.resolve({ d:DEMO.preview }) : api("/preview", { token:t })).then(function(res){ A.del.preview = res.d; A.del.token = t; A.del.stage = "preview"; A.tab = "settings"; A.screen = "delete"; render(); }); return; }
-  if (act === "confirm") { (A.demo ? Promise.resolve({ d:DEMO.receipt }) : api("/confirm", { token:A.del.token })).then(function(res){ A.del.receipt = res.d; A.del.stage = "receipt"; render(); }); return; }
+  if (act === "confirm") { (A.demo ? Promise.resolve({ status:200, d:DEMO.receipt }) : api("/confirm", { token:A.del.token })).then(function(res){
+      A.del.receipt = res.d; A.del.partial = res.status !== 200; A.del.stage = res.d && res.d.deleted ? "receipt" : "preview";
+      if (!res.d || !res.d.deleted) A.del.err = (res.d && res.d.error) || "That didn\u2019t work. Try again.";
+      render(); }).catch(function(){ A.del.err = "Couldn\u2019t reach the server. Try again."; render(); }); return; }
 });
 var DEMO = {
   preview: { address:"p\u2022\u2022\u2022@example.org", holds:[{ label:"Your request to join the community" }, { label:"1 voice memo you sent Wren, with its transcript and summary" }] },
@@ -461,13 +479,14 @@ window.demo = {
   shareFromMessages: function(){ openSheet('<h2>Share</h2><div class="preview">'+esc(MSG)+'</div><div class="apps"><div class="appi"><i style="background:#3D7FD9">@</i>Mail</div><div class="appi"><i style="background:#8C877B">⧉</i>Copy</div><div class="appi" data-act="toguide" id="toguide">'+guideIcon(58)+'AI Guide</div></div>'); },
   openScan: function(){ closeSheet(); $("msgs").classList.remove("on"); $("screen").classList.remove("msgs-on"); A.screen = "scan"; render(); },
   type: function(text){ A.typed = text; var f = $("field") || $("email"); if (f) { f.classList.add("typed"); f.textContent = text; } },
-  typeEmail: function(text){ A.del.email = text; var f = $("email"); if (f) f.textContent = text; },
+  typeEmail: function(text){ A.del.email = text; var f = $("email"); if (f) f.value = text; },
   banner: function(){ $("banner").classList.add("on"); },
   scrollTo: function(id){ var el = document.getElementById(id), s = $("scroll"); if (el && s) s.scrollTop = el.offsetTop - 70; },
   scrollBy: function(y){ var s = $("scroll"); if (s) s.scrollTop += y; },
   tap: function(x, y){ var d = $("tapdot"), r = $("screen").getBoundingClientRect(); d.style.left = (x - r.left) + "px"; d.style.top = (y - r.top) + "px"; d.classList.add("on"); setTimeout(function(){ d.classList.remove("on"); }, 380); }
 };
 $("kicker").textContent = "AI Guide · app prototype · " + (P === "ios" ? "iPhone" : "Android");
+if (loadCheck()) A.remember = true;   /* someone who ticked Remember gets their last check back */
 render();
 })();
 </script>

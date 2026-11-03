@@ -384,6 +384,15 @@ section("[14] App prototype");
   const js = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1]).join("\n");
   let parses = true; try { new Function(js); } catch (e) { parses = false; }
   ok(parses, "the prototype's script parses");
+  // Devin review #209: the page is reachable on the live site, so it must never send a real deletion request.
+  ok(/var SERVER = new URLSearchParams\(location\.search\)\.get\("server"\) === "1";/.test(html) && /if \(!SERVER\) \{ A\.demo = true;/.test(html),
+     "Delete my data calls a server only when the recorder asks (?server=1); otherwise it's demo data");
+  ok(/Demo: this prototype doesn\\u2019t send anything or delete any data\./.test(html) && /Demo receipt: nothing was deleted\./.test(html), "demo mode says so on the form and on the receipt");
+  ok(/if \(d\.partial\)/.test(html) && /data-act="confirm">Try again</.test(html), "a partial deletion shows what's left and offers Try again with the same link");
+  ok(/remember:false/.test(html) && /localStorage\.setItem\(STORE_KEY, encodeState\(S\)\)/.test(html) && /function saveCheck\(\)\{ if \(!A\.remember\) return;/.test(html),
+     "Remember is opt-in and stores only the checker's own encoded state");
+  const rec = read("design/app-prototype/record.js");
+  ok(/startsWith\(ROOT \+ path\.sep\)/.test(rec) && /&server=1/.test(rec), "the recorder never serves files outside the repo, and is the only thing that turns the server on");
 }
 
 console.log("\nLEARNING: " + pass + " passed, " + fail + " failed");

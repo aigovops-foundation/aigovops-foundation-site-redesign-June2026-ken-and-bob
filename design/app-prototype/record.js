@@ -17,9 +17,10 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
   page.on('pageerror', e => errors.push(e.message));
   await page.route('https://www.aigovops-foundation.com/**', route => {
     const u = new URL(route.request().url());
-    let f = path.join(ROOT, decodeURIComponent(u.pathname));
-    if (f.endsWith('/')) f += 'index.html';
-    if (!fs.existsSync(f)) return route.fulfill({ status: 404, body: '' });
+    let f = path.resolve(ROOT, '.' + decodeURIComponent(u.pathname));
+    if (f !== ROOT && !f.startsWith(ROOT + path.sep)) return route.fulfill({ status: 403, body: '' });   // never outside the repo
+    if (u.pathname.endsWith('/')) f = path.join(f, 'index.html');
+    if (!fs.existsSync(f) || !fs.statSync(f).isFile()) return route.fulfill({ status: 404, body: '' });
     const ct = f.endsWith('.html') ? 'text/html' : f.endsWith('.css') ? 'text/css' : f.endsWith('.woff2') ? 'font/woff2' : 'application/octet-stream';
     route.fulfill({ status: 200, contentType: ct, body: fs.readFileSync(f) });
   });
@@ -28,7 +29,7 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
     const resp = await route.fetch({ url: `http://127.0.0.1:${PORT}${u.pathname}`, headers: { ...r.headers(), origin: 'https://www.aigovops-foundation.com' } });
     route.fulfill({ response: resp });
   });
-  await page.goto(`https://www.aigovops-foundation.com/design/app-prototype/index.html?p=${P}`);
+  await page.goto(`https://www.aigovops-foundation.com/design/app-prototype/index.html?p=${P}&server=1`);
   await page.evaluate(() => document.fonts.ready);
   const name = P === 'ios' ? 'iPhone' : 'Android';
   const cap = (c, s) => page.evaluate(([c, s]) => demo.caption(c, s), [c, s]);
