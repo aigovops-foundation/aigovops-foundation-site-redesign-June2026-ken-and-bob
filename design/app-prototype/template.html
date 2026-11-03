@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src https://community.aigovops-foundation.com; object-src 'none'; base-uri 'self'">
+<title>AI Guide App Prototype</title>
+%%FONTS%%
+<style>
+/* Stage = the recording frame: caption above, phone in the middle, honesty line below.
+   The phone screen is exactly an iPhone 15 (393x852) or a Pixel 8 (412x915) in CSS pixels. */
+:root{--cream:#FAF7F0;--deep:#EDE6D6;--ink:#2B2B28;--soft:#5A574E;--green:#1F5E3A;--green2:#2E7D4F;--red:#A2352B;--amber:#B5651D;--line:rgba(43,43,40,.12);
+  --serif:"Fraunces",Georgia,serif;--sans:"Source Sans 3","Segoe UI",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:linear-gradient(160deg,#F3EEE2,#E4DCCB);font-family:var(--sans);color:var(--ink);display:flex;flex-direction:column;align-items:center;overflow:hidden}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.stage-top{height:122px;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:0 24px}
+.stage-kicker{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--green)}
+.stage-cap{font-family:var(--serif);font-weight:600;font-size:25px;line-height:1.15;min-height:29px;transition:opacity .25s}
+.stage-sub{font-size:15px;color:var(--soft);min-height:19px;max-width:560px;transition:opacity .25s}
+.stage-foot{height:70px;display:flex;align-items:center;font-size:13px;color:var(--soft);text-align:center;padding:0 24px}
+.device{position:relative;border-radius:58px;background:#151514;padding:12px;box-shadow:0 30px 60px rgba(43,43,40,.28)}
+.android .device{border-radius:44px;padding:10px}
+.screen{position:relative;width:393px;height:852px;border-radius:47px;overflow:hidden;background:var(--cream);clip-path:inset(0 round 47px);isolation:isolate}
+.android .screen{width:412px;height:915px;border-radius:35px;clip-path:inset(0 round 35px)}
+/* status bar */
+.sb{position:absolute;top:0;left:0;right:0;height:54px;display:flex;align-items:center;justify-content:space-between;padding:0 34px 0 46px;font-weight:600;font-size:17px;z-index:30;pointer-events:none;background:rgba(250,247,240,.94);backdrop-filter:blur(12px)}
+.msgs-on .sb{background:rgba(255,255,255,.96)}
+.android .sb{height:38px;padding:0 22px;font-size:14px;font-weight:500}
+.island{position:absolute;top:11px;left:50%;transform:translateX(-50%);width:124px;height:36px;border-radius:20px;background:#000}
+.android .island{top:12px;width:14px;height:14px;border-radius:50%}
+.sb-icons{display:flex;gap:6px;align-items:center}
+.sb-icons svg{height:13px}
+.plane{display:none}
+.airplane .plane{display:inline}
+.airplane .bars{display:none}
+/* app chrome */
+.app{position:absolute;inset:0;display:flex;flex-direction:column}
+.scroll{flex:1;overflow-y:auto;scroll-behavior:smooth;padding-top:54px;padding-bottom:12px}
+.android .scroll{padding-top:38px}
+.scroll::-webkit-scrollbar{display:none}
+.nav{padding:8px 20px 6px}
+.nav h1{font-family:var(--serif);font-size:32px;font-weight:600;line-height:1.1;letter-spacing:-.01em}
+.android .nav{padding:14px 20px 8px}
+.android .nav h1{font-family:var(--sans);font-size:24px;font-weight:600;letter-spacing:0}
+.nav p{font-size:14.5px;color:var(--soft);margin-top:6px;line-height:1.35}
+.sec{margin:18px 16px 0}
+.sec-h{font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--soft);padding:0 6px 7px}
+.android .sec-h{text-transform:none;letter-spacing:0;font-size:14px;color:var(--green);font-weight:600}
+.group{background:#fff;border-radius:12px;overflow:hidden}
+.android .group{border-radius:18px;background:#fff;box-shadow:0 1px 2px rgba(43,43,40,.08)}
+.glabel{font-size:12px;font-weight:600;color:var(--soft);padding:10px 16px 2px;background:#fff}
+.row{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px 16px;min-height:48px;font-size:16px;line-height:1.3;position:relative}
+.ios .row+.row::before{content:"";position:absolute;top:0;left:16px;right:0;border-top:.5px solid var(--line)}
+.android .row{min-height:56px}
+.row .t{flex:1}
+.mark{width:22px;height:22px;flex:none;display:grid;place-items:center}
+.ios .mark.radio::after,.ios .mark.check::after{content:"";width:12px;height:7px;border-left:2.5px solid var(--green);border-bottom:2.5px solid var(--green);transform:rotate(-45deg) translate(1px,-2px);opacity:0}
+.ios .row.on .mark::after{opacity:1}
+.android .mark.radio{border:2px solid var(--soft);border-radius:50%}
+.android .row.on .mark.radio{border-color:var(--green2)}
+.android .row.on .mark.radio::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--green2)}
+.android .mark.check{border:2px solid var(--soft);border-radius:3px;width:18px;height:18px}
+.android .row.on .mark.check{background:var(--green2);border-color:var(--green2)}
+.android .row.on .mark.check::after{content:"";width:9px;height:5px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg) translate(1px,-1px)}
+.chev{color:#B9B3A6;font-size:20px}
+/* verdict */
+.verdict{margin:18px 16px 0;border-radius:16px;background:#fff;padding:16px;border-left:6px solid #9a968c}
+.verdict.stop{border-color:var(--red)}.verdict.check{border-color:var(--amber)}.verdict.go{border-color:var(--green2)}
+.lamps{display:flex;gap:6px;margin-bottom:10px}
+.lamps i{width:12px;height:12px;border-radius:50%;background:#DDD7CB}
+.stop .lamps i:nth-child(1){background:var(--red)}.check .lamps i:nth-child(2){background:#E07A2A}.go .lamps i:nth-child(3){background:var(--green2)}
+.vword{font-family:var(--serif);font-weight:600;font-size:23px;line-height:1.15}
+.vsub{font-size:15px;color:var(--soft);margin-top:6px;line-height:1.35}
+.vnext{margin-top:12px;background:var(--deep);border-radius:10px;padding:10px 12px;font-size:15px;line-height:1.35}
+.vnext b{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--green);margin-bottom:3px}
+.sec-tag{font-family:var(--mono);font-size:12px;color:var(--soft);margin-left:4px}
+.vlist{margin-top:10px;font-size:14.5px;line-height:1.35;color:var(--ink);padding-left:18px}
+.vlist li+li{margin-top:5px}
+.btns{display:flex;gap:10px;margin-top:14px}
+.btn{flex:1;padding:12px;border-radius:12px;background:var(--green);color:#fff;font-weight:600;font-size:16px;text-align:center}
+.btn.ghost{background:var(--deep);color:var(--ink)}
+.android .btn{border-radius:24px}
+.fine{font-size:12.5px;color:var(--soft);margin:12px 22px 0;line-height:1.35}
+/* tab bar */
+.tabs{display:flex;justify-content:space-around;padding:6px 6px 30px;background:rgba(250,247,240,.92);backdrop-filter:blur(18px);border-top:.5px solid var(--line);z-index:20}
+.tab{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10.5px;font-weight:500;color:#8C877B;min-width:64px}
+.tab svg{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:1.7}
+.tab.on{color:var(--green)}
+.android .tabs{padding:12px 6px 28px;background:#F1ECE1;border-top:0}
+.android .tab{font-size:12.5px;gap:4px;color:var(--soft)}
+.android .tab .pill{width:64px;height:32px;border-radius:16px;display:grid;place-items:center}
+.android .tab.on .pill{background:#CFE5D3}
+.android .tab.on{color:var(--ink);font-weight:600}
+.ios .tab .pill{display:contents}
+.homebar{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:134px;height:5px;border-radius:3px;background:#111;z-index:40}
+.android .homebar{width:108px;height:4px;bottom:10px}
+/* sheets and overlays */
+.scrim{position:absolute;inset:0;background:rgba(20,20,18,.35);z-index:50;opacity:0;pointer-events:none;transition:opacity .25s}
+.scrim.on{opacity:1;pointer-events:auto}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:var(--cream);border-radius:14px 14px 0 0;z-index:60;transform:translateY(105%);visibility:hidden;transition:transform .32s cubic-bezier(.2,.8,.2,1),visibility 0s linear .32s;padding:10px 20px 40px;max-height:88%;overflow-y:auto}
+.android .sheet{border-radius:28px 28px 0 0}
+.sheet.on{transform:none;visibility:visible;transition:transform .32s cubic-bezier(.2,.8,.2,1)}
+.grab{width:36px;height:5px;border-radius:3px;background:#CFC8B8;margin:0 auto 12px}
+.android .grab{width:32px;height:4px}
+.sheet h2{font-family:var(--serif);font-size:22px;font-weight:600;line-height:1.2;margin-bottom:8px}
+.sheet p{font-size:15.5px;line-height:1.4;color:var(--soft);margin-top:8px}
+.sheet ul{margin:10px 0 0 18px;font-size:15px;line-height:1.4}
+.sheet ul li+li{margin-top:6px}
+.apps{display:flex;gap:18px;margin:14px 0 6px;overflow:hidden}
+.appi{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;width:62px;text-align:center}
+.appi i{width:58px;height:58px;border-radius:14px;display:grid;place-items:center;font-style:normal;font-size:24px;color:#fff;font-weight:700}
+.android .appi i{border-radius:50%}
+.icon-guide{background:var(--green)}
+.icon-guide span{display:flex;gap:4px}.icon-guide span b{width:9px;height:9px;border-radius:50%}
+.preview{background:#fff;border-radius:12px;padding:12px;font-family:var(--mono);font-size:11.5px;line-height:1.45;white-space:pre-wrap;max-height:150px;overflow:hidden;color:var(--soft)}
+.toast{position:absolute;left:50%;bottom:110px;transform:translateX(-50%) translateY(20px);background:#2B2B28;color:#fff;padding:10px 16px;border-radius:12px;font-size:14.5px;opacity:0;transition:all .25s;z-index:70;white-space:nowrap}
+.toast.on{opacity:1;transform:translateX(-50%)}
+.banner{position:absolute;left:10px;right:10px;top:56px;background:rgba(255,255,255,.96);border-radius:18px;padding:12px 14px;display:flex;gap:10px;z-index:80;box-shadow:0 10px 30px rgba(0,0,0,.18);transform:translateY(-160%);transition:transform .35s cubic-bezier(.2,.8,.2,1);text-align:left}
+.android .banner{top:42px;border-radius:24px}
+.banner.on{transform:none}
+.banner i{width:38px;height:38px;border-radius:9px;background:#3D7FD9;flex:none;display:grid;place-items:center;color:#fff;font-style:normal;font-weight:700}
+.banner b{display:block;font-size:14.5px}.banner span{font-size:14px;color:var(--soft)}
+/* chat */
+.chat{padding:8px 14px 0;display:flex;flex-direction:column;gap:10px}
+.bub{max-width:82%;padding:10px 13px;border-radius:18px;font-size:15.5px;line-height:1.38}
+.bub.me{align-self:flex-end;background:var(--green);color:#fff;border-bottom-right-radius:6px}
+.bub.wren{align-self:flex-start;background:#fff;border-bottom-left-radius:6px}
+.bub-meta{display:flex;gap:12px;align-items:center;font-size:12.5px;color:var(--soft);margin:-4px 0 0 6px}
+.bub-meta button{color:var(--soft);text-decoration:underline;text-underline-offset:2px}
+.typing{align-self:flex-start;background:#fff;border-radius:18px;padding:12px 14px;display:flex;gap:4px}
+.typing i{width:7px;height:7px;border-radius:50%;background:#B9B3A6;animation:blink 1s infinite}
+.typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}
+@keyframes blink{50%{opacity:.3}}
+.composer{display:flex;gap:8px;padding:8px 12px;align-items:center}
+.composer .field{flex:1;background:#fff;border-radius:20px;padding:10px 14px;font-size:15.5px;min-height:40px;color:var(--soft);border:1px solid var(--line)}
+.composer .field.typed{color:var(--ink)}
+.composer .send{width:38px;height:38px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-size:18px}
+.empty{margin:40px 24px;text-align:center}
+.empty h2{font-family:var(--serif);font-size:23px;margin:12px 0 8px}
+.empty p{color:var(--soft);font-size:15.5px;line-height:1.4}
+/* front door */
+.door{padding:70px 22px 0}
+.door .kick{font-family:var(--mono);font-size:12px;letter-spacing:.14em;color:var(--green);text-transform:uppercase}
+.door h1{font-family:var(--serif);font-size:30px;line-height:1.12;margin:12px 0 10px}
+.door p{font-size:16px;color:var(--soft);line-height:1.4}
+.choice{display:block;width:100%;text-align:left;margin-top:16px;background:#fff;border-radius:18px;padding:18px;box-shadow:0 1px 2px rgba(43,43,40,.08)}
+.choice b{display:block;font-family:var(--serif);font-size:21px;margin-bottom:4px}
+.choice span{font-size:15px;color:var(--soft);line-height:1.35}
+.choice small{display:block;font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;color:var(--green);text-transform:uppercase;margin-bottom:6px}
+/* messages (another app) */
+.msgs{position:absolute;inset:0;background:#fff;z-index:45;display:none;flex-direction:column}
+.msgs.on{display:flex}
+.msgs-h{padding:62px 16px 12px;text-align:center;border-bottom:.5px solid var(--line);font-weight:600}
+.android .msgs-h{padding:48px 16px 12px;text-align:left;font-size:20px}
+.msgs-h small{display:block;font-weight:400;font-size:12px;color:var(--soft)}
+.msgs .bub.them{background:#ECEAE4;align-self:flex-start;border-bottom-left-radius:6px;max-width:86%}
+.msgs .bub.held{transform:scale(.97);box-shadow:0 0 0 3px rgba(31,94,58,.35)}
+mark{background:#FBE3B4;color:inherit;border-radius:3px;padding:0 2px}
+mark.c{background:#D6E6F7}
+.scanbox{background:#fff;border-radius:14px;padding:14px;font-size:15px;line-height:1.5}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{background:var(--deep);border-radius:20px;padding:6px 12px;font-size:13.5px;font-weight:600}
+.okline{display:flex;gap:8px;align-items:center;margin-top:12px;font-size:14px;color:var(--green);font-weight:600}
+/* switch */
+.sw{width:51px;height:31px;border-radius:16px;background:#D6D1C5;position:relative;flex:none;transition:background .2s}
+.sw::after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:left .2s}
+.on>.sw{background:var(--green2)}.on>.sw::after{left:22px}
+.android .sw{width:52px;height:32px;border:2px solid #8C877B;background:#E9E4D8}
+.android .sw::after{width:16px;height:16px;top:6px;left:6px;background:#8C877B;box-shadow:none}
+.android .on>.sw{border-color:var(--green2);background:var(--green2)}
+.android .on>.sw::after{left:24px;top:2px;width:24px;height:24px;background:#fff}
+.field-in{width:100%;background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px 14px;font-size:16px;margin-top:12px;min-height:48px;color:var(--ink)}
+.quizopt{display:block;width:100%;text-align:left;background:#fff;border-radius:14px;padding:14px;margin-top:10px;font-size:15.5px;line-height:1.35;border:2px solid transparent}
+.quizopt.right{border-color:var(--green2);background:#EAF3EC}
+.minicard{display:flex;gap:10px;margin-top:12px}
+.mc{flex:1;background:#fff;border-radius:12px;padding:10px;font-size:11px;line-height:1.3;color:var(--soft);min-height:150px}
+.mc b{display:block;font-family:var(--serif);font-size:13.5px;color:var(--ink);margin-bottom:6px}
+.mc svg{width:72px;height:72px;display:block;margin:6px auto}
+/* intro and outro cards */
+.card{position:absolute;inset:0;z-index:90;background:var(--cream);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px;transition:opacity .5s}
+.card.off{opacity:0;pointer-events:none}
+.card .big{width:96px;height:96px;border-radius:24px;margin-bottom:22px}
+.android .card .big{border-radius:50%}
+.card h1{font-family:var(--serif);font-size:34px;line-height:1.1}
+.card p{font-size:16.5px;color:var(--soft);margin-top:12px;line-height:1.45}
+.card .tag{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--green);margin-top:18px}
+.tapdot{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:rgba(31,94,58,.28);border:2px solid rgba(31,94,58,.55);z-index:100;pointer-events:none;transform:scale(.4);opacity:0;transition:transform .25s,opacity .35s}
+.tapdot.on{transform:scale(1);opacity:1}
+</style>
+</head>
+<body>
+<div class="stage-top">
+  <div class="stage-kicker" id="kicker">AI Guide · app prototype</div>
+  <div class="stage-cap" id="cap">&nbsp;</div>
+  <div class="stage-sub" id="sub">&nbsp;</div>
+</div>
+<div class="device"><div class="screen" id="screen">
+  <div class="sb"><span>9:41</span><div class="island"></div><span class="sb-icons">
+    <svg class="plane" viewBox="0 0 24 24"><path fill="currentColor" d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg>
+    <svg class="bars" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1" fill="currentColor"/><rect x="5" y="5" width="3" height="7" rx="1" fill="currentColor"/><rect x="10" y="2" width="3" height="10" rx="1" fill="currentColor"/><rect x="15" y="0" width="3" height="12" rx="1" fill="currentColor"/></svg>
+    <svg viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3" fill="none" stroke="currentColor"/><rect x="2" y="2" width="16" height="8" rx="2" fill="currentColor"/><rect x="23.5" y="4" width="2" height="4" rx="1" fill="currentColor"/></svg>
+  </span></div>
+  <div class="app" id="app"></div>
+  <div class="msgs" id="msgs"></div>
+  <div class="scrim" id="scrim" data-act="close"></div>
+  <div class="sheet" id="sheet"></div>
+  <div class="toast" id="toast"></div>
+  <div class="banner" id="banner" data-act="openlink"><i>@</i><div><b>AiGovOps Foundation</b><span>Your AiGovOps delete-my-data link</span></div></div>
+  <div class="card off" id="card"></div>
+  <div class="homebar"></div>
+  <div class="tapdot" id="tapdot"></div>
+</div></div>
+<div class="stage-foot" id="foot">Prototype built from the live learning pages. Not in the App Store or Google Play yet. Demo data.</div>
+
+<script>
+/* ===== the checker's own rules, copied from learning/ai-for-rotarians/index.html at build time ===== */
+/*RULES*/
+/* ===== end of rules ===== */
+
+(function(){
+var P = (new URLSearchParams(location.search).get("p") || "ios").toLowerCase() === "android" ? "android" : "ios";
+document.documentElement.classList.add(P);
+var API = "https://community.aigovops-foundation.com/api/erase";
+/* Delete my data talks to a server only when the recorder asks (?server=1, pointed at a local test server).
+   Anywhere else, including this page on the live site, it runs on demo data and says so: a prototype
+   must never send a real deletion request. */
+var SERVER = new URLSearchParams(location.search).get("server") === "1";
+var STORE_KEY = "ai-guide-prototype-check";
+var $ = function(id){ return document.getElementById(id); };
+function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+
+var S = blankState();
+function saveCheck(){ if (!A.remember) return; try { localStorage.setItem(STORE_KEY, encodeState(S)); } catch (e) {} }
+function loadCheck(){ try { var c = localStorage.getItem(STORE_KEY); var st = c && decodeState(c); if (st) { S = st; return true; } } catch (e) {} return false; }
+var A = { screen:"door", tab:"check", airplane:false, consent:false, remember:false, chat:[], typed:"", quiz:null,
+          del:{ stage:"form", email:"", link:"", preview:null, receipt:null, err:"" } };
+
+var ICON = {
+  check:'<svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>',
+  wren:'<svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8M8 13h5"/></svg>',
+  learn:'<svg viewBox="0 0 24 24"><path d="M4 5h6a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H4z"/><path d="M20 5h-6a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h7z"/></svg>',
+  settings:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>'
+};
+function guideIcon(size, cls){ var d = Math.round(size * 0.17), g = Math.round(size * 0.07), dot = function(c){ return '<b style="background:'+c+';width:'+d+'px;height:'+d+'px"></b>'; };
+  return '<i class="icon-guide'+(cls ? ' '+cls : '')+'" style="width:'+size+'px;height:'+size+'px"><span style="gap:'+g+'px">'+dot("#E05A4B")+dot("#F0A04B")+dot("#7BD08F")+'</span></i>'; }
+
+/* ---------- rows ---------- */
+function row(act, val, label, on, kind){
+  return '<button class="row'+(on?' on':'')+'" data-act="'+act+'" data-val="'+esc(val)+'"><span class="mark '+kind+'"></span><span class="t">'+esc(label)+'</span></button>';
+}
+function sec(title, inner, id){ return '<div class="sec"'+(id?' id="'+id+'"':'')+'><div class="sec-h">'+esc(title)+'</div><div class="group">'+inner+'</div></div>'; }
+function nav(title, sub){ return '<div class="nav"><h1>'+esc(title)+'</h1>'+(sub?'<p>'+esc(sub)+'</p>':'')+'</div>'; }
+
+/* ---------- Check ---------- */
+function verdictCard(r){
+  var lvl = r.cssLevel || "none";
+  var h = '<div class="verdict '+lvl+'" id="verdict"><div class="lamps"><i></i><i></i><i></i></div>';
+  h += '<div class="vword">'+esc(r.level === "none" ? "Answer a few more questions" : r.word)+'</div>';
+  if (r.level === "none") {
+    h += '<div class="vsub">Still to answer: '+esc((r.missing||[]).join(", "))+'.</div></div>';
+    return h;
+  }
+  h += '<div class="vsub">'+esc(r.sub)+'</div>';
+  if (r.next) h += '<div class="vnext"><b>Do this next</b>'+esc(r.next.t)+'<span class="sec-tag">'+esc(r.next.sec||"")+'</span></div>';
+  var bad = (r.R||[]).filter(function(x){ return x.l !== "ok"; });
+  if (bad.length) h += '<ul class="vlist">'+bad.map(function(x){ return '<li>'+esc(x.t)+'<span class="sec-tag">'+esc(x.sec)+'</span></li>'; }).join("")+'</ul>';
+  h += '<div class="btns"><button class="btn" data-act="share">Share record</button><button class="btn ghost" data-act="reset">Start over</button></div></div>';
+  h += '<p class="fine">Based on your selections; not Rotary approval. Rule set '+esc(RULESET.id)+' v'+esc(RULESET.version)+', checked on this device.</p>';
+  return h;
+}
+function renderCheck(){
+  var h = nav("Check an AI use", "Rotary International’s AI Guidelines for Members, as a one-minute check.");
+  h += sec("What are you making?", TASKS.map(function(t){ return row("task", t[0], t[1], S.task === t[0], "radio"); }).join(""), "s-task");
+  h += sec("What will you put in?", INPUT_GROUPS.map(function(g){
+    return '<div class="glabel">'+esc(g[0])+'</div>' + g[1].map(function(i){ return row("input", i[0], i[1], S.inputs.indexOf(i[0]) >= 0, "check"); }).join("");
+  }).join(""), "s-inputs");
+  if (S.inputs.indexOf("web") >= 0) h += sec("Whose website material is it?", WEB.map(function(o){ return row("web", o[0], o[1], S.web === o[0], "radio"); }).join(""));
+  PERSONAL.forEach(function(k){
+    if (S.inputs.indexOf(k) >= 0 && PERM_ASK[k]) h += sec(PERM_ASK[k][0], PERM_ASK[k][1].map(function(o){ return row("perm:"+k, o[0], o[1], S.perm[k] === o[0], "radio"); }).join(""), "s-perm-"+k);
+  });
+  if (S.task === "notes") {
+    h += sec("What will the AI do?", MEET_KIND.map(function(o){ return row("mkind", o[0], o[1], S.meet.kind === o[0], "radio"); }).join(""));
+    h += sec("Is the meeting sensitive?", MEET_SENS.map(function(o){ return row("msens", o[0], o[1], S.meet.sens === o[0], "radio"); }).join(""));
+    if (S.meet.kind === "live") h += sec("Did everyone agree to AI notes?", MEET_AGREE.map(function(o){ return row("magree", o[0], o[1], S.meet.agree === o[0], "radio"); }).join(""));
+  }
+  if (S.task === "bot") h += sec("Does the chatbot’s name show it’s your club’s?", BOT_NAME.map(function(o){ return row("bot", o[0], o[1], S.bot === o[0], "radio"); }).join(""));
+  h += sec("Which AI tool?", TOOLS.map(function(o){ return row("tool", o[0], o[1], S.tool === o[0], "radio"); }).join(""), "s-tool");
+  h += verdictCard(evaluate(S));
+  return h;
+}
+
+/* ---------- Wren ---------- */
+function renderWren(){
+  if (A.airplane) return nav("Wren", "The Foundation’s AI guide") +
+    '<div class="empty">'+guideIcon(64)+'<h2>You’re offline</h2><p>Wren’s chat needs a connection. The quick questions and the checker work without one.</p><div class="btns" style="margin-top:18px"><button class="btn">Quick questions</button></div></div>';
+  if (!A.consent) return nav("Wren", "The Foundation’s AI guide") +
+    '<div class="empty"><h2>Talk it through with Wren</h2><p>About five minutes. Wren asks one question at a time, then suggests three next steps.</p><div class="btns" style="margin-top:18px"><button class="btn" data-act="startwren">Start a chat</button></div><div class="btns"><button class="btn ghost">Quick questions (offline)</button></div></div>';
+  var h = nav("Wren", "Live chat with Claude, from Anthropic") + '<div class="chat" id="chat">';
+  A.chat.forEach(function(m, i){
+    if (m.who === "typing") { h += '<div class="typing"><i></i><i></i><i></i></div>'; return; }
+    h += '<div class="bub '+m.who+'">'+esc(m.text)+'</div>';
+    if (m.who === "wren") h += '<div class="bub-meta"><span>Sample reply for this demo</span><button data-act="report" data-val="'+i+'">⚑ Report</button></div>';
+  });
+  return h + '</div>';
+}
+function composer(){
+  return A.tab === "wren" && A.consent && !A.airplane ? '<div class="composer"><div class="field'+(A.typed?' typed':'')+'" id="field">'+(A.typed ? esc(A.typed) : "Message Wren")+'</div><button class="send" data-act="send">↑</button></div>' : "";
+}
+
+/* ---------- Learn ---------- */
+var QUIZ = { q:"You’re writing your organization’s first AI policy. Where do you start?",
+  opts:["A statement of the values you want your AI to reflect","A list of the AI already in use, each with one named owner","A pause on all AI until the policy is approved"], a:1,
+  why:"A policy governs real systems. Values matter, but a rule nobody owns is a rule nobody runs." };
+function renderLearn(){
+  var h = nav("Learn", "Short lessons that work offline.");
+  h += '<div class="sec"><div class="sec-h">10 questions about your AI policy · 1 of 10</div><div class="scanbox"><b style="font-family:var(--serif);font-size:18px">'+esc(QUIZ.q)+'</b>';
+  QUIZ.opts.forEach(function(o, i){ h += '<button class="quizopt'+(A.quiz !== null && i === QUIZ.a ? ' right' : '')+'" data-act="quiz" data-val="'+i+'">'+esc(o)+'</button>'; });
+  if (A.quiz !== null) h += '<p style="margin-top:12px;font-size:15px;line-height:1.4">'+(A.quiz === QUIZ.a ? "<b>Right.</b> " : "<b>Not quite.</b> ")+esc(QUIZ.why)+'</p>';
+  h += '</div></div>';
+  h += '<div class="sec" id="s-cards"><div class="sec-h">Printable cards</div><div class="minicard"><div class="mc"><b>AI guide for Rotary members</b>Check an AI use before you paste anything in.%%QR%%</div><div class="mc"><b>Before you paste anything into AI</b>✓ Public details only<br>✓ Fact-check names and figures<br>✕ Donor or member details<br>✕ Photos without their OK<br><br><i>If in doubt, don’t upload it.</i></div></div></div>';
+  return h;
+}
+
+/* ---------- Settings + Delete my data ---------- */
+function toggle(act, label, on){ return '<button class="row'+(on?' on':'')+'" data-act="'+act+'"><span class="t">'+esc(label)+'</span><span class="sw"></span></button>'; }
+function link(act, label, extra){ return '<button class="row" data-act="'+act+'"><span class="t">'+esc(label)+'</span>'+(extra?'<span style="color:var(--soft);font-size:15px">'+esc(extra)+'</span>':'')+'<span class="chev">›</span></button>'; }
+function renderSettings(){
+  if (A.screen === "delete") return renderDelete();
+  var h = nav("Settings");
+  h += sec("On this device", toggle("remember", "Remember my answers", A.remember) + link("forget", "Forget this device"));
+  h += sec("Your data", link("delete", "Delete my data") + link("noop", "Privacy"));
+  h += sec("About", link("noop", "Independent guide", "") + link("noop", "Rules", RULESET.id+" v"+RULESET.version) + link("noop", "App version", "0.1 prototype") + link("noop", "Support the Foundation", "↗"));
+  h += '<p class="fine">An independent guide by the AiGovOps Foundation, based on Rotary International’s AI Guidelines for Members (February 2026). Not operated or endorsed by Rotary International.</p>';
+  return h;
+}
+function renderDelete(){
+  var d = A.del, h = '<div class="nav"><button data-act="back" style="color:var(--green);font-size:16px;margin-bottom:8px">‹ Settings</button><h1>Delete my data</h1><p>We email you a link, so we know the address is yours. Nothing happens until you press the button.</p></div>';
+  if (d.stage === "form") {
+    h += '<div class="sec"><input class="field-in" id="email" type="email" autocomplete="email" placeholder="Your email address" aria-label="Your email address" value="'+esc(d.email)+'">'+(SERVER ? '' : '<p class="fine" style="margin:10px 4px 0">Demo: this prototype doesn\u2019t send anything or delete any data.</p>')+'<div class="btns"><button class="btn" data-act="sendlink">Send me a link</button></div>'+(d.err?'<p class="fine" style="color:var(--red);margin:10px 4px 0">'+esc(d.err)+'</p>':'')+'</div>';
+  } else if (d.stage === "sent") {
+    h += '<div class="empty"><h2>Check your email</h2><p>If we can email that address, a link is on its way. It works once, for the next 2 hours.</p></div>';
+  } else if (d.stage === "preview") {
+    var p = d.preview || {};
+    h += '<div class="sec"><div class="sec-h">What we hold for <span style="text-transform:none;letter-spacing:0">'+esc(p.address||"")+'</span></div><div class="group">'+((p.holds||[]).length ? p.holds.map(function(x){ return '<div class="row"><span class="t">'+esc(x.label)+'</span></div>'; }).join("") : '<div class="row"><span class="t">Nothing under this address</span></div>')+'</div>';
+    h += (d.err ? '<p class="fine" style="color:var(--red);margin:10px 4px 0">'+esc(d.err)+'</p>' : '') + '<p class="fine" style="margin:10px 4px 0">This can\u2019t be undone.</p><div class="btns"><button class="btn" style="background:var(--red)" data-act="confirm">Delete all of this</button></div></div>';
+  } else if (d.stage === "receipt") {
+    var r = d.receipt || {};
+    h += sec("Deleted", (r.deleted||[]).map(function(x){ return '<div class="row"><span class="t">'+esc(x)+'</span></div>'; }).join(""));
+    if (d.partial) h += sec("Not deleted yet", (r.failed||[]).map(function(x){ return '<div class="row"><span class="t">'+esc(x)+'</span></div>'; }).join("")) + '<div class="sec"><p class="fine" style="margin:0 4px 10px">'+esc(r.error||"")+'</p><div class="btns"><button class="btn" data-act="confirm">Try again</button></div></div>';
+    h += sec("Not something we can reach from here", (r.outside||[]).map(function(x){ return '<div class="row"><span class="t" style="font-size:14.5px">'+esc(x)+'</span></div>'; }).join(""));
+    if (A.demo) h += '<p class="fine">Demo receipt: nothing was deleted.</p>';
+  }
+  return h;
+}
+function api(path, body){
+  if (A.airplane) return Promise.reject(new Error("offline"));
+  return fetch(API + path, { method:"POST", headers:{"Content-Type":"application/json"}, credentials:"omit", body:JSON.stringify(body) })
+    .then(function(r){ return r.json().then(function(d){ return { status:r.status, d:d }; }); });
+}
+
+/* ---------- door, messages, share, report sheets ---------- */
+function renderDoor(){
+  return '<div class="door"><div class="kick">AI Guide · AiGovOps Foundation</div><h1>Is this for a Rotary club or another group?</h1><p>Free, about a minute, nothing to sign up for.</p>' +
+    '<button class="choice" data-act="door" data-val="rotary"><small>One minute</small><b>A Rotary club</b><span>Check one AI use against Rotary International’s guidelines.</span></button>' +
+    '<button class="choice" data-act="door" data-val="group"><small>About five minutes</small><b>Another group</b><span>Nonprofits, schools, teams. Talk it through with Wren.</span></button></div>';
+}
+var MSG = "Can you get AI to write our donor thank-you post? Maria Lopez gave $500, Dev Patel $250 and the Chens $1,000. Questions to treasurer@riversiderotary.org or (509) 555-0142.";
+function renderMsgs(held){
+  return '<div class="msgs-h">Club secretary<small>Messages</small></div><div class="chat" style="padding-top:16px"><div class="bub them" style="max-width:70%">Morning! Quick favour for Friday’s newsletter.</div><div class="bub them'+(held?' held':'')+'" id="msgbub">'+esc(MSG)+'</div></div>';
+}
+function scanText(t){
+  var found = { email:0, phone:0, money:0 };
+  var marked = esc(t).replace(/[\w.+-]+@[\w-]+(\.[\w-]+)+/g, function(m){ found.email++; return '<mark class="c">'+m+'</mark>'; })
+    .replace(/\(\d{3}\)\s?\d{3}-\d{4}/g, function(m){ found.phone++; return '<mark class="c">'+m+'</mark>'; })
+    .replace(/\$[\d,]+/g, function(m){ found.money++; return '<mark>'+m+'</mark>'; });
+  return { html:marked, found:found };
+}
+function openSheet(html){ $("sheet").innerHTML = '<div class="grab"></div>' + html; $("sheet").classList.add("on"); $("scrim").classList.add("on"); }
+function closeSheet(){ $("sheet").classList.remove("on"); $("scrim").classList.remove("on"); }
+function toast(t){ var el = $("toast"); el.textContent = t; el.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(function(){ el.classList.remove("on"); }, 2200); }
+function shareSheet(title, text){
+  openSheet('<h2>'+esc(title)+'</h2><div class="preview">'+esc(text)+'</div><div class="apps">' +
+    '<div class="appi"><i style="background:#4CAF50">✉</i>Messages</div><div class="appi"><i style="background:#3D7FD9">@</i>Mail</div><div class="appi"><i style="background:#8C877B">⧉</i>Copy</div><div class="appi"><i style="background:#B5651D">⎙</i>Print</div></div>');
+}
+
+/* ---------- render ---------- */
+function render(){
+  saveCheck();
+  var html;
+  if (A.screen === "door") { html = '<div class="scroll" id="scroll">'+renderDoor()+'</div>'; }
+  else if (A.screen === "scan") { html = '<div class="scroll" id="scroll">'+renderScan()+'</div>'; }
+  else {
+    var body = A.tab === "check" ? renderCheck() : A.tab === "wren" ? renderWren() : A.tab === "learn" ? renderLearn() : renderSettings();
+    html = '<div class="scroll" id="scroll">'+body+'</div>' + composer() + '<div class="tabs">' +
+      [["check","Check"],["wren","Wren"],["learn","Learn"],["settings","Settings"]].map(function(t){
+        return '<button class="tab'+(A.tab===t[0]?' on':'')+'" data-act="tab" data-val="'+t[0]+'"><span class="pill">'+ICON[t[0]]+'</span>'+t[1]+'</button>'; }).join("") + '</div>';
+  }
+  var keep = $("scroll") ? $("scroll").scrollTop : 0;
+  $("app").innerHTML = html;
+  if (render.keep) $("scroll").scrollTop = keep;
+  render.keep = false;
+}
+function renderScan(){
+  var s = scanText(MSG), f = s.found;
+  return nav("Check before you paste", "Shared from Messages") +
+    '<div class="sec"><div class="scanbox">'+s.html+'<div class="chips"><span class="chip">'+f.money+' gift amounts next to names</span><span class="chip">'+f.email+' email address</span><span class="chip">'+f.phone+' phone number</span></div>' +
+    '<div class="okline">✓ Scanned on this phone. Nothing was sent anywhere.</div></div></div>' +
+    '<div class="sec"><div class="btns"><button class="btn" data-act="scancheck">Check this use</button></div></div>';
+}
+
+/* ---------- actions ---------- */
+document.addEventListener("click", function(e){
+  var b = e.target.closest("[data-act]"); if (!b) return;
+  var act = b.getAttribute("data-act"), val = b.getAttribute("data-val");
+  if (act === "door") { A.screen = "app"; A.tab = val === "rotary" ? "check" : "wren"; render(); return; }
+  if (act === "tab") { A.tab = val; A.screen = "app"; render(); return; }
+  if (act === "task") { S.task = val; render.keep = true; render(); return; }
+  if (act === "input") { var i = S.inputs.indexOf(val); if (i >= 0) S.inputs.splice(i, 1); else S.inputs.push(val); render.keep = true; render(); return; }
+  if (act === "tool") { S.tool = val; render.keep = true; render(); return; }
+  if (act === "web") { S.web = val; render.keep = true; render(); return; }
+  if (act.indexOf("perm:") === 0) { S.perm[act.slice(5)] = val; render.keep = true; render(); return; }
+  if (act === "mkind") { S.meet.kind = val; render.keep = true; render(); return; }
+  if (act === "msens") { S.meet.sens = val; render.keep = true; render(); return; }
+  if (act === "magree") { S.meet.agree = val; render.keep = true; render(); return; }
+  if (act === "bot") { S.bot = val; render.keep = true; render(); return; }
+  if (act === "reset") { S = blankState(); render(); return; }
+  if (act === "share") { shareSheet("Share a record of this check", record(S, evaluate(S), "2026-11-02")); return; }
+  if (act === "close") { closeSheet(); return; }
+  if (act === "scancheck") { S = blankState(); S.task = "social"; S.inputs = ["donors", "contacts"]; A.screen = "app"; A.tab = "check"; render(); return; }
+  if (act === "startwren") { openSheet('<h2>Wren uses Claude, an AI from Anthropic</h2><p>To answer you, what you type is sent to Claude through the AiGovOps Foundation’s server.</p><ul><li>We don’t store the conversation. It stays on this device until you close it.</li><li>Don’t type names, contact details, donations or health details.</li><li>The quick questions work without this, entirely on this device.</li></ul><div class="btns"><button class="btn" data-act="allow">Allow</button><button class="btn ghost" data-act="close">Not now</button></div>'); return; }
+  if (act === "allow") { A.consent = true; closeSheet(); A.chat = [{ who:"wren", text:"Hi, I’m Wren. Tell me a little about your group and how AI shows up there today." }]; render(); return; }
+  if (act === "toguide") { window.demo.openScan(); return; }
+  if (act === "send") { if (!A.typed) A.typed = "We\u2019re a volunteer animal-rescue group. A few of us use AI for posts. Where do we start?"; A.chat.push({ who:"me", text:A.typed }); A.typed = ""; A.chat.push({ who:"typing" }); render(); scrollEnd();
+    setTimeout(function(){ A.chat.pop(); A.chat.push({ who:"wren", text:"Thanks. With a few volunteers posting, the first win is usually one plain rule about what never goes into AI: names, contact details, donations and anything about health. Who in your group would decide a rule like that?" }); render(); scrollEnd(); }, 1600); return; }
+  if (act === "report") { openSheet('<h2>Report this answer</h2><p>Bob and Ken read every report.</p><div class="group" style="margin-top:12px">' + ["Not accurate","Harmful or offensive","Something else"].map(function(t){ return '<button class="row" data-act="reported"><span class="t">'+t+'</span><span class="chev">›</span></button>'; }).join("") + '</div>'); return; }
+  if (act === "reported") { closeSheet(); toast("Thanks. Bob and Ken will review it."); return; }
+  if (act === "quiz") { A.quiz = +val; render.keep = true; render(); return; }
+  if (act === "remember") { A.remember = !A.remember; if (A.remember) saveCheck(); else { try { localStorage.removeItem(STORE_KEY); } catch (e) {} }
+    render.keep = true; render(); toast(A.remember ? "Answers will be remembered here" : "Answers won\u2019t be remembered"); return; }
+  if (act === "forget") { try { localStorage.removeItem(STORE_KEY); } catch (e) {} A.remember = false; S = blankState(); render.keep = true; render(); toast("Forgotten on this device"); return; }
+  if (act === "delete") { A.screen = "delete"; A.del = { stage:"form", email:A.del.email, link:"", preview:null, receipt:null, err:"" }; render(); return; }
+  if (act === "back") { A.screen = "app"; render(); return; }
+  if (act === "sendlink") {
+    var inp = $("email"); if (inp) A.del.email = inp.value.trim();
+    if (!/^[^@\s,]+@[^@\s,]+\.[^@\s,]+$/.test(A.del.email)) { A.del.err = "Please enter one email address."; render(); return; }
+    if (A.airplane) { A.del.err = "You\u2019re offline. Try again when you\u2019re connected."; render(); return; }
+    A.del.err = "";
+    if (!SERVER) { A.demo = true; A.del.link = "#t=demo"; A.del.stage = "sent"; render(); setTimeout(function(){ $("banner").classList.add("on"); }, 1800); return; }
+    api("/request", { email:A.del.email }).then(function(res){
+      A.del.link = res.d.dev_link || ""; A.del.stage = "sent"; render();
+      if (A.del.link) setTimeout(function(){ $("banner").classList.add("on"); }, 1800);   // only a test server returns the link
+    }).catch(function(){ A.del.err = "Couldn\u2019t reach the server. Try again in a moment."; render(); });
+    return; }
+  if (act === "openlink") { $("banner").classList.remove("on"); var t = (A.del.link.split("#t=")[1] || "");
+    (A.demo ? Promise.resolve({ d:DEMO.preview }) : api("/preview", { token:t })).then(function(res){ A.del.preview = res.d; A.del.token = t; A.del.stage = "preview"; A.tab = "settings"; A.screen = "delete"; render(); }); return; }
+  if (act === "confirm") { (A.demo ? Promise.resolve({ status:200, d:DEMO.receipt }) : api("/confirm", { token:A.del.token })).then(function(res){
+      A.del.receipt = res.d; A.del.partial = res.status !== 200; A.del.stage = res.d && res.d.deleted ? "receipt" : "preview";
+      if (!res.d || !res.d.deleted) A.del.err = (res.d && res.d.error) || "That didn\u2019t work. Try again.";
+      render(); }).catch(function(){ A.del.err = "Couldn\u2019t reach the server. Try again."; render(); }); return; }
+});
+var DEMO = {
+  preview: { address:"p\u2022\u2022\u2022@example.org", holds:[{ label:"Your request to join the community" }, { label:"1 voice memo you sent Wren, with its transcript and summary" }] },
+  receipt: { deleted:["Your request to join the community", "1 voice memo you sent Wren, with its transcript and summary", "Added your address to our do-not-contact list, so we won\u2019t email it again."],
+             outside:["Bob\u2019s and Ken\u2019s own inboxes: we\u2019ve emailed them to delete anything from or about you.", "The Foundation\u2019s newsletter on Substack: use the unsubscribe link in any issue."] }
+};
+function scrollEnd(){ var s = $("scroll"); if (s) s.scrollTop = s.scrollHeight; }
+
+/* ---------- the demo driver's hooks (used by record.js; harmless when clicked by hand) ---------- */
+window.demo = {
+  platform: P,
+  caption: function(c, s){ var cap = $("cap"), sub = $("sub"); cap.style.opacity = sub.style.opacity = 0; setTimeout(function(){ cap.textContent = c || " "; sub.textContent = s || " "; cap.style.opacity = sub.style.opacity = 1; }, 220); },
+  card: function(html){ var c = $("card"); if (html) { c.innerHTML = html; c.classList.remove("off"); } else c.classList.add("off"); },
+  icon: guideIcon,
+  airplane: function(on){ A.airplane = on; document.documentElement.classList.toggle("airplane", on); render.keep = true; render(); toast(on ? "Airplane mode on" : "Airplane mode off"); },
+  messages: function(on, held){ var m = $("msgs"); m.innerHTML = renderMsgs(held); m.classList.toggle("on", on); $("screen").classList.toggle("msgs-on", on); },
+  shareFromMessages: function(){ openSheet('<h2>Share</h2><div class="preview">'+esc(MSG)+'</div><div class="apps"><div class="appi"><i style="background:#3D7FD9">@</i>Mail</div><div class="appi"><i style="background:#8C877B">⧉</i>Copy</div><div class="appi" data-act="toguide" id="toguide">'+guideIcon(58)+'AI Guide</div></div>'); },
+  openScan: function(){ closeSheet(); $("msgs").classList.remove("on"); $("screen").classList.remove("msgs-on"); A.screen = "scan"; render(); },
+  type: function(text){ A.typed = text; var f = $("field") || $("email"); if (f) { f.classList.add("typed"); f.textContent = text; } },
+  typeEmail: function(text){ A.del.email = text; var f = $("email"); if (f) f.value = text; },
+  banner: function(){ $("banner").classList.add("on"); },
+  scrollTo: function(id){ var el = document.getElementById(id), s = $("scroll"); if (el && s) s.scrollTop = el.offsetTop - 70; },
+  scrollBy: function(y){ var s = $("scroll"); if (s) s.scrollTop += y; },
+  tap: function(x, y){ var d = $("tapdot"), r = $("screen").getBoundingClientRect(); d.style.left = (x - r.left) + "px"; d.style.top = (y - r.top) + "px"; d.classList.add("on"); setTimeout(function(){ d.classList.remove("on"); }, 380); }
+};
+$("kicker").textContent = "AI Guide · app prototype · " + (P === "ios" ? "iPhone" : "Android");
+if (loadCheck()) A.remember = true;   /* someone who ticked Remember gets their last check back */
+render();
+})();
+</script>
+</body>
+</html>

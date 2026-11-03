@@ -1,0 +1,770 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src https://community.aigovops-foundation.com; object-src 'none'; base-uri 'self'">
+<title>AI Guide App Prototype</title>
+<link rel="stylesheet" href="../../fonts/fonts.css?v=20261011b">
+<style>
+/* Stage = the recording frame: caption above, phone in the middle, honesty line below.
+   The phone screen is exactly an iPhone 15 (393x852) or a Pixel 8 (412x915) in CSS pixels. */
+:root{--cream:#FAF7F0;--deep:#EDE6D6;--ink:#2B2B28;--soft:#5A574E;--green:#1F5E3A;--green2:#2E7D4F;--red:#A2352B;--amber:#B5651D;--line:rgba(43,43,40,.12);
+  --serif:"Fraunces",Georgia,serif;--sans:"Source Sans 3","Segoe UI",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:linear-gradient(160deg,#F3EEE2,#E4DCCB);font-family:var(--sans);color:var(--ink);display:flex;flex-direction:column;align-items:center;overflow:hidden}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.stage-top{height:122px;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:0 24px}
+.stage-kicker{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--green)}
+.stage-cap{font-family:var(--serif);font-weight:600;font-size:25px;line-height:1.15;min-height:29px;transition:opacity .25s}
+.stage-sub{font-size:15px;color:var(--soft);min-height:19px;max-width:560px;transition:opacity .25s}
+.stage-foot{height:70px;display:flex;align-items:center;font-size:13px;color:var(--soft);text-align:center;padding:0 24px}
+.device{position:relative;border-radius:58px;background:#151514;padding:12px;box-shadow:0 30px 60px rgba(43,43,40,.28)}
+.android .device{border-radius:44px;padding:10px}
+.screen{position:relative;width:393px;height:852px;border-radius:47px;overflow:hidden;background:var(--cream);clip-path:inset(0 round 47px);isolation:isolate}
+.android .screen{width:412px;height:915px;border-radius:35px;clip-path:inset(0 round 35px)}
+/* status bar */
+.sb{position:absolute;top:0;left:0;right:0;height:54px;display:flex;align-items:center;justify-content:space-between;padding:0 34px 0 46px;font-weight:600;font-size:17px;z-index:30;pointer-events:none;background:rgba(250,247,240,.94);backdrop-filter:blur(12px)}
+.msgs-on .sb{background:rgba(255,255,255,.96)}
+.android .sb{height:38px;padding:0 22px;font-size:14px;font-weight:500}
+.island{position:absolute;top:11px;left:50%;transform:translateX(-50%);width:124px;height:36px;border-radius:20px;background:#000}
+.android .island{top:12px;width:14px;height:14px;border-radius:50%}
+.sb-icons{display:flex;gap:6px;align-items:center}
+.sb-icons svg{height:13px}
+.plane{display:none}
+.airplane .plane{display:inline}
+.airplane .bars{display:none}
+/* app chrome */
+.app{position:absolute;inset:0;display:flex;flex-direction:column}
+.scroll{flex:1;overflow-y:auto;scroll-behavior:smooth;padding-top:54px;padding-bottom:12px}
+.android .scroll{padding-top:38px}
+.scroll::-webkit-scrollbar{display:none}
+.nav{padding:8px 20px 6px}
+.nav h1{font-family:var(--serif);font-size:32px;font-weight:600;line-height:1.1;letter-spacing:-.01em}
+.android .nav{padding:14px 20px 8px}
+.android .nav h1{font-family:var(--sans);font-size:24px;font-weight:600;letter-spacing:0}
+.nav p{font-size:14.5px;color:var(--soft);margin-top:6px;line-height:1.35}
+.sec{margin:18px 16px 0}
+.sec-h{font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--soft);padding:0 6px 7px}
+.android .sec-h{text-transform:none;letter-spacing:0;font-size:14px;color:var(--green);font-weight:600}
+.group{background:#fff;border-radius:12px;overflow:hidden}
+.android .group{border-radius:18px;background:#fff;box-shadow:0 1px 2px rgba(43,43,40,.08)}
+.glabel{font-size:12px;font-weight:600;color:var(--soft);padding:10px 16px 2px;background:#fff}
+.row{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px 16px;min-height:48px;font-size:16px;line-height:1.3;position:relative}
+.ios .row+.row::before{content:"";position:absolute;top:0;left:16px;right:0;border-top:.5px solid var(--line)}
+.android .row{min-height:56px}
+.row .t{flex:1}
+.mark{width:22px;height:22px;flex:none;display:grid;place-items:center}
+.ios .mark.radio::after,.ios .mark.check::after{content:"";width:12px;height:7px;border-left:2.5px solid var(--green);border-bottom:2.5px solid var(--green);transform:rotate(-45deg) translate(1px,-2px);opacity:0}
+.ios .row.on .mark::after{opacity:1}
+.android .mark.radio{border:2px solid var(--soft);border-radius:50%}
+.android .row.on .mark.radio{border-color:var(--green2)}
+.android .row.on .mark.radio::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--green2)}
+.android .mark.check{border:2px solid var(--soft);border-radius:3px;width:18px;height:18px}
+.android .row.on .mark.check{background:var(--green2);border-color:var(--green2)}
+.android .row.on .mark.check::after{content:"";width:9px;height:5px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg) translate(1px,-1px)}
+.chev{color:#B9B3A6;font-size:20px}
+/* verdict */
+.verdict{margin:18px 16px 0;border-radius:16px;background:#fff;padding:16px;border-left:6px solid #9a968c}
+.verdict.stop{border-color:var(--red)}.verdict.check{border-color:var(--amber)}.verdict.go{border-color:var(--green2)}
+.lamps{display:flex;gap:6px;margin-bottom:10px}
+.lamps i{width:12px;height:12px;border-radius:50%;background:#DDD7CB}
+.stop .lamps i:nth-child(1){background:var(--red)}.check .lamps i:nth-child(2){background:#E07A2A}.go .lamps i:nth-child(3){background:var(--green2)}
+.vword{font-family:var(--serif);font-weight:600;font-size:23px;line-height:1.15}
+.vsub{font-size:15px;color:var(--soft);margin-top:6px;line-height:1.35}
+.vnext{margin-top:12px;background:var(--deep);border-radius:10px;padding:10px 12px;font-size:15px;line-height:1.35}
+.vnext b{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--green);margin-bottom:3px}
+.sec-tag{font-family:var(--mono);font-size:12px;color:var(--soft);margin-left:4px}
+.vlist{margin-top:10px;font-size:14.5px;line-height:1.35;color:var(--ink);padding-left:18px}
+.vlist li+li{margin-top:5px}
+.btns{display:flex;gap:10px;margin-top:14px}
+.btn{flex:1;padding:12px;border-radius:12px;background:var(--green);color:#fff;font-weight:600;font-size:16px;text-align:center}
+.btn.ghost{background:var(--deep);color:var(--ink)}
+.android .btn{border-radius:24px}
+.fine{font-size:12.5px;color:var(--soft);margin:12px 22px 0;line-height:1.35}
+/* tab bar */
+.tabs{display:flex;justify-content:space-around;padding:6px 6px 30px;background:rgba(250,247,240,.92);backdrop-filter:blur(18px);border-top:.5px solid var(--line);z-index:20}
+.tab{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10.5px;font-weight:500;color:#8C877B;min-width:64px}
+.tab svg{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:1.7}
+.tab.on{color:var(--green)}
+.android .tabs{padding:12px 6px 28px;background:#F1ECE1;border-top:0}
+.android .tab{font-size:12.5px;gap:4px;color:var(--soft)}
+.android .tab .pill{width:64px;height:32px;border-radius:16px;display:grid;place-items:center}
+.android .tab.on .pill{background:#CFE5D3}
+.android .tab.on{color:var(--ink);font-weight:600}
+.ios .tab .pill{display:contents}
+.homebar{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:134px;height:5px;border-radius:3px;background:#111;z-index:40}
+.android .homebar{width:108px;height:4px;bottom:10px}
+/* sheets and overlays */
+.scrim{position:absolute;inset:0;background:rgba(20,20,18,.35);z-index:50;opacity:0;pointer-events:none;transition:opacity .25s}
+.scrim.on{opacity:1;pointer-events:auto}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:var(--cream);border-radius:14px 14px 0 0;z-index:60;transform:translateY(105%);visibility:hidden;transition:transform .32s cubic-bezier(.2,.8,.2,1),visibility 0s linear .32s;padding:10px 20px 40px;max-height:88%;overflow-y:auto}
+.android .sheet{border-radius:28px 28px 0 0}
+.sheet.on{transform:none;visibility:visible;transition:transform .32s cubic-bezier(.2,.8,.2,1)}
+.grab{width:36px;height:5px;border-radius:3px;background:#CFC8B8;margin:0 auto 12px}
+.android .grab{width:32px;height:4px}
+.sheet h2{font-family:var(--serif);font-size:22px;font-weight:600;line-height:1.2;margin-bottom:8px}
+.sheet p{font-size:15.5px;line-height:1.4;color:var(--soft);margin-top:8px}
+.sheet ul{margin:10px 0 0 18px;font-size:15px;line-height:1.4}
+.sheet ul li+li{margin-top:6px}
+.apps{display:flex;gap:18px;margin:14px 0 6px;overflow:hidden}
+.appi{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;width:62px;text-align:center}
+.appi i{width:58px;height:58px;border-radius:14px;display:grid;place-items:center;font-style:normal;font-size:24px;color:#fff;font-weight:700}
+.android .appi i{border-radius:50%}
+.icon-guide{background:var(--green)}
+.icon-guide span{display:flex;gap:4px}.icon-guide span b{width:9px;height:9px;border-radius:50%}
+.preview{background:#fff;border-radius:12px;padding:12px;font-family:var(--mono);font-size:11.5px;line-height:1.45;white-space:pre-wrap;max-height:150px;overflow:hidden;color:var(--soft)}
+.toast{position:absolute;left:50%;bottom:110px;transform:translateX(-50%) translateY(20px);background:#2B2B28;color:#fff;padding:10px 16px;border-radius:12px;font-size:14.5px;opacity:0;transition:all .25s;z-index:70;white-space:nowrap}
+.toast.on{opacity:1;transform:translateX(-50%)}
+.banner{position:absolute;left:10px;right:10px;top:56px;background:rgba(255,255,255,.96);border-radius:18px;padding:12px 14px;display:flex;gap:10px;z-index:80;box-shadow:0 10px 30px rgba(0,0,0,.18);transform:translateY(-160%);transition:transform .35s cubic-bezier(.2,.8,.2,1);text-align:left}
+.android .banner{top:42px;border-radius:24px}
+.banner.on{transform:none}
+.banner i{width:38px;height:38px;border-radius:9px;background:#3D7FD9;flex:none;display:grid;place-items:center;color:#fff;font-style:normal;font-weight:700}
+.banner b{display:block;font-size:14.5px}.banner span{font-size:14px;color:var(--soft)}
+/* chat */
+.chat{padding:8px 14px 0;display:flex;flex-direction:column;gap:10px}
+.bub{max-width:82%;padding:10px 13px;border-radius:18px;font-size:15.5px;line-height:1.38}
+.bub.me{align-self:flex-end;background:var(--green);color:#fff;border-bottom-right-radius:6px}
+.bub.wren{align-self:flex-start;background:#fff;border-bottom-left-radius:6px}
+.bub-meta{display:flex;gap:12px;align-items:center;font-size:12.5px;color:var(--soft);margin:-4px 0 0 6px}
+.bub-meta button{color:var(--soft);text-decoration:underline;text-underline-offset:2px}
+.typing{align-self:flex-start;background:#fff;border-radius:18px;padding:12px 14px;display:flex;gap:4px}
+.typing i{width:7px;height:7px;border-radius:50%;background:#B9B3A6;animation:blink 1s infinite}
+.typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}
+@keyframes blink{50%{opacity:.3}}
+.composer{display:flex;gap:8px;padding:8px 12px;align-items:center}
+.composer .field{flex:1;background:#fff;border-radius:20px;padding:10px 14px;font-size:15.5px;min-height:40px;color:var(--soft);border:1px solid var(--line)}
+.composer .field.typed{color:var(--ink)}
+.composer .send{width:38px;height:38px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-size:18px}
+.empty{margin:40px 24px;text-align:center}
+.empty h2{font-family:var(--serif);font-size:23px;margin:12px 0 8px}
+.empty p{color:var(--soft);font-size:15.5px;line-height:1.4}
+/* front door */
+.door{padding:70px 22px 0}
+.door .kick{font-family:var(--mono);font-size:12px;letter-spacing:.14em;color:var(--green);text-transform:uppercase}
+.door h1{font-family:var(--serif);font-size:30px;line-height:1.12;margin:12px 0 10px}
+.door p{font-size:16px;color:var(--soft);line-height:1.4}
+.choice{display:block;width:100%;text-align:left;margin-top:16px;background:#fff;border-radius:18px;padding:18px;box-shadow:0 1px 2px rgba(43,43,40,.08)}
+.choice b{display:block;font-family:var(--serif);font-size:21px;margin-bottom:4px}
+.choice span{font-size:15px;color:var(--soft);line-height:1.35}
+.choice small{display:block;font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;color:var(--green);text-transform:uppercase;margin-bottom:6px}
+/* messages (another app) */
+.msgs{position:absolute;inset:0;background:#fff;z-index:45;display:none;flex-direction:column}
+.msgs.on{display:flex}
+.msgs-h{padding:62px 16px 12px;text-align:center;border-bottom:.5px solid var(--line);font-weight:600}
+.android .msgs-h{padding:48px 16px 12px;text-align:left;font-size:20px}
+.msgs-h small{display:block;font-weight:400;font-size:12px;color:var(--soft)}
+.msgs .bub.them{background:#ECEAE4;align-self:flex-start;border-bottom-left-radius:6px;max-width:86%}
+.msgs .bub.held{transform:scale(.97);box-shadow:0 0 0 3px rgba(31,94,58,.35)}
+mark{background:#FBE3B4;color:inherit;border-radius:3px;padding:0 2px}
+mark.c{background:#D6E6F7}
+.scanbox{background:#fff;border-radius:14px;padding:14px;font-size:15px;line-height:1.5}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{background:var(--deep);border-radius:20px;padding:6px 12px;font-size:13.5px;font-weight:600}
+.okline{display:flex;gap:8px;align-items:center;margin-top:12px;font-size:14px;color:var(--green);font-weight:600}
+/* switch */
+.sw{width:51px;height:31px;border-radius:16px;background:#D6D1C5;position:relative;flex:none;transition:background .2s}
+.sw::after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:left .2s}
+.on>.sw{background:var(--green2)}.on>.sw::after{left:22px}
+.android .sw{width:52px;height:32px;border:2px solid #8C877B;background:#E9E4D8}
+.android .sw::after{width:16px;height:16px;top:6px;left:6px;background:#8C877B;box-shadow:none}
+.android .on>.sw{border-color:var(--green2);background:var(--green2)}
+.android .on>.sw::after{left:24px;top:2px;width:24px;height:24px;background:#fff}
+.field-in{width:100%;background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px 14px;font-size:16px;margin-top:12px;min-height:48px;color:var(--ink)}
+.quizopt{display:block;width:100%;text-align:left;background:#fff;border-radius:14px;padding:14px;margin-top:10px;font-size:15.5px;line-height:1.35;border:2px solid transparent}
+.quizopt.right{border-color:var(--green2);background:#EAF3EC}
+.minicard{display:flex;gap:10px;margin-top:12px}
+.mc{flex:1;background:#fff;border-radius:12px;padding:10px;font-size:11px;line-height:1.3;color:var(--soft);min-height:150px}
+.mc b{display:block;font-family:var(--serif);font-size:13.5px;color:var(--ink);margin-bottom:6px}
+.mc svg{width:72px;height:72px;display:block;margin:6px auto}
+/* intro and outro cards */
+.card{position:absolute;inset:0;z-index:90;background:var(--cream);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px;transition:opacity .5s}
+.card.off{opacity:0;pointer-events:none}
+.card .big{width:96px;height:96px;border-radius:24px;margin-bottom:22px}
+.android .card .big{border-radius:50%}
+.card h1{font-family:var(--serif);font-size:34px;line-height:1.1}
+.card p{font-size:16.5px;color:var(--soft);margin-top:12px;line-height:1.45}
+.card .tag{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--green);margin-top:18px}
+.tapdot{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:rgba(31,94,58,.28);border:2px solid rgba(31,94,58,.55);z-index:100;pointer-events:none;transform:scale(.4);opacity:0;transition:transform .25s,opacity .35s}
+.tapdot.on{transform:scale(1);opacity:1}
+</style>
+</head>
+<body>
+<div class="stage-top">
+  <div class="stage-kicker" id="kicker">AI Guide · app prototype</div>
+  <div class="stage-cap" id="cap">&nbsp;</div>
+  <div class="stage-sub" id="sub">&nbsp;</div>
+</div>
+<div class="device"><div class="screen" id="screen">
+  <div class="sb"><span>9:41</span><div class="island"></div><span class="sb-icons">
+    <svg class="plane" viewBox="0 0 24 24"><path fill="currentColor" d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg>
+    <svg class="bars" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1" fill="currentColor"/><rect x="5" y="5" width="3" height="7" rx="1" fill="currentColor"/><rect x="10" y="2" width="3" height="10" rx="1" fill="currentColor"/><rect x="15" y="0" width="3" height="12" rx="1" fill="currentColor"/></svg>
+    <svg viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3" fill="none" stroke="currentColor"/><rect x="2" y="2" width="16" height="8" rx="2" fill="currentColor"/><rect x="23.5" y="4" width="2" height="4" rx="1" fill="currentColor"/></svg>
+  </span></div>
+  <div class="app" id="app"></div>
+  <div class="msgs" id="msgs"></div>
+  <div class="scrim" id="scrim" data-act="close"></div>
+  <div class="sheet" id="sheet"></div>
+  <div class="toast" id="toast"></div>
+  <div class="banner" id="banner" data-act="openlink"><i>@</i><div><b>AiGovOps Foundation</b><span>Your AiGovOps delete-my-data link</span></div></div>
+  <div class="card off" id="card"></div>
+  <div class="homebar"></div>
+  <div class="tapdot" id="tapdot"></div>
+</div></div>
+<div class="stage-foot" id="foot">Prototype built from the live learning pages. Not in the App Store or Google Play yet. Demo data.</div>
+
+<script>
+/* ===== the checker's own rules, copied from learning/ai-for-rotarians/index.html at build time ===== */
+/* rules:start — the Rotary rule set: plain data and pure functions, no DOM. scripts/test-learning.js
+     loads exactly this block in Node and runs PRD Appendix A's acceptance tests against evaluate(). */
+  var RULESET = { id:"rotary-2026-02", version:"0.2", reviewed:"2026-11-01",
+    source:"Rotary International, AI Guidelines for Members (February 2026)", maintainer:"AiGovOps Foundation" };
+
+  var TASKS = [
+    ["social","Social post or invitation"],
+    ["newsletter","Newsletter or article"],
+    ["talk","Talk or presentation"],
+    ["translate","Translation"],
+    ["ideas","Project ideas"],
+    ["analyze","Data analysis"],
+    ["design","Image, flyer or design"],
+    ["brandgfx","Make or change a logo or Rotary-branded graphic"],
+    ["notes","Meeting notes or transcript"],
+    ["bot","A chatbot or assistant"],
+    ["other","Something else"]
+  ];
+  var INPUT_GROUPS = [
+    ["Public material", [["public","Public details our club wrote, like an event's date and place"],["web","Articles, images or pages from other websites"]]],
+    ["People", [["contacts","Names, emails or phone numbers"],["photos","Photos or video of real people"],["minors","Photos, names or details of specific children or teens"],["youth","A general mention of youth programs, no child named"],["partners","Project participants or partners"],["likeness","A real person's likeness or style"]]],
+    ["Club business", [["records","Club or district database records"],["money","Budgets, dues or finances"],["donors","Donor names, gifts or giving history"],["grants","Grant applications, Cadre reports or audits"],["foundation","Club or district Foundation info"],["contracts","Contracts or agreements"]]],
+    ["Brand", [["logos","Upload a Rotary, club or district logo or branded content"],["addlogo","Our official logo, added by hand afterward, outside the AI tool"]]],
+    ["Not sure", [["unsure","Not sure what's in it"]]]
+  ];
+  var TOOLS = [["licensed","Licensed tool that doesn't train on our data"],["free","Free or personal account"],["unsure","Not sure"]];
+  var WEB = [["own","Our club made it"],["rotary","Rotary International's: rotary.org, the Brand Center or a publication"],["allowed","Someone else's, and we have permission"],["unknown","Someone else's, with no permission, or not sure"]];
+  var MEET_KIND = [["existing","Summarize notes we already wrote"],["live","AI records, transcribes or takes notes in the meeting"]];
+  var MEET_SENS = [["no","No, a routine or public meeting"],["yes","Yes: hardship, health, discipline, money or similar"],["unsure","Not sure"]];
+  var MEET_AGREE = [["yes","Everyone agreed, and no one objected"],["objected","Someone objected"],["notasked","Not asked yet"]];
+  var BOT_NAME = [["clear","Yes: it names our club or district and says who runs it"],["unclear","No, or not yet (like \u201cRotary Helper\u201d)"]];
+  // One permission question per kind of personal input. The first option is the only one that clears it.
+  var PERM_ASK = {
+    contacts: ["Did each person agree to this AI use?", [["yes","Yes"],["no","No, or not sure"]], "the names and contacts"],
+    photos:   ["Did everyone shown agree to this AI use?", [["yes","Yes"],["no","No, or not sure"]], "the photos or video"],
+    minors:   ["Do you have each guardian's approval for this AI use?", [["written","Yes, in writing"],["verbal","Only spoken"],["no","No, or not sure"]], "the children's details"],
+    partners: ["Did they give informed consent that covers this use?", [["yes","Yes"],["no","No, or not sure"]], "the participants' details"],
+    likeness: ["Did the person agree?", [["yes","Yes"],["no","No, or not sure"]], "the likeness or style"]
+  };
+  var PERSONAL = ["contacts","photos","minors","partners","likeness"];
+
+  var LABEL = {};
+  INPUT_GROUPS.forEach(function(g){ g[1].forEach(function(it){ LABEL[it[0]] = it[1]; }); });
+  function labelOf(list, id){ for (var i = 0; i < list.length; i++) if (list[i][0] === id) return list[i][1]; return ""; }
+
+  var GENERAL_FIX = "Take it out. Describe the task in general terms, with placeholder names and made-up numbers.";
+  var HARD = {
+    records:    ["Club and district database records stay out of AI tools.","§4", GENERAL_FIX],
+    money:      ["Budgets, dues and other financial records stay out of AI tools.","§4", GENERAL_FIX],
+    donors:     ["Donor names, gift amounts, giving history and recognition levels stay out of AI tools, whatever the tool's settings.","§4", "Take the donor details out. Ask AI for a thank-you template with placeholders, then finish it outside the tool."],
+    grants:     ["Grant applications, Cadre of Technical Advisers reports and audit letters stay out of AI tools.","§4", GENERAL_FIX],
+    foundation: ["Club and district Foundation information stays out of AI tools.","§4", GENERAL_FIX],
+    contracts:  ["Contracts and agreements stay out of AI tools.","§4", GENERAL_FIX],
+    logos:      ["Don't upload Rotary, club or district logos or branded content into an AI tool without Rotary International's explicit permission.","§7", "Make the design without the logo, then add your official logo by hand, outside the AI tool."]
+  };
+  var PERM_RULE = {   // [cleared text, refused text, section, fix]
+    contacts: ["You have their permission. Share only the details the task needs.", "Names and contact details need each person's explicit permission for this AI use.", "§4 §5", "Use placeholder names, or ask each person first."],
+    photos:   ["Everyone shown agreed. Changing or animating anyone's likeness needs their consent too.", "Photos or video of identifiable people need explicit permission from everyone shown. Being public or online isn't permission.", "§7 §8", "Ask everyone shown first, or use a photo you have permission for."],
+    minors:   ["Written guardian approval is on file. Use only what the task needs.", "Anything that identifies a child needs each guardian's written approval before it goes into an AI tool.", "§8", "Get written approval from each guardian, or leave the child out and keep it general."],
+    partners: ["They've given informed consent. Stay within what they agreed to.", "Project participants and partners must give informed consent for how their data will be used.", "§4", "Get informed consent that covers this use, or leave their details out."],
+    likeness: ["Permission given. Make nothing beyond what they agreed to, such as deepfakes or composites.", "Don't mimic a real person's likeness or creative style without permission. That includes Paul Harris.", "§7 §8", "Ask the person first, or make something original."]
+  };
+  var TASK_R = {
+    social:     ["ok","Social posts and event invitations are a listed good use.","§2"],
+    newsletter: ["ok","Public newsletters are a listed good use.","§2"],
+    talk:       ["ok","Presentations and talking points are a listed good use.","§2"],
+    translate:  ["ok","Translating public content is a listed good use. Have a fluent speaker check that it fits the culture and context.","§2"],
+    ideas:      ["ok","Brainstorming ideas for projects and outreach is a listed good use.","§2"],
+    analyze:    ["ok","Analyzing publicly available data is a listed good use. Keep member and club records out.","§2"],
+    design:     ["ok","Flyers and posts are fine. Don't ask AI to make or change a logo.","§2 §7"],
+    brandgfx:   ["dont","Don't use AI to create Rotary-branded logos, graphics or other trademarked materials, or to alter a club or district logo.","§7", "Make the rest of the design with AI if you like, then add your official logo by hand from the Brand Center."],
+    bot:        ["ok","A chatbot can be fine when it's clearly your club's, not Rotary International's.","§7"],   // plus the name question below
+    other:      ["ask","This guide doesn't cover that kind of task yet.","§11", "Ask your club president or AI contact, or email the Rotary Support Center."]
+  };
+  var V = {
+    proceed: ["Proceed with these checks", "Nothing here has to change. Run the checks below before you share it."],
+    change:  ["Change this, then proceed", "Allowed once you make the change below."],
+    ask:     ["Ask this person", "Something here needs a person's answer before you go ahead."],
+    dont:    ["Don't use this workflow", "Something here has to stay out of AI tools. There's a safe way to get the help, below."],
+    none:    ["Answer the questions", "Answer the remaining questions to get a verdict."]
+  };
+  var SR_WORD = { dont:"Don't", ask:"Ask", change:"Change", ok:"OK" };
+  var CSS_LEVEL = { proceed:"go", change:"check", ask:"check", dont:"stop", none:"none" };
+  var PROCEED_STEP = { t:"Fact-check names, dates and figures, then add a disclosure label if AI did a real part of the work.", sec:"§9 §10" };
+
+  function blankState(){ return { task:null, inputs:[], perm:{}, web:null, meet:{ kind:null, sens:null, agree:null }, bot:null, tool:null }; }
+
+  function evaluate(s){
+    var R = [], missing = [], todos = [];
+    var has = function(k){ return s.inputs.indexOf(k) !== -1; };
+    function add(l, t, sec, fix){ R.push({ l:l, t:t, sec:sec, fix:fix || "" }); }
+
+    if (!s.task) missing.push("what you're making");
+    else if (s.task === "notes") {
+      var m = s.meet || {};
+      if (!m.kind) missing.push("what kind of notes");
+      if (!m.sens) missing.push("whether the meeting topic is sensitive");
+      if (m.sens === "unsure") add("ask","Ask the meeting chair whether the topic is private or sensitive.","§5","Ask the chair first. If in doubt, take notes by hand.");
+      if (m.kind === "live" && m.sens === "yes") add("dont","Don't use AI to record or transcribe meetings on private or sensitive topics. Everyone agreeing doesn't change that.","§5","Turn AI recording and note-takers off, and take notes by hand.");
+      if (m.kind === "existing" && m.sens === "yes") add("change","Notes from a private or sensitive meeting are confidential.","§4 §5","Take the private parts out first, or summarize them by hand.");
+      if (m.kind === "live" && m.sens === "no") {
+        if (!m.agree) missing.push("whether everyone agreed to AI note-taking");
+        else if (m.agree === "objected") add("dont","Someone objected to AI note-taking. Respect the objection.","§5 · FAQ Q10","Turn the note-taker off, or meet on a platform that doesn't allow one.");
+        else if (m.agree === "notasked") add("change","Ask everyone first whether AI note-taking is OK.","§5","Ask at the start of the meeting, and turn it off if anyone objects.");
+        else add("ok","A routine meeting where everyone agreed.","§5");
+        if (m.agree === "yes") todos.push({ t:"Keep auto-join note-taker plug-ins off in your email, calendar and messaging apps.", sec:"§6" });
+      }
+      if (m.kind === "existing" && m.sens === "no") add("ok","Summarizing notes from a routine meeting is a reasonable use. Keep personal details out.","§2 §5");
+    } else {
+      var T = TASK_R[s.task];
+      if (T) add(T[0], T[1], T[2], T[3]);
+      if (s.task === "bot") {
+        if (!s.bot) missing.push("whether the chatbot's name shows it's your club's");
+        else if (s.bot === "unclear") add("change","A chatbot's name can't suggest Rotary International runs or endorses it.","§7","Rename it after your club or district, such as \u201cRiverside Rotary Club Helper,\u201d and say who operates it.");
+        else add("ok","It's named for your club or district, and says who runs it.","§7");
+      }
+    }
+    // Only live meeting notes take the meeting itself as their input; everything else, existing notes
+    // included, has to say what goes in.
+    if (!(s.task === "notes" && s.meet && s.meet.kind === "live") && !s.inputs.length) missing.push("what you'd put in");
+
+    Object.keys(HARD).forEach(function(k){ if (has(k)) add("dont", HARD[k][0], HARD[k][1], HARD[k][2]); });
+
+    var consented = false;
+    PERSONAL.forEach(function(k){
+      if (!has(k)) return;
+      var a = (s.perm || {})[k], P = PERM_RULE[k];
+      if (!a) { missing.push("the permission question for " + PERM_ASK[k][2]); return; }
+      var cleared = a === PERM_ASK[k][1][0][0];
+      if (cleared) { add("ok", P[0], P[2]); consented = true; }
+      else if (k === "minors" && a === "verbal") add("change","Spoken approval isn't enough for children. Get each guardian's approval in writing.","§8","Ask each guardian to approve in writing, then check again.");
+      else add("dont", P[1], P[2], P[3]);
+    });
+    if (has("youth")) add("ok","A general mention of youth programs is fine. Keep children's names and images out.","§8");
+
+    if (has("web")) {
+      if (!s.web) missing.push("who owns the website material");
+      else if (s.web === "own") add("ok","Your club's own material is fine to use.","§7");
+      else if (s.web === "rotary") add("dont","Rotary International's articles, images and other content need its explicit permission before they go into an AI tool.","§7","Use your club's own words and images, or ask Rotary International for permission.");
+      else if (s.web === "allowed") add("ok","You have permission. Stay within its terms.","§7");
+      else add("change","Being online doesn't make it free to use. Check the source's terms, or ask the owner.","§7","Use your own material, or get the owner's permission first.");
+    }
+    if (has("unsure")) add("ask","If in doubt, don't upload it. Check exactly what's in it first.","§5","Check what's in it. If it may hold names, photos, finances or donor details, ask your club president or AI contact before you paste it in.");
+    if (has("public")) add("ok","Public details your club wrote are the right kind of input.","§2");
+    if (has("addlogo")) {
+      add("ok","You may add your club or district logo to AI-made materials yourself. Don't alter it with AI.","§7");
+      todos.push({ t:"Add the logo by hand from the Brand Center, and follow its color, placement and size rules.", sec:"§7" });
+    }
+
+    if (!s.tool) missing.push("which kind of AI tool");
+    else if (consented && s.tool !== "licensed") add("change","Personal details belong in a licensed tool whose terms bar training on your data. Assume a free tool keeps what you type.","§5","Switch to a licensed tool that doesn't train on your data, or take the personal details out.");
+
+    var rank = { dont:0, ask:1, change:2, ok:3 };
+    R.sort(function(a, b){ return rank[a.l] - rank[b.l]; });
+    var worst = R.length ? R[0].l : "ok";
+    var level = worst === "dont" ? "dont" : missing.length ? "none" : worst === "ask" ? "ask" : worst === "change" ? "change" : "proceed";
+
+    var next;
+    if (level === "none") next = { t:"Still to answer: " + missing[0] + ".", sec:"" };
+    else if (level === "proceed") next = PROCEED_STEP;
+    else next = { t:R[0].fix, sec:R[0].sec };
+
+    todos.push({ t:"Fact-check names, dates, figures and any sources the AI cites.", sec:"§9" });
+    todos.push({ t:"Add a disclosure label if AI wrote, drew or designed a real part of it.", sec:"§10", share:true });
+    todos.push({ t:"Turn off chat history in the tool's settings where you can.", sec:"§5" });
+    todos.push({ t:"Use a trusted network, not public Wi-Fi, and sign in with multifactor authentication.", sec:"§6" });
+    if (s.tool && s.tool !== "licensed" && !consented) todos.push({ t:"When you can, use a licensed tool whose terms bar training on your data.", sec:"§5" });
+
+    var count = function(l){ return R.filter(function(r){ return r.l === l; }).length; };
+    return { level:level, cssLevel:CSS_LEVEL[level], word:V[level][0], sub:V[level][1], R:R, next:next, todos:todos, missing:missing,
+             dontCount:count("dont"), changeCount:count("change"), consented:consented };
+  }
+
+  // A record of the self-check: selections, verdict, reasons and rule-set version. Built only from
+  // fixed labels, so it can never carry anything a member typed or pasted.
+  function record(s, r, dateISO){
+    var lines = ["Self-check record · AI guide for Rotary members, by the AiGovOps Foundation",
+      "Date: " + dateISO,
+      "Rule set: " + RULESET.id + " v" + RULESET.version + ", reviewed " + RULESET.reviewed + ", based on " + RULESET.source,
+      "Making: " + (labelOf(TASKS, s.task) || "not answered")];
+    if (s.task === "notes") lines.push("Meeting: " + [labelOf(MEET_KIND, s.meet.kind), labelOf(MEET_SENS, s.meet.sens), labelOf(MEET_AGREE, s.meet.agree)].filter(Boolean).join("; "));
+    if (s.task === "bot" && s.bot) lines.push("Chatbot name: " + labelOf(BOT_NAME, s.bot));
+    lines.push("Putting in: " + (s.inputs.length ? s.inputs.map(function(k){ return LABEL[k]; }).join("; ") : "nothing selected"));
+    PERSONAL.forEach(function(k){ if (s.inputs.indexOf(k) !== -1 && s.perm[k]) lines.push("Permission, " + PERM_ASK[k][2] + ": " + labelOf(PERM_ASK[k][1], s.perm[k])); });
+    if (s.inputs.indexOf("web") !== -1 && s.web) lines.push("Website material: " + labelOf(WEB, s.web));
+    lines.push("Tool: " + (labelOf(TOOLS, s.tool) || "not answered"), "Verdict: " + r.word);
+    r.R.forEach(function(x){ lines.push("- " + x.t + " (" + x.sec + ")"); });
+    if (r.next && r.next.t) lines.push("Next step: " + r.next.t);
+    lines.push("A record of a self-check based on these selections. Not certification, and not Rotary approval.");
+    lines.push("Check code: " + encodeState(s));
+    return lines.join("\n");
+  }
+
+  // A check code carries the selections (keys only, never anything typed) so a copied record can be
+  // pasted back, and so "Remember on this device" has something small to keep. decodeState treats
+  // its input as hostile: anything outside the rule set's own vocabulary makes it return null.
+  var B64 = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
+  function b64e(str){
+    var out = "";
+    for (var i = 0; i < str.length; i += 3) {
+      var a = str.charCodeAt(i), b = str.charCodeAt(i + 1), c = str.charCodeAt(i + 2);
+      var n = (a << 16) | ((b || 0) << 8) | (c || 0);
+      out += B64[(n >> 18) & 63] + B64[(n >> 12) & 63] + (i + 1 < str.length ? B64[(n >> 6) & 63] : "") + (i + 2 < str.length ? B64[n & 63] : "");
+    }
+    return out;
+  }
+  function b64d(str){
+    if (str.length % 4 === 1) return null;
+    var out = "", bits = 0, val = 0;
+    for (var i = 0; i < str.length; i++) {
+      var v = B64.indexOf(str[i]);
+      if (v < 0) return null;
+      val = (val << 6) | v; bits += 6;
+      if (bits >= 8) { bits -= 8; out += String.fromCharCode((val >> bits) & 255); }
+    }
+    return out;
+  }
+  function keysOf(list){ return list.map(function(x){ return x[0]; }); }
+  function encodeState(s){
+    var o = {};
+    if (s.task) o.t = s.task;
+    if (s.inputs && s.inputs.length) o.i = s.inputs.slice();
+    var p = {};
+    PERSONAL.forEach(function(k){ if (s.inputs.indexOf(k) !== -1 && s.perm && s.perm[k]) p[k] = s.perm[k]; });
+    if (Object.keys(p).length) o.p = p;
+    if (s.web) o.w = s.web;
+    var m = s.meet || {};
+    if (m.kind || m.sens || m.agree) o.m = [m.kind || 0, m.sens || 0, m.agree || 0];
+    if (s.bot) o.b = s.bot;
+    if (s.tool) o.o = s.tool;
+    return "rr1." + b64e(JSON.stringify(o));
+  }
+  function decodeState(text){
+    if (typeof text !== "string" || text.length > 20000) return null;
+    var hit = /rr1\.([A-Za-z0-9_-]{2,800})/.exec(text);
+    if (!hit) return null;
+    var raw = b64d(hit[1]), o;
+    if (raw === null) return null;
+    try { o = JSON.parse(raw); } catch (_) { return null; }
+    if (!o || typeof o !== "object" || Array.isArray(o)) return null;
+    var allowed = { t:1, i:1, p:1, w:1, m:1, b:1, o:1 };
+    for (var key in o) if (!Object.prototype.hasOwnProperty.call(allowed, key)) return null;
+    var inList = function(list, v){ return typeof v === "string" && keysOf(list).indexOf(v) !== -1; };
+    var inputIds = [];
+    INPUT_GROUPS.forEach(function(g){ inputIds = inputIds.concat(keysOf(g[1])); });
+    var s = blankState();
+    if ("t" in o) { if (!inList(TASKS, o.t)) return null; s.task = o.t; }
+    if ("i" in o) {
+      if (!Array.isArray(o.i) || o.i.length > inputIds.length) return null;
+      for (var j = 0; j < o.i.length; j++) {
+        if (typeof o.i[j] !== "string" || inputIds.indexOf(o.i[j]) === -1 || s.inputs.indexOf(o.i[j]) !== -1) return null;
+        s.inputs.push(o.i[j]);
+      }
+    }
+    if ("p" in o) {
+      if (!o.p || typeof o.p !== "object" || Array.isArray(o.p)) return null;
+      for (var pk in o.p) {
+        if (!Object.prototype.hasOwnProperty.call(o.p, pk)) continue;
+        if (PERSONAL.indexOf(pk) === -1 || s.inputs.indexOf(pk) === -1 || !inList(PERM_ASK[pk][1], o.p[pk])) return null;
+        s.perm[pk] = o.p[pk];
+      }
+    }
+    if ("w" in o) { if (!inList(WEB, o.w)) return null; s.web = o.w; }
+    if ("m" in o) {
+      if (!Array.isArray(o.m) || o.m.length !== 3) return null;
+      var lists = [MEET_KIND, MEET_SENS, MEET_AGREE], names = ["kind", "sens", "agree"];
+      for (var q = 0; q < 3; q++) {
+        if (o.m[q] === 0) continue;
+        if (!inList(lists[q], o.m[q])) return null;
+        s.meet[names[q]] = o.m[q];
+      }
+    }
+    if ("b" in o) { if (!inList(BOT_NAME, o.b)) return null; s.bot = o.b; }
+    if ("o" in o) { if (!inList(TOOLS, o.o)) return null; s.tool = o.o; }
+    return s;
+  }
+  /* rules:end */
+/* ===== end of rules ===== */
+
+(function(){
+var P = (new URLSearchParams(location.search).get("p") || "ios").toLowerCase() === "android" ? "android" : "ios";
+document.documentElement.classList.add(P);
+var API = "https://community.aigovops-foundation.com/api/erase";
+/* Delete my data talks to a server only when the recorder asks (?server=1, pointed at a local test server).
+   Anywhere else, including this page on the live site, it runs on demo data and says so: a prototype
+   must never send a real deletion request. */
+var SERVER = new URLSearchParams(location.search).get("server") === "1";
+var STORE_KEY = "ai-guide-prototype-check";
+var $ = function(id){ return document.getElementById(id); };
+function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+
+var S = blankState();
+function saveCheck(){ if (!A.remember) return; try { localStorage.setItem(STORE_KEY, encodeState(S)); } catch (e) {} }
+function loadCheck(){ try { var c = localStorage.getItem(STORE_KEY); var st = c && decodeState(c); if (st) { S = st; return true; } } catch (e) {} return false; }
+var A = { screen:"door", tab:"check", airplane:false, consent:false, remember:false, chat:[], typed:"", quiz:null,
+          del:{ stage:"form", email:"", link:"", preview:null, receipt:null, err:"" } };
+
+var ICON = {
+  check:'<svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>',
+  wren:'<svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8M8 13h5"/></svg>',
+  learn:'<svg viewBox="0 0 24 24"><path d="M4 5h6a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H4z"/><path d="M20 5h-6a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h7z"/></svg>',
+  settings:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>'
+};
+function guideIcon(size, cls){ var d = Math.round(size * 0.17), g = Math.round(size * 0.07), dot = function(c){ return '<b style="background:'+c+';width:'+d+'px;height:'+d+'px"></b>'; };
+  return '<i class="icon-guide'+(cls ? ' '+cls : '')+'" style="width:'+size+'px;height:'+size+'px"><span style="gap:'+g+'px">'+dot("#E05A4B")+dot("#F0A04B")+dot("#7BD08F")+'</span></i>'; }
+
+/* ---------- rows ---------- */
+function row(act, val, label, on, kind){
+  return '<button class="row'+(on?' on':'')+'" data-act="'+act+'" data-val="'+esc(val)+'"><span class="mark '+kind+'"></span><span class="t">'+esc(label)+'</span></button>';
+}
+function sec(title, inner, id){ return '<div class="sec"'+(id?' id="'+id+'"':'')+'><div class="sec-h">'+esc(title)+'</div><div class="group">'+inner+'</div></div>'; }
+function nav(title, sub){ return '<div class="nav"><h1>'+esc(title)+'</h1>'+(sub?'<p>'+esc(sub)+'</p>':'')+'</div>'; }
+
+/* ---------- Check ---------- */
+function verdictCard(r){
+  var lvl = r.cssLevel || "none";
+  var h = '<div class="verdict '+lvl+'" id="verdict"><div class="lamps"><i></i><i></i><i></i></div>';
+  h += '<div class="vword">'+esc(r.level === "none" ? "Answer a few more questions" : r.word)+'</div>';
+  if (r.level === "none") {
+    h += '<div class="vsub">Still to answer: '+esc((r.missing||[]).join(", "))+'.</div></div>';
+    return h;
+  }
+  h += '<div class="vsub">'+esc(r.sub)+'</div>';
+  if (r.next) h += '<div class="vnext"><b>Do this next</b>'+esc(r.next.t)+'<span class="sec-tag">'+esc(r.next.sec||"")+'</span></div>';
+  var bad = (r.R||[]).filter(function(x){ return x.l !== "ok"; });
+  if (bad.length) h += '<ul class="vlist">'+bad.map(function(x){ return '<li>'+esc(x.t)+'<span class="sec-tag">'+esc(x.sec)+'</span></li>'; }).join("")+'</ul>';
+  h += '<div class="btns"><button class="btn" data-act="share">Share record</button><button class="btn ghost" data-act="reset">Start over</button></div></div>';
+  h += '<p class="fine">Based on your selections; not Rotary approval. Rule set '+esc(RULESET.id)+' v'+esc(RULESET.version)+', checked on this device.</p>';
+  return h;
+}
+function renderCheck(){
+  var h = nav("Check an AI use", "Rotary International’s AI Guidelines for Members, as a one-minute check.");
+  h += sec("What are you making?", TASKS.map(function(t){ return row("task", t[0], t[1], S.task === t[0], "radio"); }).join(""), "s-task");
+  h += sec("What will you put in?", INPUT_GROUPS.map(function(g){
+    return '<div class="glabel">'+esc(g[0])+'</div>' + g[1].map(function(i){ return row("input", i[0], i[1], S.inputs.indexOf(i[0]) >= 0, "check"); }).join("");
+  }).join(""), "s-inputs");
+  if (S.inputs.indexOf("web") >= 0) h += sec("Whose website material is it?", WEB.map(function(o){ return row("web", o[0], o[1], S.web === o[0], "radio"); }).join(""));
+  PERSONAL.forEach(function(k){
+    if (S.inputs.indexOf(k) >= 0 && PERM_ASK[k]) h += sec(PERM_ASK[k][0], PERM_ASK[k][1].map(function(o){ return row("perm:"+k, o[0], o[1], S.perm[k] === o[0], "radio"); }).join(""), "s-perm-"+k);
+  });
+  if (S.task === "notes") {
+    h += sec("What will the AI do?", MEET_KIND.map(function(o){ return row("mkind", o[0], o[1], S.meet.kind === o[0], "radio"); }).join(""));
+    h += sec("Is the meeting sensitive?", MEET_SENS.map(function(o){ return row("msens", o[0], o[1], S.meet.sens === o[0], "radio"); }).join(""));
+    if (S.meet.kind === "live") h += sec("Did everyone agree to AI notes?", MEET_AGREE.map(function(o){ return row("magree", o[0], o[1], S.meet.agree === o[0], "radio"); }).join(""));
+  }
+  if (S.task === "bot") h += sec("Does the chatbot’s name show it’s your club’s?", BOT_NAME.map(function(o){ return row("bot", o[0], o[1], S.bot === o[0], "radio"); }).join(""));
+  h += sec("Which AI tool?", TOOLS.map(function(o){ return row("tool", o[0], o[1], S.tool === o[0], "radio"); }).join(""), "s-tool");
+  h += verdictCard(evaluate(S));
+  return h;
+}
+
+/* ---------- Wren ---------- */
+function renderWren(){
+  if (A.airplane) return nav("Wren", "The Foundation’s AI guide") +
+    '<div class="empty">'+guideIcon(64)+'<h2>You’re offline</h2><p>Wren’s chat needs a connection. The quick questions and the checker work without one.</p><div class="btns" style="margin-top:18px"><button class="btn">Quick questions</button></div></div>';
+  if (!A.consent) return nav("Wren", "The Foundation’s AI guide") +
+    '<div class="empty"><h2>Talk it through with Wren</h2><p>About five minutes. Wren asks one question at a time, then suggests three next steps.</p><div class="btns" style="margin-top:18px"><button class="btn" data-act="startwren">Start a chat</button></div><div class="btns"><button class="btn ghost">Quick questions (offline)</button></div></div>';
+  var h = nav("Wren", "Live chat with Claude, from Anthropic") + '<div class="chat" id="chat">';
+  A.chat.forEach(function(m, i){
+    if (m.who === "typing") { h += '<div class="typing"><i></i><i></i><i></i></div>'; return; }
+    h += '<div class="bub '+m.who+'">'+esc(m.text)+'</div>';
+    if (m.who === "wren") h += '<div class="bub-meta"><span>Sample reply for this demo</span><button data-act="report" data-val="'+i+'">⚑ Report</button></div>';
+  });
+  return h + '</div>';
+}
+function composer(){
+  return A.tab === "wren" && A.consent && !A.airplane ? '<div class="composer"><div class="field'+(A.typed?' typed':'')+'" id="field">'+(A.typed ? esc(A.typed) : "Message Wren")+'</div><button class="send" data-act="send">↑</button></div>' : "";
+}
+
+/* ---------- Learn ---------- */
+var QUIZ = { q:"You’re writing your organization’s first AI policy. Where do you start?",
+  opts:["A statement of the values you want your AI to reflect","A list of the AI already in use, each with one named owner","A pause on all AI until the policy is approved"], a:1,
+  why:"A policy governs real systems. Values matter, but a rule nobody owns is a rule nobody runs." };
+function renderLearn(){
+  var h = nav("Learn", "Short lessons that work offline.");
+  h += '<div class="sec"><div class="sec-h">10 questions about your AI policy · 1 of 10</div><div class="scanbox"><b style="font-family:var(--serif);font-size:18px">'+esc(QUIZ.q)+'</b>';
+  QUIZ.opts.forEach(function(o, i){ h += '<button class="quizopt'+(A.quiz !== null && i === QUIZ.a ? ' right' : '')+'" data-act="quiz" data-val="'+i+'">'+esc(o)+'</button>'; });
+  if (A.quiz !== null) h += '<p style="margin-top:12px;font-size:15px;line-height:1.4">'+(A.quiz === QUIZ.a ? "<b>Right.</b> " : "<b>Not quite.</b> ")+esc(QUIZ.why)+'</p>';
+  h += '</div></div>';
+  h += '<div class="sec" id="s-cards"><div class="sec-h">Printable cards</div><div class="minicard"><div class="mc"><b>AI guide for Rotary members</b>Check an AI use before you paste anything in.<svg version="1.1" viewBox="0 0 41 41" xmlns="http://www.w3.org/2000/svg"><path d="M2,2H3V3H2zM3,2H4V3H3zM4,2H5V3H4zM5,2H6V3H5zM6,2H7V3H6zM7,2H8V3H7zM8,2H9V3H8zM11,2H12V3H11zM12,2H13V3H12zM16,2H17V3H16zM19,2H20V3H19zM20,2H21V3H20zM21,2H22V3H21zM22,2H23V3H22zM23,2H24V3H23zM25,2H26V3H25zM27,2H28V3H27zM28,2H29V3H28zM29,2H30V3H29zM32,2H33V3H32zM33,2H34V3H33zM34,2H35V3H34zM35,2H36V3H35zM36,2H37V3H36zM37,2H38V3H37zM38,2H39V3H38zM2,3H3V4H2zM8,3H9V4H8zM16,3H17V4H16zM18,3H19V4H18zM20,3H21V4H20zM25,3H26V4H25zM26,3H27V4H26zM27,3H28V4H27zM28,3H29V4H28zM29,3H30V4H29zM32,3H33V4H32zM38,3H39V4H38zM2,4H3V5H2zM4,4H5V5H4zM5,4H6V5H5zM6,4H7V5H6zM8,4H9V5H8zM11,4H12V5H11zM13,4H14V5H13zM14,4H15V5H14zM19,4H20V5H19zM21,4H22V5H21zM24,4H25V5H24zM28,4H29V5H28zM30,4H31V5H30zM32,4H33V5H32zM34,4H35V5H34zM35,4H36V5H35zM36,4H37V5H36zM38,4H39V5H38zM2,5H3V6H2zM4,5H5V6H4zM5,5H6V6H5zM6,5H7V6H6zM8,5H9V6H8zM12,5H13V6H12zM18,5H19V6H18zM20,5H21V6H20zM21,5H22V6H21zM24,5H25V6H24zM28,5H29V6H28zM32,5H33V6H32zM34,5H35V6H34zM35,5H36V6H35zM36,5H37V6H36zM38,5H39V6H38zM2,6H3V7H2zM4,6H5V7H4zM5,6H6V7H5zM6,6H7V7H6zM8,6H9V7H8zM11,6H12V7H11zM13,6H14V7H13zM14,6H15V7H14zM15,6H16V7H15zM19,6H20V7H19zM20,6H21V7H20zM25,6H26V7H25zM27,6H28V7H27zM29,6H30V7H29zM30,6H31V7H30zM32,6H33V7H32zM34,6H35V7H34zM35,6H36V7H35zM36,6H37V7H36zM38,6H39V7H38zM2,7H3V8H2zM8,7H9V8H8zM10,7H11V8H10zM11,7H12V8H11zM12,7H13V8H12zM13,7H14V8H13zM15,7H16V8H15zM16,7H17V8H16zM18,7H19V8H18zM20,7H21V8H20zM21,7H22V8H21zM26,7H27V8H26zM27,7H28V8H27zM28,7H29V8H28zM29,7H30V8H29zM30,7H31V8H30zM32,7H33V8H32zM38,7H39V8H38zM2,8H3V9H2zM3,8H4V9H3zM4,8H5V9H4zM5,8H6V9H5zM6,8H7V9H6zM7,8H8V9H7zM8,8H9V9H8zM10,8H11V9H10zM12,8H13V9H12zM14,8H15V9H14zM16,8H17V9H16zM18,8H19V9H18zM20,8H21V9H20zM22,8H23V9H22zM24,8H25V9H24zM26,8H27V9H26zM28,8H29V9H28zM30,8H31V9H30zM32,8H33V9H32zM33,8H34V9H33zM34,8H35V9H34zM35,8H36V9H35zM36,8H37V9H36zM37,8H38V9H37zM38,8H39V9H38zM12,9H13V10H12zM13,9H14V10H13zM17,9H18V10H17zM19,9H20V10H19zM20,9H21V10H20zM21,9H22V10H21zM23,9H24V10H23zM25,9H26V10H25zM26,9H27V10H26zM28,9H29V10H28zM2,10H3V11H2zM5,10H6V11H5zM7,10H8V11H7zM8,10H9V11H8zM10,10H11V11H10zM12,10H13V11H12zM14,10H15V11H14zM16,10H17V11H16zM17,10H18V11H17zM18,10H19V11H18zM22,10H23V11H22zM23,10H24V11H23zM25,10H26V11H25zM27,10H28V11H27zM28,10H29V11H28zM30,10H31V11H30zM31,10H32V11H31zM33,10H34V11H33zM2,11H3V12H2zM3,11H4V12H3zM6,11H7V12H6zM7,11H8V12H7zM9,11H10V12H9zM13,11H14V12H13zM14,11H15V12H14zM17,11H18V12H17zM18,11H19V12H18zM22,11H23V12H22zM23,11H24V12H23zM25,11H26V12H25zM26,11H27V12H26zM27,11H28V12H27zM30,11H31V12H30zM31,11H32V12H31zM32,11H33V12H32zM33,11H34V12H33zM36,11H37V12H36zM38,11H39V12H38zM2,12H3V13H2zM4,12H5V13H4zM5,12H6V13H5zM6,12H7V13H6zM8,12H9V13H8zM10,12H11V13H10zM13,12H14V13H13zM15,12H16V13H15zM16,12H17V13H16zM17,12H18V13H17zM21,12H22V13H21zM24,12H25V13H24zM31,12H32V13H31zM32,12H33V13H32zM33,12H34V13H33zM35,12H36V13H35zM36,12H37V13H36zM37,12H38V13H37zM38,12H39V13H38zM2,13H3V14H2zM3,13H4V14H3zM4,13H5V14H4zM12,13H13V14H12zM16,13H17V14H16zM18,13H19V14H18zM20,13H21V14H20zM21,13H22V14H21zM22,13H23V14H22zM23,13H24V14H23zM26,13H27V14H26zM27,13H28V14H27zM28,13H29V14H28zM31,13H32V14H31zM32,13H33V14H32zM33,13H34V14H33zM34,13H35V14H34zM2,14H3V15H2zM5,14H6V15H5zM6,14H7V15H6zM7,14H8V15H7zM8,14H9V15H8zM11,14H12V15H11zM14,14H15V15H14zM17,14H18V15H17zM18,14H19V15H18zM19,14H20V15H19zM20,14H21V15H20zM22,14H23V15H22zM23,14H24V15H23zM25,14H26V15H25zM27,14H28V15H27zM30,14H31V15H30zM31,14H32V15H31zM32,14H33V15H32zM33,14H34V15H33zM37,14H38V15H37zM38,14H39V15H38zM2,15H3V16H2zM3,15H4V16H3zM4,15H5V16H4zM10,15H11V16H10zM11,15H12V16H11zM12,15H13V16H12zM13,15H14V16H13zM14,15H15V16H14zM16,15H17V16H16zM19,15H20V16H19zM21,15H22V16H21zM22,15H23V16H22zM24,15H25V16H24zM26,15H27V16H26zM27,15H28V16H27zM32,15H33V16H32zM33,15H34V16H33zM36,15H37V16H36zM37,15H38V16H37zM38,15H39V16H38zM2,16H3V17H2zM6,16H7V17H6zM8,16H9V17H8zM10,16H11V17H10zM11,16H12V17H11zM13,16H14V17H13zM15,16H16V17H15zM18,16H19V17H18zM20,16H21V17H20zM23,16H24V17H23zM25,16H26V17H25zM27,16H28V17H27zM28,16H29V17H28zM33,16H34V17H33zM34,16H35V17H34zM36,16H37V17H36zM37,16H38V17H37zM38,16H39V17H38zM2,17H3V18H2zM5,17H6V18H5zM6,17H7V18H6zM7,17H8V18H7zM9,17H10V18H9zM15,17H16V18H15zM16,17H17V18H16zM18,17H19V18H18zM19,17H20V18H19zM20,17H21V18H20zM22,17H23V18H22zM23,17H24V18H23zM24,17H25V18H24zM26,17H27V18H26zM27,17H28V18H27zM29,17H30V18H29zM34,17H35V18H34zM38,17H39V18H38zM2,18H3V19H2zM8,18H9V19H8zM9,18H10V19H9zM14,18H15V19H14zM15,18H16V19H15zM16,18H17V19H16zM17,18H18V19H17zM18,18H19V19H18zM19,18H20V19H19zM23,18H24V19H23zM24,18H25V19H24zM25,18H26V19H25zM26,18H27V19H26zM29,18H30V19H29zM30,18H31V19H30zM31,18H32V19H31zM32,18H33V19H32zM35,18H36V19H35zM36,18H37V19H36zM37,18H38V19H37zM38,18H39V19H38zM2,19H3V20H2zM4,19H5V20H4zM5,19H6V20H5zM6,19H7V20H6zM7,19H8V20H7zM10,19H11V20H10zM11,19H12V20H11zM12,19H13V20H12zM13,19H14V20H13zM14,19H15V20H14zM17,19H18V20H17zM19,19H20V20H19zM23,19H24V20H23zM24,19H25V20H24zM25,19H26V20H25zM26,19H27V20H26zM30,19H31V20H30zM31,19H32V20H31zM32,19H33V20H32zM34,19H35V20H34zM35,19H36V20H35zM37,19H38V20H37zM38,19H39V20H38zM2,20H3V21H2zM4,20H5V21H4zM5,20H6V21H5zM8,20H9V21H8zM10,20H11V21H10zM11,20H12V21H11zM12,20H13V21H12zM13,20H14V21H13zM14,20H15V21H14zM15,20H16V21H15zM16,20H17V21H16zM19,20H20V21H19zM24,20H25V21H24zM26,20H27V21H26zM27,20H28V21H27zM31,20H32V21H31zM32,20H33V21H32zM33,20H34V21H33zM35,20H36V21H35zM36,20H37V21H36zM37,20H38V21H37zM38,20H39V21H38zM3,21H4V22H3zM5,21H6V22H5zM11,21H12V22H11zM12,21H13V22H12zM13,21H14V22H13zM16,21H17V22H16zM17,21H18V22H17zM18,21H19V22H18zM19,21H20V22H19zM20,21H21V22H20zM22,21H23V22H22zM23,21H24V22H23zM25,21H26V22H25zM26,21H27V22H26zM28,21H29V22H28zM29,21H30V22H29zM30,21H31V22H30zM32,21H33V22H32zM33,21H34V22H33zM34,21H35V22H34zM36,21H37V22H36zM37,21H38V22H37zM3,22H4V23H3zM4,22H5V23H4zM6,22H7V23H6zM7,22H8V23H7zM8,22H9V23H8zM9,22H10V23H9zM18,22H19V23H18zM21,22H22V23H21zM23,22H24V23H23zM25,22H26V23H25zM26,22H27V23H26zM27,22H28V23H27zM28,22H29V23H28zM30,22H31V23H30zM32,22H33V23H32zM34,22H35V23H34zM37,22H38V23H37zM2,23H3V24H2zM5,23H6V24H5zM11,23H12V24H11zM12,23H13V24H12zM13,23H14V24H13zM14,23H15V24H14zM16,23H17V24H16zM18,23H19V24H18zM19,23H20V24H19zM23,23H24V24H23zM24,23H25V24H24zM26,23H27V24H26zM27,23H28V24H27zM28,23H29V24H28zM30,23H31V24H30zM32,23H33V24H32zM33,23H34V24H33zM35,23H36V24H35zM37,23H38V24H37zM38,23H39V24H38zM8,24H9V25H8zM11,24H12V25H11zM12,24H13V25H12zM13,24H14V25H13zM14,24H15V25H14zM15,24H16V25H15zM16,24H17V25H16zM20,24H21V25H20zM21,24H22V25H21zM22,24H23V25H22zM24,24H25V25H24zM26,24H27V25H26zM28,24H29V25H28zM30,24H31V25H30zM32,24H33V25H32zM37,24H38V25H37zM38,24H39V25H38zM3,25H4V26H3zM4,25H5V26H4zM5,25H6V26H5zM9,25H10V26H9zM12,25H13V26H12zM15,25H16V26H15zM20,25H21V26H20zM23,25H24V26H23zM24,25H25V26H24zM25,25H26V26H25zM26,25H27V26H26zM27,25H28V26H27zM29,25H30V26H29zM32,25H33V26H32zM38,25H39V26H38zM3,26H4V27H3zM4,26H5V27H4zM6,26H7V27H6zM7,26H8V27H7zM8,26H9V27H8zM10,26H11V27H10zM13,26H14V27H13zM18,26H19V27H18zM19,26H20V27H19zM21,26H22V27H21zM23,26H24V27H23zM27,26H28V27H27zM28,26H29V27H28zM30,26H31V27H30zM31,26H32V27H31zM32,26H33V27H32zM35,26H36V27H35zM37,26H38V27H37zM4,27H5V28H4zM6,27H7V28H6zM7,27H8V28H7zM9,27H10V28H9zM12,27H13V28H12zM13,27H14V28H13zM14,27H15V28H14zM15,27H16V28H15zM16,27H17V28H16zM17,27H18V28H17zM20,27H21V28H20zM21,27H22V28H21zM23,27H24V28H23zM26,27H27V28H26zM31,27H32V28H31zM32,27H33V28H32zM33,27H34V28H33zM35,27H36V28H35zM37,27H38V28H37zM38,27H39V28H38zM2,28H3V29H2zM7,28H8V29H7zM8,28H9V29H8zM10,28H11V29H10zM12,28H13V29H12zM13,28H14V29H13zM14,28H15V29H14zM15,28H16V29H15zM17,28H18V29H17zM18,28H19V29H18zM19,28H20V29H19zM22,28H23V29H22zM25,28H26V29H25zM30,28H31V29H30zM32,28H33V29H32zM34,28H35V29H34zM35,28H36V29H35zM36,28H37V29H36zM38,28H39V29H38zM3,29H4V30H3zM5,29H6V30H5zM7,29H8V30H7zM9,29H10V30H9zM14,29H15V30H14zM15,29H16V30H15zM18,29H19V30H18zM19,29H20V30H19zM21,29H22V30H21zM22,29H23V30H22zM23,29H24V30H23zM25,29H26V30H25zM26,29H27V30H26zM27,29H28V30H27zM29,29H30V30H29zM30,29H31V30H30zM32,29H33V30H32zM35,29H36V30H35zM2,30H3V31H2zM3,30H4V31H3zM4,30H5V31H4zM6,30H7V31H6zM7,30H8V31H7zM8,30H9V31H8zM10,30H11V31H10zM11,30H12V31H11zM12,30H13V31H12zM14,30H15V31H14zM17,30H18V31H17zM18,30H19V31H18zM19,30H20V31H19zM21,30H22V31H21zM22,30H23V31H22zM23,30H24V31H23zM24,30H25V31H24zM26,30H27V31H26zM30,30H31V31H30zM31,30H32V31H31zM32,30H33V31H32zM33,30H34V31H33zM34,30H35V31H34zM36,30H37V31H36zM38,30H39V31H38zM10,31H11V32H10zM16,31H17V32H16zM18,31H19V32H18zM23,31H24V32H23zM25,31H26V32H25zM26,31H27V32H26zM29,31H30V32H29zM30,31H31V32H30zM34,31H35V32H34zM35,31H36V32H35zM38,31H39V32H38zM2,32H3V33H2zM3,32H4V33H3zM4,32H5V33H4zM5,32H6V33H5zM6,32H7V33H6zM7,32H8V33H7zM8,32H9V33H8zM12,32H13V33H12zM13,32H14V33H13zM14,32H15V33H14zM16,32H17V33H16zM19,32H20V33H19zM20,32H21V33H20zM23,32H24V33H23zM24,32H25V33H24zM27,32H28V33H27zM29,32H30V33H29zM30,32H31V33H30zM32,32H33V33H32zM34,32H35V33H34zM35,32H36V33H35zM37,32H38V33H37zM38,32H39V33H38zM2,33H3V34H2zM8,33H9V34H8zM10,33H11V34H10zM11,33H12V34H11zM15,33H16V34H15zM16,33H17V34H16zM17,33H18V34H17zM18,33H19V34H18zM19,33H20V34H19zM21,33H22V34H21zM22,33H23V34H22zM23,33H24V34H23zM24,33H25V34H24zM25,33H26V34H25zM26,33H27V34H26zM28,33H29V34H28zM30,33H31V34H30zM34,33H35V34H34zM35,33H36V34H35zM36,33H37V34H36zM2,34H3V35H2zM4,34H5V35H4zM5,34H6V35H5zM6,34H7V35H6zM8,34H9V35H8zM12,34H13V35H12zM13,34H14V35H13zM18,34H19V35H18zM21,34H22V35H21zM23,34H24V35H23zM27,34H28V35H27zM30,34H31V35H30zM31,34H32V35H31zM32,34H33V35H32zM33,34H34V35H33zM34,34H35V35H34zM35,34H36V35H35zM37,34H38V35H37zM2,35H3V36H2zM4,35H5V36H4zM5,35H6V36H5zM6,35H7V36H6zM8,35H9V36H8zM10,35H11V36H10zM11,35H12V36H11zM12,35H13V36H12zM14,35H15V36H14zM15,35H16V36H15zM17,35H18V36H17zM19,35H20V36H19zM22,35H23V36H22zM26,35H27V36H26zM27,35H28V36H27zM28,35H29V36H28zM29,35H30V36H29zM30,35H31V36H30zM31,35H32V36H31zM33,35H34V36H33zM34,35H35V36H34zM36,35H37V36H36zM2,36H3V37H2zM4,36H5V37H4zM5,36H6V37H5zM6,36H7V37H6zM8,36H9V37H8zM11,36H12V37H11zM12,36H13V37H12zM13,36H14V37H13zM15,36H16V37H15zM21,36H22V37H21zM28,36H29V37H28zM29,36H30V37H29zM30,36H31V37H30zM33,36H34V37H33zM34,36H35V37H34zM35,36H36V37H35zM37,36H38V37H37zM38,36H39V37H38zM2,37H3V38H2zM8,37H9V38H8zM13,37H14V38H13zM14,37H15V38H14zM16,37H17V38H16zM17,37H18V38H17zM18,37H19V38H18zM20,37H21V38H20zM22,37H23V38H22zM23,37H24V38H23zM24,37H25V38H24zM25,37H26V38H25zM26,37H27V38H26zM27,37H28V38H27zM30,37H31V38H30zM31,37H32V38H31zM32,37H33V38H32zM33,37H34V38H33zM2,38H3V39H2zM3,38H4V39H3zM4,38H5V39H4zM5,38H6V39H5zM6,38H7V39H6zM7,38H8V39H7zM8,38H9V39H8zM10,38H11V39H10zM11,38H12V39H11zM13,38H14V39H13zM15,38H16V39H15zM16,38H17V39H16zM18,38H19V39H18zM19,38H20V39H19zM22,38H23V39H22zM23,38H24V39H23zM25,38H26V39H25zM26,38H27V39H26zM27,38H28V39H27zM28,38H29V39H28zM29,38H30V39H29zM30,38H31V39H30zM31,38H32V39H31zM37,38H38V39H37zM38,38H39V39H38z" id="qr-path" fill="#000000" fill-opacity="1" fill-rule="nonzero" stroke="none"/></svg></div><div class="mc"><b>Before you paste anything into AI</b>✓ Public details only<br>✓ Fact-check names and figures<br>✕ Donor or member details<br>✕ Photos without their OK<br><br><i>If in doubt, don’t upload it.</i></div></div></div>';
+  return h;
+}
+
+/* ---------- Settings + Delete my data ---------- */
+function toggle(act, label, on){ return '<button class="row'+(on?' on':'')+'" data-act="'+act+'"><span class="t">'+esc(label)+'</span><span class="sw"></span></button>'; }
+function link(act, label, extra){ return '<button class="row" data-act="'+act+'"><span class="t">'+esc(label)+'</span>'+(extra?'<span style="color:var(--soft);font-size:15px">'+esc(extra)+'</span>':'')+'<span class="chev">›</span></button>'; }
+function renderSettings(){
+  if (A.screen === "delete") return renderDelete();
+  var h = nav("Settings");
+  h += sec("On this device", toggle("remember", "Remember my answers", A.remember) + link("forget", "Forget this device"));
+  h += sec("Your data", link("delete", "Delete my data") + link("noop", "Privacy"));
+  h += sec("About", link("noop", "Independent guide", "") + link("noop", "Rules", RULESET.id+" v"+RULESET.version) + link("noop", "App version", "0.1 prototype") + link("noop", "Support the Foundation", "↗"));
+  h += '<p class="fine">An independent guide by the AiGovOps Foundation, based on Rotary International’s AI Guidelines for Members (February 2026). Not operated or endorsed by Rotary International.</p>';
+  return h;
+}
+function renderDelete(){
+  var d = A.del, h = '<div class="nav"><button data-act="back" style="color:var(--green);font-size:16px;margin-bottom:8px">‹ Settings</button><h1>Delete my data</h1><p>We email you a link, so we know the address is yours. Nothing happens until you press the button.</p></div>';
+  if (d.stage === "form") {
+    h += '<div class="sec"><input class="field-in" id="email" type="email" autocomplete="email" placeholder="Your email address" aria-label="Your email address" value="'+esc(d.email)+'">'+(SERVER ? '' : '<p class="fine" style="margin:10px 4px 0">Demo: this prototype doesn\u2019t send anything or delete any data.</p>')+'<div class="btns"><button class="btn" data-act="sendlink">Send me a link</button></div>'+(d.err?'<p class="fine" style="color:var(--red);margin:10px 4px 0">'+esc(d.err)+'</p>':'')+'</div>';
+  } else if (d.stage === "sent") {
+    h += '<div class="empty"><h2>Check your email</h2><p>If we can email that address, a link is on its way. It works once, for the next 2 hours.</p></div>';
+  } else if (d.stage === "preview") {
+    var p = d.preview || {};
+    h += '<div class="sec"><div class="sec-h">What we hold for <span style="text-transform:none;letter-spacing:0">'+esc(p.address||"")+'</span></div><div class="group">'+((p.holds||[]).length ? p.holds.map(function(x){ return '<div class="row"><span class="t">'+esc(x.label)+'</span></div>'; }).join("") : '<div class="row"><span class="t">Nothing under this address</span></div>')+'</div>';
+    h += (d.err ? '<p class="fine" style="color:var(--red);margin:10px 4px 0">'+esc(d.err)+'</p>' : '') + '<p class="fine" style="margin:10px 4px 0">This can\u2019t be undone.</p><div class="btns"><button class="btn" style="background:var(--red)" data-act="confirm">Delete all of this</button></div></div>';
+  } else if (d.stage === "receipt") {
+    var r = d.receipt || {};
+    h += sec("Deleted", (r.deleted||[]).map(function(x){ return '<div class="row"><span class="t">'+esc(x)+'</span></div>'; }).join(""));
+    if (d.partial) h += sec("Not deleted yet", (r.failed||[]).map(function(x){ return '<div class="row"><span class="t">'+esc(x)+'</span></div>'; }).join("")) + '<div class="sec"><p class="fine" style="margin:0 4px 10px">'+esc(r.error||"")+'</p><div class="btns"><button class="btn" data-act="confirm">Try again</button></div></div>';
+    h += sec("Not something we can reach from here", (r.outside||[]).map(function(x){ return '<div class="row"><span class="t" style="font-size:14.5px">'+esc(x)+'</span></div>'; }).join(""));
+    if (A.demo) h += '<p class="fine">Demo receipt: nothing was deleted.</p>';
+  }
+  return h;
+}
+function api(path, body){
+  if (A.airplane) return Promise.reject(new Error("offline"));
+  return fetch(API + path, { method:"POST", headers:{"Content-Type":"application/json"}, credentials:"omit", body:JSON.stringify(body) })
+    .then(function(r){ return r.json().then(function(d){ return { status:r.status, d:d }; }); });
+}
+
+/* ---------- door, messages, share, report sheets ---------- */
+function renderDoor(){
+  return '<div class="door"><div class="kick">AI Guide · AiGovOps Foundation</div><h1>Is this for a Rotary club or another group?</h1><p>Free, about a minute, nothing to sign up for.</p>' +
+    '<button class="choice" data-act="door" data-val="rotary"><small>One minute</small><b>A Rotary club</b><span>Check one AI use against Rotary International’s guidelines.</span></button>' +
+    '<button class="choice" data-act="door" data-val="group"><small>About five minutes</small><b>Another group</b><span>Nonprofits, schools, teams. Talk it through with Wren.</span></button></div>';
+}
+var MSG = "Can you get AI to write our donor thank-you post? Maria Lopez gave $500, Dev Patel $250 and the Chens $1,000. Questions to treasurer@riversiderotary.org or (509) 555-0142.";
+function renderMsgs(held){
+  return '<div class="msgs-h">Club secretary<small>Messages</small></div><div class="chat" style="padding-top:16px"><div class="bub them" style="max-width:70%">Morning! Quick favour for Friday’s newsletter.</div><div class="bub them'+(held?' held':'')+'" id="msgbub">'+esc(MSG)+'</div></div>';
+}
+function scanText(t){
+  var found = { email:0, phone:0, money:0 };
+  var marked = esc(t).replace(/[\w.+-]+@[\w-]+(\.[\w-]+)+/g, function(m){ found.email++; return '<mark class="c">'+m+'</mark>'; })
+    .replace(/\(\d{3}\)\s?\d{3}-\d{4}/g, function(m){ found.phone++; return '<mark class="c">'+m+'</mark>'; })
+    .replace(/\$[\d,]+/g, function(m){ found.money++; return '<mark>'+m+'</mark>'; });
+  return { html:marked, found:found };
+}
+function openSheet(html){ $("sheet").innerHTML = '<div class="grab"></div>' + html; $("sheet").classList.add("on"); $("scrim").classList.add("on"); }
+function closeSheet(){ $("sheet").classList.remove("on"); $("scrim").classList.remove("on"); }
+function toast(t){ var el = $("toast"); el.textContent = t; el.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(function(){ el.classList.remove("on"); }, 2200); }
+function shareSheet(title, text){
+  openSheet('<h2>'+esc(title)+'</h2><div class="preview">'+esc(text)+'</div><div class="apps">' +
+    '<div class="appi"><i style="background:#4CAF50">✉</i>Messages</div><div class="appi"><i style="background:#3D7FD9">@</i>Mail</div><div class="appi"><i style="background:#8C877B">⧉</i>Copy</div><div class="appi"><i style="background:#B5651D">⎙</i>Print</div></div>');
+}
+
+/* ---------- render ---------- */
+function render(){
+  saveCheck();
+  var html;
+  if (A.screen === "door") { html = '<div class="scroll" id="scroll">'+renderDoor()+'</div>'; }
+  else if (A.screen === "scan") { html = '<div class="scroll" id="scroll">'+renderScan()+'</div>'; }
+  else {
+    var body = A.tab === "check" ? renderCheck() : A.tab === "wren" ? renderWren() : A.tab === "learn" ? renderLearn() : renderSettings();
+    html = '<div class="scroll" id="scroll">'+body+'</div>' + composer() + '<div class="tabs">' +
+      [["check","Check"],["wren","Wren"],["learn","Learn"],["settings","Settings"]].map(function(t){
+        return '<button class="tab'+(A.tab===t[0]?' on':'')+'" data-act="tab" data-val="'+t[0]+'"><span class="pill">'+ICON[t[0]]+'</span>'+t[1]+'</button>'; }).join("") + '</div>';
+  }
+  var keep = $("scroll") ? $("scroll").scrollTop : 0;
+  $("app").innerHTML = html;
+  if (render.keep) $("scroll").scrollTop = keep;
+  render.keep = false;
+}
+function renderScan(){
+  var s = scanText(MSG), f = s.found;
+  return nav("Check before you paste", "Shared from Messages") +
+    '<div class="sec"><div class="scanbox">'+s.html+'<div class="chips"><span class="chip">'+f.money+' gift amounts next to names</span><span class="chip">'+f.email+' email address</span><span class="chip">'+f.phone+' phone number</span></div>' +
+    '<div class="okline">✓ Scanned on this phone. Nothing was sent anywhere.</div></div></div>' +
+    '<div class="sec"><div class="btns"><button class="btn" data-act="scancheck">Check this use</button></div></div>';
+}
+
+/* ---------- actions ---------- */
+document.addEventListener("click", function(e){
+  var b = e.target.closest("[data-act]"); if (!b) return;
+  var act = b.getAttribute("data-act"), val = b.getAttribute("data-val");
+  if (act === "door") { A.screen = "app"; A.tab = val === "rotary" ? "check" : "wren"; render(); return; }
+  if (act === "tab") { A.tab = val; A.screen = "app"; render(); return; }
+  if (act === "task") { S.task = val; render.keep = true; render(); return; }
+  if (act === "input") { var i = S.inputs.indexOf(val); if (i >= 0) S.inputs.splice(i, 1); else S.inputs.push(val); render.keep = true; render(); return; }
+  if (act === "tool") { S.tool = val; render.keep = true; render(); return; }
+  if (act === "web") { S.web = val; render.keep = true; render(); return; }
+  if (act.indexOf("perm:") === 0) { S.perm[act.slice(5)] = val; render.keep = true; render(); return; }
+  if (act === "mkind") { S.meet.kind = val; render.keep = true; render(); return; }
+  if (act === "msens") { S.meet.sens = val; render.keep = true; render(); return; }
+  if (act === "magree") { S.meet.agree = val; render.keep = true; render(); return; }
+  if (act === "bot") { S.bot = val; render.keep = true; render(); return; }
+  if (act === "reset") { S = blankState(); render(); return; }
+  if (act === "share") { shareSheet("Share a record of this check", record(S, evaluate(S), "2026-11-02")); return; }
+  if (act === "close") { closeSheet(); return; }
+  if (act === "scancheck") { S = blankState(); S.task = "social"; S.inputs = ["donors", "contacts"]; A.screen = "app"; A.tab = "check"; render(); return; }
+  if (act === "startwren") { openSheet('<h2>Wren uses Claude, an AI from Anthropic</h2><p>To answer you, what you type is sent to Claude through the AiGovOps Foundation’s server.</p><ul><li>We don’t store the conversation. It stays on this device until you close it.</li><li>Don’t type names, contact details, donations or health details.</li><li>The quick questions work without this, entirely on this device.</li></ul><div class="btns"><button class="btn" data-act="allow">Allow</button><button class="btn ghost" data-act="close">Not now</button></div>'); return; }
+  if (act === "allow") { A.consent = true; closeSheet(); A.chat = [{ who:"wren", text:"Hi, I’m Wren. Tell me a little about your group and how AI shows up there today." }]; render(); return; }
+  if (act === "toguide") { window.demo.openScan(); return; }
+  if (act === "send") { if (!A.typed) A.typed = "We\u2019re a volunteer animal-rescue group. A few of us use AI for posts. Where do we start?"; A.chat.push({ who:"me", text:A.typed }); A.typed = ""; A.chat.push({ who:"typing" }); render(); scrollEnd();
+    setTimeout(function(){ A.chat.pop(); A.chat.push({ who:"wren", text:"Thanks. With a few volunteers posting, the first win is usually one plain rule about what never goes into AI: names, contact details, donations and anything about health. Who in your group would decide a rule like that?" }); render(); scrollEnd(); }, 1600); return; }
+  if (act === "report") { openSheet('<h2>Report this answer</h2><p>Bob and Ken read every report.</p><div class="group" style="margin-top:12px">' + ["Not accurate","Harmful or offensive","Something else"].map(function(t){ return '<button class="row" data-act="reported"><span class="t">'+t+'</span><span class="chev">›</span></button>'; }).join("") + '</div>'); return; }
+  if (act === "reported") { closeSheet(); toast("Thanks. Bob and Ken will review it."); return; }
+  if (act === "quiz") { A.quiz = +val; render.keep = true; render(); return; }
+  if (act === "remember") { A.remember = !A.remember; if (A.remember) saveCheck(); else { try { localStorage.removeItem(STORE_KEY); } catch (e) {} }
+    render.keep = true; render(); toast(A.remember ? "Answers will be remembered here" : "Answers won\u2019t be remembered"); return; }
+  if (act === "forget") { try { localStorage.removeItem(STORE_KEY); } catch (e) {} A.remember = false; S = blankState(); render.keep = true; render(); toast("Forgotten on this device"); return; }
+  if (act === "delete") { A.screen = "delete"; A.del = { stage:"form", email:A.del.email, link:"", preview:null, receipt:null, err:"" }; render(); return; }
+  if (act === "back") { A.screen = "app"; render(); return; }
+  if (act === "sendlink") {
+    var inp = $("email"); if (inp) A.del.email = inp.value.trim();
+    if (!/^[^@\s,]+@[^@\s,]+\.[^@\s,]+$/.test(A.del.email)) { A.del.err = "Please enter one email address."; render(); return; }
+    if (A.airplane) { A.del.err = "You\u2019re offline. Try again when you\u2019re connected."; render(); return; }
+    A.del.err = "";
+    if (!SERVER) { A.demo = true; A.del.link = "#t=demo"; A.del.stage = "sent"; render(); setTimeout(function(){ $("banner").classList.add("on"); }, 1800); return; }
+    api("/request", { email:A.del.email }).then(function(res){
+      A.del.link = res.d.dev_link || ""; A.del.stage = "sent"; render();
+      if (A.del.link) setTimeout(function(){ $("banner").classList.add("on"); }, 1800);   // only a test server returns the link
+    }).catch(function(){ A.del.err = "Couldn\u2019t reach the server. Try again in a moment."; render(); });
+    return; }
+  if (act === "openlink") { $("banner").classList.remove("on"); var t = (A.del.link.split("#t=")[1] || "");
+    (A.demo ? Promise.resolve({ d:DEMO.preview }) : api("/preview", { token:t })).then(function(res){ A.del.preview = res.d; A.del.token = t; A.del.stage = "preview"; A.tab = "settings"; A.screen = "delete"; render(); }); return; }
+  if (act === "confirm") { (A.demo ? Promise.resolve({ status:200, d:DEMO.receipt }) : api("/confirm", { token:A.del.token })).then(function(res){
+      A.del.receipt = res.d; A.del.partial = res.status !== 200; A.del.stage = res.d && res.d.deleted ? "receipt" : "preview";
+      if (!res.d || !res.d.deleted) A.del.err = (res.d && res.d.error) || "That didn\u2019t work. Try again.";
+      render(); }).catch(function(){ A.del.err = "Couldn\u2019t reach the server. Try again."; render(); }); return; }
+});
+var DEMO = {
+  preview: { address:"p\u2022\u2022\u2022@example.org", holds:[{ label:"Your request to join the community" }, { label:"1 voice memo you sent Wren, with its transcript and summary" }] },
+  receipt: { deleted:["Your request to join the community", "1 voice memo you sent Wren, with its transcript and summary", "Added your address to our do-not-contact list, so we won\u2019t email it again."],
+             outside:["Bob\u2019s and Ken\u2019s own inboxes: we\u2019ve emailed them to delete anything from or about you.", "The Foundation\u2019s newsletter on Substack: use the unsubscribe link in any issue."] }
+};
+function scrollEnd(){ var s = $("scroll"); if (s) s.scrollTop = s.scrollHeight; }
+
+/* ---------- the demo driver's hooks (used by record.js; harmless when clicked by hand) ---------- */
+window.demo = {
+  platform: P,
+  caption: function(c, s){ var cap = $("cap"), sub = $("sub"); cap.style.opacity = sub.style.opacity = 0; setTimeout(function(){ cap.textContent = c || " "; sub.textContent = s || " "; cap.style.opacity = sub.style.opacity = 1; }, 220); },
+  card: function(html){ var c = $("card"); if (html) { c.innerHTML = html; c.classList.remove("off"); } else c.classList.add("off"); },
+  icon: guideIcon,
+  airplane: function(on){ A.airplane = on; document.documentElement.classList.toggle("airplane", on); render.keep = true; render(); toast(on ? "Airplane mode on" : "Airplane mode off"); },
+  messages: function(on, held){ var m = $("msgs"); m.innerHTML = renderMsgs(held); m.classList.toggle("on", on); $("screen").classList.toggle("msgs-on", on); },
+  shareFromMessages: function(){ openSheet('<h2>Share</h2><div class="preview">'+esc(MSG)+'</div><div class="apps"><div class="appi"><i style="background:#3D7FD9">@</i>Mail</div><div class="appi"><i style="background:#8C877B">⧉</i>Copy</div><div class="appi" data-act="toguide" id="toguide">'+guideIcon(58)+'AI Guide</div></div>'); },
+  openScan: function(){ closeSheet(); $("msgs").classList.remove("on"); $("screen").classList.remove("msgs-on"); A.screen = "scan"; render(); },
+  type: function(text){ A.typed = text; var f = $("field") || $("email"); if (f) { f.classList.add("typed"); f.textContent = text; } },
+  typeEmail: function(text){ A.del.email = text; var f = $("email"); if (f) f.value = text; },
+  banner: function(){ $("banner").classList.add("on"); },
+  scrollTo: function(id){ var el = document.getElementById(id), s = $("scroll"); if (el && s) s.scrollTop = el.offsetTop - 70; },
+  scrollBy: function(y){ var s = $("scroll"); if (s) s.scrollTop += y; },
+  tap: function(x, y){ var d = $("tapdot"), r = $("screen").getBoundingClientRect(); d.style.left = (x - r.left) + "px"; d.style.top = (y - r.top) + "px"; d.classList.add("on"); setTimeout(function(){ d.classList.remove("on"); }, 380); }
+};
+$("kicker").textContent = "AI Guide · app prototype · " + (P === "ios" ? "iPhone" : "Android");
+if (loadCheck()) A.remember = true;   /* someone who ticked Remember gets their last check back */
+render();
+})();
+</script>
+</body>
+</html>
