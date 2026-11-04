@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-03T07:05:29Z",
+  "updated": "2026-11-04T07:05:22Z",
   "feed_health": {
     "bob": {
       "ok": true,
@@ -15,6 +15,22 @@
     }
   },
   "bob": [
+    {
+      "title": "Problem: Live-data adaptation is a release decision. STOP without a named requester and approver, bounded purpose, tenant isolatio...",
+      "link": "https://ae.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7523519972107616256-66RZ",
+      "date": "Tue, 03 Nov 2026 23:02:22 GMT",
+      "summary": "Problem: Live-data adaptation is a release decision. STOP without a named requester and approver, bounded purpose, tenant isolation, or rollback evidence. Solution: Freeze the dataset version, hash, and exact retrieval date. Human-review sampled records and remove special-categor",
+      "image": null,
+      "author": "Bob Rapp"
+    },
+    {
+      "title": "Leaderboard rank ≠ deployment fitness. Problem / समस्या: A public score measures one test—not your decision or population. Contamina...",
+      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7523384106466910208-KKq8",
+      "date": "Tue, 03 Nov 2026 14:02:29 GMT",
+      "summary": "Leaderboard rank ≠ deployment fitness. Problem / समस्या: A public score measures one test—not your decision or population. Contamination inflates scores; saturation reduces discrimination. / सार्वजनिक स्कोर केवल एक परीक्षण मापता है—आपका निर्णय या आबादी नहीं। डेटा-दूषण स्कोर बढ़ात",
+      "image": null,
+      "author": "Bob Rapp"
+    },
     {
       "title": "The governance gap is often a person, not a model. PROBLEM Contractors, temps, consultants, interns and vendor personnel may touch...",
       "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7523157562016313344-MOfO",
@@ -76,22 +92,6 @@
       "link": "https://fr.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7521919128861958144-b8hy",
       "date": "Fri, 30 Oct 2026 13:01:11 GMT",
       "summary": "RAG can silently widen access: an assistant may combine fragments a user could never open one by one—and leak them through answers, citations, cached embeddings, or summaries. PROBLEM Shared indexes and service accounts can bypass source permissions. SOLUTION Pass the requester’s",
-      "image": null,
-      "author": "Bob Rapp"
-    },
-    {
-      "title": "A spreadsheet can become a decision system before anyone calls it AI. Problem Citizen-built models in spreadsheets, BI, and low-co...",
-      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7521693140731305985-b1pj",
-      "date": "Thu, 29 Oct 2026 22:03:11 GMT",
-      "summary": "A spreadsheet can become a decision system before anyone calls it AI. Problem Citizen-built models in spreadsheets, BI, and low-code tools can steer pricing, staffing, benefits, or access. Solution Gate the path: personal file → reviewed model → operational system. Record a named",
-      "image": null,
-      "author": "Bob Rapp"
-    },
-    {
-      "title": "Post 5/16 Problem: “EU-hosted” ≠ every inference, log, retrieval, support or review region. Solution: Map each step → region/provi...",
-      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7521556824253341696-EXpB",
-      "date": "Thu, 29 Oct 2026 13:01:31 GMT",
-      "summary": "Post 5/16 Problem: “EU-hosted” ≠ every inference, log, retrieval, support or review region. Solution: Map each step → region/provider; name subprocessors and review queues; document transfer basis; evidence residency settings; test failover; block unapproved routes; assign an own",
       "image": null,
       "author": "Bob Rapp"
     }
