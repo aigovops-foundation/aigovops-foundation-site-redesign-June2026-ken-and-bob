@@ -146,12 +146,12 @@
     <div class="rg-meetings">
 
       <article class="rg-meeting" aria-labelledby="m-insurance">
-        <header><h3 id="m-insurance">Insurance, Insurers, and Indemnification</h3><p class="rg-when"><b>Next</b> · 11 Nov 2026</p></header>
+        <header><h3 id="m-insurance">Insurance, Insurers, and Indemnification</h3><p class="rg-when" data-upcoming="2026-11-11T22:00:00Z">11 Nov 2026</p></header>
         <dl class="rg-people">
           <div class="rg-person"><dt>Teddy Nemeroff</dt><dd class="rg-role">Co-founder and Chief Data and Compliance Officer, Verific AI</dd><dd class="rg-does">Builds products that apply rules the way regulators and compliance experts would. Nonresident Scholar at the Carnegie Endowment; teaches at Princeton and the Harvard Kennedy School.</dd></div>
           <div class="rg-person"><dt>Dylan Burritt</dt><dd class="rg-role">Head of Partnerships, Redberry Labs</dd><dd class="rg-does">Works with platforms, brokers and enterprises putting AI agents into production, mapping where AI liability lands and where insurance cover fits. Previously at Vanta and Span.</dd></div>
         </dl>
-        <footer><a href="https://luma.com/u15qqn6z" target="_blank" rel="noopener" data-ev="Resources: Event insurance">Register on Luma</a></footer>
+        <footer><a href="https://luma.com/u15qqn6z" target="_blank" rel="noopener" data-ev="Resources: Event insurance" data-upcoming="2026-11-11T22:00:00Z">Event page</a></footer>
       </article>
 
       <article class="rg-meeting" aria-labelledby="m-law">
@@ -236,6 +236,16 @@
   document.addEventListener('click', function(e){
     var a = e.target.closest && e.target.closest('[data-ev]');
     if (a && window.plausible) { try { window.plausible(a.getAttribute('data-ev')); } catch (_) {} }
+  });
+  // A meeting in the history is marked Next, with a register link, only until it starts. The static text
+  // is the past-tense version, so the page is right without script and after the date.
+  [].forEach.call(document.querySelectorAll('[data-upcoming]'), function(el){
+    var t = Date.parse(el.getAttribute('data-upcoming'));
+    if (isNaN(t) || t < Date.now()) return;
+    if (el.tagName === 'A') { el.textContent = 'Register on Luma'; return; }
+    var b = document.createElement('b'); b.textContent = 'Next';
+    el.insertBefore(document.createTextNode(' · '), el.firstChild);
+    el.insertBefore(b, el.firstChild);
   });
   // The next meeting comes from data/next-meeting.json, which the site refreshes from Luma.
   // It is third-party text: shown with textContent only, and the link must be a Luma URL.

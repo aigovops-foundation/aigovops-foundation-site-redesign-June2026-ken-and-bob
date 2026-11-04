@@ -408,6 +408,8 @@ section("[15] Resource guide");
   const scripts = [...rg.matchAll(/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/g)].map((x) => x[1]);
   let bad = ""; scripts.forEach((code) => { try { new vm.Script(code); } catch (e) { bad = e.message; } });
   ok(!bad, "every inline script parses" + (bad ? " (" + bad + ")" : ""));
+  ok(!/<b>Next<\/b>/.test(rg) && !/>Register on Luma</.test(rg) && /data-upcoming="/.test(rg),
+     "nothing in the static speaker history says Next or Register; that comes from data-upcoming and expires on its own (Devin review #210)");
   ok(/href="\/learning\/resources\/"/.test(read("learning/index.html")), "the learning front door links the resource guide");
   ok(/<loc>https:\/\/www\.aigovops-foundation\.com\/learning\/resources\/<\/loc>/.test(read("sitemap.xml")), "the resource guide is in the sitemap");
 }
