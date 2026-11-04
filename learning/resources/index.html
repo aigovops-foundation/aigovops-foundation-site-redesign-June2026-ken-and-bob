@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https:; script-src 'self' 'unsafe-inline' https://plausible.io https://www.aigovops-foundation.com https://community.aigovops-foundation.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https:; frame-src https://aigovops-foundation.github.io https://buy.stripe.com; connect-src 'self' https://plausible.io https://community.aigovops-foundation.com https://raw.githubusercontent.com; object-src 'none'; base-uri 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Resource Guide: Keep Going with AI Governance | AiGovOps Foundation</title>
+  <link rel="canonical" href="https://www.aigovops-foundation.com/learning/resources/" />
+  <meta name="description" content="Where to go after the AI guides: the monthly newsletter, the monthly meeting in Seattle and online, Foundation membership, introductions, and the people who have spoken at our meetings." />
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png" />
+  <meta property="og:title" content="Resource Guide: Keep Going with AI Governance | AiGovOps Foundation" />
+  <meta property="og:description" content="The newsletter, the monthly meeting, membership, introductions, and the people who have spoken at our meetings." />
+  <meta property="og:image" content="https://www.aigovops-foundation.com/images/wren/cafe-og.jpg" />
+  <meta property="og:url" content="https://www.aigovops-foundation.com/learning/resources/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="/css/style.css?v=20261011b" />
+  <link rel="stylesheet" href="/fonts/fonts.css?v=20261011b" />
+  <link rel="stylesheet" href="/css/garden.css?v=20261011b" />
+  <link rel="stylesheet" href="/css/wren-cafe.css?v=20261011b" />
+  <script defer data-domain="aigovops-foundation.com" src="https://plausible.io/js/script.js"></script>
+<style>
+/* ── Resource guide — where the guides and the app send people next, in the Wren Café layer.
+   Layout: a short intro, four ways to keep going as equal cards, then the people who have spoken at
+   our meetings, grouped by meeting with the newest first, then one next step. Every class carries rg-. ── */
+.rg{
+  --rg-card:#FFFFFF;
+  display:block;background:var(--wc-cream);color:var(--wc-charcoal);
+  font-family:var(--wc-sans);font-size:17px;line-height:1.6;padding-bottom:56px;
+}
+.rg :where(*,*::before,*::after){box-sizing:border-box}
+.rg :where(p,h1,h2,h3,h4,ul,li,dl,dt,dd){margin:0;padding:0}
+.rg :where(a){color:var(--wc-green-ink);text-decoration:underline;text-underline-offset:3px}
+.rg :focus-visible{outline:var(--wc-focus);outline-offset:var(--wc-focus-offset)}
+.rg-wrap{max-width:960px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.rg-intro{padding-block:40px 8px}
+.rg-eyebrow{font-family:var(--wc-mono);font-weight:600;font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--wc-green-ink)}
+.rg-h1{font-family:var(--wc-serif);font-weight:560;font-size:clamp(2.2rem,5vw,3.6rem);line-height:1.08;letter-spacing:-.015em;margin-top:12px;text-wrap:balance}
+.rg-lede{margin-top:14px;color:var(--wc-ink-soft);font-size:1.12rem;max-width:62ch}
+.rg-h2{font-family:var(--wc-serif);font-weight:600;font-size:clamp(1.4rem,3vw,1.9rem);line-height:1.2;margin-top:40px;text-wrap:balance}
+.rg-sub{margin-top:6px;color:var(--wc-ink-soft);max-width:62ch}
+.rg-ways{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:16px;margin-top:18px}
+.rg-way{background:var(--rg-card);border:1px solid var(--wc-card-line);border-radius:16px;box-shadow:var(--wc-shadow-sm);padding:20px 20px 18px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.rg-way h3{font-family:var(--wc-serif);font-weight:600;font-size:1.3rem;line-height:1.2}
+.rg-tag{font-family:var(--wc-mono);font-weight:600;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--wc-ink-soft)}
+.rg-way p{color:var(--wc-ink-soft);font-size:16px}
+.rg-way .rg-next-meeting{color:var(--wc-charcoal);font-weight:600}
+.rg-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:auto;padding-top:6px}
+.rg-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:9px 18px;border-radius:999px;border:1.5px solid var(--wc-green);background:var(--wc-green);color:#FFFFFF!important;font-weight:600;font-size:15.5px;line-height:1.2;text-decoration:none!important;transition:background .15s,border-color .15s}
+.rg-btn:hover{background:var(--wc-green-deep);border-color:var(--wc-green-deep)}
+.rg-small{font-size:15px;overflow-wrap:anywhere}
+.rg-meetings{display:flex;flex-direction:column;gap:18px;margin-top:18px}
+.rg-meeting{background:var(--rg-card);border:1px solid var(--wc-card-line);border-radius:16px;padding:20px 22px;min-width:0}
+.rg-meeting header{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 16px;border-bottom:1px solid var(--wc-line);padding-bottom:10px;margin-bottom:12px}
+.rg-meeting h3{font-family:var(--wc-serif);font-weight:600;font-size:1.25rem;line-height:1.25;text-wrap:balance}
+.rg-when{font-family:var(--wc-mono);font-size:.8rem;letter-spacing:.04em;color:var(--wc-ink-soft);white-space:nowrap}
+.rg-when b{color:var(--wc-green-ink);font-weight:600}
+.rg-people{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px 24px}
+.rg-person{min-width:0;display:flex;flex-direction:column;gap:2px}
+.rg-person dt{font-weight:600}
+.rg-person .rg-role{color:var(--wc-green-ink);font-size:15px}
+.rg-person .rg-does{color:var(--wc-ink-soft);font-size:15px}
+.rg-meeting footer{margin-top:12px;font-size:15px}
+.rg-next{margin-top:36px;border-top:1px solid var(--wc-line);padding-top:22px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px}
+.rg-next p{font-family:var(--wc-serif);font-size:1.2rem;max-width:44ch}
+.rg-fine{margin-top:22px;color:var(--wc-ink-soft);font-size:14.5px;display:flex;flex-direction:column;gap:8px}
+.rg-aitag{align-self:flex-start;font-family:var(--wc-mono);font-size:.75rem;font-weight:600;letter-spacing:.06em;padding:4px 9px;border:1.5px solid var(--wc-ink-soft);border-radius:6px}
+@media (prefers-reduced-motion: reduce){.rg *{transition:none!important}}
+</style>
+</head>
+<body>
+<a href="#main-content" class="skip-link">Skip to main content</a>
+<header class="site-header">
+  <div class="container nav-inner">
+    <a href="/index.html" class="logo-link">
+      <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" style="height:38px;width:38px;flex-shrink:0">
+        <title>AiGovOps Foundation</title>
+        <circle cx="100" cy="100" r="96" fill="#071a12"/>
+        <circle cx="100" cy="100" r="96" fill="none" stroke="#1d9e75" stroke-width="1.5"/>
+        <rect x="78" y="41" width="44" height="52" rx="1.5" fill="#0a3d2a"/>
+        <ellipse cx="100" cy="60" rx="7" ry="9" fill="#5dcaa5" opacity="0.75"/>
+        <ellipse cx="100" cy="57" rx="4" ry="6" fill="#9fe1cb" opacity="0.95"/>
+        <path d="M78 93 L84 111 L116 111 L122 93 Z" fill="#0f6e56"/>
+      </svg>
+    </a>
+    <nav class="main-nav">
+      <a href="/index.html">Home</a>
+      <a href="/library.html">Library</a>
+      <a href="/open-source.html">Open source</a>
+      <a href="/blog.html">Blog</a>
+      <a href="https://community.aigovops-foundation.com/signin.html" class="nav-join">Become a member</a>
+    </nav>
+    <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">&#9776;</button>
+  </div>
+</header>
+
+<main id="main-content" class="rg">
+  <div class="rg-wrap">
+    <div class="rg-intro">
+      <p class="rg-eyebrow">Learning · Resource guide</p>
+      <h1 class="rg-h1">Keep going with AI governance</h1>
+      <p class="rg-lede">You've checked one AI use. Here's where the AiGovOps Foundation, a nonprofit, can help with the next one: a monthly newsletter, a monthly meeting in Seattle and online, membership, and introductions to people who do this for a living.</p>
+    </div>
+
+    <h2 class="rg-h2" id="rg-ways">Four ways to keep going</h2>
+    <div class="rg-ways" role="group" aria-labelledby="rg-ways">
+      <section class="rg-way" aria-labelledby="rg-news">
+        <p class="rg-tag">Free · monthly</p>
+        <h3 id="rg-news">Read the newsletter</h3>
+        <p>One story a month about an AI system that went wrong, and the control that would have caught it. Plus what's coming up.</p>
+        <div class="rg-actions">
+          <a class="rg-btn" href="https://aigovops.substack.com/?utm_source=resource-guide" target="_blank" rel="noopener" data-ev="Resources: Substack">Subscribe on Substack</a>
+        </div>
+      </section>
+      <section class="rg-way" aria-labelledby="rg-meet">
+        <p class="rg-tag">Free · monthly</p>
+        <h3 id="rg-meet">Come to a meeting</h3>
+        <p>In person at AI House in Seattle and streamed online. Short talks from practitioners, then time for your questions.</p>
+        <p class="rg-next-meeting" id="rg-next-meeting" hidden></p>
+        <div class="rg-actions">
+          <a class="rg-btn" id="rg-next-link" href="https://luma.com/aigovops" target="_blank" rel="noopener" data-ev="Resources: Luma">See events on Luma</a>
+        </div>
+      </section>
+      <section class="rg-way" aria-labelledby="rg-member">
+        <p class="rg-tag">From $12 a year</p>
+        <h3 id="rg-member">Become a member</h3>
+        <p>Members get recordings of the monthly meeting, early newsletter drafts and the case-study library. Free if $12 is a barrier.</p>
+        <div class="rg-actions">
+          <a class="rg-btn" href="/members.html" data-ev="Resources: Membership">See membership</a>
+          <a class="rg-small" href="https://buy.stripe.com/bJedR8adY8xe12lgo15J606" target="_blank" rel="noopener" data-ev="Resources: Donate">Or give once</a>
+        </div>
+      </section>
+      <section class="rg-way" aria-labelledby="rg-intro-req">
+        <p class="rg-tag">Free · by email</p>
+        <h3 id="rg-intro-req">Ask for an introduction</h3>
+        <p>Need governance tooling, an AI lawyer or an insurance view? Tell Bob and Ken what you're working on and they'll introduce you to someone from our meetings.</p>
+        <div class="rg-actions">
+          <a class="rg-btn" href="mailto:bob.rapp@aigovops.community?cc=ken.johnston@aigovops.community&amp;subject=Introduction%20request&amp;body=What%20I%27m%20working%20on%3A%0A%0AWho%20I%27d%20like%20to%20talk%20to%20(governance%20tooling%2C%20a%20lawyer%2C%20insurance%2C%20other)%3A%0A%0AMy%20organization%3A%0A" data-ev="Resources: Introduction">Email Bob and Ken</a>
+        </div>
+        <p class="rg-small">bob.rapp@aigovops.community</p>
+      </section>
+    </div>
+
+    <h2 class="rg-h2" id="rg-speakers">People who've spoken at our meetings</h2>
+    <p class="rg-sub">Newest first. Roles are as listed on each meeting's event page.</p>
+    <div class="rg-meetings">
+
+      <article class="rg-meeting" aria-labelledby="m-insurance">
+        <header><h3 id="m-insurance">Insurance, Insurers, and Indemnification</h3><p class="rg-when"><b>Next</b> · 11 Nov 2026</p></header>
+        <dl class="rg-people">
+          <div class="rg-person"><dt>Teddy Nemeroff</dt><dd class="rg-role">Co-founder and Chief Data and Compliance Officer, Verific AI</dd><dd class="rg-does">Builds products that apply rules the way regulators and compliance experts would. Nonresident Scholar at the Carnegie Endowment; teaches at Princeton and the Harvard Kennedy School.</dd></div>
+          <div class="rg-person"><dt>Dylan Burritt</dt><dd class="rg-role">Head of Partnerships, Redberry Labs</dd><dd class="rg-does">Works with platforms, brokers and enterprises putting AI agents into production, mapping where AI liability lands and where insurance cover fits. Previously at Vanta and Span.</dd></div>
+        </dl>
+        <footer><a href="https://luma.com/u15qqn6z" target="_blank" rel="noopener" data-ev="Resources: Event insurance">Register on Luma</a></footer>
+      </article>
+
+      <article class="rg-meeting" aria-labelledby="m-law">
+        <header><h3 id="m-law">Law, Lawyers, and Liability</h3><p class="rg-when">7 Oct 2026</p></header>
+        <dl class="rg-people">
+          <div class="rg-person"><dt>Aaron Rieke</dt><dd class="rg-role">Chief Legal Engineer, Privlex; Senior Partner, Clarion AI Partners</dd><dd class="rg-does">Advises companies on civil rights and consumer protection law as applied to AI. Former Chief of Staff to FTC Commissioner Alvaro Bedoya.</dd></div>
+          <div class="rg-person"><dt>Angela Wu</dt><dd class="rg-role">Attorney, her own practice in Seattle</dd><dd class="rg-does">Product counseling, contracts, privacy and AI governance for technology companies. Nearly a decade as Senior Product Counsel at Microsoft.</dd></div>
+          <div class="rg-person"><dt>Joe Braidwood</dt><dd class="rg-role">CEO and co-founder, Glacis (co-host)</dd><dd class="rg-does">Glacis records proof that an AI system's safety controls actually ran, decision by decision: a flight recorder for enterprise AI.</dd></div>
+        </dl>
+        <footer><a href="https://luma.com/tuk1br6l" target="_blank" rel="noopener" data-ev="Resources: Event law">Event page</a></footer>
+      </article>
+
+      <article class="rg-meeting" aria-labelledby="m-failfest">
+        <header><h3 id="m-failfest">FailFest LIVE!</h3><p class="rg-when">3 Sep 2026</p></header>
+        <p class="rg-sub" style="margin:0 0 12px">Eight founders and CEOs, eight stories of AI that went wrong, and the control that would have caught each one.</p>
+        <dl class="rg-people">
+          <div class="rg-person"><dt>Connie Yang</dt><dd class="rg-role">CEO and co-founder, Nth AI</dd></div>
+          <div class="rg-person"><dt>Jonathan G. Blanco</dt><dd class="rg-role">CEO and founder, aizii.ai</dd></div>
+          <div class="rg-person"><dt>Leigh Felton</dt><dd class="rg-role">President, AI For Job Security</dd></div>
+          <div class="rg-person"><dt>Joe Braidwood</dt><dd class="rg-role">CEO and co-founder, Glacis</dd><dd class="rg-does">Tamper-proof records that an AI system's safety controls ran.</dd></div>
+          <div class="rg-person"><dt>Jason Arbon</dt><dd class="rg-role">Founder, Jank AI and IcebergQA</dd><dd class="rg-does">Quality engineering for AI products; led testing at Google Search and Chrome, and wrote <cite>Testing AI</cite>.</dd></div>
+          <div class="rg-person"><dt>Rich Tong</dt><dd class="rg-role">Founder and CEO, TNE.AI (Total Neural Enterprises)</dd><dd class="rg-does">An integration layer that helps companies put AI tools to work. Former Microsoft Office marketing lead; co-founded Ignition Partners.</dd></div>
+          <div class="rg-person"><dt>Bob Rapp</dt><dd class="rg-role">Co-founder, AiGovOps Foundation</dd></div>
+          <div class="rg-person"><dt>Freya Yu</dt><dd class="rg-role">Founder, AI Compliance Gap Analyzer</dd></div>
+        </dl>
+        <footer><a href="https://luma.com/851rgvta" target="_blank" rel="noopener" data-ev="Resources: Event failfest">Event page</a></footer>
+      </article>
+
+      <article class="rg-meeting" aria-labelledby="m-salon">
+        <header><h3 id="m-salon">Second Brain AI Salon: AI Memory, Agents and Trust</h3><p class="rg-when">22 Aug 2026 · online</p></header>
+        <dl class="rg-people">
+          <div class="rg-person"><dt>Ken Johnston</dt><dd class="rg-role">Co-founder, AiGovOps Foundation (guest speaker)</dd><dd class="rg-does">Making AI governance, safety and autonomous agents operational and measurable. Hosted by Second Brain Lab.</dd></div>
+        </dl>
+        <footer><a href="https://luma.com/6n0i7r2y" target="_blank" rel="noopener" data-ev="Resources: Event salon">Event page</a></footer>
+      </article>
+
+      <article class="rg-meeting" aria-labelledby="m-cyber">
+        <header><h3 id="m-cyber">AI Cyber and Identity Mixer</h3><p class="rg-when">13 Aug 2026</p></header>
+        <dl class="rg-people">
+          <div class="rg-person"><dt>Scott Roberts</dt><dd class="rg-role">CISO, UiPath</dd><dd class="rg-does">Cyber advisor to Bain Capital, Madrona and Crew Capital; founding consortium member of AIUC-1.</dd></div>
+          <div class="rg-person"><dt>Vanessa Pegueros</dt><dd class="rg-role">Former CISO at Expedia, DocuSign and OneLogin</dd><dd class="rg-does">Board member at BECU and LivePerson; venture partner at Flying Fish Ventures.</dd></div>
+          <div class="rg-person"><dt>Ugo Enyioha</dt><dd class="rg-role">Managing Director for Cybersecurity, JPMorgan</dd><dd class="rg-does">Previously led cybersecurity work at Cloudflare and Salesforce.</dd></div>
+          <div class="rg-person"><dt>Chirag Shah</dt><dd class="rg-role">Professor, University of Washington</dd><dd class="rg-does">Co-directs RAISE (Responsibility in AI Systems and Experiences).</dd></div>
+        </dl>
+        <footer><a href="https://luma.com/gt10mkrp" target="_blank" rel="noopener" data-ev="Resources: Event cyber">Event page</a> · with OneSixOne, NewCore and AI House</footer>
+      </article>
+
+      <article class="rg-meeting" aria-labelledby="m-education">
+        <header><h3 id="m-education">AI Governance in Education</h3><p class="rg-when">9 Jul 2026</p></header>
+        <dl class="rg-people">
+          <div class="rg-person"><dt>Bill Anderson</dt><dd class="rg-role">Founding Steward, AiGovOps Foundation</dd><dd class="rg-does">Led responsible-AI technical program management at UnitedHealth Group after 24 years at Microsoft; advises two AI education startups.</dd></div>
+          <div class="rg-person"><dt>Allan McLennan</dt><dd class="rg-role">Founder and CEO, PADEM Media Group</dd><dd class="rg-does">Works where media, AI and learning meet; on the board of CEI, whose Bronx AI innovation lab reaches about 3 million students.</dd></div>
+          <div class="rg-person"><dt>Juliano Menegazzo</dt><dd class="rg-role">Principal Product Manager, Microsoft Education</dd><dd class="rg-does">Drives Microsoft Education's AI and ecosystem strategy.</dd></div>
+        </dl>
+        <footer><a href="https://luma.com/gejh0nrq" target="_blank" rel="noopener" data-ev="Resources: Event education">Event page</a></footer>
+      </article>
+    </div>
+
+    <div class="rg-next">
+      <p>The best next step is the next meeting. Bring a question; there's always time for it.</p>
+      <a class="rg-btn" href="https://luma.com/aigovops" target="_blank" rel="noopener" data-ev="Resources: Next step Luma">See the next meeting</a>
+    </div>
+
+    <div class="rg-fine">
+      <span class="rg-aitag">Created using AI tools</span>
+      <p>Speakers are listed because they spoke at a Foundation meeting. A listing isn't an endorsement of them or their companies, and they don't speak for the Foundation. Introductions happen only when both sides agree. How these pages handle your data is on the <a href="/privacy.html">privacy page</a>.</p>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer site-footer--line">
+  <div class="footer-bottom">
+    <div class="container">
+      <p>© 2026 AiGovOps Foundation. All rights reserved. · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a> · <a href="mailto:bob.rapp@aigovops.community">Contact</a></p>
+    </div>
+  </div>
+</footer>
+<script>
+(function(){
+  var t = document.querySelector('.nav-toggle'), n = document.querySelector('.main-nav');
+  if (t && n) t.addEventListener('click', function(){ var o = n.classList.toggle('open'); t.setAttribute('aria-expanded', o); });
+  document.addEventListener('click', function(e){
+    var a = e.target.closest && e.target.closest('[data-ev]');
+    if (a && window.plausible) { try { window.plausible(a.getAttribute('data-ev')); } catch (_) {} }
+  });
+  // The next meeting comes from data/next-meeting.json, which the site refreshes from Luma.
+  // It is third-party text: shown with textContent only, and the link must be a Luma URL.
+  var box = document.getElementById('rg-next-meeting'), link = document.getElementById('rg-next-link');
+  if (!box || !link || !window.fetch) return;
+  fetch('/data/next-meeting.json', { cache: 'no-store' }).then(function(r){ return r.ok ? r.json() : null; }).then(function(m){
+    if (!m || typeof m.title !== 'string' || typeof m.start !== 'string' || typeof m.url !== 'string') return;
+    var when = new Date(m.start);
+    if (isNaN(when.getTime()) || when.getTime() < Date.now()) return;
+    if (!/^https:\/\/(luma\.com|lu\.ma)\/[A-Za-z0-9_\-\/]+$/.test(m.url)) return;
+    var day = when.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', timeZone: 'America/Los_Angeles' });
+    var time = when.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'America/Los_Angeles' });
+    box.textContent = 'Next: ' + m.title.slice(0, 140) + ', ' + day + ' at ' + time + ' Pacific';
+    box.hidden = false;
+    link.href = m.url;
+    link.textContent = 'Register on Luma';
+  }).catch(function(){});
+})();
+</script>
+</body>
+</html>

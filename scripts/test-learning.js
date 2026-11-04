@@ -395,5 +395,22 @@ section("[14] App prototype");
   ok(/startsWith\(ROOT \+ path\.sep\)/.test(rec) && /&server=1/.test(rec), "the recorder never serves files outside the repo, and is the only thing that turns the server on");
 }
 
+section("[15] Resource guide");
+{
+  const rg = read("learning/resources/index.html");
+  ok(/https:\/\/aigovops\.substack\.com\//.test(rg), "links the Substack newsletter");
+  ok(/https:\/\/luma\.com\/aigovops/.test(rg), "links the monthly meetings on Luma");
+  ok(/href="\/members\.html"/.test(rg), "links membership");
+  ok(/mailto:bob\.rapp@aigovops\.community\?cc=ken\.johnston@aigovops\.community&amp;subject=Introduction%20request/.test(rg), "introductions go to Bob with Ken copied");
+  ok(/Created using AI tools/.test(rg) && /isn't an endorsement/.test(rg), "carries the AI disclosure and says a listing isn't an endorsement");
+  ok(!/innerHTML/.test(rg) && /box\.textContent = /.test(rg), "the next meeting (third-party text) is shown with textContent, never innerHTML");
+  ok(/\^https:\\\/\\\/\(luma\\\.com\|lu\\\.ma\)\\\//.test(rg), "the next-meeting link must be a Luma URL");
+  const scripts = [...rg.matchAll(/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/g)].map((x) => x[1]);
+  let bad = ""; scripts.forEach((code) => { try { new vm.Script(code); } catch (e) { bad = e.message; } });
+  ok(!bad, "every inline script parses" + (bad ? " (" + bad + ")" : ""));
+  ok(/href="\/learning\/resources\/"/.test(read("learning/index.html")), "the learning front door links the resource guide");
+  ok(/<loc>https:\/\/www\.aigovops-foundation\.com\/learning\/resources\/<\/loc>/.test(read("sitemap.xml")), "the resource guide is in the sitemap");
+}
+
 console.log("\nLEARNING: " + pass + " passed, " + fail + " failed");
 process.exit(fail ? 1 : 0);
