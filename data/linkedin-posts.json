@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-04T07:05:22Z",
+  "updated": "2026-11-05T07:05:15Z",
   "feed_health": {
     "bob": {
       "ok": true,
@@ -15,6 +15,38 @@
     }
   },
   "bob": [
+    {
+      "title": "Anthropic’s S1 mentioned insurance and liability dozens of times, and insurers are tired of footing the bill. That’s the setup for...",
+      "link": "https://www.linkedin.com/posts/bobrapp_activity-7523908112689487872-Mb4e",
+      "date": "Thu, 05 Nov 2026 00:44:42 GMT",
+      "summary": "Anthropic’s S1 mentioned insurance and liability dozens of times, and insurers are tired of footing the bill. That’s the setup for our next event: Insurance, Insurers, and Indemnification, Wednesday, November 11 at 3 p.m. Pacific, live from AI House and streaming on Substack. In",
+      "image": null,
+      "author": "Bob Rapp"
+    },
+    {
+      "title": "One prompt can leak a trade secret. Problem: classify prompt data (public/internal/confidential/trade secret/PII); block confident...",
+      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7523882445457301505-HiRJ",
+      "date": "Wed, 04 Nov 2026 23:02:42 GMT",
+      "summary": "One prompt can leak a trade secret. Problem: classify prompt data (public/internal/confidential/trade secret/PII); block confidential inputs to unapproved models; contract vendor logging, retention, training, deletion and breach terms; monitor approved gateways for DLP—not people",
+      "image": null,
+      "author": "Bob Rapp"
+    },
+    {
+      "title": "It mattered this time More than most",
+      "link": "https://www.linkedin.com/posts/bobrapp_it-mattered-this-time-more-than-most-activity-7523763298341806080-0qDv",
+      "date": "Wed, 04 Nov 2026 15:09:15 GMT",
+      "summary": "It mattered this time More than most",
+      "image": null,
+      "author": "Bob Rapp"
+    },
+    {
+      "title": "AI can invent a case, quote, or pinpoint in a filing. The signer, not the model, remains accountable. Sanctions, client costs, dis...",
+      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7523746689028050944-Hysa",
+      "date": "Wed, 04 Nov 2026 14:03:15 GMT",
+      "summary": "AI can invent a case, quote, or pinpoint in a filing. The signer, not the model, remains accountable. Sanctions, client costs, discipline, and reputational harm may follow. SOLUTION: Verify every authority in its original source; attest before filing; disclose AI use when require",
+      "image": null,
+      "author": "Bob Rapp"
+    },
     {
       "title": "Problem: Live-data adaptation is a release decision. STOP without a named requester and approver, bounded purpose, tenant isolatio...",
       "link": "https://ae.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7523519972107616256-66RZ",
@@ -60,38 +92,6 @@
       "link": "https://fr.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7522659610109857792-MBsM",
       "date": "Sun, 01 Nov 2026 14:03:35 GMT",
       "summary": "Oversight without capacity is theatre. ENGLISH PROBLEM: Unfunded queues rubber-stamp. Reconcile volume/minutes across peaks, holidays and absence. Track time, fatigue, overrides, escalations and disagreement. Name the owner; set a pause threshold. SOLUTION: Budget minutes/decisio",
-      "image": null,
-      "author": "Bob Rapp"
-    },
-    {
-      "title": "Confidence is not evidence; vague labels invite over-reliance. Problem: Calibrate to observed accuracy; withhold material uncertai...",
-      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7522417665601105920-CTSH",
-      "date": "Sat, 31 Oct 2026 22:02:11 GMT",
-      "summary": "Confidence is not evidence; vague labels invite over-reliance. Problem: Calibrate to observed accuracy; withhold material uncertainty; below threshold, escalate and log confidence with the decision. Solution—Three-Yes: Safe/NIST AI RMF: calibration and harm. Compliant/EU AI Act +",
-      "image": null,
-      "author": "Bob Rapp"
-    },
-    {
-      "title": "AI rights are not fulfilled by closing a ticket. PROBLEM One request can span source records, training and evaluation sets, retrie...",
-      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7522281475535192064-Q58-",
-      "date": "Sat, 31 Oct 2026 13:01:01 GMT",
-      "summary": "AI rights are not fulfilled by closing a ticket. PROBLEM One request can span source records, training and evaluation sets, retrieval indexes, embeddings, prompt logs, fine-tuning jobs and processors. A trained model may not permit technical deletion. Never claim what cannot be p",
-      "image": null,
-      "author": "Bob Rapp"
-    },
-    {
-      "title": "Labels govern AI; labelers are often invisible. PROBLEM: Name an owner; qualify/domain-train annotators; version guidelines; set g...",
-      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7522055210249342976-5mko",
-      "date": "Fri, 30 Oct 2026 22:01:55 GMT",
-      "summary": "Labels govern AI; labelers are often invisible. PROBLEM: Name an owner; qualify/domain-train annotators; version guidelines; set gold/calibration data and minimum IAA; measure disagreement by subgroup/language; escalate ambiguity/distress; sample batches; disclose location, revie",
-      "image": null,
-      "author": "Bob Rapp"
-    },
-    {
-      "title": "RAG can silently widen access: an assistant may combine fragments a user could never open one by one—and leak them through answers...",
-      "link": "https://fr.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7521919128861958144-b8hy",
-      "date": "Fri, 30 Oct 2026 13:01:11 GMT",
-      "summary": "RAG can silently widen access: an assistant may combine fragments a user could never open one by one—and leak them through answers, citations, cached embeddings, or summaries. PROBLEM Shared indexes and service accounts can bypass source permissions. SOLUTION Pass the requester’s",
       "image": null,
       "author": "Bob Rapp"
     }
