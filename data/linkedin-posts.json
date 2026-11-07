@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-06T07:04:56Z",
+  "updated": "2026-11-07T07:03:41Z",
   "feed_health": {
     "bob": {
       "ok": true,
@@ -15,6 +15,22 @@
     }
   },
   "bob": [
+    {
+      "title": "AI flags risk; it does not decide guilt. PROBLEM: Set a case threshold. Name an investigator empowered to pause, escalate, correct...",
+      "link": "https://fr.linkedin.com/posts/bobrapp_ai-flags-risk-it-does-not-decide-guilt-activity-7524607103668367360-W5YJ",
+      "date": "Fri, 06 Nov 2026 23:02:14 GMT",
+      "summary": "AI flags risk; it does not decide guilt. PROBLEM: Set a case threshold. Name an investigator empowered to pause, escalate, correct and close. Notify flagged staff, explain the basis, hear their response, prevent reprisal, log false positives and recalibrate thresholds. Never use",
+      "image": null,
+      "author": "Bob Rapp"
+    },
+    {
+      "title": "AI can speed recruitment—and unsafe enrollment. PROBLEM: Unversioned criteria, unconfirmed matches, and vague deviation alerts thr...",
+      "link": "https://www.linkedin.com/posts/bobrapp_ai-can-speed-recruitmentand-unsafe-enrollment-activity-7524470869008789504-p_Ba",
+      "date": "Fri, 06 Nov 2026 14:00:53 GMT",
+      "summary": "AI can speed recruitment—and unsafe enrollment. PROBLEM: Unversioned criteria, unconfirmed matches, and vague deviation alerts threaten patients and data integrity. SOLUTION: Version criteria; require human confirmation; log deviation severity, owner, time, and rationale; set saf",
+      "image": null,
+      "author": "Bob Rapp"
+    },
     {
       "title": "English English-safe ≠ safe everywhere. Problem: Low-resource languages, dialects, and translation layers can weaken refusal, jail...",
       "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7524244757825662978-Gm0x",
@@ -76,22 +92,6 @@
       "link": "https://ae.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7523519972107616256-66RZ",
       "date": "Tue, 03 Nov 2026 23:02:22 GMT",
       "summary": "Problem: Live-data adaptation is a release decision. STOP without a named requester and approver, bounded purpose, tenant isolation, or rollback evidence. Solution: Freeze the dataset version, hash, and exact retrieval date. Human-review sampled records and remove special-categor",
-      "image": null,
-      "author": "Bob Rapp"
-    },
-    {
-      "title": "Leaderboard rank ≠ deployment fitness. Problem / समस्या: A public score measures one test—not your decision or population. Contamina...",
-      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7523384106466910208-KKq8",
-      "date": "Tue, 03 Nov 2026 14:02:29 GMT",
-      "summary": "Leaderboard rank ≠ deployment fitness. Problem / समस्या: A public score measures one test—not your decision or population. Contamination inflates scores; saturation reduces discrimination. / सार्वजनिक स्कोर केवल एक परीक्षण मापता है—आपका निर्णय या आबादी नहीं। डेटा-दूषण स्कोर बढ़ात",
-      "image": null,
-      "author": "Bob Rapp"
-    },
-    {
-      "title": "The governance gap is often a person, not a model. PROBLEM Contractors, temps, consultants, interns and vendor personnel may touch...",
-      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7523157562016313344-MOfO",
-      "date": "Mon, 02 Nov 2026 23:02:16 GMT",
-      "summary": "The governance gap is often a person, not a model. PROBLEM Contractors, temps, consultants, interns and vendor personnel may touch AI, data or outputs while employee controls exclude them. No named sponsor means no accountable owner. SOLUTION Before access: name a sponsor; bind A",
       "image": null,
       "author": "Bob Rapp"
     }
