@@ -1,0 +1,299 @@
+{
+  "schema": "community-ai-guide.pack/1",
+  "model": "declarative/1",
+  "id": "example-riverside-review-2026-11",
+  "kind": "example",
+  "codePrefix": "rcc",
+  "ruleset": {
+    "id": "riverside-ai-use",
+    "version": "1.0",
+    "reviewed": "2026-11-07",
+    "source": "Riverside Community Club (fictional) synthetic AI-use guidance",
+    "maintainer": "Riverside Community Club (fictional)"
+  },
+  "status": {
+    "contentReview": "pending",
+    "note": "Fictional, synthetic example for testing guide-file opening; not real policy."
+  },
+  "org": {
+    "name": "Riverside Community Club (fictional)",
+    "shortName": "Riverside",
+    "maintainer": "Riverside Community Club (fictional)",
+    "independence": "Fictional, synthetic example for app review.",
+    "accent": "#2F6F8F"
+  },
+  "contacts": [
+    {
+      "id": "privacy-lead",
+      "role": "Privacy lead",
+      "label": "Riverside privacy lead",
+      "method": "email",
+      "value": "privacy@riverside.example"
+    },
+    {
+      "id": "ai-committee",
+      "role": "AI committee",
+      "label": "Riverside AI committee",
+      "method": "url",
+      "value": "https://intranet.riverside.example/ai"
+    }
+  ],
+  "fields": [
+    {
+      "id": "purpose",
+      "kind": "single",
+      "label": "What is the purpose?",
+      "help": "Choose the intended use.",
+      "options": [
+        {
+          "id": "marketing",
+          "label": "Marketing copy"
+        },
+        {
+          "id": "code",
+          "label": "Code help"
+        },
+        {
+          "id": "customer-reply",
+          "label": "Customer email reply"
+        },
+        {
+          "id": "internal-summary",
+          "label": "Internal summary"
+        },
+        {
+          "id": "other",
+          "label": "Other"
+        }
+      ],
+      "required": true,
+      "missingText": "Choose a purpose."
+    },
+    {
+      "id": "data",
+      "kind": "multi",
+      "label": "What data is involved?",
+      "options": [
+        {
+          "id": "public",
+          "label": "Public information"
+        },
+        {
+          "id": "customer",
+          "label": "Customer personal data"
+        },
+        {
+          "id": "source",
+          "label": "Source code"
+        },
+        {
+          "id": "financial",
+          "label": "Unreleased financials"
+        },
+        {
+          "id": "health",
+          "label": "Health data"
+        },
+        {
+          "id": "unsure",
+          "label": "Not sure"
+        }
+      ],
+      "required": true,
+      "missingText": "Identify the data involved."
+    },
+    {
+      "id": "consent",
+      "kind": "single",
+      "label": "Is customer data use authorized?",
+      "options": [
+        {
+          "id": "yes",
+          "label": "Yes"
+        },
+        {
+          "id": "no",
+          "label": "No or unsure"
+        }
+      ],
+      "required": true,
+      "when": {
+        "field": "data",
+        "has": "customer"
+      },
+      "requiredWhen": {
+        "field": "data",
+        "has": "customer"
+      },
+      "missingText": "Confirm customer-data authorization."
+    },
+    {
+      "id": "tool",
+      "kind": "single",
+      "label": "Which tool will you use?",
+      "options": [
+        {
+          "id": "approved",
+          "label": "Company-approved enterprise tool"
+        },
+        {
+          "id": "personal",
+          "label": "Personal or free account"
+        },
+        {
+          "id": "unsure",
+          "label": "Not sure"
+        }
+      ],
+      "required": true,
+      "missingText": "Choose the tool."
+    }
+  ],
+  "rules": [
+    {
+      "id": "sensitive-data",
+      "when": {
+        "field": "data",
+        "hasAny": [
+          "financial",
+          "health"
+        ]
+      },
+      "level": "dont",
+      "text": "Do not enter unreleased financials or health data into this workflow.",
+      "sections": "Sensitive data",
+      "fix": "Remove the sensitive data and use an approved alternative."
+    },
+    {
+      "id": "customer-data-no-authorization",
+      "when": {
+        "all": [
+          {
+            "field": "data",
+            "has": "customer"
+          },
+          {
+            "field": "consent",
+            "is": "no"
+          }
+        ]
+      },
+      "level": "dont",
+      "text": "Do not use customer personal data without confirmed authorization.",
+      "sections": "Customer data",
+      "fix": "Do not submit the data; consult the privacy lead."
+    },
+    {
+      "id": "source-code-personal-tool",
+      "when": {
+        "all": [
+          {
+            "field": "data",
+            "has": "source"
+          },
+          {
+            "field": "tool",
+            "is": "personal"
+          }
+        ]
+      },
+      "level": "dont",
+      "text": "Do not submit source code through a personal or free account.",
+      "sections": "Source code",
+      "fix": "Use a company-approved enterprise tool."
+    },
+    {
+      "id": "customer-data-nonapproved-tool",
+      "when": {
+        "all": [
+          {
+            "field": "data",
+            "has": "customer"
+          },
+          {
+            "field": "consent",
+            "is": "yes"
+          },
+          {
+            "field": "tool",
+            "in": [
+              "personal",
+              "unsure"
+            ]
+          }
+        ]
+      },
+      "level": "change",
+      "text": "Customer data requires an approved enterprise tool.",
+      "sections": "Customer data",
+      "fix": "Switch to a company-approved enterprise tool."
+    },
+    {
+      "id": "uncertain-data",
+      "when": {
+        "field": "data",
+        "has": "unsure"
+      },
+      "level": "ask",
+      "text": "Confirm the data classification before proceeding.",
+      "sections": "Data classification",
+      "fix": "Ask the privacy lead to classify the data.",
+      "contact": "privacy-lead"
+    },
+    {
+      "id": "other-purpose",
+      "when": {
+        "field": "purpose",
+        "is": "other"
+      },
+      "level": "ask",
+      "text": "Get guidance for this purpose before proceeding.",
+      "sections": "Purpose",
+      "fix": "Ask the AI committee.",
+      "contact": "ai-committee"
+    },
+    {
+      "id": "approved-tool-public-data",
+      "when": {
+        "all": [
+          {
+            "field": "tool",
+            "is": "approved"
+          },
+          {
+            "field": "data",
+            "has": "public"
+          }
+        ]
+      },
+      "level": "ok",
+      "text": "Public information with an approved tool is within this example's ordinary workflow.",
+      "sections": "Routine use",
+      "fix": "Continue following applicable company guidance."
+    }
+  ],
+  "todos": [
+    {
+      "id": "check-output",
+      "text": "Review the output before using it.",
+      "sections": "Review"
+    },
+    {
+      "id": "disclose",
+      "text": "Disclose AI assistance where appropriate.",
+      "sections": "Transparency",
+      "share": true
+    }
+  ],
+  "text": {
+    "limitation": "This synthetic example is not legal, privacy, or security advice.",
+    "recordTitle": "Riverside example self-check record",
+    "recordDisclaimer": "This record is a self-check, not approval.",
+    "stillToAnswer": "Still to answer: ",
+    "stillToAnswerSuffix": ".",
+    "proceedStep": {
+      "t": "Review the output and follow company guidance.",
+      "sec": "Review"
+    }
+  }
+}
