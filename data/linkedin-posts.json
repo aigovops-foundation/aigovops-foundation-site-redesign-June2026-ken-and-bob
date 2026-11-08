@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-07T07:03:41Z",
+  "updated": "2026-11-08T07:04:57Z",
   "feed_health": {
     "bob": {
       "ok": true,
@@ -15,6 +15,30 @@
     }
   },
   "bob": [
+    {
+      "title": "AI scores can decide promotion, discipline, or termination. PROBLEM: Hidden metrics, off-duty surveillance, opaque errors, and dis...",
+      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7524969554284986368-cXTq",
+      "date": "Sat, 07 Nov 2026 23:02:29 GMT",
+      "summary": "AI scores can decide promotion, discipline, or termination. PROBLEM: Hidden metrics, off-duty surveillance, opaque errors, and disparities can decide livelihoods. SOLUTION: Name an accountable owner. Disclose data, purpose, limits, retention, and decision role. Document human rev",
+      "image": null,
+      "author": "Bob Rapp"
+    },
+    {
+      "title": "Can you sell a product you cannot insure ?",
+      "link": "https://www.linkedin.com/posts/bobrapp_can-you-sell-a-product-you-cannot-insure-activity-7524851042992455680-rulB",
+      "date": "Sat, 07 Nov 2026 15:11:34 GMT",
+      "summary": "Can you sell a product you cannot insure ?",
+      "image": null,
+      "author": "Bob Rapp"
+    },
+    {
+      "title": "PROBLEM: Registers must expose risk, not just names. Scope deployed, piloted, procured, embedded, and materially changed AI—especi...",
+      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7524833986523811840-BPxb",
+      "date": "Sat, 07 Nov 2026 14:03:47 GMT",
+      "summary": "PROBLEM: Registers must expose risk, not just names. Scope deployed, piloted, procured, embedded, and materially changed AI—especially rights/services decisions. Fields: purpose; named owner; vendor/model/version; affected population; data/legal basis; human oversight/stop author",
+      "image": null,
+      "author": "Bob Rapp"
+    },
     {
       "title": "AI flags risk; it does not decide guilt. PROBLEM: Set a case threshold. Name an investigator empowered to pause, escalate, correct...",
       "link": "https://fr.linkedin.com/posts/bobrapp_ai-flags-risk-it-does-not-decide-guilt-activity-7524607103668367360-W5YJ",
@@ -68,30 +92,6 @@
       "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7523882445457301505-HiRJ",
       "date": "Wed, 04 Nov 2026 23:02:42 GMT",
       "summary": "One prompt can leak a trade secret. Problem: classify prompt data (public/internal/confidential/trade secret/PII); block confidential inputs to unapproved models; contract vendor logging, retention, training, deletion and breach terms; monitor approved gateways for DLP—not people",
-      "image": null,
-      "author": "Bob Rapp"
-    },
-    {
-      "title": "It mattered this time More than most",
-      "link": "https://www.linkedin.com/posts/bobrapp_it-mattered-this-time-more-than-most-activity-7523763298341806080-0qDv",
-      "date": "Wed, 04 Nov 2026 15:09:15 GMT",
-      "summary": "It mattered this time More than most",
-      "image": null,
-      "author": "Bob Rapp"
-    },
-    {
-      "title": "AI can invent a case, quote, or pinpoint in a filing. The signer, not the model, remains accountable. Sanctions, client costs, dis...",
-      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7523746689028050944-Hysa",
-      "date": "Wed, 04 Nov 2026 14:03:15 GMT",
-      "summary": "AI can invent a case, quote, or pinpoint in a filing. The signer, not the model, remains accountable. Sanctions, client costs, discipline, and reputational harm may follow. SOLUTION: Verify every authority in its original source; attest before filing; disclose AI use when require",
-      "image": null,
-      "author": "Bob Rapp"
-    },
-    {
-      "title": "Problem: Live-data adaptation is a release decision. STOP without a named requester and approver, bounded purpose, tenant isolatio...",
-      "link": "https://ae.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7523519972107616256-66RZ",
-      "date": "Tue, 03 Nov 2026 23:02:22 GMT",
-      "summary": "Problem: Live-data adaptation is a release decision. STOP without a named requester and approver, bounded purpose, tenant isolation, or rollback evidence. Solution: Freeze the dataset version, hash, and exact retrieval date. Human-review sampled records and remove special-categor",
       "image": null,
       "author": "Bob Rapp"
     }
