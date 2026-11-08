@@ -28,8 +28,12 @@ GARDEN="$REPO/css/garden.css"
 
 # Page inventory: every top-level *.html + every blog/*.html.
 # (mockups/ and .backups/ are excluded by construction — globs never enter them.)
+# Search Console ownership files (googleXXXXXXXXXXXXXXXX.html, one line of text) are not pages.
 TOP_PAGES=()
-for f in "$REPO"/*.html; do TOP_PAGES+=("$(basename "$f")"); done
+for f in "$REPO"/*.html; do
+  case "$(basename "$f")" in google[0-9a-f]*.html) continue ;; esac
+  TOP_PAGES+=("$(basename "$f")")
+done
 BLOG_PAGES=()
 for f in "$REPO"/blog/*.html; do BLOG_PAGES+=("blog/$(basename "$f")"); done
 
@@ -146,6 +150,8 @@ import re, os, sys, glob
 os.chdir(sys.argv[1])
 CONSOLES = {"admin.html"}  # reduced console nav on purpose (ux-tier exception)
 for p in sorted(glob.glob("*.html")):
+    if re.fullmatch(r"google[0-9a-f]{16}\.html", p):
+        continue  # Search Console ownership file, not a page
     s = open(p, encoding="utf-8", errors="replace").read()
     if re.search(r'http-equiv="refresh"', s, re.I):
         continue  # redirect stubs carry no site nav

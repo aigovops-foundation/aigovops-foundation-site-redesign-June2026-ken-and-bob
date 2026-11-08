@@ -45,7 +45,9 @@ import re, os, sys, glob
 repo = sys.argv[1]
 os.chdir(repo)
 TPL = "$" + "{"  # JS template-literal marker (split so bash 3.2 heredoc scan never sees it)
-pages = sorted(glob.glob("*.html") + glob.glob("blog/**/*.html", recursive=True))
+# Search Console ownership files (googleXXXXXXXXXXXXXXXX.html, one line of text) are not pages.
+pages = sorted(p for p in glob.glob("*.html") + glob.glob("blog/**/*.html", recursive=True)
+               if not re.fullmatch(r"google[0-9a-f]{16}\.html", p))
 
 def read(p): return open(p, encoding="utf-8", errors="replace").read()
 def no_scripts(s): return re.sub(r"<script\b.*?</script>", "", s, flags=re.S | re.I)
