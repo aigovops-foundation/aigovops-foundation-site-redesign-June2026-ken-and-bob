@@ -37,7 +37,9 @@ import re, os, sys, glob
 
 repo = sys.argv[1]
 os.chdir(repo)
-pages = sorted(glob.glob("*.html") + glob.glob("blog/*.html"))
+# Search Console ownership files (googleXXXXXXXXXXXXXXXX.html, one line of text) are not pages.
+pages = sorted(p for p in glob.glob("*.html") + glob.glob("blog/*.html")
+               if not re.fullmatch(r"google[0-9a-f]{16}\.html", p))
 
 def read(p): return open(p, encoding="utf-8", errors="replace").read()
 
