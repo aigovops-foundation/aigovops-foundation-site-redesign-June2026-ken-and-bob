@@ -74,11 +74,11 @@
   <div class="container">
     <p>This page covers the <strong>Get To Yes</strong> app for iPhone and Android. The app is published by the AiGovOps Foundation (AIGOVOPS FOUNDATION INCORPORATED), a Washington State 501(c)(3) nonprofit. Our <a href="privacy.html">website privacy page</a> covers this website.</p>
 
-    <p>Notice version 1.0.4. Effective date: set on publication after publisher and legal review.</p>
+    <p>Notice version 1.0.5. Effective date: set on publication after publisher and legal review.</p>
     <p>Get To Yes is an offline guide and editable policy-template tool published by the AiGovOps Foundation. It is not legal advice, an adopted policy, a compliance certificate or employer approval.</p>
 
     <h2>No app account or live AI service</h2>
-    <p>Checking, learning, private search and policy drafting work offline. The app does not require an account, newsletter subscription or donation. It contains no live AI provider, analytics, developer crash-reporting or third-party advertising SDK. Wren chat is not part of this build.</p>
+    <p>Checking, learning, private search and policy drafting work offline. The app does not require an account, newsletter subscription or donation. It contains no live AI provider, analytics, developer crash-reporting or third-party advertising SDK. The app has no chat feature.</p>
     <p>Task answers and policy paragraphs are processed on your device, not sent to the Foundation or an AI provider. Native builds request an operating-system rating prompt after the third completed verdict in a session; the store decides whether to display it. No task answers or policy text are passed to that request. The operating system, app store, browser, email provider and destinations you choose have their own data practices.</p>
 
     <h2>What stays on your device</h2>
@@ -91,7 +91,8 @@
     <p>Deleting app data cannot unsubscribe you, reverse a gift, erase sent email or retract copies held by recipients.</p>
 
     <h2>Automatic backups versus app exports</h2>
-    <p>Android is configured to disable app backup and device transfer. On iOS, saved app data is stored in Library/NoCloud, and the app&#x27;s Documents folder is marked for automatic-backup exclusion at launch. Opening a guide may create an app-owned Documents/Inbox or temporary -Inbox copy; the app attempts to remove it after reading or refusing it and retries cleanup in both locations during Delete everything. Interrupted or failed cleanup may leave a local copy. Original external files remain outside app deletion. These configuration properties still need verification on the final signed physical-device build.</p>
+    <p>Android: the app is configured to turn off app backup and device-to-device transfer.</p>
+    <p>iPhone: saved app data is stored in Library/NoCloud, and the app&#x27;s Documents folder is marked for automatic-backup exclusion at launch. Opening a guide may create an app-owned Documents/Inbox or temporary -Inbox copy; the app attempts to remove it after reading or refusing it and retries cleanup in both locations during Delete everything. Interrupted or failed cleanup may leave a local copy. Original external files remain outside app deletion. These configuration properties still need verification on the final signed physical-device build.</p>
     <p>App backups you deliberately create are different: they include saved checks, imported guides, policy revision history and preferences. Normal backups are unencrypted JSON unless you enter an optional passphrase, which uses local PBKDF2-SHA-256 and AES-256-GCM to protect the export. The passphrase is not saved and cannot be reset; keep it separately. Raw recovery exports are always unencrypted, even when a passphrase is entered. An integrity hash detects changes, not the creator&#x27;s identity. Local app storage is not encrypted by this export feature. Keep exports private and share only deliberately.</p>
     <p>Native temporary exports use the app cache. A later export prunes files older than 24 hours and limits stored exports to ten; without another export, files may remain until explicit cleanup or operating-system removal. This is not a timed deletion guarantee. Cache cleanup runs during Delete everything and failures are reported. Copies saved elsewhere remain outside app deletion.</p>
 
