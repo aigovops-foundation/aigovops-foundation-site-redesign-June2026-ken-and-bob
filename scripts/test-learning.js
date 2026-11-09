@@ -5,14 +5,14 @@
  *
  *   node scripts/test-learning.js
  *
- * The checker's rules live in learning/ai-for-rotarians/index.html between `rules:start` and
- * `rules:end` as plain data and pure functions. This test loads exactly that block in a Node vm,
- * so it exercises the code the page runs, not a copy of it.
+ * The Rotary checker uses the pinned Community AI Guide engine. This test runs the vendored
+ * classic-script artifact and proves the page adapter aliases that API without duplicating rules.
  */
 "use strict";
 const fs = require("fs");
 const path = require("path");
 const vm = require("vm");
+const { spawnSync } = require("child_process");
 
 const ROOT = path.join(__dirname, "..");
 const read = (p) => fs.readFileSync(path.join(ROOT, p), "utf8");
@@ -28,13 +28,104 @@ const GUIDE = "learning/ai-guide/index.html";
 const POLICY = "learning/ai-policy-10-questions/index.html";
 const page = read(ROTARY);
 
-// ── load the rule set ───────────────────────────────────────────────────────────────────────────
+// ── load the vendored engine and the page adapter ───────────────────────────────────────────────
 const m = page.match(/\/\* rules:start[\s\S]*?\*\/([\s\S]*?)\/\* rules:end \*\//);
 if (!m) { console.log("  ❌  rules:start / rules:end block not found in " + ROTARY); process.exit(1); }
-const ctx = {};
+const engineContext = {};
+vm.createContext(engineContext);
+vm.runInContext(read("js/vendor/community-ai-guide-engine/community-ai-guide-engine.js"), engineContext);
+const communityAIGuideEngine = engineContext.CommunityAIGuideEngine;
+const ENGINE = communityAIGuideEngine.rotary;
+const ctx = { window: { CommunityAIGuideEngine: communityAIGuideEngine } };
 vm.createContext(ctx);
-vm.runInContext(m[1] + "\nthis.API = { RULESET, TASKS, INPUT_GROUPS, TOOLS, WEB, MEET_KIND, MEET_SENS, MEET_AGREE, BOT_NAME, PERM_ASK, PERSONAL, HARD, V, evaluate, record, blankState, encodeState, decodeState };", ctx);
-const { RULESET, TASKS, INPUT_GROUPS, TOOLS, WEB, MEET_KIND, MEET_SENS, MEET_AGREE, BOT_NAME, PERM_ASK, PERSONAL, HARD, V, evaluate, record, blankState, encodeState, decodeState } = ctx.API;
+vm.runInContext(m[1], ctx);
+const { RULESET, TASKS, INPUT_GROUPS, TOOLS, WEB, MEET_KIND, MEET_SENS, MEET_AGREE, BOT_NAME, PERM_ASK, PERSONAL, HARD, V,
+  evaluate, record, blankState, encodeState, decodeState } = ENGINE;
+
+section("[0] Shared engine: pinned, vendored, not duplicated");
+{
+  const lock = JSON.parse(read("js/vendor/community-ai-guide-engine/engine.lock.json"));
+  const check = require("./sync-engine").check;
+  let syncCheckPassed = false, syncCheckError = "";
+  try { syncCheckPassed = check() === true; } catch (error) { syncCheckError = error.message; }
+  ok(syncCheckPassed, "the in-process sync check verifies vendored hashes, SRI, lock, and page tag" +
+    (syncCheckError ? " (" + syncCheckError + ")" : ""));
+  ok(!Object.prototype.hasOwnProperty.call(engineContext, "module"), "the vendored browser artifact loads as a classic script without module");
+  ok(lock.version === communityAIGuideEngine.ENGINE_VERSION, "lock version matches the vendored artifact header");
+  const aliases = ["TASKS", "INPUT_GROUPS", "TOOLS", "WEB", "MEET_KIND", "MEET_SENS", "MEET_AGREE", "BOT_NAME",
+    "PERM_ASK", "PERSONAL", "LABEL", "SR_WORD", "blankState", "evaluate", "record", "encodeState", "decodeState"];
+  aliases.forEach((name) => ok(ctx[name] === ENGINE[name], "page adapter " + name + " is the engine's exact member"));
+  const tags = [...page.matchAll(/<script\b[^>]*community-ai-guide-engine[^>]*><\/script>/g)];
+  ok(tags.length === 1 && tags[0].index < page.indexOf("<!-- art:js:start -->") &&
+    tags[0][0].includes('?v=' + lock.files["community-ai-guide-engine.js"].sha256.slice(0, 16)) && tags[0][0].includes('integrity="sha384-'),
+  "one SRI-pinned engine script loads before the inline checker");
+  ok(!/function evaluate\(|function decodeState\(|function encodeState\(|function record\(|TASK_R|PERM_RULE|GENERAL_FIX|var HARD = \{|function b64/.test(page),
+    "the Rotary page contains no copied evaluator or encoding rules");
+  ok(/pure data\/functions with no DOM/.test(read("CONTRIBUTING.md")) &&
+    !/\bdocument\b|querySelector|innerHTML|createElement|addEventListener/.test(m[1]) &&
+    !/\bdocument\b|querySelector|innerHTML|createElement|addEventListener/.test(read("js/vendor/community-ai-guide-engine/community-ai-guide-engine.js")),
+  "the documented purity rule keeps the vendored rules and rule adapter free of DOM operations");
+  const reviewed = new Date(ENGINE.RULESET.reviewed + "T00:00:00Z").toLocaleDateString("en-GB", {
+    day: "numeric", month: "long", year: "numeric", timeZone: "UTC"
+  });
+  ok(page.includes("Rule set v" + ENGINE.RULESET.version) && page.includes("reviewed " + reviewed),
+    "visible ruleset version and review date match the engine");
+  ok(fs.existsSync(path.join(ROOT, "js/vendor/community-ai-guide-engine/LICENSE")) &&
+    fs.existsSync(path.join(ROOT, "js/vendor/community-ai-guide-engine/NOTICE")),
+  "Apache-2.0 LICENSE and NOTICE are vendored beside the artifact");
+  const ignored = spawnSync("git", ["check-ignore", "-q", "js/vendor/community-ai-guide-engine/community-ai-guide-engine.js"], { cwd: ROOT });
+  ok(ignored.status !== 0, "the vendored engine is not excluded by .gitignore");
+
+  const golden = JSON.parse(read("js/vendor/community-ai-guide-engine/rotary-2026-02.golden.json"));
+  let fixtureFailures = 0;
+  golden.cases.forEach((fixture) => {
+    const result = ENGINE.evaluate(fixture.selections);
+    const actual = {
+      level: result.level, word: result.word, sub: result.sub, missing: result.missing,
+      reasons: result.R.map((r) => ({ l: r.l, t: r.t, sec: r.sec, fix: r.fix })),
+      next: result.next, todos: result.todos, dontCount: result.dontCount,
+      changeCount: result.changeCount, consented: result.consented
+    };
+    const expected = fixture.expect;
+    const parity = JSON.stringify(actual) === JSON.stringify({
+      level: expected.level, word: expected.word, sub: expected.sub, missing: expected.missing,
+      reasons: expected.reasons, next: expected.next, todos: expected.todos, dontCount: expected.dontCount,
+      changeCount: expected.changeCount, consented: expected.consented
+    }) && ENGINE.encodeState(fixture.selections) === expected.code &&
+      ENGINE.record(fixture.selections, null, golden.recordDate) === expected.record;
+    if (!parity) fixtureFailures++;
+  });
+  ok(fixtureFailures === 0, golden.cases.length + " golden cases match results, reasons, codes, and records (" + fixtureFailures + " failed)");
+  const hostileFailures = golden.hostileCodes.filter((entry) => ENGINE.decodeState(entry.text) !== null).length;
+  ok(hostileFailures === 0, golden.hostileCodes.length + " hostile codes are rejected (" + hostileFailures + " accepted)");
+
+  const examplesMatch = page.match(/var EXAMPLES = (\[[\s\S]*?\n  \]);/);
+  const examples = examplesMatch && vm.runInNewContext("(" + examplesMatch[1] + ")");
+  let exampleFailures = 0;
+  if (examples) examples.forEach((example) => {
+    const selection = blankState();
+    Object.keys(example.s).forEach((key) => {
+      if (key === "meet") Object.keys(example.s.meet).forEach((meetKey) => { selection.meet[meetKey] = example.s.meet[meetKey]; });
+      else selection[key] = example.s[key];
+    });
+    const validation = ENGINE.validateSelections(selection);
+    if (!validation.valid) {
+      exampleFailures++;
+      console.log("  ❌  example " + example.label + " has invalid selections: " + validation.errors.join("; "));
+    }
+  });
+  ok(!!examples && exampleFailures === 0, "all " + (examples ? examples.length : 0) + " hard-coded examples pass rotary.validateSelections (" + exampleFailures + " failed)");
+
+  const stubContext = { window: {} };
+  vm.createContext(stubContext);
+  vm.runInContext(m[1], stubContext);
+  const stubValidCode = ENGINE.encodeState(ENGINE.blankState());
+  ok(stubContext.evaluate(stubContext.blankState()).level === "none" &&
+    stubContext.evaluate(stubContext.blankState()).word === "Checker unavailable" &&
+    stubContext.decodeState(stubValidCode) === null && stubContext.encodeState(stubContext.blankState()) === "" &&
+    stubContext.record(stubContext.blankState(), null, golden.recordDate) === "",
+  "missing engine fails closed: no verdict, codes, or record");
+}
 
 function st(over) {
   const s = blankState();
@@ -311,13 +402,90 @@ section("[11] Returning visitors: check codes and Remember on this device");
   const ui = page.slice(page.indexOf("/* ---------- Checker UI"));
   const setItem = ui.indexOf("localStorage.setItem");
   const guard = ui.lastIndexOf("function rememberState", setItem);
-  ok(setItem > 0 && guard > 0 && /if \(!rememberBox \|\| !rememberBox\.checked\) return;/.test(ui.slice(guard, setItem)), "the checker writes to this browser only inside rememberState, which returns unless the box is ticked");
+  ok(setItem > 0 && guard > 0 && /if \(!rememberBox \|\| !rememberBox\.checked\) return false;/.test(ui.slice(guard, setItem)), "the checker writes to this browser only inside rememberState, which returns unless the box is ticked");
+  ok(/if \(!rememberBox \|\| !rememberBox\.checked\) return false;\s*if \(!checkerReady\) return false;/.test(ui.slice(guard, setItem)), "rememberState stores nothing if the shared engine is unavailable");
   ok((ui.match(/localStorage\.setItem/g) || []).length === 1, "and nowhere else");
   ok(/<input type="checkbox" id="rr-remember">/.test(page), "Remember my answers starts unticked");
   ok(/id="rr-forget"/.test(page) && /localStorage\.removeItem\(MEM_KEY\)/.test(ui), "Forget this device clears it");
   ok(/Kept only in this browser, never sent to us/.test(page), "the page says where it's kept");
   ok(/decodeState\(\$\("#rr-paste-in"\)\.value\)/.test(ui) && /That doesn\\u2019t look like a record from this checker\./.test(ui), "pasting a record goes through decodeState, with a plain message when it isn't one");
   ok(/saved \? decodeState\(saved\) : null/.test(ui), "what's remembered is decoded as hostile too");
+}
+
+section("[4a] Shipped checker UI: escaping and failure recovery");
+{
+  const ui = page.slice(page.indexOf("/* ---------- Checker UI"), page.indexOf('// "Want help?":'));
+  function fixture({ engine = ENGINE, saved = null } = {}) {
+    const nodes = new Map(), writes = [], notices = [], copied = [];
+    let removed = false;
+    function node(selector) {
+      if (!nodes.has(selector)) nodes.set(selector, {
+        dataset: {}, handlers: {}, innerHTML: "", textContent: "", checked: false,
+        addEventListener(type, handler) { this.handlers[type] = handler; },
+        insertAdjacentHTML(position, html) { this.innerHTML += html; }
+      });
+      return nodes.get(selector);
+    }
+    const sandbox = {
+      window: { CommunityAIGuideEngine: engine ? { rotary: engine } : undefined, localStorage: {
+        getItem() { return saved; }, setItem(key, value) { writes.push([key, value]); },
+        removeItem() { removed = true; }
+      } },
+      $: node, $$: () => [], clearTimeout() {}, setTimeout() { return 0; },
+      toast(text) { notices.push(text); }, copyText(text) { copied.push(text); }
+    };
+    vm.createContext(sandbox);
+    vm.runInContext(m[1] + ui, sandbox, { timeout: 1000 });
+    sandbox.update();
+    return { sandbox, node, writes, notices, copied, wasRemoved: () => removed };
+  }
+  const payload = '<img src=x onerror="alert(1)">&\'';
+  const hostileResult = { ...ENGINE.evaluate(blankState()),
+    R: [{ l: "ask", t: payload, sec: payload }], missing: [payload],
+    next: { t: payload, sec: payload }, todos: [{ t: payload, sec: payload, share: true }]
+  };
+  const hostile = fixture({ engine: { ...ENGINE, evaluate: () => hostileResult,
+    TASKS: [[payload, payload]], INPUT_GROUPS: [[payload, []]],
+    SR_WORD: { ...ENGINE.SR_WORD, ask: payload }, LABEL: { ...ENGINE.LABEL, contacts: payload },
+    PERM_ASK: { ...ENGINE.PERM_ASK, contacts: [payload, [[payload, payload]]] }
+  } });
+  hostile.sandbox.state.inputs = ["contacts"];
+  hostile.sandbox.update();
+  ["#rr-chips-task", "#rr-chips-input", "#rr-perm-list", "#rr-next-step", "#rr-reasons", "#rr-todos"].forEach((selector) => {
+    const html = hostile.node(selector).innerHTML;
+    ok(html.includes("&lt;img") && !html.includes("<img") && !html.includes(payload),
+      selector + " escapes hostile engine text and attributes before insertion");
+  });
+  for (const decoded of [{ task: "social" }, { ...blankState(), inputs: ["unknown"] }, { ...blankState(), meet: null }]) {
+    const f = fixture({ saved: "bad", engine: { ...ENGINE, decodeState: () => decoded } });
+    ok(f.sandbox.state.task === null && !f.node("#rr-remember").checked && f.wasRemoved(),
+      "malformed decoded state is rejected without interrupting checker startup");
+  }
+  const throws = () => { throw new Error("engine failure"); };
+  const decodeFailure = fixture({ saved: "bad", engine: { ...ENGINE, decodeState: throws } });
+  ok(decodeFailure.wasRemoved() && decodeFailure.sandbox.state.task === null,
+    "a decoder exception cannot block the rest of page startup");
+  const evaluationFailure = fixture({ saved: "good", engine: { ...ENGINE, decodeState: blankState, evaluate: throws } });
+  ok(evaluationFailure.node("#rr-vword").textContent === "Checker unavailable" &&
+    evaluationFailure.node("#rr-record-btn").disabled && !evaluationFailure.wasRemoved(),
+    "evaluation exceptions fail closed without deleting a valid remembered record");
+  const encodingFailure = fixture({ engine: { ...ENGINE, encodeState: throws } });
+  encodingFailure.node("#rr-remember").checked = true;
+  encodingFailure.node("#rr-remember").handlers.change();
+  ok(!encodingFailure.node("#rr-remember").checked && !encodingFailure.writes.length &&
+    encodingFailure.notices.at(-1).includes("could not be saved"),
+    "an encoding failure never claims that answers were saved");
+  const recordFailure = fixture({ engine: { ...ENGINE, record: throws } });
+  recordFailure.sandbox.state = { ...blankState(), task: "social", inputs: ["public"], tool: "licensed" };
+  recordFailure.node("#rr-record-btn").handlers.click();
+  ok(!recordFailure.copied.length && recordFailure.node("#rr-record-btn").disabled &&
+    recordFailure.notices.at(-1).includes("No record was copied"),
+    "a record exception disables output instead of copying an invalid record");
+  const missing = fixture({ engine: null, saved: "good" });
+  missing.node("#rr-paste-load").handlers.click();
+  ok(missing.node("#rr-paste-load").disabled && missing.node("#rr-remember").disabled &&
+    missing.node("#rr-paste-msg").textContent.includes("Checker unavailable") && !missing.wasRemoved(),
+    "an unavailable engine disables load/remember and preserves existing storage without calling a record malformed");
 }
 {
   const g = read(GUIDE);
@@ -372,8 +540,21 @@ section("[13] Delete my data (site page)");
   ok(/Remember on this device/.test(priv), "the privacy page explains Remember on this device");
 }
 
-section("[14] App prototype");
+section("[14] Legacy Wren consent gate");
 {
+  const result = spawnSync(process.execPath, [path.join(ROOT, "scripts/test-wren-consent.js")], {
+    cwd: ROOT, encoding: "utf8", maxBuffer: 2 * 1024 * 1024
+  });
+  if (result.stdout) process.stdout.write(result.stdout);
+  if (result.stderr) process.stderr.write(result.stderr);
+  ok(!result.error && result.status === 0, "the Wren consent VM suite passes" +
+    (result.error ? " (" + result.error.message + ")" : result.status !== 0 ? " (exit " + result.status + ")" : ""));
+}
+
+section("[15] App prototype");
+{
+  const buildCheck = spawnSync("python3", [path.join(ROOT, "design/app-prototype/build.py"), "--check"], {cwd: ROOT, encoding: "utf8"});
+  ok(!buildCheck.error && buildCheck.status === 0, "the generated prototype matches every current build input");
   const proto = path.join(ROOT, "design/app-prototype/index.html");
   ok(fs.existsSync(proto), "the app prototype is built");
   const html = fs.readFileSync(proto, "utf8");
@@ -384,6 +565,20 @@ section("[14] App prototype");
   const js = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1]).join("\n");
   let parses = true; try { new Function(js); } catch (e) { parses = false; }
   ok(parses, "the prototype's script parses");
+  const embedded = html.match(/\/\* shared-engine:start \*\/\n([\s\S]*?)\n\/\* shared-engine:end \*\//);
+  ok(embedded && embedded[1] === read("js/vendor/community-ai-guide-engine/community-ai-guide-engine.js"),
+     "the prototype embeds the exact pinned engine, including in its standalone artifact");
+  ok(html.includes(read("js/vendor/community-ai-guide-engine/LICENSE")) &&
+     html.includes(read("js/vendor/community-ai-guide-engine/NOTICE")), "embedded engine carries its LICENSE and NOTICE");
+  const bootstrap = js.split("/* ===== end of rules ===== */")[0];
+  const protoContext = {};
+  protoContext.window = protoContext;
+  let bootError = "";
+  try { vm.runInNewContext(bootstrap, protoContext); } catch (error) { bootError = error.message; }
+  const protoEngine = protoContext.CommunityAIGuideEngine?.rotary;
+  ok(!bootError && protoEngine && protoContext.evaluate === protoEngine.evaluate &&
+     protoContext.RULESET === protoEngine.RULESET && protoContext.evaluate(protoContext.blankState()).level === "none",
+     "the standalone prototype boots the shared checker and rule-set metadata without network access" + (bootError ? " (" + bootError + ")" : ""));
   // Devin review #209: the page is reachable on the live site, so it must never send a real deletion request.
   ok(/var SERVER = new URLSearchParams\(location\.search\)\.get\("server"\) === "1";/.test(html) && /if \(!SERVER\) \{ A\.demo = true;/.test(html),
      "Delete my data calls a server only when the recorder asks (?server=1); otherwise it's demo data");

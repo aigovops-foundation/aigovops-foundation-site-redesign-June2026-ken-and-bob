@@ -171,7 +171,7 @@ textarea.ag-input{min-height:96px;resize:vertical}
 
     <div class="ag-fine">
       <span class="ag-aitag">Created using AI tools</span>
-      <p>Chatting or talking with Wren uses Claude, an AI from Anthropic, through the Foundation's server. We don't store the conversation; it stays in your browser until you close the page, and a count of turns (no words) is logged to keep costs in check. If you tick Remember, this browser keeps only the next steps Wren suggested, never your words, until you press Forget. Talking uses your browser's own speech service, which may send your voice to Google, Apple or Microsoft. Voice memos go to the Foundation's server for Bob and Ken, may be transcribed by ElevenLabs, and are deleted after 14 days. The quick questions stay entirely in your browser. If live chat is unavailable, Wren switches to the quick questions. A starting point, not legal advice. See also the <a href="https://www.aigovops-foundation.com/learning/ai-for-rotarians/" target="_blank" rel="noopener">AI guide for Rotary members</a> and <a href="https://www.aigovops-foundation.com/learning/ai-policy-10-questions/" target="_blank" rel="noopener">10 Questions About Your AI Policy</a>.</p>
+      <p>Chatting or talking with Wren uses Claude, an AI from Anthropic, through the Foundation's server. Chat and Talk ask for your agreement first and can be stopped at any time. We don't store the conversation; it stays in your browser until you close the page, and a count of turns (no words) is logged to keep costs in check. If you tick Remember, this browser keeps only the next steps Wren suggested, never your words, until you press Forget. Talking uses your browser's own speech service, which may send your voice to Google, Apple or Microsoft. Voice memos go to the Foundation's server for Bob and Ken, may be transcribed by ElevenLabs, and are deleted after 14 days. The quick questions stay entirely in your browser. If live chat is unavailable, Wren switches to the quick questions. A starting point, not legal advice. See also the <a href="https://www.aigovops-foundation.com/learning/ai-for-rotarians/" target="_blank" rel="noopener">AI guide for Rotary members</a> and <a href="https://www.aigovops-foundation.com/learning/ai-policy-10-questions/" target="_blank" rel="noopener">10 Questions About Your AI Policy</a>.</p>
       <p>Leading a group? <a href="https://www.aigovops-foundation.com/learning/ai-guide/qr-card.pdf" target="_blank" rel="noopener" data-ev="Guide: QR cards">Print do's and don'ts cards</a> (four to a page, with Wren's QR code on the front) for a meeting or a noticeboard, or use the <a href="https://www.aigovops-foundation.com/learning/ai-guide/qr.svg" target="_blank" rel="noopener" data-ev="Guide: QR code">QR code alone</a> in a newsletter or slide.</p>
     </div>
   </div>
@@ -467,7 +467,7 @@ textarea.ag-input{min-height:96px;resize:vertical}
 
   chat.addEventListener("click", function(e){
     var t;
-    if ((t = e.target.closest("[data-mode]"))) { resetRec(); mode = t.dataset.mode; idx = 0; if (mode === "chat" || mode === "talk") resetLive(); render(); focusTurn(); return; }
+    if ((t = e.target.closest("[data-mode]"))) { endLive(); resetRec(); mode = t.dataset.mode; idx = 0; if (mode === "chat" || mode === "talk") resetLive(); render(); focusTurn(); return; }
     if ((t = e.target.closest("[data-one]"))) { ans[STEPS[idx].id] = t.dataset.one; advance(); return; }
     if ((t = e.target.closest("[data-multi]"))) {
       var k = t.dataset.multi, i = pick.indexOf(k), max = STEPS[idx].max || 9;
@@ -479,7 +479,10 @@ textarea.ag-input{min-height:96px;resize:vertical}
     if (e.target.closest("#ag-notego")) { ans.note = ($("#ag-note").value || "").trim(); advance(); return; }
     if (e.target.closest("#ag-skip")) { ans.note = ""; advance(); return; }
     if (e.target.closest("#ag-back")) { idx = Math.max(0, idx - 1); var st = STEPS[idx]; pick = st.type === "multi" && Array.isArray(ans[st.id]) ? ans[st.id].slice() : []; render(); focusTurn(); return; }
-    if (e.target.closest("#ag-restart")) { live.gen = (live.gen || 0) + 1; resetRec(); try { recog && recog.abort(); window.speechSynthesis && window.speechSynthesis.cancel(); } catch (_) {} live.listening = false; mode = null; idx = 0; render(); focusTurn(); return; }
+    if (e.target.closest("#ag-consent-yes")) { if (!live.history.length) live.history = [{ role:"wren", text:GREET }]; live.consent = { version: WREN_CONSENT_VERSION, mode: mode, gen: live.gen }; liveRender(); focusTurn(); return; }
+    if (e.target.closest("#ag-consent-no")) { endLive(); mode = null; idx = 0; render(); focusTurn(); toast("No problem. Quick questions stay in your browser."); return; }
+    if (e.target.closest("#ag-withdraw")) { endLive(); resetRec(); mode = null; idx = 0; render(); focusTurn(); toast("Stopped. Nothing more will be sent."); return; }
+    if (e.target.closest("#ag-restart")) { endLive(); resetRec(); mode = null; idx = 0; render(); focusTurn(); return; }
     if (e.target.closest("#ag-again")) { mode = "steps"; idx = 0; ans = {}; pick = []; render(); focusTurn(); return; }
     if (e.target.closest("#ag-copy")) { copy(summaryText() + freeText()); return; }
     if ((t = e.target.closest("[data-copy-text]"))) { copy(t.dataset.copyText); return; }
@@ -506,20 +509,32 @@ textarea.ag-input{min-height:96px;resize:vertical}
 
   /* ---------- live Wren (Claude), talking in the browser, and recording uploads ---------- */
   var API = "https://community.aigovops-foundation.com/api/wren";
+  var WREN_CONSENT_VERSION = "web-wren-2026-11-1";
   var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   // Live modes need the Foundation's server, which only answers the Foundation's own pages; a copy
   // shown anywhere else (a shared preview, say) links to the live guide instead.
   var ON_SITE = /(^|\.)aigovops-foundation\.com$/.test(location.hostname) || /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
   var canTalk = ON_SITE && !!(SR && window.speechSynthesis);
   var GREET = "Hi, I'm Wren, the Foundation's AI guide. I'll ask a few questions about how your organization thinks about AI, then suggest three next steps. To start: what kind of organization are you part of?";
-  var live = { history: [], busy: false, stage: "", steps: [], speak: true, listening: false, interim: "" };
+  var live = { history: [], busy: false, stage: "", steps: [], speak: true, listening: false, interim: "", consent: null, ctrl: null, timer: null };
   var STAGE_TEXT = {
     "Getting started": "You're early, which is the best time to set a few simple rules before habits form.",
     "Using AI without a map yet": "People are already using AI. A short written policy with named owners is the next move.",
     "Rules on paper": "You have rules. The next move is checking that they actually run, and naming who owns them.",
     "Running the rules": "You have rules and someone checks them. Keep the evidence, and rehearse the way back for when something goes wrong."
   };
-  function resetLive(){ live.gen = (live.gen || 0) + 1; live.history = [{ role:"wren", text:GREET }]; live.busy = false; live.done = false; live.stage = ""; live.steps = []; live.interim = ""; }
+  function resetLive(){ live.gen = (live.gen || 0) + 1; live.history = [{ role:"wren", text:GREET }]; live.busy = false; live.done = false; live.stage = ""; live.steps = []; live.interim = ""; live.consent = null; }
+  function endLive(){
+    live.gen = (live.gen || 0) + 1;
+    try { live.ctrl && live.ctrl.abort(); } catch (_) {}
+    live.ctrl = null;
+    clearTimeout(live.timer);
+    live.timer = null;
+    try { recog && recog.abort(); } catch (_) {}
+    try { window.speechSynthesis && window.speechSynthesis.cancel(); } catch (_) {}
+    live.listening = false; live.consent = null; live.history = []; live.steps = []; live.stage = "";
+    live.interim = ""; live.busy = false; live.done = false; live.stepsAt = 0;
+  }
   function liveRotary(){ return live.history.some(function(m){ return m.role === "visitor" && /\brotar(y|ian|act)/i.test(m.text); }); }
   function liveSummary(){
     var head = ["Our conversation with Wren (AiGovOps Foundation AI guide)"];
@@ -532,6 +547,22 @@ textarea.ag-input{min-height:96px;resize:vertical}
   function liveRender(){
     var keep = $("#ag-free"); keep = keep ? keep.value : "";
     var h = "";
+    if (!hasConsent()) {
+      h = say(esc(GREET))
+        + '<div class="ag-turn ag-card ag-wren-consent">'
+        + '<h2 class="ag-h3" tabindex="-1">Before you use Wren</h2>'
+        + '<p><strong>Recipient:</strong> Your messages go to Claude, an AI from Anthropic, through the AiGovOps Foundation&#39;s server.</p>'
+        + '<p><strong>What is shared, and why:</strong> Each message you send, plus the earlier messages in this conversation, so Wren can reply in context and suggest three next steps.</p>'
+        + '<p>Leave out names, finances, personal and confidential details.</p>'
+        + '<p><strong>Retention:</strong> The Foundation&#39;s server doesn&#39;t store the conversation and logs only a count of turns, with no words. We haven&#39;t yet verified how long Anthropic keeps what you send. See <a href="/privacy.html">the privacy page</a>.</p>'
+        + (mode === "talk" ? '<p>Talking uses your browser&#39;s own speech service (Google, Apple, or Microsoft, depending on your browser), which may process your voice separately; Wren&#39;s spoken replies use your browser&#39;s speech.</p>' : '')
+        + '<p>You can stop at any time. Stopping ends the conversation on this page but can&#39;t recall messages already sent.</p>'
+        + '<div class="ag-actions"><button type="button" class="ag-btn ag-btn--solid" id="ag-consent-yes">Agree and use Wren</button>'
+        + '<button type="button" class="ag-btn ag-btn--solid" id="ag-consent-no">Not now</button></div></div>';
+      chat.innerHTML = h;
+      var consentLast = chat.lastElementChild; if (consentLast && consentLast.scrollIntoView) consentLast.scrollIntoView({ block:"nearest" });
+      return;
+    }
     live.history.forEach(function(m, i){
       h += m.role === "wren" ? say(esc(m.text)) : you(m.text);
       // the readout sits where Wren first suggested it; anything said afterwards follows it
@@ -548,6 +579,7 @@ textarea.ag-input{min-height:96px;resize:vertical}
           : '<div class="ag-field"><label for="ag-msg" class="ag-sr">Your message</label><textarea class="ag-input" id="ag-msg" maxlength="1200" placeholder="Type your answer"'+(live.busy ? ' disabled' : '')+'></textarea></div>'
           + '<div class="ag-actions"><button type="button" class="ag-btn ag-btn--solid" id="ag-send"'+(live.busy ? ' disabled' : '')+'>Send</button>')
       + (live.history.length > 2 && !live.steps.length && !live.done ? '<button type="button" class="ag-btn" id="ag-ask-steps">Show my next steps</button>' : '')
+      + '<button type="button" class="ag-link" id="ag-withdraw">Stop and withdraw</button>'
       + '<button type="button" class="ag-link" id="ag-restart">Choose another way</button></div>'
       + '<p class="ag-muted">Wren is an AI. She uses Claude, from Anthropic, to reply'
       + (mode === "talk" ? ', and your browser’s speech service (Google, Apple or Microsoft, depending on your browser) turns your voice into text' : '')
@@ -563,10 +595,17 @@ textarea.ag-input{min-height:96px;resize:vertical}
     live.history.push({ role:"wren", text:"My live mode isn't available just now, so let's switch to quick questions. Same three next steps at the end." });
     liveRender();
     var gen = live.gen;
-    setTimeout(function(){ if (gen !== live.gen || !isLive()) return; mode = "steps"; idx = 0; render(); focusTurn(); }, 1600);
+    setTimeout(function(){ if (gen !== live.gen || !isLive()) return; endLive(); mode = "steps"; idx = 0; render(); focusTurn(); }, 1600);
   }
   function isLive(){ return mode === "chat" || mode === "talk"; }
+  function hasConsent(){
+    return !!(live.consent && live.consent.version === WREN_CONSENT_VERSION && live.consent.mode === mode && live.consent.gen === live.gen && isLive());
+  }
+  function onPageHide(){ var wasLive = isLive(); endLive(); if (wasLive) liveRender(); }
+  window.addEventListener("pagehide", onPageHide);
+  window.addEventListener("pageshow", function(e){ if (e && e.persisted && isLive() && !hasConsent()) liveRender(); });
   function sendLive(text){
+    if (!hasConsent()) return;
     text = String(text || "").trim();
     if (!text || live.busy || !isLive()) return;
     var gen = live.gen;
@@ -574,13 +613,17 @@ textarea.ag-input{min-height:96px;resize:vertical}
     live.history.push({ role:"visitor", text:text.slice(0, 1200) });
     live.busy = true; live.interim = ""; liveRender();
     var ctrl = window.AbortController ? new AbortController() : null;
+    live.ctrl = ctrl;
     var tm = setTimeout(function(){ if (ctrl) ctrl.abort(); }, 45000);
+    live.timer = tm;
     fetch(API + "/chat", { method:"POST", headers:{ "Content-Type":"application/json" }, signal: ctrl ? ctrl.signal : undefined,
       body: JSON.stringify({ history: prior, message: text }) })
       .then(function(r){ return r.json().then(function(d){ return { ok:r.ok, d:d }; }, function(){ return { ok:false, d:{} }; }); })
       .then(function(res){
         clearTimeout(tm);
-        if (gen !== live.gen || !isLive()) return;   // they left this conversation while Wren was thinking
+        if (live.timer === tm) live.timer = null;
+        if (live.ctrl === ctrl) live.ctrl = null;
+        if (gen !== live.gen || !hasConsent()) return;   // they left this conversation while Wren was thinking
         if (!res.ok || !res.d || typeof res.d.reply !== "string") { fallbackToSteps(); return; }
         live.busy = false;
         if (res.d.reply) live.history.push({ role:"wren", text:res.d.reply });
@@ -590,28 +633,31 @@ textarea.ag-input{min-height:96px;resize:vertical}
         liveRender();
         if (mode === "talk" && live.speak && res.d.reply) say_aloud(res.d.reply);
       })
-      .catch(function(){ clearTimeout(tm); if (gen === live.gen && isLive()) fallbackToSteps(); });
+      .catch(function(){ clearTimeout(tm); if (live.timer === tm) live.timer = null; if (live.ctrl === ctrl) live.ctrl = null; if (gen === live.gen && hasConsent()) fallbackToSteps(); });
   }
   function say_aloud(text){
+    if (!hasConsent() || mode !== "talk" || !live.speak) return;
     try { window.speechSynthesis.cancel(); var u = new SpeechSynthesisUtterance(text); u.rate = 1; window.speechSynthesis.speak(u); } catch (_) {}
   }
   var recog = null;
   function toggleMic(){
+    if (!hasConsent() || mode !== "talk" || !canTalk) return;
     if (live.listening) { try { recog && recog.stop(); } catch (_) {} return; }
     try { window.speechSynthesis.cancel(); } catch (_) {}
     try {
       recog = new SR();
       recog.lang = navigator.language || "en-US"; recog.interimResults = true; recog.continuous = false;
-      var finalText = "";
+      var finalText = "", g = live.gen;
       recog.onresult = function(ev){
+        if (g !== live.gen || !hasConsent()) return;
         var interim = "";
         for (var i = ev.resultIndex; i < ev.results.length; i++) {
           if (ev.results[i].isFinal) finalText += ev.results[i][0].transcript; else interim += ev.results[i][0].transcript;
         }
         live.interim = finalText || interim; var hd = $("#ag-heard"); if (hd) hd.textContent = live.interim;
       };
-      recog.onerror = function(ev){ live.listening = false; if (!isLive()) return; liveRender(); toast(ev.error === "not-allowed" ? "Your microphone is off for this site. You can type instead." : "I didn't catch that. Try again, or type."); };
-      recog.onend = function(){ live.listening = false; if (!isLive()) return; if (finalText.trim()) sendLive(finalText); else liveRender(); };
+      recog.onerror = function(ev){ if (g !== live.gen || !hasConsent()) return; live.listening = false; liveRender(); toast(ev.error === "not-allowed" ? "Your microphone is off for this site. You can type instead." : "I didn't catch that. Try again, or type."); };
+      recog.onend = function(){ if (g !== live.gen || !hasConsent()) return; live.listening = false; if (finalText.trim()) sendLive(finalText); else liveRender(); };
       recog.start(); live.listening = true; live.interim = ""; liveRender();
     } catch (_) { live.listening = false; toast("Talking isn't available in this browser. You can type instead."); }
   }

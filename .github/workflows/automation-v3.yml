@@ -38,6 +38,10 @@ jobs:
           node-version: '20'
       - name: Run unit tests v1
         run: node scripts/test-unit.js
+      - name: Keep app-only drafts out of the public Pages root
+        run: |
+          test ! -e docs/mobile
+          test ! -e mobile-content
       - name: Run unit tests v3
         run: node scripts/test-unit-v3.js
       # The Rotary checker's rule set, loaded from the page itself, against the Community AI Guide

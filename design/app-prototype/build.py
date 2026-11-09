@@ -3,10 +3,10 @@
 
   index.html            the repo copy (self-hosted fonts), served unlinked under /design/app-prototype/
   --artifact OUT.html   a self-contained copy for a shareable artifact (Google Fonts, no server: demo data)
-  --check               exit 1 if index.html's rules differ from the checker's (no drift)
+  --check               exit 1 if index.html differs from its current inputs (no drift)
 
-The checker's rules are copied in from learning/ai-for-rotarians/index.html between its
-/* rules:start ... /* rules:end */ markers, so the prototype always runs the real rule set.
+The pinned shared engine and its licences are embedded for offline use, followed by
+the checker's adapter from learning/ai-for-rotarians/index.html.
 """
 import pathlib, re, sys
 HERE = pathlib.Path(__file__).resolve().parent
@@ -20,9 +20,15 @@ def rules():
 
 def build(fonts):
     t = (HERE / "template.html").read_text(encoding="utf-8")
+    vendor = ROOT / "js/vendor/community-ai-guide-engine"
+    engine = (vendor / "community-ai-guide-engine.js").read_text(encoding="utf-8")
+    licence = (vendor / "LICENSE").read_text(encoding="utf-8") + "\n" + (vendor / "NOTICE").read_text(encoding="utf-8")
+    if re.search(r"</script", engine + licence, re.I) or "*/" in licence:
+        raise ValueError("Engine or licence text cannot be safely embedded in a script")
     qr = (ROOT / "learning/ai-for-rotarians/qr.svg").read_text(encoding="utf-8")
     qr = re.sub(r'\swidth="[^"]*"\sheight="[^"]*"', "", qr, count=1)
-    return t.replace("/*RULES*/", rules()).replace("%%QR%%", qr).replace("%%FONTS%%", fonts)
+    return (t.replace("/*RULES*/", rules()).replace("%%QR%%", qr).replace("%%FONTS%%", fonts)
+            .replace("/*SHARED_ENGINE*/", engine).replace("%%ENGINE_LICENCE%%", licence))
 
 
 def _font_version():
@@ -38,8 +44,8 @@ GOOGLE = ('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family
 if __name__ == "__main__":
     if "--check" in sys.argv:
         built = (HERE / "index.html").read_text(encoding="utf-8")
-        ok = RULES_RE.search(built) and RULES_RE.search(built).group(0) == rules()
-        print("prototype rules match the checker" if ok else "prototype rules are stale: run python3 design/app-prototype/build.py")
+        ok = built == build(SELF)
+        print("prototype matches its sources" if ok else "prototype is stale: run python3 design/app-prototype/build.py")
         sys.exit(0 if ok else 1)
     (HERE / "index.html").write_text(build(SELF), encoding="utf-8")
     print("wrote", (HERE / "index.html").relative_to(ROOT))

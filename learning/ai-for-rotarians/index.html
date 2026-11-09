@@ -815,6 +815,7 @@
   if (t && n) t.addEventListener('click', function(){ var o = n.classList.toggle('open'); t.setAttribute('aria-expanded', o); });
 })();
 </script>
+<script src="/js/vendor/community-ai-guide-engine/community-ai-guide-engine.js?v=8f34e5a9b81b7c2a" integrity="sha384-sqOXQMSU8U8Smv7Pqghu0MNYDYBI9Pjan1+sfks4iVn0AiuPu4e3Vwjr4Eumn/OW"></script>
 <!-- art:js:start -->
 <script>
 (function(){
@@ -824,282 +825,36 @@
   var root = $(".rr");
 
   /* ---------- Data ---------- */
-  /* rules:start — the Rotary rule set: plain data and pure functions, no DOM. scripts/test-learning.js
-     loads exactly this block in Node and runs PRD Appendix A's acceptance tests against evaluate(). */
-  var RULESET = { id:"rotary-2026-02", version:"0.2", reviewed:"2026-11-01",
-    source:"Rotary International, AI Guidelines for Members (February 2026)", maintainer:"AiGovOps Foundation" };
-
-  var TASKS = [
-    ["social","Social post or invitation"],
-    ["newsletter","Newsletter or article"],
-    ["talk","Talk or presentation"],
-    ["translate","Translation"],
-    ["ideas","Project ideas"],
-    ["analyze","Data analysis"],
-    ["design","Image, flyer or design"],
-    ["brandgfx","Make or change a logo or Rotary-branded graphic"],
-    ["notes","Meeting notes or transcript"],
-    ["bot","A chatbot or assistant"],
-    ["other","Something else"]
-  ];
-  var INPUT_GROUPS = [
-    ["Public material", [["public","Public details our club wrote, like an event's date and place"],["web","Articles, images or pages from other websites"]]],
-    ["People", [["contacts","Names, emails or phone numbers"],["photos","Photos or video of real people"],["minors","Photos, names or details of specific children or teens"],["youth","A general mention of youth programs, no child named"],["partners","Project participants or partners"],["likeness","A real person's likeness or style"]]],
-    ["Club business", [["records","Club or district database records"],["money","Budgets, dues or finances"],["donors","Donor names, gifts or giving history"],["grants","Grant applications, Cadre reports or audits"],["foundation","Club or district Foundation info"],["contracts","Contracts or agreements"]]],
-    ["Brand", [["logos","Upload a Rotary, club or district logo or branded content"],["addlogo","Our official logo, added by hand afterward, outside the AI tool"]]],
-    ["Not sure", [["unsure","Not sure what's in it"]]]
-  ];
-  var TOOLS = [["licensed","Licensed tool that doesn't train on our data"],["free","Free or personal account"],["unsure","Not sure"]];
-  var WEB = [["own","Our club made it"],["rotary","Rotary International's: rotary.org, the Brand Center or a publication"],["allowed","Someone else's, and we have permission"],["unknown","Someone else's, with no permission, or not sure"]];
-  var MEET_KIND = [["existing","Summarize notes we already wrote"],["live","AI records, transcribes or takes notes in the meeting"]];
-  var MEET_SENS = [["no","No, a routine or public meeting"],["yes","Yes: hardship, health, discipline, money or similar"],["unsure","Not sure"]];
-  var MEET_AGREE = [["yes","Everyone agreed, and no one objected"],["objected","Someone objected"],["notasked","Not asked yet"]];
-  var BOT_NAME = [["clear","Yes: it names our club or district and says who runs it"],["unclear","No, or not yet (like \u201cRotary Helper\u201d)"]];
-  // One permission question per kind of personal input. The first option is the only one that clears it.
-  var PERM_ASK = {
-    contacts: ["Did each person agree to this AI use?", [["yes","Yes"],["no","No, or not sure"]], "the names and contacts"],
-    photos:   ["Did everyone shown agree to this AI use?", [["yes","Yes"],["no","No, or not sure"]], "the photos or video"],
-    minors:   ["Do you have each guardian's approval for this AI use?", [["written","Yes, in writing"],["verbal","Only spoken"],["no","No, or not sure"]], "the children's details"],
-    partners: ["Did they give informed consent that covers this use?", [["yes","Yes"],["no","No, or not sure"]], "the participants' details"],
-    likeness: ["Did the person agree?", [["yes","Yes"],["no","No, or not sure"]], "the likeness or style"]
-  };
-  var PERSONAL = ["contacts","photos","minors","partners","likeness"];
-
-  var LABEL = {};
-  INPUT_GROUPS.forEach(function(g){ g[1].forEach(function(it){ LABEL[it[0]] = it[1]; }); });
-  function labelOf(list, id){ for (var i = 0; i < list.length; i++) if (list[i][0] === id) return list[i][1]; return ""; }
-
-  var GENERAL_FIX = "Take it out. Describe the task in general terms, with placeholder names and made-up numbers.";
-  var HARD = {
-    records:    ["Club and district database records stay out of AI tools.","§4", GENERAL_FIX],
-    money:      ["Budgets, dues and other financial records stay out of AI tools.","§4", GENERAL_FIX],
-    donors:     ["Donor names, gift amounts, giving history and recognition levels stay out of AI tools, whatever the tool's settings.","§4", "Take the donor details out. Ask AI for a thank-you template with placeholders, then finish it outside the tool."],
-    grants:     ["Grant applications, Cadre of Technical Advisers reports and audit letters stay out of AI tools.","§4", GENERAL_FIX],
-    foundation: ["Club and district Foundation information stays out of AI tools.","§4", GENERAL_FIX],
-    contracts:  ["Contracts and agreements stay out of AI tools.","§4", GENERAL_FIX],
-    logos:      ["Don't upload Rotary, club or district logos or branded content into an AI tool without Rotary International's explicit permission.","§7", "Make the design without the logo, then add your official logo by hand, outside the AI tool."]
-  };
-  var PERM_RULE = {   // [cleared text, refused text, section, fix]
-    contacts: ["You have their permission. Share only the details the task needs.", "Names and contact details need each person's explicit permission for this AI use.", "§4 §5", "Use placeholder names, or ask each person first."],
-    photos:   ["Everyone shown agreed. Changing or animating anyone's likeness needs their consent too.", "Photos or video of identifiable people need explicit permission from everyone shown. Being public or online isn't permission.", "§7 §8", "Ask everyone shown first, or use a photo you have permission for."],
-    minors:   ["Written guardian approval is on file. Use only what the task needs.", "Anything that identifies a child needs each guardian's written approval before it goes into an AI tool.", "§8", "Get written approval from each guardian, or leave the child out and keep it general."],
-    partners: ["They've given informed consent. Stay within what they agreed to.", "Project participants and partners must give informed consent for how their data will be used.", "§4", "Get informed consent that covers this use, or leave their details out."],
-    likeness: ["Permission given. Make nothing beyond what they agreed to, such as deepfakes or composites.", "Don't mimic a real person's likeness or creative style without permission. That includes Paul Harris.", "§7 §8", "Ask the person first, or make something original."]
-  };
-  var TASK_R = {
-    social:     ["ok","Social posts and event invitations are a listed good use.","§2"],
-    newsletter: ["ok","Public newsletters are a listed good use.","§2"],
-    talk:       ["ok","Presentations and talking points are a listed good use.","§2"],
-    translate:  ["ok","Translating public content is a listed good use. Have a fluent speaker check that it fits the culture and context.","§2"],
-    ideas:      ["ok","Brainstorming ideas for projects and outreach is a listed good use.","§2"],
-    analyze:    ["ok","Analyzing publicly available data is a listed good use. Keep member and club records out.","§2"],
-    design:     ["ok","Flyers and posts are fine. Don't ask AI to make or change a logo.","§2 §7"],
-    brandgfx:   ["dont","Don't use AI to create Rotary-branded logos, graphics or other trademarked materials, or to alter a club or district logo.","§7", "Make the rest of the design with AI if you like, then add your official logo by hand from the Brand Center."],
-    bot:        ["ok","A chatbot can be fine when it's clearly your club's, not Rotary International's.","§7"],   // plus the name question below
-    other:      ["ask","This guide doesn't cover that kind of task yet.","§11", "Ask your club president or AI contact, or email the Rotary Support Center."]
-  };
-  var V = {
-    proceed: ["Proceed with these checks", "Nothing here has to change. Run the checks below before you share it."],
-    change:  ["Change this, then proceed", "Allowed once you make the change below."],
-    ask:     ["Ask this person", "Something here needs a person's answer before you go ahead."],
-    dont:    ["Don't use this workflow", "Something here has to stay out of AI tools. There's a safe way to get the help, below."],
-    none:    ["Answer the questions", "Answer the remaining questions to get a verdict."]
-  };
-  var SR_WORD = { dont:"Don't", ask:"Ask", change:"Change", ok:"OK" };
-  var CSS_LEVEL = { proceed:"go", change:"check", ask:"check", dont:"stop", none:"none" };
-  var PROCEED_STEP = { t:"Fact-check names, dates and figures, then add a disclosure label if AI did a real part of the work.", sec:"§9 §10" };
-
-  function blankState(){ return { task:null, inputs:[], perm:{}, web:null, meet:{ kind:null, sens:null, agree:null }, bot:null, tool:null }; }
-
-  function evaluate(s){
-    var R = [], missing = [], todos = [];
-    var has = function(k){ return s.inputs.indexOf(k) !== -1; };
-    function add(l, t, sec, fix){ R.push({ l:l, t:t, sec:sec, fix:fix || "" }); }
-
-    if (!s.task) missing.push("what you're making");
-    else if (s.task === "notes") {
-      var m = s.meet || {};
-      if (!m.kind) missing.push("what kind of notes");
-      if (!m.sens) missing.push("whether the meeting topic is sensitive");
-      if (m.sens === "unsure") add("ask","Ask the meeting chair whether the topic is private or sensitive.","§5","Ask the chair first. If in doubt, take notes by hand.");
-      if (m.kind === "live" && m.sens === "yes") add("dont","Don't use AI to record or transcribe meetings on private or sensitive topics. Everyone agreeing doesn't change that.","§5","Turn AI recording and note-takers off, and take notes by hand.");
-      if (m.kind === "existing" && m.sens === "yes") add("change","Notes from a private or sensitive meeting are confidential.","§4 §5","Take the private parts out first, or summarize them by hand.");
-      if (m.kind === "live" && m.sens === "no") {
-        if (!m.agree) missing.push("whether everyone agreed to AI note-taking");
-        else if (m.agree === "objected") add("dont","Someone objected to AI note-taking. Respect the objection.","§5 · FAQ Q10","Turn the note-taker off, or meet on a platform that doesn't allow one.");
-        else if (m.agree === "notasked") add("change","Ask everyone first whether AI note-taking is OK.","§5","Ask at the start of the meeting, and turn it off if anyone objects.");
-        else add("ok","A routine meeting where everyone agreed.","§5");
-        if (m.agree === "yes") todos.push({ t:"Keep auto-join note-taker plug-ins off in your email, calendar and messaging apps.", sec:"§6" });
-      }
-      if (m.kind === "existing" && m.sens === "no") add("ok","Summarizing notes from a routine meeting is a reasonable use. Keep personal details out.","§2 §5");
-    } else {
-      var T = TASK_R[s.task];
-      if (T) add(T[0], T[1], T[2], T[3]);
-      if (s.task === "bot") {
-        if (!s.bot) missing.push("whether the chatbot's name shows it's your club's");
-        else if (s.bot === "unclear") add("change","A chatbot's name can't suggest Rotary International runs or endorses it.","§7","Rename it after your club or district, such as \u201cRiverside Rotary Club Helper,\u201d and say who operates it.");
-        else add("ok","It's named for your club or district, and says who runs it.","§7");
-      }
-    }
-    // Only live meeting notes take the meeting itself as their input; everything else, existing notes
-    // included, has to say what goes in.
-    if (!(s.task === "notes" && s.meet && s.meet.kind === "live") && !s.inputs.length) missing.push("what you'd put in");
-
-    Object.keys(HARD).forEach(function(k){ if (has(k)) add("dont", HARD[k][0], HARD[k][1], HARD[k][2]); });
-
-    var consented = false;
-    PERSONAL.forEach(function(k){
-      if (!has(k)) return;
-      var a = (s.perm || {})[k], P = PERM_RULE[k];
-      if (!a) { missing.push("the permission question for " + PERM_ASK[k][2]); return; }
-      var cleared = a === PERM_ASK[k][1][0][0];
-      if (cleared) { add("ok", P[0], P[2]); consented = true; }
-      else if (k === "minors" && a === "verbal") add("change","Spoken approval isn't enough for children. Get each guardian's approval in writing.","§8","Ask each guardian to approve in writing, then check again.");
-      else add("dont", P[1], P[2], P[3]);
-    });
-    if (has("youth")) add("ok","A general mention of youth programs is fine. Keep children's names and images out.","§8");
-
-    if (has("web")) {
-      if (!s.web) missing.push("who owns the website material");
-      else if (s.web === "own") add("ok","Your club's own material is fine to use.","§7");
-      else if (s.web === "rotary") add("dont","Rotary International's articles, images and other content need its explicit permission before they go into an AI tool.","§7","Use your club's own words and images, or ask Rotary International for permission.");
-      else if (s.web === "allowed") add("ok","You have permission. Stay within its terms.","§7");
-      else add("change","Being online doesn't make it free to use. Check the source's terms, or ask the owner.","§7","Use your own material, or get the owner's permission first.");
-    }
-    if (has("unsure")) add("ask","If in doubt, don't upload it. Check exactly what's in it first.","§5","Check what's in it. If it may hold names, photos, finances or donor details, ask your club president or AI contact before you paste it in.");
-    if (has("public")) add("ok","Public details your club wrote are the right kind of input.","§2");
-    if (has("addlogo")) {
-      add("ok","You may add your club or district logo to AI-made materials yourself. Don't alter it with AI.","§7");
-      todos.push({ t:"Add the logo by hand from the Brand Center, and follow its color, placement and size rules.", sec:"§7" });
-    }
-
-    if (!s.tool) missing.push("which kind of AI tool");
-    else if (consented && s.tool !== "licensed") add("change","Personal details belong in a licensed tool whose terms bar training on your data. Assume a free tool keeps what you type.","§5","Switch to a licensed tool that doesn't train on your data, or take the personal details out.");
-
-    var rank = { dont:0, ask:1, change:2, ok:3 };
-    R.sort(function(a, b){ return rank[a.l] - rank[b.l]; });
-    var worst = R.length ? R[0].l : "ok";
-    var level = worst === "dont" ? "dont" : missing.length ? "none" : worst === "ask" ? "ask" : worst === "change" ? "change" : "proceed";
-
-    var next;
-    if (level === "none") next = { t:"Still to answer: " + missing[0] + ".", sec:"" };
-    else if (level === "proceed") next = PROCEED_STEP;
-    else next = { t:R[0].fix, sec:R[0].sec };
-
-    todos.push({ t:"Fact-check names, dates, figures and any sources the AI cites.", sec:"§9" });
-    todos.push({ t:"Add a disclosure label if AI wrote, drew or designed a real part of it.", sec:"§10", share:true });
-    todos.push({ t:"Turn off chat history in the tool's settings where you can.", sec:"§5" });
-    todos.push({ t:"Use a trusted network, not public Wi-Fi, and sign in with multifactor authentication.", sec:"§6" });
-    if (s.tool && s.tool !== "licensed" && !consented) todos.push({ t:"When you can, use a licensed tool whose terms bar training on your data.", sec:"§5" });
-
-    var count = function(l){ return R.filter(function(r){ return r.l === l; }).length; };
-    return { level:level, cssLevel:CSS_LEVEL[level], word:V[level][0], sub:V[level][1], R:R, next:next, todos:todos, missing:missing,
-             dontCount:count("dont"), changeCount:count("change"), consented:consented };
-  }
-
-  // A record of the self-check: selections, verdict, reasons and rule-set version. Built only from
-  // fixed labels, so it can never carry anything a member typed or pasted.
-  function record(s, r, dateISO){
-    var lines = ["Self-check record · AI guide for Rotary members, by the AiGovOps Foundation",
-      "Date: " + dateISO,
-      "Rule set: " + RULESET.id + " v" + RULESET.version + ", reviewed " + RULESET.reviewed + ", based on " + RULESET.source,
-      "Making: " + (labelOf(TASKS, s.task) || "not answered")];
-    if (s.task === "notes") lines.push("Meeting: " + [labelOf(MEET_KIND, s.meet.kind), labelOf(MEET_SENS, s.meet.sens), labelOf(MEET_AGREE, s.meet.agree)].filter(Boolean).join("; "));
-    if (s.task === "bot" && s.bot) lines.push("Chatbot name: " + labelOf(BOT_NAME, s.bot));
-    lines.push("Putting in: " + (s.inputs.length ? s.inputs.map(function(k){ return LABEL[k]; }).join("; ") : "nothing selected"));
-    PERSONAL.forEach(function(k){ if (s.inputs.indexOf(k) !== -1 && s.perm[k]) lines.push("Permission, " + PERM_ASK[k][2] + ": " + labelOf(PERM_ASK[k][1], s.perm[k])); });
-    if (s.inputs.indexOf("web") !== -1 && s.web) lines.push("Website material: " + labelOf(WEB, s.web));
-    lines.push("Tool: " + (labelOf(TOOLS, s.tool) || "not answered"), "Verdict: " + r.word);
-    r.R.forEach(function(x){ lines.push("- " + x.t + " (" + x.sec + ")"); });
-    if (r.next && r.next.t) lines.push("Next step: " + r.next.t);
-    lines.push("A record of a self-check based on these selections. Not certification, and not Rotary approval.");
-    lines.push("Check code: " + encodeState(s));
-    return lines.join("\n");
-  }
-
-  // A check code carries the selections (keys only, never anything typed) so a copied record can be
-  // pasted back, and so "Remember on this device" has something small to keep. decodeState treats
-  // its input as hostile: anything outside the rule set's own vocabulary makes it return null.
-  var B64 = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
-  function b64e(str){
-    var out = "";
-    for (var i = 0; i < str.length; i += 3) {
-      var a = str.charCodeAt(i), b = str.charCodeAt(i + 1), c = str.charCodeAt(i + 2);
-      var n = (a << 16) | ((b || 0) << 8) | (c || 0);
-      out += B64[(n >> 18) & 63] + B64[(n >> 12) & 63] + (i + 1 < str.length ? B64[(n >> 6) & 63] : "") + (i + 2 < str.length ? B64[n & 63] : "");
-    }
-    return out;
-  }
-  function b64d(str){
-    if (str.length % 4 === 1) return null;
-    var out = "", bits = 0, val = 0;
-    for (var i = 0; i < str.length; i++) {
-      var v = B64.indexOf(str[i]);
-      if (v < 0) return null;
-      val = (val << 6) | v; bits += 6;
-      if (bits >= 8) { bits -= 8; out += String.fromCharCode((val >> bits) & 255); }
-    }
-    return out;
-  }
-  function keysOf(list){ return list.map(function(x){ return x[0]; }); }
-  function encodeState(s){
-    var o = {};
-    if (s.task) o.t = s.task;
-    if (s.inputs && s.inputs.length) o.i = s.inputs.slice();
-    var p = {};
-    PERSONAL.forEach(function(k){ if (s.inputs.indexOf(k) !== -1 && s.perm && s.perm[k]) p[k] = s.perm[k]; });
-    if (Object.keys(p).length) o.p = p;
-    if (s.web) o.w = s.web;
-    var m = s.meet || {};
-    if (m.kind || m.sens || m.agree) o.m = [m.kind || 0, m.sens || 0, m.agree || 0];
-    if (s.bot) o.b = s.bot;
-    if (s.tool) o.o = s.tool;
-    return "rr1." + b64e(JSON.stringify(o));
-  }
-  function decodeState(text){
-    if (typeof text !== "string" || text.length > 20000) return null;
-    var hit = /rr1\.([A-Za-z0-9_-]{2,800})/.exec(text);
-    if (!hit) return null;
-    var raw = b64d(hit[1]), o;
-    if (raw === null) return null;
-    try { o = JSON.parse(raw); } catch (_) { return null; }
-    if (!o || typeof o !== "object" || Array.isArray(o)) return null;
-    var allowed = { t:1, i:1, p:1, w:1, m:1, b:1, o:1 };
-    for (var key in o) if (!Object.prototype.hasOwnProperty.call(allowed, key)) return null;
-    var inList = function(list, v){ return typeof v === "string" && keysOf(list).indexOf(v) !== -1; };
-    var inputIds = [];
-    INPUT_GROUPS.forEach(function(g){ inputIds = inputIds.concat(keysOf(g[1])); });
-    var s = blankState();
-    if ("t" in o) { if (!inList(TASKS, o.t)) return null; s.task = o.t; }
-    if ("i" in o) {
-      if (!Array.isArray(o.i) || o.i.length > inputIds.length) return null;
-      for (var j = 0; j < o.i.length; j++) {
-        if (typeof o.i[j] !== "string" || inputIds.indexOf(o.i[j]) === -1 || s.inputs.indexOf(o.i[j]) !== -1) return null;
-        s.inputs.push(o.i[j]);
-      }
-    }
-    if ("p" in o) {
-      if (!o.p || typeof o.p !== "object" || Array.isArray(o.p)) return null;
-      for (var pk in o.p) {
-        if (!Object.prototype.hasOwnProperty.call(o.p, pk)) continue;
-        if (PERSONAL.indexOf(pk) === -1 || s.inputs.indexOf(pk) === -1 || !inList(PERM_ASK[pk][1], o.p[pk])) return null;
-        s.perm[pk] = o.p[pk];
-      }
-    }
-    if ("w" in o) { if (!inList(WEB, o.w)) return null; s.web = o.w; }
-    if ("m" in o) {
-      if (!Array.isArray(o.m) || o.m.length !== 3) return null;
-      var lists = [MEET_KIND, MEET_SENS, MEET_AGREE], names = ["kind", "sens", "agree"];
-      for (var q = 0; q < 3; q++) {
-        if (o.m[q] === 0) continue;
-        if (!inList(lists[q], o.m[q])) return null;
-        s.meet[names[q]] = o.m[q];
-      }
-    }
-    if ("b" in o) { if (!inList(BOT_NAME, o.b)) return null; s.bot = o.b; }
-    if ("o" in o) { if (!inList(TOOLS, o.o)) return null; s.tool = o.o; }
-    return s;
-  }
+  /* rules:start — the Rotary rule set comes from the shared community-ai-guide-engine (Apache-2.0), vendored and pinned in
+     js/vendor/community-ai-guide-engine/engine.lock.json and loaded above with SRI. No rule logic lives in this page.
+     If the engine didn't load, the checker fails closed: no verdict, no codes, the rest of the page still works. */
+  var ENGINE_OK = !!(window.CommunityAIGuideEngine && window.CommunityAIGuideEngine.rotary);
+  var ENGINE = ENGINE_OK ? window.CommunityAIGuideEngine.rotary : (function(){
+    var unavailable = ["Checker unavailable", "The checker's rules didn't load, so nothing here is checked. Reload the page to try again."];
+    return {
+      RULESET: { id:"unavailable", version:"", reviewed:"", source:"", maintainer:"AiGovOps Foundation" },
+      TASKS: [], INPUT_GROUPS: [], TOOLS: [], WEB: [], MEET_KIND: [], MEET_SENS: [], MEET_AGREE: [], BOT_NAME: [],
+      PERM_ASK: {}, PERSONAL: [], HARD: {}, LABEL: {}, V: {
+        proceed:["", ""], change:["", ""], ask:["", ""], dont:["", ""], none:unavailable
+      },
+      SR_WORD: { dont:"Don't", ask:"Ask", change:"Change", ok:"OK" },
+      CSS_LEVEL: { proceed:"go", change:"check", ask:"check", dont:"stop", none:"none" },
+      blankState: function(){ return { task:null, inputs:[], perm:{}, web:null, meet:{ kind:null, sens:null, agree:null }, bot:null, tool:null }; },
+      evaluate: function(){ return { level:"none", cssLevel:"none", word:unavailable[0], sub:unavailable[1], R:[],
+        next:{t:"Reload the page to load the checker's rules.",sec:""}, todos:[],
+        missing:["the checker's rules, which didn't load"], missingIds:["engine"],
+        dontCount:0, changeCount:0, consented:false }; },
+      encodeState: function(){ return ""; },
+      decodeState: function(){ return null; },
+      record: function(){ return ""; },
+      labelOf: function(){ return ""; }
+    };
+  })();
+  var TASKS = ENGINE.TASKS, INPUT_GROUPS = ENGINE.INPUT_GROUPS, TOOLS = ENGINE.TOOLS, WEB = ENGINE.WEB;
+  var MEET_KIND = ENGINE.MEET_KIND, MEET_SENS = ENGINE.MEET_SENS, MEET_AGREE = ENGINE.MEET_AGREE, BOT_NAME = ENGINE.BOT_NAME;
+  var PERM_ASK = ENGINE.PERM_ASK, PERSONAL = ENGINE.PERSONAL, LABEL = ENGINE.LABEL, SR_WORD = ENGINE.SR_WORD;
+  var blankState = ENGINE.blankState, evaluate = ENGINE.evaluate, record = ENGINE.record;
+  var encodeState = ENGINE.encodeState, decodeState = ENGINE.decodeState;
   /* rules:end */
 
   var QUIZ = [
@@ -1127,6 +882,23 @@
   var ANS = [["go","Go"],["check","Check first"],["stop","Don't"]];
 
   /* ---------- Checker UI ---------- */
+  function esc(s){
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+      return { "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c];
+    });
+  }
+  var checkerReady = ENGINE_OK;
+  function validState(s){
+    if (!checkerReady || !s || !Array.isArray(s.inputs) || !s.perm || !s.meet) return false;
+    try { return ENGINE.validateSelections(s).valid === true; } catch (_) { return false; }
+  }
+  function unavailableResult(){
+    return { level:"none", cssLevel:"none", word:"Checker unavailable",
+      sub:"The checker's rules couldn't run. Reload the page to try again.", R:[],
+      next:{ t:"No check, record or saved answers are available until the checker reloads.", sec:"" },
+      todos:[], missing:["the checker's rules"], missingIds:["engine"],
+      dontCount:0, changeCount:0, consented:false };
+  }
   var state = blankState();
   function has(k){ return state.inputs.indexOf(k) !== -1; }
   var EXAMPLES = [
@@ -1139,12 +911,12 @@
 
   function chipsHTML(list, group){
     return list.map(function(it){
-      return '<button type="button" class="rr-chip" id="rr-'+group+'-'+it[0]+'" data-group="'+group+'" data-id="'+it[0]+'" aria-pressed="false">'+it[1]+'</button>';
+      return '<button type="button" class="rr-chip" id="rr-'+esc(group)+'-'+esc(it[0])+'" data-group="'+esc(group)+'" data-id="'+esc(it[0])+'" aria-pressed="false">'+esc(it[1])+'</button>';
     }).join("");
   }
   $("#rr-chips-task").innerHTML = chipsHTML(TASKS, "task");
   $("#rr-chips-input").innerHTML = INPUT_GROUPS.map(function(g){
-    return '<div><p class="rr-label rr-cglabel">'+g[0]+'</p><div class="rr-chips rr-multi">'+chipsHTML(g[1], "input")+'</div></div>';
+    return '<div><p class="rr-label rr-cglabel">'+esc(g[0])+'</p><div class="rr-chips rr-multi">'+chipsHTML(g[1], "input")+'</div></div>';
   }).join("");
   $("#rr-chips-tool").innerHTML = chipsHTML(TOOLS, "tool");
   $("#rr-chips-web").innerHTML = chipsHTML(WEB, "web");
@@ -1162,7 +934,7 @@
       box.dataset.keys = want.join(",");
       box.innerHTML = want.map(function(k){
         var q = PERM_ASK[k];
-        return '<div class="rr-permrow" role="group" aria-labelledby="rr-permq-'+k+'"><p class="rr-permq" id="rr-permq-'+k+'"><span class="rr-permfor">'+LABEL[k]+'</span>'+q[0]+'</p><div class="rr-chips">'+chipsHTML(q[1], "perm-"+k)+'</div></div>';
+        return '<div class="rr-permrow" role="group" aria-labelledby="rr-permq-'+esc(k)+'"><p class="rr-permq" id="rr-permq-'+esc(k)+'"><span class="rr-permfor">'+esc(LABEL[k])+'</span>'+esc(q[0])+'</p><div class="rr-chips">'+chipsHTML(q[1], "perm-"+k)+'</div></div>';
       }).join("");
     }
     $("#rr-q-perm").hidden = !want.length;
@@ -1171,6 +943,7 @@
   var verdictEl = $("#rr-verdict"), bar = $("#rr-bar");
 
   function update(){
+    if (checkerReady && !validState(state)) state = blankState();
     $("#rr-q-meet").hidden = state.task !== "notes";
     $("#rr-q-bot").hidden = state.task !== "bot";
     $("#rr-q-magree").hidden = !(state.meet.kind === "live" && state.meet.sens === "no");
@@ -1190,23 +963,32 @@
       b.setAttribute("aria-pressed", on ? "true" : "false");
     });
 
-    var r = evaluate(state);
+    var r;
+    try { r = checkerReady ? evaluate(state) : unavailableResult(); }
+    catch (_) { checkerReady = false; r = unavailableResult(); }
+    if (!checkerReady) {
+      $("#rr-paste-load").disabled = true;
+      $("#rr-remember").checked = false;
+      $("#rr-remember").disabled = true;
+      $("#rr-paste-msg").textContent = "Checker unavailable. Reload before loading a record.";
+      $$("#rr-examples .rr-ex").forEach(function(b){ b.disabled = true; });
+    }
     verdictEl.dataset.level = r.cssLevel;
     bar.dataset.level = r.cssLevel;
     $$(".rr-lamp").forEach(function(l){ l.classList.toggle("is-on", l.dataset.l === r.cssLevel); });
     $("#rr-vword").textContent = r.word;
     $("#rr-vsub").textContent = r.sub;
-    $("#rr-next-step").innerHTML = r.next.t + (r.next.sec ? ' <span class="rr-sec">'+r.next.sec+'</span>' : '');
+    $("#rr-next-step").innerHTML = esc(r.next.t) + (r.next.sec ? ' <span class="rr-sec">'+esc(r.next.sec)+'</span>' : '');
 
     var items = r.R.map(function(x){
-      return '<li data-l="'+x.l+'"><span class="rr-dot" aria-hidden="true"></span><span><span class="rr-sr">'+SR_WORD[x.l]+': </span>'+x.t+' <span class="rr-sec">'+x.sec+'</span></span></li>';
+      return '<li data-l="'+esc(x.l)+'"><span class="rr-dot" aria-hidden="true"></span><span><span class="rr-sr">'+esc(SR_WORD[x.l])+': </span>'+esc(x.t)+' <span class="rr-sec">'+esc(x.sec)+'</span></span></li>';
     });
-    if (r.missing.length) items.push('<li data-l="none"><span class="rr-dot" aria-hidden="true"></span><span>Still to answer: '+r.missing.join("; ")+'.</span></li>');
+    if (r.missing.length) items.push('<li data-l="none"><span class="rr-dot" aria-hidden="true"></span><span>Still to answer: '+r.missing.map(esc).join("; ")+'.</span></li>');
     $("#rr-reasons").innerHTML = items.join("");
 
     $("#rr-todo-h").textContent = r.level === "dont" ? "Once that's fixed, before you use it" : "Before you use it";
     $("#rr-todos").innerHTML = r.todos.map(function(t){
-      return '<li><span>'+t.t+(t.share ? ' <a href="#share">Get a label</a>' : '')+(t.sec ? ' <span class="rr-sec">'+t.sec+'</span>' : '')+'</span></li>';
+      return '<li><span>'+esc(t.t)+(t.share ? ' <a href="#share">Get a label</a>' : '')+(t.sec ? ' <span class="rr-sec">'+esc(t.sec)+'</span>' : '')+'</span></li>';
     }).join("");
     $("#rr-record-btn").disabled = r.level === "none";
     $("#rr-record-out").hidden = true;
@@ -1226,15 +1008,23 @@
   // and then only the check code (selection keys), in this browser. "Forget this device" clears it.
   var MEM_KEY = "rr-check-v1", rememberBox = $("#rr-remember");
   function rememberState(){
-    if (!rememberBox || !rememberBox.checked) return;
-    try { window.localStorage.setItem(MEM_KEY, encodeState(state)); } catch (_) {}
+    if (!rememberBox || !rememberBox.checked) return false;
+    if (!checkerReady) return false;
+    try {
+      var code = encodeState(state);
+      if (!code) return false;
+      window.localStorage.setItem(MEM_KEY, code);
+      return true;
+    } catch (_) { return false; }
   }
   function forgetDevice(){
     try { window.localStorage.removeItem(MEM_KEY); } catch (_) {}
   }
   function loadState(s){
-    state = s;
-    update();
+    if (!validState(s)) return false;
+    var previous = state;
+    try { state = s; update(); return checkerReady; }
+    catch (_) { state = previous; return false; }
   }
 
   // Privacy-safe counting for the PRD's "checks per org" metric: one event per distinct settled check,
@@ -1275,6 +1065,7 @@
   });
 
   $("#rr-examples").addEventListener("click", function(e){
+    if (!checkerReady) return;
     var b = e.target.closest("[data-ex]");
     if (!b) return;
     var ex = EXAMPLES[+b.dataset.ex].s;
@@ -1287,7 +1078,10 @@
   });
 
   rememberBox.addEventListener("change", function(){
-    if (rememberBox.checked) { rememberState(); toast("Your answers will be kept in this browser."); }
+    if (rememberBox.checked) {
+      if (rememberState()) toast("Your answers will be kept in this browser.");
+      else { rememberBox.checked = false; toast("Answers could not be saved on this device."); }
+    }
     else { forgetDevice(); toast("Forgotten on this device."); }
   });
   $("#rr-forget").addEventListener("click", function(){
@@ -1296,30 +1090,45 @@
     toast("Forgotten on this device.");
   });
   $("#rr-paste-load").addEventListener("click", function(){
-    var msg = $("#rr-paste-msg"), s = decodeState($("#rr-paste-in").value);
-    if (!s) { msg.textContent = "That doesn\u2019t look like a record from this checker."; msg.dataset.bad = "true"; return; }
-    loadState(s);
+    var msg = $("#rr-paste-msg"), s = null;
+    if (!checkerReady) { msg.textContent = "Checker unavailable. Reload before loading a record."; return; }
+    try { s = decodeState($("#rr-paste-in").value); } catch (_) {}
+    if (!s || !loadState(s)) {
+      msg.textContent = checkerReady ? "That doesn\u2019t look like a record from this checker." : "Checker unavailable. Reload before loading a record.";
+      msg.dataset.bad = "true";
+      return;
+    }
     msg.textContent = "Loaded. Your earlier answers are back, checked against today\u2019s rules.";
     msg.dataset.bad = "false";
     toast("Record loaded");
   });
   (function restoreRemembered(){
+    if (!checkerReady) return;
     var saved = null;
-    try { saved = window.localStorage.getItem(MEM_KEY); } catch (_) {}
-    var s = saved ? decodeState(saved) : null;
-    if (!s) return;
-    rememberBox.checked = true;
-    loadState(s);
+    try {
+      saved = window.localStorage.getItem(MEM_KEY);
+      var s = saved ? decodeState(saved) : null;
+      if (!s || !loadState(s)) { if (saved && checkerReady) forgetDevice(); return; }
+      rememberBox.checked = true;
+    } catch (_) { forgetDevice(); }
   })();
 
   $("#rr-record-btn").addEventListener("click", function(){
-    var r = evaluate(state);
-    if (r.level === "none") return;
-    var d = new Date();
-    var iso = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
-    var text = record(state, r, iso), out = $("#rr-record-out");
-    out.textContent = text;
-    copyText(text, "Record copied. Paste it into your club's notes.", out);
+    if (!checkerReady) return;
+    try {
+      var r = evaluate(state);
+      if (r.level === "none") return;
+      var d = new Date();
+      var iso = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+      var text = record(state, r, iso), out = $("#rr-record-out");
+      if (!text) throw new Error("No record");
+      out.textContent = text;
+      copyText(text, "Record copied. Paste it into your club's notes.", out);
+    } catch (_) {
+      checkerReady = false;
+      update();
+      toast("Checker unavailable. No record was copied.");
+    }
   });
 
   // "Want help?": show the Thursday 15:00 Pacific session in the viewer's own time.

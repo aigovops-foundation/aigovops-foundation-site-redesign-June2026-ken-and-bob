@@ -18,6 +18,7 @@ breaking silently weeks later.
 Run:  python3 scripts/test-publish-contract.py
 """
 
+import json
 import re
 import sys
 import subprocess
@@ -176,14 +177,21 @@ def main():
     ]
     asset_references = 0
     asset_versions = set()
+    engine_references = 0
+    engine_versions = set()
     asset_errors = []
+    engine_lock = json.loads(
+        (ROOT / "js" / "vendor" / "community-ai-guide-engine" / "engine.lock.json").read_text(encoding="utf-8")
+    )
+    engine_version = engine_lock["files"]["community-ai-guide-engine.js"]["sha256"][:16]
+    engine_asset = "/js/vendor/community-ai-guide-engine/community-ai-guide-engine.js"
     attr_re = re.compile(r"""([:\w-]+)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))""")
     asset_tag_re = re.compile(r"<(?:link|script)\b[^>]*>", re.I | re.S)
     css_import_re = re.compile(r"""@import\s+(?:url\(\s*)?(['"]?)([^'"\s)]+)\1\s*\)?""", re.I)
     local_hosts = {"www.aigovops-foundation.com", "aigovops-foundation.com"}
 
     def check_asset_reference(page, value, extension):
-        nonlocal asset_references
+        nonlocal asset_references, engine_references
         parsed_url = urlsplit(value)
         if not parsed_url.path.lower().endswith(extension):
             return
@@ -198,6 +206,11 @@ def main():
         values = parse_qs(parsed_url.query, keep_blank_values=True).get("v", [])
         if len(values) != 1 or not values[0]:
             asset_errors.append(f"{page.relative_to(ROOT)}: {value}")
+        elif parsed_url.path.endswith(engine_asset):
+            engine_references += 1
+            engine_versions.add(values[0])
+            if values[0] != engine_version:
+                asset_errors.append(f"{page.relative_to(ROOT)}: pinned engine hash prefix {values[0]} != {engine_version}")
         else:
             asset_versions.add(values[0])
 
@@ -231,11 +244,15 @@ def main():
     )
     check("all JSON-LD blocks parse with JSON.parse", jsonld.returncode == 0)
 
-    versioned = asset_references > 0 and not asset_errors and len(asset_versions) == 1
-    version_detail = (
-        f"version(s): {sorted(asset_versions)}; missing/duplicate: {asset_errors[:5]}"
+    versioned = (
+        asset_references > 0 and engine_references == 1 and not asset_errors
+        and len(asset_versions) == 1 and engine_versions == {engine_version}
     )
-    check(f"all {asset_references} local CSS/JS and @import references across {len(html_files)} HTML and {len(css_files)} CSS files share one ?v= cache version",
+    version_detail = (
+        f"site version(s): {sorted(asset_versions)}; engine version(s): {sorted(engine_versions)} "
+        f"(expected {engine_version}); missing/duplicate: {asset_errors[:5]}"
+    )
+    check(f"all {asset_references - engine_references} local CSS/JS and @import references across {len(html_files)} HTML and {len(css_files)} CSS files share one ?v= cache version; the pinned engine uses its artifact hash",
           versioned, version_detail)
 
     publish_workflow = WORKFLOW.read_text(encoding="utf-8")

@@ -33,6 +33,7 @@ problems privately, as [SECURITY.md](SECURITY.md) describes.
 
 ```bash
 node scripts/test-unit.js && node scripts/test-unit-v3.js && node scripts/test-learning.js
+node scripts/test-wren-consent.js
 node scripts/test-xss.js && python3 scripts/test-fetch-sanitise.py
 python3 scripts/test-publish-contract.py && python3 scripts/test-personas.py
 python3 scripts/test-message.py && bash scripts/test-a11y.sh
@@ -56,9 +57,12 @@ nothing there.
 
 ## Learning pages
 
-- The Rotary checker's rules sit between `/* rules:start` and `/* rules:end */` and must stay pure:
-  data and functions, no DOM. `scripts/test-learning.js` loads them and walks thousands of answer
-  combinations.
+- The Rotary rules live in
+  [aigovops-foundation/community-ai-guide-engine](https://github.com/aigovops-foundation/community-ai-guide-engine).
+  The page holds only an adapter between `/* rules:start` and `/* rules:end */`. Update the pin with
+  `node scripts/sync-engine.js --engine ../community-ai-guide-engine --ref <commit>`; never hand-edit
+  `js/vendor/community-ai-guide-engine/`. `node scripts/test-learning.js` runs the acceptance tests.
+  Keep engine rules pure data/functions with no DOM; presentation belongs in the page adapter.
 - Rebuild the printable cards with `python3 scripts/build_qr_card.py`. It fails if any card's text
   stops fitting.
 - When AI did real work on a page, the page says "Created using AI tools".
