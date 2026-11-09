@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-08T07:04:57Z",
+  "updated": "2026-11-09T07:05:30Z",
   "feed_health": {
     "bob": {
       "ok": true,
@@ -15,6 +15,22 @@
     }
   },
   "bob": [
+    {
+      "title": "PROBLEM AI resident monitoring becomes unsafe when consent, private-space limits, alert response, staffing capacity, false alarms,...",
+      "link": "https://www.linkedin.com/posts/bobrapp_problem-ai-resident-monitoring-becomes-unsafe-activity-7525331829336309760-h5wo",
+      "date": "Sun, 08 Nov 2026 23:02:02 GMT",
+      "summary": "PROBLEM AI resident monitoring becomes unsafe when consent, private-space limits, alert response, staffing capacity, false alarms, grievances, and missed-alert correction remain vague. Obtain resident consent or document substitute decision-making. Define no-monitor zones. Set ti",
+      "image": null,
+      "author": "Bob Rapp"
+    },
+    {
+      "title": "Problem: Always-on AI companions can miss self-harm signals, continue unsafe dialogue, or optimize engagement during distress. Fal...",
+      "link": "https://www.linkedin.com/posts/bobrapp_problem-always-on-ai-companions-can-miss-activity-7525196145447383040-oHMX",
+      "date": "Sun, 08 Nov 2026 14:02:52 GMT",
+      "summary": "Problem: Always-on AI companions can miss self-harm signals, continue unsafe dialogue, or optimize engagement during distress. False negatives are safety failures. Solution: Detect crisis signals; pause companion mode; refuse unsafe continuation; execute age-appropriate, regional",
+      "image": null,
+      "author": "Bob Rapp"
+    },
     {
       "title": "AI scores can decide promotion, discipline, or termination. PROBLEM: Hidden metrics, off-duty surveillance, opaque errors, and dis...",
       "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7524969554284986368-cXTq",
@@ -76,22 +92,6 @@
       "link": "https://www.linkedin.com/posts/bobrapp_problem-a-benefits-notice-must-state-in-activity-7524109697952645120-tnmO",
       "date": "Thu, 05 Nov 2026 14:05:43 GMT",
       "summary": "PROBLEM: A benefits notice must state, in the claimant’s language, the evidence used, specific reason, appeal route and deadline, human reconsideration, and correction with back pay—not an internal code. SOLUTION: Log a named owner, evidence, notice, appeal, correction, and stop/",
-      "image": null,
-      "author": "Bob Rapp"
-    },
-    {
-      "title": "Anthropic’s S1 mentioned insurance and liability dozens of times, and insurers are tired of footing the bill. That’s the setup for...",
-      "link": "https://www.linkedin.com/posts/bobrapp_activity-7523908112689487872-Mb4e",
-      "date": "Thu, 05 Nov 2026 00:44:42 GMT",
-      "summary": "Anthropic’s S1 mentioned insurance and liability dozens of times, and insurers are tired of footing the bill. That’s the setup for our next event: Insurance, Insurers, and Indemnification, Wednesday, November 11 at 3 p.m. Pacific, live from AI House and streaming on Substack. In",
-      "image": null,
-      "author": "Bob Rapp"
-    },
-    {
-      "title": "One prompt can leak a trade secret. Problem: classify prompt data (public/internal/confidential/trade secret/PII); block confident...",
-      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7523882445457301505-HiRJ",
-      "date": "Wed, 04 Nov 2026 23:02:42 GMT",
-      "summary": "One prompt can leak a trade secret. Problem: classify prompt data (public/internal/confidential/trade secret/PII); block confidential inputs to unapproved models; contract vendor logging, retention, training, deletion and breach terms; monitor approved gateways for DLP—not people",
       "image": null,
       "author": "Bob Rapp"
     }
