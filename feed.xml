@@ -5,13 +5,21 @@
     <link>https://www.aigovops-foundation.com</link>
     <description>The latest posts from Ken Johnston and Bob Rapp on AI governance, policy-as-code, and open-source compliance tooling.</description>
     <language>en-us</language>
-    <lastBuildDate>Mon, 09 Nov 2026 15:16:42 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 10 Nov 2026 06:04:33 +0000</lastBuildDate>
     <atom:link href="https://www.aigovops-foundation.com/feed.xml" rel="self" type="application/rss+xml"/>
     <image>
       <url>https://www.aigovops-foundation.com/images/logo.png</url>
       <title>AiGovOps Foundation</title>
       <link>https://www.aigovops-foundation.com</link>
     </image>
+    <item><!-- content -->
+      <title>Asking the bot to check the bot — Mata v. Avianca, and the citations nobody opened</title>
+      <link>https://www.aigovops-foundation.com/blog/asking-the-bot-to-check-the-bot.html</link>
+      <guid isPermaLink="true">https://www.aigovops-foundation.com/blog/asking-the-bot-to-check-the-bot.html</guid>
+      <pubDate>Tue, 10 Nov 2026 09:00:00 +0000</pubDate>
+      <dc:creator>Bob Rapp</dc:creator>
+      <description>In 2023 two New York lawyers filed a federal brief with six case citations invented by ChatGPT, then asked ChatGPT to confirm the cases were real and filed its answer. The gate is that every consequential AI output is checked against the system of record before it is used. Level 200, the retrofit.</description>
+    </item>
     <item><!-- content -->
       <title>The chatbot is the company — Air Canada, and the answer nobody checked</title>
       <link>https://www.aigovops-foundation.com/blog/the-chatbot-is-the-company.html</link>

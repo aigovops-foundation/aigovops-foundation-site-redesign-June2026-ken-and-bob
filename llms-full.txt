@@ -163,6 +163,12 @@ The front door offers six actions: become a member, give, join a meeting, read t
   - H1: ISO 42001 as controls you can run, not a binder you file
   - H2: Start with the controls that already map to an action
   - H2: The test that tells you it is real
+- [Asking the bot to check the bot — Mata v. Avianca, and the citations nobody opened | AiGovOps Foundation](https://www.aigovops-foundation.com/blog/asking-the-bot-to-check-the-bot.html): In 2023 two New York lawyers filed a federal brief with six case citations invented by ChatGPT, then asked ChatGPT to confirm the cases were real and filed its answer. The gate is that every consequential AI output is checked against the system of record before it is used. Level 200, the retrofit.
+  - H1: Asking the bot to check the bot — Mata v. Avianca, and the citations nobody opened
+  - H2: What the corpus says happened next
+  - H2: The gate that would have caught it
+  - H2: Level 200 is where you start if you are already running it
+  - H2: The hour
 - [The chatbot is the company — Air Canada, and the answer nobody checked | AiGovOps Foundation](https://www.aigovops-foundation.com/blog/the-chatbot-is-the-company.html): Air Canada's website chatbot told a grieving passenger he could claim a bereavement fare after travel. The policy said the opposite. A tribunal held the airline to what its bot said. The gate is that the company stands behind every statement its AI makes, and checks policy answers against the source of truth. Level 100, the begin.
   - H1: The chatbot is the company — Air Canada, and the answer nobody checked
   - H2: The gate that would have caught it
