@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-09T07:05:30Z",
+  "updated": "2026-11-10T07:05:05Z",
   "feed_health": {
     "bob": {
       "ok": true,
@@ -16,84 +16,104 @@
   },
   "bob": [
     {
-      "title": "PROBLEM AI resident monitoring becomes unsafe when consent, private-space limits, alert response, staffing capacity, false alarms,...",
+      "title": "Harm Collection Ken Johnston Friday Fails",
+      "link": "https://www.linkedin.com/posts/bobrapp_harm-collection-ken-johnston-friday-fails-activity-7525756147136630784-Q_zJ",
+      "date": "Tue, 10 Nov 2026 03:08:07 GMT",
+      "summary": "Discussion of harm collection failures and related issues.",
+      "image": null,
+      "author": "Bob Rapp",
+      "lang": "en",
+      "content_type": "thought_leadership"
+    },
+    {
+      "title": "Pricing Oversight Is Governance",
+      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7525694399583027201-0gTu",
+      "date": "Mon, 09 Nov 2026 23:02:46 GMT",
+      "summary": "Pricing governance requires banning competitor signals, recording objectives, and parallel price testing to prevent synchronized market harm.",
+      "image": null,
+      "author": "Bob Rapp",
+      "lang": "en",
+      "content_type": "thought_leadership"
+    },
+    {
+      "title": "A Fun and Very Timely Event",
+      "link": "https://www.linkedin.com/posts/bobrapp_a-fun-and-very-timely-event-activity-7525662370929475584-iFdI",
+      "date": "Mon, 09 Nov 2026 20:55:29 GMT",
+      "summary": "Announcement of an upcoming event.",
+      "image": null,
+      "author": "Bob Rapp",
+      "lang": "en",
+      "content_type": "announcement"
+    },
+    {
+      "title": "Deepfakes Threaten Remote Onboarding Security",
+      "link": "https://www.linkedin.com/posts/bobrapp_deepfakes-can-turn-remote-onboarding-into-activity-7525558712518836224-Z_7W",
+      "date": "Mon, 09 Nov 2026 14:03:35 GMT",
+      "summary": "Deepfakes pose fraud and exclusion risks in remote onboarding. Face matching alone cannot prevent presentation attacks or document forgery.",
+      "image": null,
+      "author": "Bob Rapp",
+      "lang": "en",
+      "content_type": "thought_leadership"
+    },
+    {
+      "title": "AI Resident Monitoring Requires Safety Safeguards",
       "link": "https://www.linkedin.com/posts/bobrapp_problem-ai-resident-monitoring-becomes-unsafe-activity-7525331829336309760-h5wo",
       "date": "Sun, 08 Nov 2026 23:02:02 GMT",
-      "summary": "PROBLEM AI resident monitoring becomes unsafe when consent, private-space limits, alert response, staffing capacity, false alarms, grievances, and missed-alert correction remain vague. Obtain resident consent or document substitute decision-making. Define no-monitor zones. Set ti",
+      "summary": "AI monitoring systems need clear consent limits, alert response protocols, staffing capacity, and grievance procedures to ensure resident safety.",
       "image": null,
-      "author": "Bob Rapp"
+      "author": "Bob Rapp",
+      "lang": "en",
+      "content_type": "thought_leadership"
     },
     {
-      "title": "Problem: Always-on AI companions can miss self-harm signals, continue unsafe dialogue, or optimize engagement during distress. Fal...",
+      "title": "Always-On AI Companions Need Crisis Detection",
       "link": "https://www.linkedin.com/posts/bobrapp_problem-always-on-ai-companions-can-miss-activity-7525196145447383040-oHMX",
       "date": "Sun, 08 Nov 2026 14:02:52 GMT",
-      "summary": "Problem: Always-on AI companions can miss self-harm signals, continue unsafe dialogue, or optimize engagement during distress. False negatives are safety failures. Solution: Detect crisis signals; pause companion mode; refuse unsafe continuation; execute age-appropriate, regional",
+      "summary": "AI companions must detect self-harm signals and pause unsafe dialogue rather than optimizing engagement during emotional distress.",
       "image": null,
-      "author": "Bob Rapp"
+      "author": "Bob Rapp",
+      "lang": "en",
+      "content_type": "thought_leadership"
     },
     {
-      "title": "AI scores can decide promotion, discipline, or termination. PROBLEM: Hidden metrics, off-duty surveillance, opaque errors, and dis...",
+      "title": "AI Scoring in Employment Decisions Needs Accountability",
       "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7524969554284986368-cXTq",
       "date": "Sat, 07 Nov 2026 23:02:29 GMT",
-      "summary": "AI scores can decide promotion, discipline, or termination. PROBLEM: Hidden metrics, off-duty surveillance, opaque errors, and disparities can decide livelihoods. SOLUTION: Name an accountable owner. Disclose data, purpose, limits, retention, and decision role. Document human rev",
+      "summary": "Hidden metrics and off-duty surveillance in AI promotion and discipline decisions require named accountable owners and transparent error correction.",
       "image": null,
-      "author": "Bob Rapp"
+      "author": "Bob Rapp",
+      "lang": "en",
+      "content_type": "thought_leadership"
     },
     {
-      "title": "Can you sell a product you cannot insure ?",
+      "title": "Can You Sell a Product You Cannot Insure?",
       "link": "https://www.linkedin.com/posts/bobrapp_can-you-sell-a-product-you-cannot-insure-activity-7524851042992455680-rulB",
       "date": "Sat, 07 Nov 2026 15:11:34 GMT",
-      "summary": "Can you sell a product you cannot insure ?",
+      "summary": "A question about product liability and insurance implications.",
       "image": null,
-      "author": "Bob Rapp"
+      "author": "Bob Rapp",
+      "lang": "en",
+      "content_type": "thought_leadership"
     },
     {
-      "title": "PROBLEM: Registers must expose risk, not just names. Scope deployed, piloted, procured, embedded, and materially changed AI—especi...",
+      "title": "AI Registers Must Expose Risk and Accountability",
       "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7524833986523811840-BPxb",
       "date": "Sat, 07 Nov 2026 14:03:47 GMT",
-      "summary": "PROBLEM: Registers must expose risk, not just names. Scope deployed, piloted, procured, embedded, and materially changed AI—especially rights/services decisions. Fields: purpose; named owner; vendor/model/version; affected population; data/legal basis; human oversight/stop author",
+      "summary": "AI registries should track deployed systems with purpose, named owners, vendors, and materials especially for rights and services decisions.",
       "image": null,
-      "author": "Bob Rapp"
+      "author": "Bob Rapp",
+      "lang": "en",
+      "content_type": "thought_leadership"
     },
     {
-      "title": "AI flags risk; it does not decide guilt. PROBLEM: Set a case threshold. Name an investigator empowered to pause, escalate, correct...",
+      "title": "AI Flags Risk; Humans Decide Guilt",
       "link": "https://fr.linkedin.com/posts/bobrapp_ai-flags-risk-it-does-not-decide-guilt-activity-7524607103668367360-W5YJ",
       "date": "Fri, 06 Nov 2026 23:02:14 GMT",
-      "summary": "AI flags risk; it does not decide guilt. PROBLEM: Set a case threshold. Name an investigator empowered to pause, escalate, correct and close. Notify flagged staff, explain the basis, hear their response, prevent reprisal, log false positives and recalibrate thresholds. Never use",
+      "summary": "AI risk flagging requires case thresholds, named investigators with authority to pause and escalate, and notification with explanation to affected staff.",
       "image": null,
-      "author": "Bob Rapp"
-    },
-    {
-      "title": "AI can speed recruitment—and unsafe enrollment. PROBLEM: Unversioned criteria, unconfirmed matches, and vague deviation alerts thr...",
-      "link": "https://www.linkedin.com/posts/bobrapp_ai-can-speed-recruitmentand-unsafe-enrollment-activity-7524470869008789504-p_Ba",
-      "date": "Fri, 06 Nov 2026 14:00:53 GMT",
-      "summary": "AI can speed recruitment—and unsafe enrollment. PROBLEM: Unversioned criteria, unconfirmed matches, and vague deviation alerts threaten patients and data integrity. SOLUTION: Version criteria; require human confirmation; log deviation severity, owner, time, and rationale; set saf",
-      "image": null,
-      "author": "Bob Rapp"
-    },
-    {
-      "title": "English English-safe ≠ safe everywhere. Problem: Low-resource languages, dialects, and translation layers can weaken refusal, jail...",
-      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7524244757825662978-Gm0x",
-      "date": "Thu, 05 Nov 2026 23:02:24 GMT",
-      "summary": "English English-safe ≠ safe everywhere. Problem: Low-resource languages, dialects, and translation layers can weaken refusal, jailbreak resistance, and harmful-advice quality. Solution: Per language, test native/dialect prompts; use community reviewers; log threshold, evidence, o",
-      "image": null,
-      "author": "Bob Rapp"
-    },
-    {
-      "title": "AI Governance is less defined by Government and more defined case by case and court room by courtroom. Register for our next event...",
-      "link": "https://www.linkedin.com/posts/bobrapp_activity-7524139600391393280-tq-R",
-      "date": "Thu, 05 Nov 2026 16:04:32 GMT",
-      "summary": "AI Governance is less defined by Government and more defined case by case and court room by courtroom. Register for our next event: Insurance, Insurers, and Indemnification",
-      "image": null,
-      "author": "Bob Rapp"
-    },
-    {
-      "title": "PROBLEM: A benefits notice must state, in the claimant’s language, the evidence used, specific reason, appeal route and deadline,...",
-      "link": "https://www.linkedin.com/posts/bobrapp_problem-a-benefits-notice-must-state-in-activity-7524109697952645120-tnmO",
-      "date": "Thu, 05 Nov 2026 14:05:43 GMT",
-      "summary": "PROBLEM: A benefits notice must state, in the claimant’s language, the evidence used, specific reason, appeal route and deadline, human reconsideration, and correction with back pay—not an internal code. SOLUTION: Log a named owner, evidence, notice, appeal, correction, and stop/",
-      "image": null,
-      "author": "Bob Rapp"
+      "author": "Bob Rapp",
+      "lang": "en",
+      "content_type": "thought_leadership"
     }
   ],
   "ken": [
