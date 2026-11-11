@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-10T07:05:05Z",
+  "updated": "2026-11-11T07:05:06Z",
   "feed_health": {
     "bob": {
       "ok": true,
@@ -16,104 +16,84 @@
   },
   "bob": [
     {
-      "title": "Harm Collection Ken Johnston Friday Fails",
+      "title": "PROBLEM — AI code may hide its origin, licence, or similarity risk. “The developer wrote it” is not proof. Ban copyleft contaminat...",
+      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7526056721937657856-7gcC",
+      "date": "Tue, 10 Nov 2026 23:02:30 GMT",
+      "summary": "PROBLEM — AI code may hide its origin, licence, or similarity risk. “The developer wrote it” is not proof. Ban copyleft contamination in proprietary products without Legal approval. SOLUTION — At commit, disclose model/tool, context, lines, and reviewer. Scan licence and similari",
+      "image": null,
+      "author": "Bob Rapp"
+    },
+    {
+      "title": "Amazing team amazing product",
+      "link": "https://www.linkedin.com/posts/bobrapp_traversal-raises-120m-series-b-to-close-activity-7526033426404048896-4B7s",
+      "date": "Tue, 10 Nov 2026 21:29:56 GMT",
+      "summary": "Amazing team amazing product",
+      "image": null,
+      "author": "Bob Rapp"
+    },
+    {
+      "title": "Fair AI AML: detect risk without unjustified harm. PROBLEM: By segment, measure impact, alert→case conversion, precision/false pos...",
+      "link": "https://www.linkedin.com/posts/bobrapp_fair-ai-aml-detect-risk-without-unjustified-activity-7525921239681552384-ouyV",
+      "date": "Tue, 10 Nov 2026 14:04:08 GMT",
+      "summary": "Fair AI AML: detect risk without unjustified harm. PROBLEM: By segment, measure impact, alert→case conversion, precision/false positives, closure reversals and review time. SOLUTION: Name an owner; log rationale; set de-risking criteria; escalate before closure; require human clo",
+      "image": null,
+      "author": "Bob Rapp"
+    },
+    {
+      "title": "Harm collection Ken Johnston Friday fails",
       "link": "https://www.linkedin.com/posts/bobrapp_harm-collection-ken-johnston-friday-fails-activity-7525756147136630784-Q_zJ",
       "date": "Tue, 10 Nov 2026 03:08:07 GMT",
-      "summary": "Discussion of harm collection failures and related issues.",
+      "summary": "Harm collection Ken Johnston Friday fails",
       "image": null,
-      "author": "Bob Rapp",
-      "lang": "en",
-      "content_type": "thought_leadership"
+      "author": "Bob Rapp"
     },
     {
-      "title": "Pricing Oversight Is Governance",
+      "title": "Pricing oversight is governance. Problem: Private competitor signals, synchronized moves, vulnerability targeting, and untestable...",
       "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7525694399583027201-0gTu",
       "date": "Mon, 09 Nov 2026 23:02:46 GMT",
-      "summary": "Pricing governance requires banning competitor signals, recording objectives, and parallel price testing to prevent synchronized market harm.",
+      "summary": "Pricing oversight is governance. Problem: Private competitor signals, synchronized moves, vulnerability targeting, and untestable prices can harm. Solution: Ban signals; record objectives; test parallelism; review targeting; name an approver per model change; version every price",
       "image": null,
-      "author": "Bob Rapp",
-      "lang": "en",
-      "content_type": "thought_leadership"
+      "author": "Bob Rapp"
     },
     {
-      "title": "A Fun and Very Timely Event",
+      "title": "A fun and very timely event",
       "link": "https://www.linkedin.com/posts/bobrapp_a-fun-and-very-timely-event-activity-7525662370929475584-iFdI",
       "date": "Mon, 09 Nov 2026 20:55:29 GMT",
-      "summary": "Announcement of an upcoming event.",
+      "summary": "A fun and very timely event",
       "image": null,
-      "author": "Bob Rapp",
-      "lang": "en",
-      "content_type": "announcement"
+      "author": "Bob Rapp"
     },
     {
-      "title": "Deepfakes Threaten Remote Onboarding Security",
+      "title": "Deepfakes can turn remote onboarding into either a fraud gateway—or a customer-exclusion machine. Problem: A face match alone will...",
       "link": "https://www.linkedin.com/posts/bobrapp_deepfakes-can-turn-remote-onboarding-into-activity-7525558712518836224-Z_7W",
       "date": "Mon, 09 Nov 2026 14:03:35 GMT",
-      "summary": "Deepfakes pose fraud and exclusion risks in remote onboarding. Face matching alone cannot prevent presentation attacks or document forgery.",
+      "summary": "Deepfakes can turn remote onboarding into either a fraud gateway—or a customer-exclusion machine. Problem: A face match alone will not stop presentation attacks, injected video, forged documents, or synthetic identities. Repeated liveness failures can also strand legitimate custo",
       "image": null,
-      "author": "Bob Rapp",
-      "lang": "en",
-      "content_type": "thought_leadership"
+      "author": "Bob Rapp"
     },
     {
-      "title": "AI Resident Monitoring Requires Safety Safeguards",
+      "title": "PROBLEM AI resident monitoring becomes unsafe when consent, private-space limits, alert response, staffing capacity, false alarms,...",
       "link": "https://www.linkedin.com/posts/bobrapp_problem-ai-resident-monitoring-becomes-unsafe-activity-7525331829336309760-h5wo",
       "date": "Sun, 08 Nov 2026 23:02:02 GMT",
-      "summary": "AI monitoring systems need clear consent limits, alert response protocols, staffing capacity, and grievance procedures to ensure resident safety.",
+      "summary": "PROBLEM AI resident monitoring becomes unsafe when consent, private-space limits, alert response, staffing capacity, false alarms, grievances, and missed-alert correction remain vague. Obtain resident consent or document substitute decision-making. Define no-monitor zones. Set ti",
       "image": null,
-      "author": "Bob Rapp",
-      "lang": "en",
-      "content_type": "thought_leadership"
+      "author": "Bob Rapp"
     },
     {
-      "title": "Always-On AI Companions Need Crisis Detection",
+      "title": "Problem: Always-on AI companions can miss self-harm signals, continue unsafe dialogue, or optimize engagement during distress. Fal...",
       "link": "https://www.linkedin.com/posts/bobrapp_problem-always-on-ai-companions-can-miss-activity-7525196145447383040-oHMX",
       "date": "Sun, 08 Nov 2026 14:02:52 GMT",
-      "summary": "AI companions must detect self-harm signals and pause unsafe dialogue rather than optimizing engagement during emotional distress.",
+      "summary": "Problem: Always-on AI companions can miss self-harm signals, continue unsafe dialogue, or optimize engagement during distress. False negatives are safety failures. Solution: Detect crisis signals; pause companion mode; refuse unsafe continuation; execute age-appropriate, regional",
       "image": null,
-      "author": "Bob Rapp",
-      "lang": "en",
-      "content_type": "thought_leadership"
+      "author": "Bob Rapp"
     },
     {
-      "title": "AI Scoring in Employment Decisions Needs Accountability",
+      "title": "AI scores can decide promotion, discipline, or termination. PROBLEM: Hidden metrics, off-duty surveillance, opaque errors, and dis...",
       "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7524969554284986368-cXTq",
       "date": "Sat, 07 Nov 2026 23:02:29 GMT",
-      "summary": "Hidden metrics and off-duty surveillance in AI promotion and discipline decisions require named accountable owners and transparent error correction.",
+      "summary": "AI scores can decide promotion, discipline, or termination. PROBLEM: Hidden metrics, off-duty surveillance, opaque errors, and disparities can decide livelihoods. SOLUTION: Name an accountable owner. Disclose data, purpose, limits, retention, and decision role. Document human rev",
       "image": null,
-      "author": "Bob Rapp",
-      "lang": "en",
-      "content_type": "thought_leadership"
-    },
-    {
-      "title": "Can You Sell a Product You Cannot Insure?",
-      "link": "https://www.linkedin.com/posts/bobrapp_can-you-sell-a-product-you-cannot-insure-activity-7524851042992455680-rulB",
-      "date": "Sat, 07 Nov 2026 15:11:34 GMT",
-      "summary": "A question about product liability and insurance implications.",
-      "image": null,
-      "author": "Bob Rapp",
-      "lang": "en",
-      "content_type": "thought_leadership"
-    },
-    {
-      "title": "AI Registers Must Expose Risk and Accountability",
-      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7524833986523811840-BPxb",
-      "date": "Sat, 07 Nov 2026 14:03:47 GMT",
-      "summary": "AI registries should track deployed systems with purpose, named owners, vendors, and materials especially for rights and services decisions.",
-      "image": null,
-      "author": "Bob Rapp",
-      "lang": "en",
-      "content_type": "thought_leadership"
-    },
-    {
-      "title": "AI Flags Risk; Humans Decide Guilt",
-      "link": "https://fr.linkedin.com/posts/bobrapp_ai-flags-risk-it-does-not-decide-guilt-activity-7524607103668367360-W5YJ",
-      "date": "Fri, 06 Nov 2026 23:02:14 GMT",
-      "summary": "AI risk flagging requires case thresholds, named investigators with authority to pause and escalate, and notification with explanation to affected staff.",
-      "image": null,
-      "author": "Bob Rapp",
-      "lang": "en",
-      "content_type": "thought_leadership"
+      "author": "Bob Rapp"
     }
   ],
   "ken": [
