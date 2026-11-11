@@ -19,7 +19,7 @@
   <script defer data-domain="aigovops-foundation.com" src="https://plausible.io/js/script.js"></script>
   <style>
     .legal-hero { background: var(--garden-deep-cream); border-bottom: 1px solid var(--garden-line); padding: 56px 0 40px; }
-    .legal-hero .hero-eyebrow { font-size:.72rem;font-weight:600;font-family:'Courier New',monospace;text-transform:uppercase;letter-spacing:.14em;color:var(--garden-green-ink);margin-bottom:10px; }
+    .legal-hero .hero-eyebrow { font-weight:600; text-transform:uppercase; letter-spacing:.14em; color:var(--garden-green-ink); margin-bottom:10px; }
     .legal-hero h1 { font-weight:600; margin:0 0 12px; }
     .legal-body { padding: 40px 0 64px; }
     .legal-body .container { max-width: 900px; }
@@ -35,6 +35,12 @@
     .next-step { margin-top:28px; }
     .next-step .btn { min-height:44px; display:inline-flex; align-items:center; }
     .ai-note { margin-top:36px; font-size:.85rem; }
+    .join-row { display:flex; gap:32px; align-items:flex-start; }
+    .join-row .join-text { flex:1; min-width:0; }
+    .join-qr { flex:0 0 200px; margin:4px 0 0; text-align:center; }
+    .join-qr img { display:block; width:200px; height:200px; border-radius:12px; border:1px solid var(--garden-card-line); box-shadow:var(--garden-shadow-sm); background:#fff; }
+    .join-qr figcaption { font-size:.9rem; font-weight:600; color:var(--garden-green-ink); margin-top:10px; }
+    @media (max-width: 640px) { .join-qr { display:none; } }
   </style>
 </head>
 <body>
@@ -94,13 +100,21 @@
     </details>
 
     <h2>Join the beta</h2>
-    <p>The beta runs on iPhone through Apple's TestFlight and on Android through Google Play testing. Email Bob Rapp at the AiGovOps Foundation with:</p>
-    <ul>
-      <li>your name</li>
-      <li>your email (on Android, the Google account on your phone)</li>
-      <li>your cell phone number</li>
-      <li>whether you use an iPhone or an Android phone</li>
-    </ul>
+    <div class="join-row">
+      <div class="join-text">
+        <p>The beta runs on iPhone through Apple's TestFlight and on Android through Google Play testing. Email Bob Rapp at the AiGovOps Foundation with:</p>
+        <ul>
+          <li>your name</li>
+          <li>your email (on Android, the Google account on your phone)</li>
+          <li>your cell phone number</li>
+          <li>whether you use an iPhone or an Android phone</li>
+        </ul>
+      </div>
+      <figure class="join-qr">
+        <img src="images/get-to-yes-beta-request-qr.svg" width="200" height="200" alt="QR code. Scan it with your phone camera to open an email to Bob asking to join the beta, with blanks for your name, email, cell phone and phone type." />
+        <figcaption>Scan with your phone to email Bob</figcaption>
+      </figure>
+    </div>
     <p>Bob adds you to the test group, and your invitation arrives by email. Get To Yes is free, with no ads and no in-app purchases. How the app handles your data: <a href="app-privacy.html">Get To Yes privacy</a>. Help: <a href="app-support.html">Get To Yes help</a>.</p>
 
     <p class="ai-note">Created using AI tools.</p>
