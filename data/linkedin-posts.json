@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-11T07:05:06Z",
+  "updated": "2026-11-12T07:05:08Z",
   "feed_health": {
     "bob": {
       "ok": true,
@@ -15,6 +15,30 @@
     }
   },
   "bob": [
+    {
+      "title": "AI harm needs action, not spin. PROBLEM Tell affected people plainly: what happened; who was affected; what you’re doing; what to...",
+      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7526419277596282880-9MSt",
+      "date": "Wed, 11 Nov 2026 23:03:10 GMT",
+      "summary": "AI harm needs action, not spin. PROBLEM Tell affected people plainly: what happened; who was affected; what you’re doing; what to do next. Notify customers before or alongside press. Use one accountable spokesperson, consistent channels, and accessible languages and formats. Noti",
+      "image": null,
+      "author": "Bob Rapp"
+    },
+    {
+      "title": "It's Veterans Day and AIGovOps Meetup Day. I happen to be a veteran myself so I do kind of like this day. We expect to pack out AI...",
+      "link": "https://www.linkedin.com/posts/bobrapp_activity-7526353319183896576-4sUF",
+      "date": "Wed, 11 Nov 2026 18:41:04 GMT",
+      "summary": "It's Veterans Day and AIGovOps Meetup Day. I happen to be a veteran myself so I do kind of like this day. We expect to pack out AI House today but technically there is still room to join in person and online. We start at 2pm Pacific and start streaming at 3pm. Register on Luma an",
+      "image": null,
+      "author": "Bob Rapp"
+    },
+    {
+      "title": "PROBLEM: AI-assisted reporting can alter media, invent quotes, and fabricate sources. SOLUTION: Label generated/altered visuals an...",
+      "link": "https://www.linkedin.com/posts/bobrapp_problem-ai-assisted-reporting-can-alter-activity-7526283880711184385-7vUE",
+      "date": "Wed, 11 Nov 2026 14:05:09 GMT",
+      "summary": "PROBLEM: AI-assisted reporting can alter media, invent quotes, and fabricate sources. SOLUTION: Label generated/altered visuals and audio; ban synthetic quotes and fabricated sources; verify every claim before publication; require named editor approval; archive prompts, outputs,",
+      "image": null,
+      "author": "Bob Rapp"
+    },
     {
       "title": "PROBLEM — AI code may hide its origin, licence, or similarity risk. “The developer wrote it” is not proof. Ban copyleft contaminat...",
       "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7526056721937657856-7gcC",
@@ -68,30 +92,6 @@
       "link": "https://www.linkedin.com/posts/bobrapp_deepfakes-can-turn-remote-onboarding-into-activity-7525558712518836224-Z_7W",
       "date": "Mon, 09 Nov 2026 14:03:35 GMT",
       "summary": "Deepfakes can turn remote onboarding into either a fraud gateway—or a customer-exclusion machine. Problem: A face match alone will not stop presentation attacks, injected video, forged documents, or synthetic identities. Repeated liveness failures can also strand legitimate custo",
-      "image": null,
-      "author": "Bob Rapp"
-    },
-    {
-      "title": "PROBLEM AI resident monitoring becomes unsafe when consent, private-space limits, alert response, staffing capacity, false alarms,...",
-      "link": "https://www.linkedin.com/posts/bobrapp_problem-ai-resident-monitoring-becomes-unsafe-activity-7525331829336309760-h5wo",
-      "date": "Sun, 08 Nov 2026 23:02:02 GMT",
-      "summary": "PROBLEM AI resident monitoring becomes unsafe when consent, private-space limits, alert response, staffing capacity, false alarms, grievances, and missed-alert correction remain vague. Obtain resident consent or document substitute decision-making. Define no-monitor zones. Set ti",
-      "image": null,
-      "author": "Bob Rapp"
-    },
-    {
-      "title": "Problem: Always-on AI companions can miss self-harm signals, continue unsafe dialogue, or optimize engagement during distress. Fal...",
-      "link": "https://www.linkedin.com/posts/bobrapp_problem-always-on-ai-companions-can-miss-activity-7525196145447383040-oHMX",
-      "date": "Sun, 08 Nov 2026 14:02:52 GMT",
-      "summary": "Problem: Always-on AI companions can miss self-harm signals, continue unsafe dialogue, or optimize engagement during distress. False negatives are safety failures. Solution: Detect crisis signals; pause companion mode; refuse unsafe continuation; execute age-appropriate, regional",
-      "image": null,
-      "author": "Bob Rapp"
-    },
-    {
-      "title": "AI scores can decide promotion, discipline, or termination. PROBLEM: Hidden metrics, off-duty surveillance, opaque errors, and dis...",
-      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7524969554284986368-cXTq",
-      "date": "Sat, 07 Nov 2026 23:02:29 GMT",
-      "summary": "AI scores can decide promotion, discipline, or termination. PROBLEM: Hidden metrics, off-duty surveillance, opaque errors, and disparities can decide livelihoods. SOLUTION: Name an accountable owner. Disclose data, purpose, limits, retention, and decision role. Document human rev",
       "image": null,
       "author": "Bob Rapp"
     }
