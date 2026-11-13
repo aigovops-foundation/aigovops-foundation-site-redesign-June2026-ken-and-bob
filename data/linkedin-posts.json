@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-12T07:05:08Z",
+  "updated": "2026-11-13T07:05:00Z",
   "feed_health": {
     "bob": {
       "ok": true,
@@ -15,6 +15,22 @@
     }
   },
   "bob": [
+    {
+      "title": "Great to have Redberry in person at yesterday event Ken Johnston",
+      "link": "https://www.linkedin.com/posts/bobrapp_great-to-have-redberry-in-person-at-yesterday-activity-7526738292118118400-gcWe",
+      "date": "Thu, 12 Nov 2026 20:10:49 GMT",
+      "summary": "Great to have Redberry in person at yesterday event Ken Johnston",
+      "image": null,
+      "author": "Bob Rapp"
+    },
+    {
+      "title": "When an AI agent is retired, its credentials must retire too. Problem: Dormant API keys, service accounts and delegated permission...",
+      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7526645999306649601--0Ax",
+      "date": "Thu, 12 Nov 2026 14:04:05 GMT",
+      "summary": "When an AI agent is retired, its credentials must retire too. Problem: Dormant API keys, service accounts and delegated permissions can outlive it. An invisible attack path. Solution: Govern shutdown: revoke credentials; remove secrets; assign an owner; sweep orphan identities; t",
+      "image": null,
+      "author": "Bob Rapp"
+    },
     {
       "title": "AI harm needs action, not spin. PROBLEM Tell affected people plainly: what happened; who was affected; what you’re doing; what to...",
       "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7526419277596282880-9MSt",
@@ -76,22 +92,6 @@
       "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7525694399583027201-0gTu",
       "date": "Mon, 09 Nov 2026 23:02:46 GMT",
       "summary": "Pricing oversight is governance. Problem: Private competitor signals, synchronized moves, vulnerability targeting, and untestable prices can harm. Solution: Ban signals; record objectives; test parallelism; review targeting; name an approver per model change; version every price",
-      "image": null,
-      "author": "Bob Rapp"
-    },
-    {
-      "title": "A fun and very timely event",
-      "link": "https://www.linkedin.com/posts/bobrapp_a-fun-and-very-timely-event-activity-7525662370929475584-iFdI",
-      "date": "Mon, 09 Nov 2026 20:55:29 GMT",
-      "summary": "A fun and very timely event",
-      "image": null,
-      "author": "Bob Rapp"
-    },
-    {
-      "title": "Deepfakes can turn remote onboarding into either a fraud gateway—or a customer-exclusion machine. Problem: A face match alone will...",
-      "link": "https://www.linkedin.com/posts/bobrapp_deepfakes-can-turn-remote-onboarding-into-activity-7525558712518836224-Z_7W",
-      "date": "Mon, 09 Nov 2026 14:03:35 GMT",
-      "summary": "Deepfakes can turn remote onboarding into either a fraud gateway—or a customer-exclusion machine. Problem: A face match alone will not stop presentation attacks, injected video, forged documents, or synthetic identities. Repeated liveness failures can also strand legitimate custo",
       "image": null,
       "author": "Bob Rapp"
     }
