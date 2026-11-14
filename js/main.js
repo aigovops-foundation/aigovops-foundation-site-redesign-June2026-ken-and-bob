@@ -51,8 +51,8 @@ function fmtDate(str) {
 //   safeHref() — a URL in an href must also be scheme-checked, because escaping does
 //                nothing about javascript:. Anything not http(s) becomes '#'.
 function esc(s) {
-  return String(s == null ? '' : s).replace(/[&<>"']/g, c => (
-    { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  return String(s == null ? '' : s).replace(/[\u0026\u003c\u003e"']/g, c => (
+    { '\u0026': '\u0026amp;', '\u003c': '\u0026lt;', '\u003e': '\u0026gt;', '"': '\u0026quot;', "'": '\u0026#39;' }[c]));
 }
 
 function safeHref(u) {
@@ -187,4 +187,16 @@ function loadPosts(data) {
     }
   };
   xhr.send();
+})();
+
+// ── Nav: Meet the founders link on every page (Nov 2026) ───────────────────
+(function () {
+  var nav = document.querySelector('.main-nav');
+  if (!nav) return;
+  if (nav.querySelector('a[href$="meet.html"]')) return;
+  var link = document.createElement('a');
+  link.href = 'meet.html';
+  link.textContent = 'Meet the founders';
+  var join = nav.querySelector('.nav-join');
+  if (join) nav.insertBefore(link, join); else nav.appendChild(link);
 })();
