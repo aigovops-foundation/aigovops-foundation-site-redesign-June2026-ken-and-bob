@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-13T07:05:00Z",
+  "updated": "2026-11-14T07:04:00Z",
   "feed_health": {
     "bob": {
       "ok": true,
@@ -15,6 +15,38 @@
     }
   },
   "bob": [
+    {
+      "title": "LEVEL UP YOUR AI GOVERNANCE: Every autonomous identity needs a human accountable for its actions. Problem: Service accounts and ag...",
+      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7527144086403788800-YN-s",
+      "date": "Fri, 13 Nov 2026 23:03:18 GMT",
+      "summary": "LEVEL UP YOUR AI GOVERNANCE: Every autonomous identity needs a human accountable for its actions. Problem: Service accounts and agent identities fall between security, engineering, and business ownership. Solution: Maintain an agent identity record: purpose, capabilities, data ac",
+      "image": null,
+      "author": "Bob Rapp"
+    },
+    {
+      "title": "Walter Bacon is #hiring. Know anyone who might be interested? https://lnkd.in/g6F5B3Xz",
+      "link": "https://www.linkedin.com/posts/bobrapp_hiring-activity-7527042635417419776-5SXE",
+      "date": "Fri, 13 Nov 2026 16:20:10 GMT",
+      "summary": "Walter Bacon is #hiring. Know anyone who might be interested?",
+      "image": null,
+      "author": "Bob Rapp"
+    },
+    {
+      "title": "Insurance, Insurers, and Indemnification was our biggest event yet! More people in the room and more people online than any event...",
+      "link": "https://www.linkedin.com/posts/bobrapp_activity-7527042555813892096-Jh8G",
+      "date": "Fri, 13 Nov 2026 16:19:51 GMT",
+      "summary": "Insurance, Insurers, and Indemnification was our biggest event yet! More people in the room and more people online than any event before, and the questions and audience engagement were off the charts. Insurance is where AI governance gets real. When carriers start asking what you",
+      "image": null,
+      "author": "Bob Rapp"
+    },
+    {
+      "title": "An agent can sound credible without being authorized. Problem: AI-generated profiles, messages, and approvals can pressure humans...",
+      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7527008277868662785-xXAH",
+      "date": "Fri, 13 Nov 2026 14:03:38 GMT",
+      "summary": "An agent can sound credible without being authorized. Problem: AI-generated profiles, messages, and approvals can pressure humans to trust a false identity or authority. Solution: Separate identity from presentation. Independently verify humans or machines; confirm high-impact ap",
+      "image": null,
+      "author": "Bob Rapp"
+    },
     {
       "title": "Great to have Redberry in person at yesterday event Ken Johnston",
       "link": "https://www.linkedin.com/posts/bobrapp_great-to-have-redberry-in-person-at-yesterday-activity-7526738292118118400-gcWe",
@@ -60,38 +92,6 @@
       "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7526056721937657856-7gcC",
       "date": "Tue, 10 Nov 2026 23:02:30 GMT",
       "summary": "PROBLEM — AI code may hide its origin, licence, or similarity risk. “The developer wrote it” is not proof. Ban copyleft contamination in proprietary products without Legal approval. SOLUTION — At commit, disclose model/tool, context, lines, and reviewer. Scan licence and similari",
-      "image": null,
-      "author": "Bob Rapp"
-    },
-    {
-      "title": "Amazing team amazing product",
-      "link": "https://www.linkedin.com/posts/bobrapp_traversal-raises-120m-series-b-to-close-activity-7526033426404048896-4B7s",
-      "date": "Tue, 10 Nov 2026 21:29:56 GMT",
-      "summary": "Amazing team amazing product",
-      "image": null,
-      "author": "Bob Rapp"
-    },
-    {
-      "title": "Fair AI AML: detect risk without unjustified harm. PROBLEM: By segment, measure impact, alert→case conversion, precision/false pos...",
-      "link": "https://www.linkedin.com/posts/bobrapp_fair-ai-aml-detect-risk-without-unjustified-activity-7525921239681552384-ouyV",
-      "date": "Tue, 10 Nov 2026 14:04:08 GMT",
-      "summary": "Fair AI AML: detect risk without unjustified harm. PROBLEM: By segment, measure impact, alert→case conversion, precision/false positives, closure reversals and review time. SOLUTION: Name an owner; log rationale; set de-risking criteria; escalate before closure; require human clo",
-      "image": null,
-      "author": "Bob Rapp"
-    },
-    {
-      "title": "Harm collection Ken Johnston Friday fails",
-      "link": "https://www.linkedin.com/posts/bobrapp_harm-collection-ken-johnston-friday-fails-activity-7525756147136630784-Q_zJ",
-      "date": "Tue, 10 Nov 2026 03:08:07 GMT",
-      "summary": "Harm collection Ken Johnston Friday fails",
-      "image": null,
-      "author": "Bob Rapp"
-    },
-    {
-      "title": "Pricing oversight is governance. Problem: Private competitor signals, synchronized moves, vulnerability targeting, and untestable...",
-      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7525694399583027201-0gTu",
-      "date": "Mon, 09 Nov 2026 23:02:46 GMT",
-      "summary": "Pricing oversight is governance. Problem: Private competitor signals, synchronized moves, vulnerability targeting, and untestable prices can harm. Solution: Ban signals; record objectives; test parallelism; review targeting; name an approver per model change; version every price",
       "image": null,
       "author": "Bob Rapp"
     }
