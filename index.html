@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https:; script-src 'self' 'unsafe-inline' https://plausible.io https://www.aigovops-foundation.com https://community.aigovops-foundation.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https:; frame-src https://aigovops-foundation.github.io https://buy.stripe.com; connect-src 'self' https://plausible.io https://community.aigovops-foundation.com https://raw.githubusercontent.com; object-src 'none'; base-uri 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AiGovOps Foundation — Grow AI governance together</title>
+<link rel="canonical" href="https://www.aigovops-foundation.com/" />
+  <meta name="description" content="A nonprofit community building open-source AI governance. Join the monthly meeting at AI House, subscribe on Substack, become a member, or write with us. Everything else is in the AiGovOps Foundation Academy." />
+  <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png" />
+  <meta property="og:title" content="AiGovOps Foundation — Grow AI governance together" />
+  <meta property="og:description" content="A nonprofit community building open-source AI governance. Join the monthly meeting at AI House, subscribe on Substack, become a member, or write with us. Everything else is in the AiGovOps Foundation Academy." />
+  <meta property="og:image" content="https://www.aigovops-foundation.com/images/wren/cafe-og.jpg" />
+  <meta property="og:url" content="https://www.aigovops-foundation.com/" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="AiGovOps Foundation — Grow AI governance together" />
+  <meta name="twitter:description" content="A nonprofit community building open-source AI governance. Join the monthly meeting at AI House, subscribe on Substack, become a member, or write with us. Everything else is in the AiGovOps Foundation Academy." />
+  <meta name="twitter:image" content="https://www.aigovops-foundation.com/images/wren/cafe-og.jpg" />
+  <link rel="stylesheet" href="css/style.css?v=20261011b" />
+  <!-- M6 porch redesign — garden-warm skin (homepage only). Pure presentation; loads after style.css. -->
+  <link rel="stylesheet" href="/fonts/fonts.css?v=20261011b" />
+  <link rel="stylesheet" href="css/garden.css?v=20261011b" />
+  <link rel="stylesheet" href="css/porch.css?v=20261011b" />
+  <link rel="stylesheet" href="css/wren-cafe.css?v=20261011b" />
+  <style>
+    /* ── simple front door (Oct 2026): the Gate Check, four tasks, then the Academy ── */
+    .home-hero { padding: 16px 0 28px; text-align: left; }
+    .home-hero h1 { font-size: clamp(1.8rem, 3vw, 2.3rem); margin: 2px 0 4px; line-height: 1.1; }
+    .home-hero .home-lede { margin: 0 0 12px; max-width: 60ch; font-size: 1rem; }
+    .task-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .task-card { background: #fff; border: 1px solid rgba(43,43,40,.12); border-radius: 16px; padding: 12px 16px 12px; display: flex; flex-direction: column; gap: 5px; box-shadow: var(--garden-shadow-sm, 0 1px 2px rgba(0,0,0,.05)); }
+    .task-card h2 { font-family: var(--garden-serif, Fraunces, Georgia, serif); font-size: 1.2rem; margin: 0; color: var(--garden-charcoal, #2b2b28); }
+    .task-card p { margin: 0; color: var(--garden-ink-soft, #55524a); font-size: .92rem; line-height: 1.4; }
+    /* the Gate Check leads the door: one full-width row above the four tasks (22 Oct estate review) */
+    .task-card--gate { grid-column: 1 / -1; padding: 10px 16px; flex-direction: row; align-items: center; justify-content: space-between; gap: 12px; border-color: var(--garden-green, #2E7D4F); background: var(--garden-cream, #FAF7F0); }
+    .task-card--gate .task-gate-copy { display: grid; gap: 2px; }
+    /* the estate creed (#187) rides in the Gate Check card: it already ends on the proof */
+    .task-card--gate .home-creed { margin: 0; max-width: none; opacity: 1; color: var(--garden-ink-soft, #55524a); font-style: italic; font-size: .92rem; }
+    .home-hero .hero-eyebrow { margin-bottom: 6px; }
+    .task-card--gate .task-btn { margin-top: 0; align-self: center; white-space: nowrap; }
+    @media (max-width: 700px) { .task-card--gate { flex-direction: column; align-items: flex-start; } .task-card--gate .task-btn { align-self: flex-start; } }
+    .task-card .task-when { color: var(--garden-green-ink, #1F5E3A); font-weight: 600; }
+    .task-card .task-btn { align-self: flex-start; margin-top: auto; padding: 8px 16px; }
+    .task-card .btn-primary { background: var(--garden-green, #2E7D4F); color: #fff; }
+    .task-card .btn-primary:hover { background: var(--garden-green-deep, #1F5E3A); }
+    .task-card .btn-outline { border-color: var(--garden-green, #2E7D4F); color: var(--garden-green-ink, #1F5E3A); }
+    .task-form { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
+    .task-form input { flex: 1 1 180px; min-width: 0; padding: 8px 12px; border: 1.5px solid rgba(43,43,40,.2); border-radius: 8px; font-size: .95rem; background: #fff; }
+    .task-form .task-btn { margin-top: 0; }
+    .task-msg { min-height: 0; font-size: .8rem; }
+    .task-msg:empty { display: none; }
+    .tiers { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tier { font: 600 .78rem/1.2 var(--garden-sans, 'Source Sans 3', sans-serif); border: 1px solid rgba(43,43,40,.18); border-radius: 999px; padding: 4px 10px; color: var(--garden-charcoal, #2b2b28); background: var(--garden-cream, #FAF7F0); }
+    .academy-bar { display: block; margin-top: 12px; background: var(--garden-charcoal, #2b2b28); color: #fff; border-radius: 16px; padding: 12px 18px; text-decoration: none; }
+    .academy-bar:hover { background: #1d1d1b; }
+    .academy-bar b { color: var(--garden-gold, #E8B54A); }
+    .academy-bar .academy-bar-title { font-family: var(--garden-serif, Fraunces, Georgia, serif); font-size: 1.15rem; display: block; }
+    .academy-bar small { display: block; margin-top: 2px; color: rgba(255,255,255,.78); font-size: .85rem; line-height: 1.35; }
+    @media (max-width: 700px) { .task-grid { grid-template-columns: 1fr; } .home-hero { padding-top: 16px; } .home-hero h1 { font-size: 1.8rem; } }
+    /* ── M14 dead-simple porch: two doors, one quiet line ── */
+    /* two doors instead of four — centered pair */
+    .hero .action-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 680px; margin-left: auto; margin-right: auto; }
+    @media (max-width: 600px) { .hero .action-grid { grid-template-columns: 1fr; } }
+    /* the Come Join door carries btn-primary (the hero's ONE primary CTA);
+       the porch door look wins over the garden pill defaults */
+    .hero .action-card.btn-primary { border-radius: var(--porch-r-2xl); }
+    /* the merged quiet line reads as one quiet sentence — neutralize the
+       old ribbon's pill treatment (it assumed the give-time/give-money pair) */
+    .hero .hero-quiet-links:last-of-type {
+      max-width: 760px; padding: 0; background: transparent; border: none;
+      font-family: var(--porch-sans); font-style: normal; font-size: .92rem !important;
+      color: var(--porch-ink-soft); margin: 18px auto 44px !important;
+    }
+    .hero .hero-quiet-links:last-of-type a,
+    .hero .hero-quiet-links:last-of-type a:first-of-type,
+    .hero .hero-quiet-links:last-of-type a:last-of-type {
+      display: inline; background: none; border: none; padding: 0; margin: 0;
+      border-radius: 0; font-family: inherit; font-style: normal; font-size: inherit;
+      font-weight: 600; text-decoration: underline; text-underline-offset: 3px;
+      color: var(--porch-green-ink) !important;
+    }
+    .hero .hero-quiet-links:last-of-type a:hover,
+    .hero .hero-quiet-links:last-of-type a:first-of-type:hover,
+    .hero .hero-quiet-links:last-of-type a:last-of-type:hover {
+      transform: none; box-shadow: none; color: var(--porch-orange-ink) !important;
+    }
+
+    /* ── the café (11 Sept 2026) ── */
+    .cafe-section { padding: 56px 0; }
+    .cafe-head { display: flex; gap: 18px; align-items: flex-start; max-width: 860px; margin: 0 auto 26px; }
+    .cafe-wren { width: 56px; height: 56px; border-radius: 50%; border: 2px solid var(--garden-gold, #E8B54A); flex: none; }
+    .cafe-lead { color: var(--garden-ink-soft, #55524a); font-size: 1rem; line-height: 1.6; margin: 0; max-width: 62ch; }
+    .cafe-doors { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; }
+    .cafe-door { display: grid; gap: 6px; background: #fff; border: 1px solid rgba(43,43,40,.14); border-radius: 14px; padding: 18px 20px; text-decoration: none; color: inherit; transition: border-color .15s, transform .15s; }
+    .cafe-door:hover { border-color: var(--garden-green, #2E7D4F); transform: translateY(-2px); }
+    .cafe-door:focus-visible { outline: 2px solid var(--garden-gold, #E8B54A); outline-offset: 3px; border-color: var(--garden-green, #2E7D4F); }
+    .cafe-door q { quotes: "“" "”"; font-family: var(--porch-serif, var(--garden-serif, Georgia, serif)); font-style: italic; font-size: 1.12rem; line-height: 1.3; color: var(--garden-charcoal, #2b2b28); }
+    .cafe-door small { color: var(--garden-ink-soft, #55524a); font-size: .86rem; line-height: 1.5; }
+    .cafe-lv { font: 600 11px 'Courier New', monospace; letter-spacing: .1em; text-transform: uppercase; color: var(--garden-green-ink, #1F5E3A); }
+    .cafe-door-start { background: var(--garden-deep-cream, #F3EBDD); }
+    .ten-section { padding: 56px 0; }
+    .ten-steps { max-width: 760px; margin: 0 auto 22px; padding-left: 1.4em; line-height: 1.7; font-size: 1.02rem; }
+    .ten-steps li { margin-bottom: 8px; }
+    .ten-steps b { color: var(--garden-charcoal, #2b2b28); }
+    .ten-cta { text-align: center; margin: 0; }
+    .ten-note { display: block; margin-top: 14px; font-size: .92rem; color: var(--garden-ink-soft, #55524a); }
+    @media (max-width: 600px) { .cafe-head { flex-direction: column; } }
+    /* the toolkit band, reduced to one line (the trio lives on Stay at Yes) */
+  </style>
+  <!-- Plausible Analytics — privacy-first, GDPR-compliant, no cookie banner -->
+  <script defer data-domain="aigovops-foundation.com" src="https://plausible.io/js/script.js"></script>
+
+  <script type="application/ld+json">
+  {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": ["Organization", "NGO"],
+      "@id": "https://www.aigovops-foundation.com/#organization",
+      "name": "AiGovOps Foundation",
+      "url": "https://www.aigovops-foundation.com",
+      "logo": "https://www.aigovops-foundation.com/images/logo.png",
+      "description": "Open-source AI governance foundation. Policy as code. Evidence that ships. Governance your auditor can verify with one command.",
+      "nonprofitStatus": "Nonprofit501c3",
+      "alternateName": ["AIGovOps", "AI GovOps", "AIGovOps Foundation"],
+      "knowsAbout": [
+        "AI governance",
+        "AI governance operations (AiGovOps)",
+        "OVERT open standard",
+        "Beacon signed evidence receipts",
+        "AI audit",
+        "NIST AI RMF",
+        "EU AI Act",
+        "ISO/IEC 42001"
+      ],
+      "slogan": "Ship safe AI. Never unsafe AI.",
+      "foundingDate": "2026",
+      "founder": [
+        {
+          "@type": "Person",
+          "name": "Ken Johnston",
+          "url": "https://www.aigovops-foundation.com/founders.html#ken"
+        },
+        {
+          "@type": "Person",
+          "name": "Bob Rapp",
+          "url": "https://www.aigovops-foundation.com/founders.html#bob",
+          "sameAs": ["https://bobrapp.github.io/", "https://www.wikidata.org/wiki/Q141741899"]
+        }
+      ],
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q141741891",
+        "https://github.com/aigovops-foundation",
+        "https://aigovops.substack.com/",
+        "https://www.linkedin.com/in/rkjohnston/",
+        "https://www.linkedin.com/in/bobrapp/",
+        "https://practice.aigovops-foundation.com/",
+        "https://community.aigovops-foundation.com/"
+      ],
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "email": "bob.rapp@aigovops.community",
+        "contactType": "general"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.aigovops-foundation.com/#website",
+      "url": "https://www.aigovops-foundation.com",
+      "name": "AiGovOps Foundation",
+      "publisher": {
+        "@id": "https://www.aigovops-foundation.com/#organization"
+      }
+    }
+  ]
+}
+  </script>
+  <link rel="alternate" type="application/rss+xml" title="AiGovOps Foundation Feed" href="/feed.xml" />
+</head>
+<body>
+<svg id="wc-sprite" xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true"><symbol id="wc-cup" viewBox="0 0 24 24"><path d="M4 8h12v6a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5z"/><path d="M16 10h2a2 2 0 0 1 0 4h-2"/><path d="M8 3v2M11 3v2"/></symbol><symbol id="wc-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9.5"/></symbol><symbol id="wc-receipt" viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></symbol><symbol id="wc-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></symbol><symbol id="wc-wrench" viewBox="0 0 24 24"><path d="M14 4l6 6-8 8H6v-6z"/><path d="M12 6l6 6"/></symbol><symbol id="wc-hand" viewBox="0 0 24 24"><path d="M8 13V6a1.5 1.5 0 0 1 3 0v6"/><path d="M11 12V5a1.5 1.5 0 0 1 3 0v7"/><path d="M14 12V7a1.5 1.5 0 0 1 3 0v6"/><path d="M17 13a1.5 1.5 0 0 1 3 0v3a6 6 0 0 1-6 6h-2a6 6 0 0 1-5-3l-3-5a1.5 1.5 0 0 1 2.6-1.5L8 14"/></symbol><symbol id="wc-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></symbol><symbol id="wc-book" viewBox="0 0 24 24"><path d="M4 5h6a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H4z"/><path d="M20 5h-6a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h7z"/></symbol><symbol id="wc-leaf" viewBox="0 0 24 24"><path d="M12 3c3 3 4 6 4 9a4 4 0 0 1-8 0c0-3 1-6 4-9z"/><path d="M12 16v5M8 21h8"/></symbol><symbol id="wc-doc" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 12h6M9 16h6"/></symbol><symbol id="wc-code" viewBox="0 0 24 24"><path d="M8 8l-4 4 4 4"/><path d="M16 8l4 4-4 4"/><path d="M14 5l-4 14"/></symbol><symbol id="wc-scale" viewBox="0 0 24 24"><path d="M12 3v18M5 21h14"/><path d="M4 8h16"/><path d="M7 8l-3 6a3 3 0 0 0 6 0z"/><path d="M17 8l-3 6a3 3 0 0 0 6 0z"/></symbol><symbol id="wc-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18z"/></symbol><symbol id="wc-megaphone" viewBox="0 0 24 24"><path d="M4 10v4h3l7 4V6l-7 4z"/><path d="M17 9a4 4 0 0 1 0 6"/></symbol><symbol id="wc-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></symbol><symbol id="wc-repeat" viewBox="0 0 24 24"><path d="M4 9a5 5 0 0 1 5-5h9"/><path d="M15 1l3 3-3 3"/><path d="M20 15a5 5 0 0 1-5 5H6"/><path d="M9 23l-3-3 3-3"/></symbol><symbol id="wc-pen" viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M13 7l3 3"/></symbol><symbol id="wc-flag" viewBox="0 0 24 24"><path d="M5 21V4"/><path d="M5 4h12l-3 4 3 4H5"/></symbol><symbol id="wc-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol><symbol id="wc-atom" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"/><ellipse cx="12" cy="12" rx="9" ry="3.5"/><ellipse cx="12" cy="12" rx="9" ry="3.5" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9" ry="3.5" transform="rotate(120 12 12)"/></symbol><symbol id="wc-cap" viewBox="0 0 24 24"><path d="M2 9l10-4 10 4-10 4z"/><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/><path d="M22 9v6"/></symbol><symbol id="wc-tent" viewBox="0 0 24 24"><path d="M3 20L12 4l9 16z"/><path d="M12 12l-4 8M12 12l4 8"/></symbol><symbol id="wc-lantern" viewBox="0 0 24 24"><path d="M9 6h6l2 4v6l-2 4H9l-2-4v-6z"/><path d="M12 3v3M12 20v1"/><path d="M12 9v5"/></symbol><symbol id="wc-umbrella" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 18 0z"/><path d="M12 12v6a2 2 0 0 0 4 0"/><path d="M12 3v1"/></symbol><symbol id="wc-clipboard" viewBox="0 0 24 24"><path d="M7 5h10v16H7z"/><path d="M9 3h6v4H9z"/><path d="M10 12h4M10 16h4"/></symbol><symbol id="wc-calendar" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></symbol><symbol id="wc-briefcase" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V5h6v3"/><path d="M3 13h18"/></symbol><symbol id="wc-news" viewBox="0 0 24 24"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 8h3v9a2 2 0 0 1-2 2"/><path d="M7 9h7M7 13h7"/></symbol><symbol id="wc-sprout" viewBox="0 0 24 24"><path d="M12 21v-8"/><path d="M12 13c0-4 3-6 7-6 0 4-3 6-7 6z"/><path d="M12 15c0-3-2.5-5-6-5 0 3 2.5 5 6 5z"/></symbol></svg>
+
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
+<!-- NAV -->
+<header class="site-header">
+  <div class="container nav-inner">
+    <a href="index.html" class="logo-link">
+      <img src="images/logo-infinity-512.png" alt="AiGovOps Foundation logo" style="height:38px;width:38px;flex-shrink:0">
+    </a>
+    <nav class="main-nav">
+      <a href="library.html">Library</a>
+      <a href="https://luma.com/aigovops" target="_blank" rel="noopener">Meetings</a>
+      <a href="https://aigovops.substack.com" target="_blank" rel="noopener">Newsletter</a>
+      <a href="support.html">Give</a>
+      <a href="https://community.aigovops-foundation.com/signin.html" class="nav-join">Become a member</a>
+    </nav>
+    <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">&#9776;</button>
+  </div>
+</header>
+
+<!-- HOME — the simple front door (Oct 2026): the Gate Check first, four tasks, then one link to the Academy -->
+<section class="hero home-hero" id="main-content">
+  <div class="container">
+    <p class="hero-eyebrow">AiGovOps Foundation · Open-source AI governance</p>
+    <h1>Grow AI governance together.</h1>
+    <p class="hero-sub home-lede">A nonprofit community building open-source AI governance. Pick what you came to do.</p>
+    <ul class="task-grid" aria-label="Top tasks">
+      <li class="task-card task-card--gate" id="gate-check">
+        <div class="task-gate-copy">
+          <h2>Run the ten-minute Gate Check</h2>
+          <p class="home-creed">Ship safe AI — never unsafe AI: get to yes, stay at yes, recover to yes. Prove it in ten minutes, no account needed.</p>
+        </div>
+        <a class="btn btn-primary task-btn" href="https://community.aigovops-foundation.com/gate-check.html?src=home-hero" target="_blank" rel="noopener" onclick="if(window.plausible)plausible('Gate Check: home')">Run the Gate Check</a>
+      </li>
+      <li class="task-card" id="meeting">
+        <h2>Join the next meeting</h2>
+        <p class="task-when" id="nextMeeting">See the next date on Luma</p>
+        <p>The monthly community meeting at AI House, Seattle, and online.</p>
+        <a class="btn btn-primary task-btn" id="nextMeetingLink" href="https://luma.com/aigovops" target="_blank" rel="noopener" onclick="if(window.plausible)plausible('Home: meeting')">Register on Luma</a>
+      </li>
+      <li class="task-card" id="subscribe">
+        <h2>Subscribe on Substack</h2>
+        <p>The Tuesday Letter: one story from the practice every week, from Bob, Ken and volunteers.</p>
+        <form id="newsletterForm" class="task-form" onsubmit="handleNewsletterSubmit(event)">
+          <label for="newsletterEmail" class="sr-only">Email address</label>
+          <input type="email" id="newsletterEmail" placeholder="you@example.com" required autocomplete="email" />
+          <button type="submit" class="btn btn-primary task-btn">Subscribe</button>
+        </form>
+        <p id="newsletterMsg" class="task-msg" aria-live="polite"></p>
+        <p class="fine-print task-msg">No spam. Delivered by Substack — unsubscribe any time.</p>
+      </li>
+      <li class="task-card" id="member">
+        <h2>Become a member</h2>
+        <p>Meeting recordings, early Substack drafts, the case-study library and a member badge.</p>
+        <p class="tiers"><span class="tier">$12 / yr · Anyone</span><span class="tier">$120 / yr · Founder or creator</span><span class="tier">$1,200 / yr · Company</span></p>
+        <a class="btn btn-primary task-btn" href="members.html" onclick="if(window.plausible)plausible('Home: member')">Choose a membership</a>
+      </li>
+      <li class="task-card" id="write">
+        <h2>Write with us</h2>
+        <p>Pick a topic, send a draft, publish with Bob and Ken.</p>
+        <a class="btn btn-outline task-btn" href="write.html" onclick="if(window.plausible)plausible('Home: write')">See open topics</a>
+      </li>
+    </ul>
+    <a class="academy-bar" href="academy.html" onclick="if(window.plausible)plausible('Home: academy')">
+      <span class="academy-bar-title"><b>Everything else →</b> <span>The AiGovOps Foundation Academy</span></span>
+      <small>Research · Learn · Practice · Get audit-ready, plus open source, demos, the Library, the NCW camp, book time with Bob and plan an audit</small>
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site-footer site-footer--line">
+  <div class="footer-bottom">
+    <div class="container">
+      <p>© 2026 AiGovOps Foundation. All rights reserved. · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="/cdn-cgi/l/email-protection#ceaca1ace0bcafbebe8eafa7a9a1b8a1bebde0ada1a3a3bba0a7bab7">Contact</a></p>
+    </div>
+  </div>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script src="js/main.js?v=20261011b"></script>
+<script>
+// Old home-page anchors now live on the Academy page.
+(function () {
+  var h = window.location.hash.slice(1);
+  if (/^(start|problem|ten|six-title|cafe-title|ten-title)$/.test(h)) window.location.replace('academy.html#' + h);
+})();
+// Next meeting: data/next-meeting.json is written daily from the public Luma calendar.
+(function () {
+  var when = document.getElementById('nextMeeting'), link = document.getElementById('nextMeetingLink');
+  if (!when || !link || !window.fetch) return;
+  fetch('data/next-meeting.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+    if (!d || typeof d.start !== 'string') return;
+    var t = new Date(d.start);
+    if (isNaN(t.getTime())) return;
+    var s = new Intl.DateTimeFormat('en-US', { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZone: 'America/Los_Angeles', timeZoneName: 'short' }).format(t);
+    when.textContent = 'Next: ' + s + ' · AI House + online';
+    if (typeof d.url === 'string' && /^https:\/\/(luma\.com|lu\.ma)\//.test(d.url)) link.href = d.url;
+  }).catch(function () {});
+})();
+</script>
+<script>
+// Newsletter inline form handler
+function handleNewsletterSubmit(e) {
+  e.preventDefault();
+  const email = document.getElementById('newsletterEmail').value.trim();
+  const msg   = document.getElementById('newsletterMsg');
+  if (!email) return;
+  const url = 'https://aigovops.substack.com/subscribe?utm_source=site-newsletter&utm_medium=form&email=' + encodeURIComponent(email);
+  window.open(url, '_blank', 'noopener');
+  msg.textContent = 'Opening Substack — confirm your subscription there ✓';
+  if (window.plausible) plausible('Newsletter signup', { props: { source: 'homepage-inline' } });
+}
+
+// Visitor timezone display in footer
+(function() {
+  try {
+    const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+    const el = document.getElementById('visitorTz');
+    if (el && tz) el.textContent = 'You\'re visiting from ' + tz.replace(/_/g, ' ');
+  } catch(e) {}
+})();
+
+// Mobile nav — inject secondary links when menu opens on small screens
+(function() {
+  const toggle = document.querySelector('.nav-toggle');
+  const nav    = document.querySelector('.main-nav');
+  if (!toggle || !nav) return;
+  const EXTRA = [
+    { href: '/press.html',     label: 'Press' },
+    { href: '/founders.html',  label: 'Founders' },
+    { href: '/support.html',   label: 'Support' },
+  ];
+  let injected = false;
+  toggle.addEventListener('click', () => {
+    if (injected) return;
+    const current = window.location.pathname.replace(/\/$/, '') || '/index.html';
+    EXTRA.forEach(item => {
+      const alreadyInNav = [...nav.querySelectorAll('a')].some(a => a.getAttribute('href') === item.href || a.href.endsWith(item.href));
+      if (alreadyInNav) return;
+      const a = document.createElement('a');
+      a.href  = item.href;
+      a.textContent = item.label;
+      a.style.cssText = 'font-size:.85rem;color:var(--muted)';
+      if (current.endsWith(item.href.replace(/^\//, ''))) a.classList.add('active');
+      nav.appendChild(a);
+    });
+    injected = true;
+  });
+})();
+
+</script>
+</body>
+</html>
