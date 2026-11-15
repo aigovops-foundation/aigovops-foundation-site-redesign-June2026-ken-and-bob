@@ -255,6 +255,16 @@ def main():
     check(f"all {asset_references - engine_references} local CSS/JS and @import references across {len(html_files)} HTML and {len(css_files)} CSS files share one ?v= cache version; the pinned engine uses its artifact hash",
           versioned, version_detail)
 
+    # A page saved from the live site comes back with Cloudflare's email obfuscation baked in: mail links
+    # become /cdn-cgi/l/email-protection#… and addresses become "[email protected]", which only Cloudflare's
+    # edge can decode. On GitHub Pages they are dead links (bug from the 0336c07 restore).
+    cf_pages = [
+        str(page.relative_to(ROOT)) for page in html_files
+        if re.search(r"/cdn-cgi/|__cf_email__|email&#160;protected", page.read_text(encoding="utf-8", errors="replace"))
+    ]
+    check("no page carries Cloudflare's email-protection rewrite; mail links are plain mailto:",
+          not cf_pages, f"pages: {cf_pages[:5]}")
+
     publish_workflow = WORKFLOW.read_text(encoding="utf-8")
     outputs = re.search(r'^\s*OUTPUTS="([^"]+)"', publish_workflow, re.M)
     declared_outputs = outputs.group(1).split() if outputs else []
