@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-14T07:04:00Z",
+  "updated": "2026-11-15T07:04:21Z",
   "feed_health": {
     "bob": {
       "ok": true,
@@ -15,6 +15,22 @@
     }
   },
   "bob": [
+    {
+      "title": "A convincing voice or email must never be the final payment control. Problem: AI-assisted impersonation exploits urgency, familiar...",
+      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7527505908885544960-MSGI",
+      "date": "Sat, 14 Nov 2026 23:01:03 GMT",
+      "summary": "A convincing voice or email must never be the final payment control. Problem: AI-assisted impersonation exploits urgency, familiarity, and normal approval workflows. Solution: Require independent confirmation, known callback channels, dual authorization, and a cooling-off period",
+      "image": null,
+      "author": "Bob Rapp"
+    },
+    {
+      "title": "A kill switch that has never been tested is a hope, not a control. Problem: Shutdown plans fail across endpoints, queues, caches,...",
+      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7527370050757033984-rFYB",
+      "date": "Sat, 14 Nov 2026 14:01:12 GMT",
+      "summary": "A kill switch that has never been tested is a hope, not a control. Problem: Shutdown plans fail across endpoints, queues, caches, agents, and escalation paths. Solution: Run controlled drills. Define trigger, authority, response time, communication, evidence, rollback, and restar",
+      "image": null,
+      "author": "Bob Rapp"
+    },
     {
       "title": "LEVEL UP YOUR AI GOVERNANCE: Every autonomous identity needs a human accountable for its actions. Problem: Service accounts and ag...",
       "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7527144086403788800-YN-s",
@@ -76,22 +92,6 @@
       "link": "https://www.linkedin.com/posts/bobrapp_activity-7526353319183896576-4sUF",
       "date": "Wed, 11 Nov 2026 18:41:04 GMT",
       "summary": "It's Veterans Day and AIGovOps Meetup Day. I happen to be a veteran myself so I do kind of like this day. We expect to pack out AI House today but technically there is still room to join in person and online. We start at 2pm Pacific and start streaming at 3pm. Register on Luma an",
-      "image": null,
-      "author": "Bob Rapp"
-    },
-    {
-      "title": "PROBLEM: AI-assisted reporting can alter media, invent quotes, and fabricate sources. SOLUTION: Label generated/altered visuals an...",
-      "link": "https://www.linkedin.com/posts/bobrapp_problem-ai-assisted-reporting-can-alter-activity-7526283880711184385-7vUE",
-      "date": "Wed, 11 Nov 2026 14:05:09 GMT",
-      "summary": "PROBLEM: AI-assisted reporting can alter media, invent quotes, and fabricate sources. SOLUTION: Label generated/altered visuals and audio; ban synthetic quotes and fabricated sources; verify every claim before publication; require named editor approval; archive prompts, outputs,",
-      "image": null,
-      "author": "Bob Rapp"
-    },
-    {
-      "title": "PROBLEM — AI code may hide its origin, licence, or similarity risk. “The developer wrote it” is not proof. Ban copyleft contaminat...",
-      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7526056721937657856-7gcC",
-      "date": "Tue, 10 Nov 2026 23:02:30 GMT",
-      "summary": "PROBLEM — AI code may hide its origin, licence, or similarity risk. “The developer wrote it” is not proof. Ban copyleft contamination in proprietary products without Legal approval. SOLUTION — At commit, disclose model/tool, context, lines, and reviewer. Scan licence and similari",
       "image": null,
       "author": "Bob Rapp"
     }
