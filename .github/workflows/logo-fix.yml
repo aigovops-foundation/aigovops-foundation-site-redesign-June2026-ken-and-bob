@@ -11,7 +11,7 @@ concurrency:
 
 jobs:
   logo-fix:
-    if: ${{ hashFiles('images/.logo-fix-pending') != '' }}
+    if: ${{ hashFiles('images/logo-fix-pending.txt') != '' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -45,7 +45,7 @@ jobs:
           git rm -f --cached images/logo-infinity-512.png >/dev/null 2>&1 || true
           git config user.name "bob rapp"
           git config user.email "9443448+bobrapp@users.noreply.github.com"
-          git rm -f images/.logo-fix-pending .github/workflows/logo-fix.yml
+          git rm -f images/logo-fix-pending.txt images/.logo-fix-pending .github/workflows/logo-fix.yml
           git add -A
           git commit -m "Restore pages and swap lantern for the official AiGovOps infinity logo"
           git push
