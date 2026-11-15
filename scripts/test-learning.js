@@ -614,7 +614,14 @@ section("[16] University AI courses");
   const uc = read("learning/university-ai-courses/index.html");
   const cards = (uc.match(/class="uc-card"/g) || []).length;
   ok(cards >= 3, "lists the courses as cards (" + cards + ")");
-  ok(/id="undergraduate"/.test(uc) && /id="masters"/.test(uc) && /id="phd"/.test(uc), "groups the courses undergraduate, master's and PhD");
+  ok(/id="bachelors"/.test(uc) && /id="masters"/.test(uc) && /id="phd"/.test(uc), "lays out three programs: Bachelor's, Master's and PhD level");
+  ok((uc.match(/class="uc-cap"/g) || []).length === 3 && /practice\.aigovops-foundation\.com\/levels\/100-begin\/WORKSHEET\.html/.test(uc),
+     "every program ends in a capstone, and the first one runs through Practice Level 100");
+  ok(/not degrees/.test(uc) && /no degree/.test(uc), "says plainly, twice, that these programs are not degrees");
+  ok(/class="uc-switch" id="uc-switch"[^>]*hidden/.test(uc), "the program switch starts hidden, so the page is whole without script");
+  const ucScripts = [...uc.matchAll(/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/g)].map((x) => x[1]);
+  let ucBad = ""; ucScripts.forEach((code) => { try { new vm.Script(code); } catch (e) { ucBad = e.message; } });
+  ok(!ucBad && !/innerHTML/.test(uc), "the inline script parses and never writes innerHTML" + (ucBad ? " (" + ucBad + ")" : ""));
   const ext = [...uc.matchAll(/<a\s[^>]*href="(https?:[^"]*)"[^>]*>/g)];
   ok(ext.every((m) => m[1].startsWith("https://")), "every outside link is https");
   ok(ext.filter((m) => !/aigovops-foundation\.com/.test(m[1])).every((m) => /target="_blank"/.test(m[0]) && /rel="noopener"/.test(m[0])),
@@ -624,7 +631,7 @@ section("[16] University AI courses");
   ok(/https:\/\/www\.qs\.com\//.test(uc) && /checked on \d{1,2} \w+ \d{4}/.test(uc), "names the ranking source and the date the links were checked");
   ok(/Created using AI tools/.test(uc) && /isn't an endorsement/.test(uc), "carries the AI disclosure and says a listing isn't an endorsement");
   ok(!/how-ai-works/i.test(uc), "does not link the private How AI Works repo");
-  ok(/class="uc-next"[\s\S]*?class="uc-btn"/.test(uc), "ends on one next step");
+  ok(/class="uc-next"[\s\S]*?class="uc-btn[ "][^>]*gate-check\.html/.test(uc), "ends on one next step: the Gate Check");
   ok(/href="\/learning\/university-ai-courses\/"/.test(read("academy.html")), "the Academy's Learn door links it");
   ok(/href="\/learning\/university-ai-courses\/"/.test(read("learning/index.html")), "the learning front door links it");
   ok(/<loc>https:\/\/www\.aigovops-foundation\.com\/learning\/university-ai-courses\/<\/loc>/.test(read("sitemap.xml")), "it is in the sitemap");
