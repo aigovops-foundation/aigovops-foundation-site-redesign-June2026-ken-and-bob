@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-15T07:04:21Z",
+  "updated": "2026-11-16T07:10:44Z",
   "feed_health": {
     "bob": {
       "ok": true,
@@ -15,6 +15,22 @@
     }
   },
   "bob": [
+    {
+      "title": "LEVEL UP YOUR AI GOVERNANCE: Memory is a write privilege, not a convenience feature. Problem: Agents can persist incorrect, sensit...",
+      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7527868560677814272-KjJP",
+      "date": "Sun, 15 Nov 2026 23:02:06 GMT",
+      "summary": "LEVEL UP YOUR AI GOVERNANCE: Memory is a write privilege, not a convenience feature. Problem: Agents can persist incorrect, sensitive, or unauthorized information. Solution: Classify memory, minimize retention, require provenance, validate sensitive writes, enable correction and",
+      "image": null,
+      "author": "Bob Rapp"
+    },
+    {
+      "title": "LEVEL UP YOUR AI GOVERNANCE: If an agent can change the record of what it did, the audit trail is not an audit trail. Problem: Mut...",
+      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7527732946292723712-OB7_",
+      "date": "Sun, 15 Nov 2026 14:03:13 GMT",
+      "summary": "LEVEL UP YOUR AI GOVERNANCE: If an agent can change the record of what it did, the audit trail is not an audit trail. Problem: Mutable logs, missing timestamps, and disconnected tool records make incident reconstruction unreliable. Solution: Capture ordered prompts, decisions, to",
+      "image": null,
+      "author": "Bob Rapp"
+    },
     {
       "title": "A convincing voice or email must never be the final payment control. Problem: AI-assisted impersonation exploits urgency, familiar...",
       "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7527505908885544960-MSGI",
@@ -76,22 +92,6 @@
       "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7526645999306649601--0Ax",
       "date": "Thu, 12 Nov 2026 14:04:05 GMT",
       "summary": "When an AI agent is retired, its credentials must retire too. Problem: Dormant API keys, service accounts and delegated permissions can outlive it. An invisible attack path. Solution: Govern shutdown: revoke credentials; remove secrets; assign an owner; sweep orphan identities; t",
-      "image": null,
-      "author": "Bob Rapp"
-    },
-    {
-      "title": "AI harm needs action, not spin. PROBLEM Tell affected people plainly: what happened; who was affected; what you’re doing; what to...",
-      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7526419277596282880-9MSt",
-      "date": "Wed, 11 Nov 2026 23:03:10 GMT",
-      "summary": "AI harm needs action, not spin. PROBLEM Tell affected people plainly: what happened; who was affected; what you’re doing; what to do next. Notify customers before or alongside press. Use one accountable spokesperson, consistent channels, and accessible languages and formats. Noti",
-      "image": null,
-      "author": "Bob Rapp"
-    },
-    {
-      "title": "It's Veterans Day and AIGovOps Meetup Day. I happen to be a veteran myself so I do kind of like this day. We expect to pack out AI...",
-      "link": "https://www.linkedin.com/posts/bobrapp_activity-7526353319183896576-4sUF",
-      "date": "Wed, 11 Nov 2026 18:41:04 GMT",
-      "summary": "It's Veterans Day and AIGovOps Meetup Day. I happen to be a veteran myself so I do kind of like this day. We expect to pack out AI House today but technically there is still room to join in person and online. We start at 2pm Pacific and start streaming at 3pm. Register on Luma an",
       "image": null,
       "author": "Bob Rapp"
     }
