@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https:; script-src 'self' 'unsafe-inline' https://plausible.io https://www.aigovops-foundation.com https://community.aigovops-foundation.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https:; frame-src https://aigovops-foundation.github.io https://buy.stripe.com; connect-src 'self' https://plausible.io https://community.aigovops-foundation.com https://raw.githubusercontent.com; object-src 'none'; base-uri 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Free AI Programs at Bachelor's, Master's and PhD Level | AiGovOps Foundation Academy</title>
+  <link rel="canonical" href="https://www.aigovops-foundation.com/learning/university-ai-courses/" />
+  <meta name="description" content="Three free self-study programs in AI, at Bachelor's, Master's and PhD level, built from 26 free courses by 12 universities in the QS World University Rankings 2027 top 100: MIT, Stanford, Harvard, Berkeley, CMU, UCL, TUM, Toronto, Tokyo and more. Not degrees." />
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png" />
+  <meta property="og:title" content="Study AI Like a Top-University Student, Free | AiGovOps Foundation Academy" />
+  <meta property="og:description" content="Free Bachelor's, Master's and PhD-level programs in AI, built from 26 free courses by QS top-100 universities." />
+  <meta property="og:image" content="https://www.aigovops-foundation.com/images/wren/cafe-og.jpg" />
+  <meta property="og:url" content="https://www.aigovops-foundation.com/learning/university-ai-courses/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="/css/style.css?v=20261011b" />
+  <link rel="stylesheet" href="/fonts/fonts.css?v=20261011b" />
+  <link rel="stylesheet" href="/css/garden.css?v=20261011b" />
+  <link rel="stylesheet" href="/css/wren-cafe.css?v=20261011b" />
+  <script defer data-domain="aigovops-foundation.com" src="https://plausible.io/js/script.js"></script>
+<style>
+/* ── Free AI programs — three self-study programs (Bachelor's, Master's, PhD level) built from free courses
+   by QS top-100 universities, in the Wren Café layer. Designed on the Claude Design canvas "Free AI courses from
+   top universities — page redesign". Layout: hero with the program ladder, a program switch (script only),
+   three programs of stages and course cards, each ending in a capstone, how we built them, one next step.
+   Every class carries uc-. ── */
+.uc{display:block;background:var(--wc-cream);color:var(--wc-charcoal);font-family:var(--wc-sans);font-size:17px;line-height:1.6;padding-bottom:56px}
+.uc :where(*,*::before,*::after){box-sizing:border-box}
+.uc :where(p,h1,h2,h3,h4,ol,li,dl,dt,dd){margin:0;padding:0}
+.uc :where(a){color:var(--wc-green-ink);text-underline-offset:3px}
+.uc :focus-visible{outline:var(--wc-focus);outline-offset:var(--wc-focus-offset)}
+.uc-wrap{max-width:1180px;margin:0 auto;padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px))}
+.uc-mono{font-family:var(--wc-mono);font-weight:600;font-size:.75rem;letter-spacing:.14em;text-transform:uppercase}
+.uc-hero{display:flex;flex-wrap:wrap;gap:40px 56px;align-items:center;padding-block:56px 44px}
+.uc-hero-text{flex:999 1 540px;min-width:0;display:flex;flex-direction:column;gap:18px}
+.uc-eyebrow{color:var(--wc-green-ink)}
+.uc-eyebrow a{color:inherit}
+.uc-h1{font-family:var(--wc-serif);font-weight:560;font-size:clamp(2.4rem,5.2vw,4.1rem);line-height:1.06;letter-spacing:-.015em;text-wrap:balance}
+.uc-lede{max-width:58ch;color:var(--wc-ink-soft);font-size:1.16rem;text-wrap:pretty}
+.uc-plain{max-width:58ch;font-weight:600}
+.uc-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(120px,100%),1fr));gap:12px;max-width:600px;margin-top:6px}
+.uc-stats div{border-top:2px solid var(--wc-charcoal);padding-top:10px}
+.uc-stats dt{color:var(--wc-ink-soft);letter-spacing:.12em}
+.uc-stats dd{font-family:var(--wc-serif);font-weight:600;font-size:2.1rem;line-height:1.1;margin-top:2px}
+.uc-ladder{flex:1 1 360px;min-width:0;background:var(--wc-deep-cream);border-radius:var(--wc-r-door);padding:28px 24px 24px;display:flex;flex-direction:column;gap:14px}
+.uc-ladder-line{font-family:var(--wc-serif);font-style:italic;font-weight:500;font-size:1.15rem;color:var(--wc-coffee)}
+.uc-rungs{position:relative;padding:4px 22px;display:flex;flex-direction:column;gap:14px}
+.uc-rungs::before,.uc-rungs::after{content:"";position:absolute;top:-6px;bottom:-6px;width:5px;border-radius:3px;background:var(--wc-charcoal)}
+.uc-rungs::before{left:8px}.uc-rungs::after{right:8px}
+.uc-rung{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;background:#FFFFFF;border:1px solid var(--wc-card-line);border-radius:var(--wc-r-card);color:var(--wc-charcoal)!important;text-decoration:none!important;transition:transform .18s,box-shadow .18s}
+.uc-rung:hover{transform:translateX(4px);box-shadow:var(--wc-shadow-sm)}
+.uc-rung-first{border:1.5px solid var(--wc-green)}
+.uc-rung-name{display:flex;flex-direction:column;gap:2px;min-width:0}
+.uc-rung-name .uc-mono{color:var(--wc-green-ink);letter-spacing:.12em}
+.uc-rung-name b{font-family:var(--wc-serif);font-weight:600;font-size:1.2rem;line-height:1.2}
+.uc-rung-count{display:flex;flex-direction:column;align-items:flex-end;gap:6px;white-space:nowrap;font-weight:600;font-size:15px;color:var(--wc-ink-soft)}
+.uc-first{color:#FFFFFF;background:var(--wc-orange-ink);border-radius:999px;padding:3px 9px;letter-spacing:.1em}
+.uc-switch{border-block:1px solid var(--wc-line);background:#FFFFFF}
+.uc-switch .uc-wrap{padding-block:18px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px}
+.uc-pills{display:flex;flex-wrap:wrap;gap:8px}
+.uc-pill{min-height:44px;padding:8px 18px;border-radius:999px;border:1.5px solid rgba(43,43,40,.22);background:#FFFFFF;color:var(--wc-charcoal);font:600 15.5px/1.2 var(--wc-sans);cursor:pointer}
+.uc-pill[aria-pressed="true"]{background:var(--wc-green);border-color:var(--wc-green);color:#FFFFFF}
+.uc-showing{font-size:15px;color:var(--wc-ink-soft)}
+.uc-program{padding-top:64px;scroll-margin-top:80px}
+.uc-program-head{display:flex;flex-direction:column;gap:14px;padding-bottom:26px;border-bottom:2px solid var(--wc-charcoal)}
+.uc-tag{font-family:var(--wc-mono);font-weight:600;font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--wc-orange-ink)}
+.uc-tag-green{color:var(--wc-green-ink)}
+.uc-program-head h2{font-family:var(--wc-serif);font-weight:700;font-size:clamp(1.8rem,3.4vw,2.7rem);line-height:1.12;letter-spacing:-.01em;text-wrap:balance}
+.uc-who{max-width:70ch;color:var(--wc-ink-soft);font-size:1.08rem}
+.uc-map{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin-top:6px!important}
+.uc-map li{display:flex;align-items:center;gap:8px;background:#FFFFFF;border:1px solid var(--wc-line);border-radius:999px;padding:5px 14px 5px 6px;font-weight:600;font-size:14.5px}
+.uc-map li span{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:26px;padding:0 6px;border-radius:999px;background:var(--wc-green);color:#FFFFFF;font-family:var(--wc-mono);font-size:.75rem}
+.uc-stage{padding-top:34px;display:flex;flex-direction:column;gap:16px}
+.uc-stage-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px}
+.uc-stage-head h3{display:flex;align-items:baseline;gap:12px;font-family:var(--wc-serif);font-weight:600;font-size:1.45rem;line-height:1.2}
+.uc-stage-head h3 span{font-family:var(--wc-mono);font-size:.8rem;font-weight:600;color:var(--wc-green-ink);letter-spacing:.08em;text-transform:uppercase}
+.uc-rule{font-family:var(--wc-mono);font-weight:600;font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:var(--wc-orange-ink)}
+.uc-group{display:flex;flex-direction:column;gap:10px}
+.uc-track{font-weight:700;font-size:15.5px;margin-top:4px!important}
+.uc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:16px}
+.uc-card{background:#FFFFFF;border:1px solid var(--wc-card-line);border-radius:var(--wc-r-card);box-shadow:var(--wc-shadow-sm);padding:20px 20px 18px;display:flex;flex-direction:column;gap:10px;min-width:0;transition:transform .18s,box-shadow .18s}
+.uc-card:hover{transform:translateY(-4px);box-shadow:var(--wc-shadow)}
+.uc-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.uc-uni{font-family:var(--wc-mono);font-weight:600;font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:var(--wc-ink-soft);min-width:0}
+.uc-rank{flex-shrink:0;font-family:var(--wc-mono);font-weight:600;font-size:.75rem;letter-spacing:.06em;color:var(--wc-green-ink);background:var(--wc-deep-cream);border-radius:999px;padding:3px 10px}
+.uc-card h4{font-family:var(--wc-serif);font-weight:600;font-size:1.22rem;line-height:1.22;text-wrap:balance;overflow-wrap:anywhere}
+.uc-chips{display:flex;flex-wrap:wrap;gap:6px}
+.uc-chip{font-size:13.5px;font-weight:600;color:var(--wc-ink-soft);border:1px solid rgba(43,43,40,.25);border-radius:999px;padding:2px 10px}
+.uc-chip-opt{color:var(--wc-orange-ink);border-color:rgba(156,78,18,.45)}
+.uc-free{display:flex;gap:10px;align-items:flex-start;border-top:1px solid rgba(43,43,40,.1);padding-top:10px!important;font-size:15.5px;line-height:1.5;color:var(--wc-ink-soft)}
+.uc-free b{color:var(--wc-charcoal)}
+.uc-ico{width:20px;height:20px;flex-shrink:0;margin-top:3px;fill:none;stroke:var(--wc-green-ink);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.uc-when{font-size:14.5px;color:var(--wc-ink-soft)}
+.uc-go{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--wc-green);color:var(--wc-green-ink)!important;font-weight:600;font-size:15px;text-decoration:none!important;transition:background .15s,color .15s}
+.uc-go:hover{background:var(--wc-green-deep);border-color:var(--wc-green-deep);color:#FFFFFF!important}
+.uc-arrow{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.uc-cap{margin-top:34px;background:var(--wc-deep-cream);border-radius:var(--wc-r-door);padding:28px 30px;display:flex;flex-wrap:wrap;gap:18px 36px;align-items:center;justify-content:space-between}
+.uc-cap-text{flex:999 1 460px;min-width:0;display:flex;flex-direction:column;gap:8px}
+.uc-cap-text h3{font-family:var(--wc-serif);font-style:italic;font-weight:500;font-size:1.6rem;line-height:1.2}
+.uc-cap-text p:last-child{color:var(--wc-ink-soft);max-width:66ch}
+.uc-cap-links{flex:1 1 240px;display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.uc-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--wc-green);background:var(--wc-green);color:#FFFFFF!important;font-weight:600;font-size:15.5px;line-height:1.2;text-decoration:none!important;transition:background .15s,border-color .15s}
+.uc-btn:hover{background:var(--wc-green-deep);border-color:var(--wc-green-deep)}
+.uc-how{margin-top:80px;background:var(--wc-deep-cream)}
+.uc-how .uc-wrap{padding-block:48px;display:flex;flex-direction:column;gap:22px}
+.uc-how h2,.uc-next h2{font-family:var(--wc-serif);font-weight:700;font-size:clamp(1.4rem,2.5vw,2rem);line-height:1.2}
+.uc-how-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:22px 28px}
+.uc-how-grid div{display:flex;flex-direction:column;gap:8px}
+.uc-how-grid svg{width:26px;height:26px;fill:none;stroke:var(--wc-green-ink);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.uc-how-grid b{font-weight:700}
+.uc-how-grid p{color:var(--wc-ink-soft);font-size:16px}
+.uc-next{padding-block:56px 16px}
+.uc-next-box{background:#FFFFFF;border:1px solid var(--wc-card-line);border-radius:var(--wc-r-door);box-shadow:var(--wc-shadow);padding:36px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 32px}
+.uc-next-text{flex:999 1 420px;min-width:0;display:flex;flex-direction:column;gap:8px}
+.uc-next h2{font-style:italic;font-weight:500;font-size:clamp(1.5rem,2.8vw,2.1rem)}
+.uc-next-text p:last-child{color:var(--wc-ink-soft);max-width:52ch}
+.uc-btn-big{min-height:48px;padding:0 24px;font-size:16.5px}
+.uc-fine{padding-block:24px 0;display:flex;flex-direction:column;gap:10px;color:var(--wc-ink-soft);font-size:14.5px}
+.uc-fine p{max-width:90ch}
+.uc-aitag{align-self:flex-start;font-family:var(--wc-mono);font-size:.75rem;font-weight:600;letter-spacing:.06em;padding:4px 9px;border:1.5px solid var(--wc-ink-soft);border-radius:6px}
+@media (prefers-reduced-motion: reduce){.uc *{transition:none!important}.uc-card:hover,.uc-rung:hover{transform:none}}
+</style>
+</head>
+<body>
+<a href="#main-content" class="skip-link">Skip to main content</a>
+<header class="site-header">
+  <div class="container nav-inner">
+    <a href="/index.html" class="logo-link">
+      <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" style="height:38px;width:38px;flex-shrink:0">
+        <title>AiGovOps Foundation</title>
+        <circle cx="100" cy="100" r="96" fill="#071a12"/>
+        <circle cx="100" cy="100" r="96" fill="none" stroke="#1d9e75" stroke-width="1.5"/>
+        <rect x="78" y="41" width="44" height="52" rx="1.5" fill="#0a3d2a"/>
+        <ellipse cx="100" cy="60" rx="7" ry="9" fill="#5dcaa5" opacity="0.75"/>
+        <ellipse cx="100" cy="57" rx="4" ry="6" fill="#9fe1cb" opacity="0.95"/>
+        <path d="M78 93 L84 111 L116 111 L122 93 Z" fill="#0f6e56"/>
+      </svg>
+    </a>
+    <nav class="main-nav">
+      <a href="/index.html">Home</a>
+      <a href="/library.html">Library</a>
+      <a href="/open-source.html">Open source</a>
+      <a href="/blog.html">Blog</a>
+      <a href="https://community.aigovops-foundation.com/signin.html" class="nav-join">Become a member</a>
+    </nav>
+    <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">&#9776;</button>
+  </div>
+</header>
+
+<main id="main-content" class="uc">
+  <div class="uc-wrap">
+    <section class="uc-hero" aria-labelledby="uc-h1">
+      <div class="uc-hero-text">
+        <p class="uc-mono uc-eyebrow"><a href="/academy.html#learn">Academy</a> · Learn · Free programs</p>
+        <h1 class="uc-h1" id="uc-h1">Study AI Like a Top-University Student, Free</h1>
+        <p class="uc-lede">Three self-study programs, at Bachelor's, Master's and PhD level, built only from free courses that universities in the QS World University Rankings 2027 top 100 publish for anyone. Each is laid out like a university program: foundations, a core, a specialization and a capstone.</p>
+        <p class="uc-plain">No fees, no enrolling, and no degree. The learning is real; the credential isn't.</p>
+        <dl class="uc-stats"><div><dt class="uc-mono">Programs</dt><dd>3</dd></div><div><dt class="uc-mono">Courses</dt><dd>26</dd></div><div><dt class="uc-mono">Universities</dt><dd>12</dd></div><div><dt class="uc-mono">Countries</dt><dd>7</dd></div></dl>
+      </div>
+      <nav class="uc-ladder" aria-label="The three programs">
+        <p class="uc-ladder-line">Three programs, one ladder. Start at the bottom, or wherever you stand.</p>
+        <div class="uc-rungs">
+          <a class="uc-rung" href="#phd" data-ev="University courses: Ladder PhD"><span class="uc-rung-name"><span class="uc-mono">PhD level</span><b>To the research frontier</b></span><span class="uc-rung-count">6 courses</span></a>
+          <a class="uc-rung" href="#masters" data-ev="University courses: Ladder Masters"><span class="uc-rung-name"><span class="uc-mono">Master's level</span><b>Core, then a track</b></span><span class="uc-rung-count">10 courses</span></a>
+          <a class="uc-rung uc-rung-first" href="#bachelors" data-ev="University courses: Ladder Bachelors"><span class="uc-rung-name"><span class="uc-mono">Bachelor's level</span><b>Start here</b></span><span class="uc-rung-count"><span class="uc-mono uc-first">First rung</span>10 courses</span></a>
+        </div>
+      </nav>
+    </section>
+  </div>
+
+  <section class="uc-switch" id="uc-switch" aria-label="Choose a program" hidden>
+    <div class="uc-wrap">
+      <div class="uc-pills" role="group" aria-label="Show program">
+        <button type="button" class="uc-pill" data-show="all" aria-pressed="true">All three programs</button>
+        <button type="button" class="uc-pill" data-show="bachelors" aria-pressed="false">Bachelor’s</button>
+        <button type="button" class="uc-pill" data-show="masters" aria-pressed="false">Master’s</button>
+        <button type="button" class="uc-pill" data-show="phd" aria-pressed="false">PhD</button>
+      </div>
+      <p class="uc-showing" id="uc-showing" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <div class="uc-wrap">
+      <section class="uc-program" id="bachelors" aria-labelledby="h-bachelors" data-program="bachelors">
+        <div class="uc-program-head">
+          <p class="uc-tag">Program 1 · Bachelor’s level</p>
+          <h2 id="h-bachelors">A Free Bachelor’s-Level Program in AI</h2>
+          <p class="uc-who">For anyone starting out. It assumes high school algebra and trigonometry, and no programming. Four stages: programming, the math, AI, then deep learning, with a capstone at the end.</p>
+          <ol class="uc-map" aria-label="Program structure"><li><span>1</span>Programming and computer science</li><li><span>2</span>The math under machine learning</li><li><span>3</span>Artificial intelligence</li><li><span>4</span>Deep learning</li><li><span>✓</span>Capstone</li></ol>
+        </div>
+        <div class="uc-stage">
+          <div class="uc-stage-head"><h3><span>Stage 1</span>Programming and computer science</h3><p class="uc-rule">Take both, in order</p></div>
+          <div class="uc-group">
+          <div class="uc-grid">
+            <article class="uc-card">
+              <div class="uc-top"><p class="uc-uni">Harvard University</p><p class="uc-rank">QS #5</p></div>
+              <h4>CS50x: CS50’s Introduction to Computer Science</h4>
+              
+              <p class="uc-free"><svg class="uc-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg><span><b>Free:</b> the whole course as OpenCourseWare: lectures, problem sets and a final project; a certificate costs extra on edX</span></p>
+              <p class="uc-when">Self-paced; no programming experience needed</p>
+              <a class="uc-go" href="https://cs50.harvard.edu/x/" target="_blank" rel="noopener" aria-label="Open CS50x: CS50’s Introduction to Computer Science, Harvard University (opens in a new tab)" data-ev="University courses: cs50x">Open the course <svg class="uc-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7"/><path d="M9 7h8v8"/></svg></a>
+            </article>
+            <article class="uc-card">
+              <div class="uc-top"><p class="uc-uni">MIT</p><p class="uc-rank">QS #1</p></div>
+              <h4>6.006 Introduction to Algorithms</h4>
+              
+              <p class="uc-free"><svg class="uc-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg><span><b>Free:</b> lecture videos, notes, and problem sets and exams with solutions</span></p>
+              <p class="uc-when">Spring 2020</p>
+              <a class="uc-go" href="https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/" target="_blank" rel="noopener" aria-label="Open 6.006 Introduction to Algorithms, MIT (opens in a new tab)" data-ev="University courses: mit6006">Open the course <svg class="uc-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7"/><path d="M9 7h8v8"/></svg></a>
+            </article>
+          </div></div>
+        </div>
+        <div class="uc-stage">
+          <div class="uc-stage-head"><h3><span>Stage 2</span>The math under machine learning</h3><p class="uc-rule">Take all three, in order</p></div>
+          <div class="uc-group">
+          <div class="uc-grid">
+            <article class="uc-card">
+              <div class="uc-top"><p class="uc-uni">MIT</p><p class="uc-rank">QS #1</p></div>
+              <h4>18.01SC Single Variable Calculus</h4>
+              
+              <p class="uc-free"><svg class="uc-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg><span><b>Free:</b> lecture and recitation videos, notes, and problem sets and exams with solutions, built for independent study</span></p>
+              <p class="uc-when">OCW Scholar, Fall 2010; assumes high school algebra and trigonometry</p>
+              <a class="uc-go" href="https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/" target="_blank" rel="noopener" aria-label="Open 18.01SC Single Variable Calculus, MIT (opens in a new tab)" data-ev="University courses: mit1801">Open the course <svg class="uc-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7"/><path d="M9 7h8v8"/></svg></a>
+            </article>
+            <article class="uc-card">
+              <div class="uc-top"><p class="uc-uni">MIT</p><p class="uc-rank">QS #1</p></div>
+              <h4>18.06SC Linear Algebra (Gilbert Strang)</h4>
+              
+              <p class="uc-free"><svg class="uc-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg><span><b>Free:</b> every lecture on video, summary notes and problem-solving videos</span></p>
+              <p class="uc-when">OCW Scholar, Fall 2011</p>
+              <a class="uc-go" href="https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/" target="_blank" rel="noopener" aria-label="Open 18.06SC Linear Algebra (Gilbert Strang), MIT (opens in a new tab)" data-ev="University courses: mit1806">Open the course <svg class="uc-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7"/><path d="M9 7h8v8"/></svg></a>
+            </article>
+            <article class="uc-card">
+              <div class="uc-top"><p class="uc-uni">Harvard University</p><p class="uc-rank">QS #5</p></div>
+              <h4>Stat 110 Probability (Joe Blitzstein)</h4>
+              
+              <p class="uc-free"><svg class="uc-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg><span><b>Free:</b> lecture videos on YouTube, a free online edition of the textbook, and a free edX course</span></p>
+              <p class="uc-when">Needs single-variable calculus and some matrices</p>
+              <a class="uc-go" href="https://stat110.hsites.harvard.edu/" target="_blank" rel="noopener" aria-label="Open Stat 110 Probability (Joe Blitzstein), Harvard University (opens in a new tab)" data-ev="University courses: stat110">Open the course <svg class="uc-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7"/><path d="M9 7h8v8"/></svg></a>
+            </article>
+          </div></div>
+        </div>
+        <div class="uc-stage">
+          <div class="uc-stage-head"><h3><span>Stage 3</span>Artificial intelligence</h3><p class="uc-rule">Take CS50 AI and CS 188</p></div>
+          <div class="uc-group">
+          <div class="uc-grid">
+            <article class="uc-card">
+              <div class="uc-top"><p class="uc-uni">Harvard University</p><p class="uc-rank">QS #5</p></div>
+              <h4>CS50’s Introduction to Artificial Intelligence with Python</h4>
+              
+              <p class="uc-free"><svg class="uc-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg><span><b>Free:</b> audit it on edX at no cost; a certificate costs extra</span></p>
+              <p class="uc-when">Self-paced, about 7 weeks at 10–30 hours a week</p>
+              <a class="uc-go" href="https://pll.harvard.edu/course/cs50s-introduction-artificial-intelligence-python" target="_blank" rel="noopener" aria-label="Open CS50’s Introduction to Artificial Intelligence with Python, Harvard University (opens in a new tab)" data-ev="University courses: cs50ai">Open the course <svg class="uc-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7"/><path d="M9 7h8v8"/></svg></a>
+            </article>
+            <article class="uc-card">
+              <div class="uc-top"><p class="uc-uni">UC Berkeley</p><p class="uc-rank">QS =20</p></div>
+              <h4>CS 188 Introduction to Artificial Intelligence</h4>
+              
+              <p class="uc-free"><svg class="uc-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg><span><b>Free:</b> slides, lecture videos, the Pac-Man projects and past exams, open for self-study</span></p>
+              <p class="uc-when">Videos from 2012–2014; projects still used today</p>
+              <a class="uc-go" href="https://ai.berkeley.edu/" target="_blank" rel="noopener" aria-label="Open CS 188 Introduction to Artificial Intelligence, UC Berkeley (opens in a new tab)" data-ev="University courses: cs188">Open the course <svg class="uc-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7"/><path d="M9 7h8v8"/></svg></a>
+            </article>
+            <article class="uc-card">
+              <div class="uc-top"><p class="uc-uni">MIT</p><p class="uc-rank">QS #1</p></div>
+              <h4>6.034 Artificial Intelligence (OpenCourseWare)</h4>
+              <p class="uc-chips"><span class="uc-chip uc-chip-opt">Optional</span></p>
+              <p class="uc-free"><svg class="uc-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg><span><b>Free:</b> video lectures and course materials under a Creative Commons license (CC BY-NC-SA)</span></p>
+              <p class="uc-when">Fall 2010 recording, a classic</p>
+              <a class="uc-go" href="https://ocw.mit.edu/courses/6-034-artificial-intelligence-fall-2010/" target="_blank" rel="noopener" aria-label="Open 6.034 Artificial Intelligence (OpenCourseWare), MIT (opens in a new tab)" data-ev="University courses: mit6034">Open the course <svg class="uc-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7"/><path d="M9 7h8v8"/></svg></a>
+            </article>
+          </div></div>
+        </div>
+        <div class="uc-stage">
+          <div class="uc-stage-head"><h3><span>Stage 4</span>Deep learning</h3><p class="uc-rule">Take 6.S191</p></div>
+          <div class="uc-group">
+          <div class="uc-grid">
+            <article class="uc-card">
+              <div class="uc-top"><p class="uc-uni">MIT</p><p class="uc-rank">QS #1</p></div>
+              <h4>6.S191 Introduction to Deep Learning</h4>
+              
+              <p class="uc-free"><svg class="uc-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg><span><b>Free:</b> lecture videos, slides and software labs</span></p>
+              <p class="uc-when">2026 edition</p>
+              <a class="uc-go" href="https://introtodeeplearning.com/" target="_blank" rel="noopener" aria-label="Open 6.S191 Introduction to Deep Learning, MIT (opens in a new tab)" data-ev="University courses: mit6s191">Open the course <svg class="uc-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7"/><path d="M9 7h8v8"/></svg></a>
+            </article>
+            <article class="uc-card">
+              <div class="uc-top"><p class="uc-uni">National Taiwan University</p><p class="uc-rank">QS #54</p></div>
+              <h4>Introduction to Generative AI and Machine Learning (Hung-yi Lee)</h4>
+              <p class="uc-chips"><span class="uc-chip uc-chip-opt">Optional</span><span class="uc-chip">Taught in Mandarin</span></p>
+              <p class="uc-free"><svg class="uc-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg><span><b>Free:</b> lectures on YouTube and the course page</span></p>
+              <p class="uc-when">Fall 2025</p>
+              <a class="uc-go" href="https://speech.ee.ntu.edu.tw/~hylee/GenAI-ML/2025-fall.php" target="_blank" rel="noopener" aria-label="Open Introduction to Generative AI and Machine Learning (Hung-yi Lee), National Taiwan University (opens in a new tab)" data-ev="University courses: ntu">Open the course <svg class="uc-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7"/><path d="M9 7h8v8"/></svg></a>
+            </article>
+          </div></div>
+        </div>
+        <div class="uc-cap">
+          <div class="uc-cap-text"><p class="uc-tag uc-tag-green">Capstone</p><h3>Build something, then govern it.</h3><p>Your CS50x final project is the build. Then run it through the Foundation’s Practice Level 100 worksheet: one hour on a real case, a rule in your own words and a signed receipt.</p></div>
+          <div class="uc-cap-links"><a class="uc-btn" href="https://practice.aigovops-foundation.com/levels/100-begin/WORKSHEET.html" target="_blank" rel="noopener" data-ev="University courses: Practice Level 100 · Begin">Practice Level 100 · Begin</a></div>
+        </div>
+      </section>
+      <section class="uc-program" id="masters" aria-labelledby="h-masters" data-program="masters">
+        <div class="uc-program-head">
+          <p class="uc-tag">Program 2 · Master’s level</p>
+          <h2 id="h-masters">A Free Master’s-Level Program in AI</h2>
+          <p class="uc-who">For anyone who has finished the Bachelor’s-level program, or has the same programming, calculus, linear algebra and probability. A shared core first, then one track in depth.</p>
+          <ol class="uc-map" aria-label="Program structure"><li><span>1</span>Core: machine learning</li><li><span>2</span>Core: deep learning</li><li><span>3</span>Specialize</li><li><span>✓</span>Capstone</li></ol>
+        </div>
+        <div class="uc-stage">
+          <div class="uc-stage-head"><h3><span>Stage 1</span>Core: machine learning</h3><p class="uc-rule">Take CS229</p></div>
+          <div class="uc-group">
+          <div class="uc-grid">
+            <article class="uc-card">
+              <div class="uc-top"><p class="uc-uni">Stanford University</p><p class="uc-rank">QS =2</p></div>
+              <h4>CS229 Machine Learning</h4>
+              
+              <p class="uc-free"><svg class="uc-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg><span><b>Free:</b> the full 2018 lecture series on YouTube and the lecture notes; some current class files need a Stanford login</span></p>
+              <p class="uc-when">Autumn 2018 lectures</p>
+              <a class="uc-go" href="https://cs229.stanford.edu/" target="_blank" rel="noopener" aria-label="Open CS229 Machine Learning, Stanford University (opens in a new tab)" data-ev="University courses: cs229">Open the course <svg class="uc-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7"/><path d="M9 7h8v8"/></svg></a>
+            </article>
+          </div></div>
+        </div>
+        <div class="uc-stage">
+          <div class="uc-stage-head"><h3><span>Stage 2</span>Core: deep learning</h3><p class="uc-rule">Choose one of the four</p></div>
+          <div class="uc-group">
+          <div class="uc-grid">
+            <article class="uc-card">
+              <div class="uc-top"><p class="uc-uni">Carnegie Mellon University</p><p class="uc-rank">QS #55</p></div>
+              <h4>11-785 Introduction to Deep Learning</h4>
+              
+              <p class="uc-free"><svg class="uc-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg><span><b>Free:</b> lecture videos on YouTube and the course site</span></p>
+              <p class="uc-when">Every semester</p>
+              <a class="uc-go" href="https://deeplearning.cs.cmu.edu/" target="_blank" rel="noopener" aria-label="Open 11-785 Introduction to Deep Learning, Carnegie Mellon University (opens in a new tab)" data-ev="University courses: cmu11785">Open the course <svg class="uc-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7"/><path d="M9 7h8v8"/></svg></a>
+            </article>
+            <article class="uc-card">
+              <div class="uc-top"><p class="uc-uni">New York University</p><p class="uc-rank">QS #58</p></div>
+              <h4>DS-GA 1008 Deep Learning (Yann LeCun, Alfredo Canziani)</h4>
+              
+              <p class="uc-free"><svg class="uc-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg><span><b>Free:</b> captioned lecture videos, slides, PyTorch notebooks and written notes</span></p>
+              <p class="uc-when">Spring 2021</p>
+              <a class="uc-go" href="https://atcold.github.io/NYU-DLSP21/" target="_blank" rel="noopener" aria-label="Open DS-GA 1008 Deep Learning (Yann LeCun, Alfredo Canziani), New York University (opens in a new tab)" data-ev="University courses: nyu">Open the course <svg class="uc-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7"/><path d="M9 7h8v8"/></svg></a>
+            </article>
+            <article class="uc-card">
+              <div class="uc-top"><p class="uc-uni">Technical University of Munich</p><p class="uc-rank">QS #25</p></div>
+              <h4>I2DL Introduction to Deep Learning</h4>
+              
+              <p class="uc-free"><svg class="uc-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg><span><b>Free:</b> lectures and exercises, open to learners outside TUM</span></p>
+              <p class="uc-when">Current semester</p>
+              <a class="uc-go" href="https://niessner.github.io/I2DL/" target="_blank" rel="noopener" aria-label="Open I2DL Introduction to Deep Learning, Technical University of Munich (opens in a new tab)" data-ev="University courses: i2dl">Open the course <svg class="uc-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7"/><path d="M9 7h8v8"/></svg></a>
+            </article>
+            <article class="uc-card">
+              <div class="uc-top"><p class="uc-uni">University of Toronto</p><p class="uc-rank">QS #32</p></div>
+              <h4>CSC413/2516 Neural Networks and Deep Learning</h4>
+              
+              <p class="uc-free"><svg class="uc-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg><span><b>Free:</b> slides, Roger Grosse’s course notes and notebooks</span></p>
+              <p class="uc-when">Winter 2023 site</p>
+              <a class="uc-go" href="https://uoft-csc413.github.io/2023" target="_blank" rel="noopener" aria-label="Open CSC413/2516 Neural Networks and Deep Learning, University of Toronto (opens in a new tab)" data-ev="University courses: csc413">Open the course <svg class="uc-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7"/><path d="M9 7h8v8"/></svg></a>
+            </article>
+            <article class="uc-card">
+              <div class="uc-top"><p class="uc-uni">University of Amsterdam</p><p class="uc-rank">QS #60</p></div>
+              <h4>Deep Learning 1 and 2 tutorials (MSc AI)</h4>
+              <p class="uc-chips"><span class="uc-chip uc-chip-opt">Optional</span></p>
+              <p class="uc-free"><svg class="uc-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg><span><b>Free:</b> Jupyter notebook tutorials</span></p>
+              <p class="uc-when">Pairs with any of the four</p>
+              <a class="uc-go" href="https://uvadlc-notebooks.readthedocs.io/" target="_blank" rel="noopener" aria-label="Open Deep Learning 1 and 2 tutorials (MSc AI), University of Amsterdam (opens in a new tab)" data-ev="University courses: uva">Open the course <svg class="uc-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7"/><path d="M9 7h8v8"/></svg></a>
+            </article>
+          </div></div>
+        </div>
+        <div class="uc-stage">
+          <div class="uc-stage-head"><h3><span>Stage 3</span>Specialize</h3><p class="uc-rule">Pick one track</p></div>
+          <div class="uc-group"><p class="uc-track">Track A · Language and large language models (take CS224N, then 11-711)</p>
+          <div class="uc-grid">
+            <article class="uc-card">
+              <div class="uc-top"><p class="uc-uni">Stanford University</p><p class="uc-rank">QS =2</p></div>
+              <h4>CS224N Natural Language Processing with Deep Learning</h4>
+              
+              <p class="uc-free"><svg class="uc-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg><span><b>Free:</b> lecture videos (latest Spring 2024), slides and assignments</span></p>
+              <p class="uc-when">Spring 2024 lectures</p>
+              <a class="uc-go" href="https://web.stanford.edu/class/cs224n/" target="_blank" rel="noopener" aria-label="Open CS224N Natural Language Processing with Deep Learning, Stanford University (opens in a new tab)" data-ev="University courses: cs224n">Open the course <svg class="uc-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7"/><path d="M9 7h8v8"/></svg></a>
+            </article>
+            <article class="uc-card">
+              <div class="uc-top"><p class="uc-uni">Carnegie Mellon University</p><p class="uc-rank">QS #55</p></div>
+              <h4>11-711 Advanced Natural Language Processing</h4>
+              
+              <p class="uc-free"><svg class="uc-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg><span><b>Free:</b> Fall 2024 lectures on YouTube; course site and assignments</span></p>
+              <p class="uc-when">Spring 2025 site</p>
+              <a class="uc-go" href="https://cmu-l3.github.io/anlp-spring2025" target="_blank" rel="noopener" aria-label="Open 11-711 Advanced Natural Language Processing, Carnegie Mellon University (opens in a new tab)" data-ev="University courses: cmu11711">Open the course <svg class="uc-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7"/><path d="M9 7h8v8"/></svg></a>
+            </article>
+            <article class="uc-card">
+              <div class="uc-top"><p class="uc-uni">The University of Tokyo</p><p class="uc-rank">QS #39</p></div>
+              <h4>Large Language Model course (Matsuo-Iwasawa Lab)</h4>
+              <p class="uc-chips"><span class="uc-chip uc-chip-opt">Optional</span><span class="uc-chip">Taught in Japanese</span></p>
+              <p class="uc-free"><svg class="uc-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg><span><b>Free:</b> the LLM course content, released free of charge; most of the lab’s courses are free, a few are paid</span></p>
+              <p class="uc-when">Released September 2024</p>
+              <a class="uc-go" href="https://weblab.t.u-tokyo.ac.jp/en/news/20240926" target="_blank" rel="noopener" aria-label="Open Large Language Model course (Matsuo-Iwasawa Lab), The University of Tokyo (opens in a new tab)" data-ev="University courses: tokyo">Open the course <svg class="uc-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7"/><path d="M9 7h8v8"/></svg></a>
+            </article>
+          </div></div>
+          <div class="uc-group"><p class="uc-track">Track B · Reinforcement learning (then Berkeley CS 285 at PhD level)</p>
+          <div class="uc-grid">
+            <article class="uc-card">
+              <div class="uc-top"><p class="uc-uni">UCL</p><p class="uc-rank">QS =8</p></div>
+              <h4>Reinforcement Learning (David Silver)</h4>
+              
+              <p class="uc-free"><svg class="uc-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg><span><b>Free:</b> ten lecture videos and slides</span></p>
+              <p class="uc-when">2015, still a standard start</p>
+              <a class="uc-go" href="https://www.davidsilver.uk/teaching/" target="_blank" rel="noopener" aria-label="Open Reinforcement Learning (David Silver), UCL (opens in a new tab)" data-ev="University courses: uclrl">Open the course <svg class="uc-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7"/><path d="M9 7h8v8"/></svg></a>
+            </article>
+          </div></div>
+        </div>
+        <div class="uc-cap">
+          <div class="uc-cap-text"><p class="uc-tag uc-tag-green">Capstone</p><h3>Ship a governed system.</h3><p>Build a project in your track, then take it through the Foundation’s Practice Levels 200 to 400: retrofit a rule onto it, hold it, and prove it.</p></div>
+          <div class="uc-cap-links"><a class="uc-btn" href="https://practice.aigovops-foundation.com/levels/200-retrofit/WORKSHEET.html" target="_blank" rel="noopener" data-ev="University courses: Practice Level 200 · Retrofit">Practice Level 200 · Retrofit</a><a class="uc-btn" href="https://practice.aigovops-foundation.com/levels/400-prove/WORKSHEET.html" target="_blank" rel="noopener" data-ev="University courses: Practice Level 400 · Prove it">Practice Level 400 · Prove it</a></div>
+        </div>
+      </section>
+      <section class="uc-program" id="phd" aria-labelledby="h-phd" data-program="phd">
+        <div class="uc-program-head">
+          <p class="uc-tag">Program 3 · PhD level</p>
+          <h2 id="h-phd">A Free PhD-Level Program in AI</h2>
+          <p class="uc-who">For anyone who has finished the Master’s-level program. A PhD is research under an advisor, and no page can give you that. This program takes you to the research frontier: depth first, then the seminars where the field is argued.</p>
+          <ol class="uc-map" aria-label="Program structure"><li><span>1</span>Qualifying depth</li><li><span>2</span>Research seminars</li><li><span>✓</span>Capstone</li></ol>
+        </div>
+        <div class="uc-stage">
+          <div class="uc-stage-head"><h3><span>Stage 1</span>Qualifying depth</h3><p class="uc-rule">Choose two</p></div>
+          <div class="uc-group">
+          <div class="uc-grid">
+            <article class="uc-card">
+              <div class="uc-top"><p class="uc-uni">Stanford University</p><p class="uc-rank">QS =2</p></div>
+              <h4>CS336 Language Modeling from Scratch</h4>
+              
+              <p class="uc-free"><svg class="uc-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg><span><b>Free:</b> lectures on YouTube; assignments on GitHub</span></p>
+              <p class="uc-when">Spring 2025</p>
+              <a class="uc-go" href="https://stanford-cs336.github.io/spring2025/" target="_blank" rel="noopener" aria-label="Open CS336 Language Modeling from Scratch, Stanford University (opens in a new tab)" data-ev="University courses: cs336">Open the course <svg class="uc-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7"/><path d="M9 7h8v8"/></svg></a>
+            </article>
+            <article class="uc-card">
+              <div class="uc-top"><p class="uc-uni">UC Berkeley</p><p class="uc-rank">QS =20</p></div>
+              <h4>CS 185/285 Deep Reinforcement Learning</h4>
+              
+              <p class="uc-free"><svg class="uc-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg><span><b>Free:</b> the Fall 2023 lecture recordings on YouTube and the course site</span></p>
+              <p class="uc-when">Fall 2023 recordings</p>
+              <a class="uc-go" href="https://rail.eecs.berkeley.edu/deeprlcourse/" target="_blank" rel="noopener" aria-label="Open CS 185/285 Deep Reinforcement Learning, UC Berkeley (opens in a new tab)" data-ev="University courses: cs285">Open the course <svg class="uc-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7"/><path d="M9 7h8v8"/></svg></a>
+            </article>
+            <article class="uc-card">
+              <div class="uc-top"><p class="uc-uni">MIT</p><p class="uc-rank">QS #1</p></div>
+              <h4>6.5940 TinyML and Efficient AI Computing (Song Han)</h4>
+              
+              <p class="uc-free"><svg class="uc-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg><span><b>Free:</b> slides and lecture videos</span></p>
+              <p class="uc-when">Fall 2026</p>
+              <a class="uc-go" href="https://hanlab.mit.edu/courses/2026-fall-65940" target="_blank" rel="noopener" aria-label="Open 6.5940 TinyML and Efficient AI Computing (Song Han), MIT (opens in a new tab)" data-ev="University courses: mit65940">Open the course <svg class="uc-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7"/><path d="M9 7h8v8"/></svg></a>
+            </article>
+          </div></div>
+        </div>
+        <div class="uc-stage">
+          <div class="uc-stage-head"><h3><span>Stage 2</span>Research seminars</h3><p class="uc-rule">Follow all three</p></div>
+          <div class="uc-group">
+          <div class="uc-grid">
+            <article class="uc-card">
+              <div class="uc-top"><p class="uc-uni">Stanford University</p><p class="uc-rank">QS =2</p></div>
+              <h4>CS25 Transformers United (seminar)</h4>
+              
+              <p class="uc-free"><svg class="uc-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg><span><b>Free:</b> anyone can audit the livestream, no sign-up; recordings go up on YouTube</span></p>
+              <p class="uc-when">V6, Spring 2026</p>
+              <a class="uc-go" href="https://web.stanford.edu/class/cs25/" target="_blank" rel="noopener" aria-label="Open CS25 Transformers United (seminar), Stanford University (opens in a new tab)" data-ev="University courses: cs25">Open the course <svg class="uc-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7"/><path d="M9 7h8v8"/></svg></a>
+            </article>
+            <article class="uc-card">
+              <div class="uc-top"><p class="uc-uni">UC Berkeley</p><p class="uc-rank">QS =20</p></div>
+              <h4>Advanced Large Language Model Agents (Dawn Song)</h4>
+              
+              <p class="uc-free"><svg class="uc-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg><span><b>Free:</b> lecture recordings, slides and the reading list for each lecture</span></p>
+              <p class="uc-when">Spring 2025 open course</p>
+              <a class="uc-go" href="https://rdi.berkeley.edu/adv-llm-agents/sp25" target="_blank" rel="noopener" aria-label="Open Advanced Large Language Model Agents (Dawn Song), UC Berkeley (opens in a new tab)" data-ev="University courses: llmagents">Open the course <svg class="uc-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7"/><path d="M9 7h8v8"/></svg></a>
+            </article>
+            <article class="uc-card">
+              <div class="uc-top"><p class="uc-uni">Harvard University</p><p class="uc-rank">QS #5</p></div>
+              <h4>CS 2881R AI Safety (Boaz Barak)</h4>
+              
+              <p class="uc-free"><svg class="uc-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg><span><b>Free:</b> lecture recordings on YouTube and the course site</span></p>
+              <p class="uc-when">Fall 2025</p>
+              <a class="uc-go" href="https://boazbk.github.io/mltheoryseminar/" target="_blank" rel="noopener" aria-label="Open CS 2881R AI Safety (Boaz Barak), Harvard University (opens in a new tab)" data-ev="University courses: cs2881r">Open the course <svg class="uc-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7"/><path d="M9 7h8v8"/></svg></a>
+            </article>
+          </div></div>
+        </div>
+        <div class="uc-cap">
+          <div class="uc-cap-text"><p class="uc-tag uc-tag-green">Capstone</p><h3>Ask one question and answer it in public.</h3><p>Pick one open question from the seminars. Reproduce one paper on it, write up what held and what didn’t, and publish it. Then put your result through Practice Level 400: prove it.</p></div>
+          <div class="uc-cap-links"><a class="uc-btn" href="https://practice.aigovops-foundation.com/levels/400-prove/WORKSHEET.html" target="_blank" rel="noopener" data-ev="University courses: Practice Level 400 · Prove it">Practice Level 400 · Prove it</a></div>
+        </div>
+      </section>
+  </div>
+
+  <section class="uc-how" aria-labelledby="uc-how">
+    <div class="uc-wrap">
+      <h2 id="uc-how">How we built these programs</h2>
+      <div class="uc-how-grid"><div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-4 10 4-10 4z"/><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/><path d="M22 9v6"/></svg><b>Only top-100 universities</b><p>Every course comes from a university in the QS World University Rankings 2027, published 18 June 2026. Ranks shown are QS 2027; &quot;=&quot; means a tie.</p></div><div><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg><b>Free without enrolling</b><p>A few ask for a free account, and some current class files are for enrolled students only. Each card says exactly what’s free.</p></div><div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h6a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H4z"/><path d="M20 5h-6a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h7z"/></svg><b>Our sequence, their courses</b><p>The order, the levels and the capstones are the Foundation’s suggestion. No university designed or endorses these programs, and none of them gives credit or a certificate through us.</p></div><div><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></svg><b>Checked 15 November 2026</b><p>Every link goes to the university’s own course page, checked on 15 November 2026. Offerings change; if one has moved, please tell us.</p></div></div>
+    </div>
+  </section>
+
+  <div class="uc-wrap">
+    <section class="uc-next" aria-labelledby="uc-next">
+      <div class="uc-next-box">
+        <div class="uc-next-text">
+          <p class="uc-mono uc-tag-green">Your next step</p>
+          <h2 id="uc-next">Learning AI so you can govern it?</h2>
+          <p>Try your first gate on one AI you already know. Ten minutes, no account.</p>
+        </div>
+        <a class="uc-btn uc-btn-big" href="https://community.aigovops-foundation.com/gate-check.html?src=university-courses" target="_blank" rel="noopener" data-ev="University courses: Next step Gate Check">Run the Gate Check</a>
+      </div>
+    </section>
+
+    <div class="uc-fine">
+      <span class="uc-aitag">Created using AI tools</span>
+      <p>These are the universities' courses, not the Foundation's, and these programs are not degrees. Listing a course isn't an endorsement by the university of the Foundation, or the other way round, and we receive nothing for it. Suggest a course: <a href="mailto:bob.rapp@aigovops.community?cc=ken.johnston@aigovops.community&amp;subject=University%20AI%20course%20suggestion">email Bob and Ken</a>. Rankings: <a href="https://www.qs.com/en-us/insights/qs-world-university-rankings" target="_blank" rel="noopener">QS World University Rankings 2027 results</a>.</p>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer site-footer--line">
+  <div class="footer-bottom">
+    <div class="container">
+      <p>© 2026 AiGovOps Foundation. All rights reserved. · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a> · <a href="mailto:bob.rapp@aigovops.community">Contact</a></p>
+    </div>
+  </div>
+</footer>
+<script>
+(function(){
+  var t = document.querySelector('.nav-toggle'), n = document.querySelector('.main-nav');
+  if (t && n) t.addEventListener('click', function(){ var o = n.classList.toggle('open'); t.setAttribute('aria-expanded', o); });
+  document.addEventListener('click', function(e){
+    var a = e.target.closest && e.target.closest('[data-ev]');
+    if (a && window.plausible) { try { window.plausible(a.getAttribute('data-ev')); } catch (_) {} }
+  });
+  // The program switch is an enhancement: every program is in the markup, so the page is whole without script.
+  var bar = document.getElementById('uc-switch'), out = document.getElementById('uc-showing');
+  var programs = [].slice.call(document.querySelectorAll('.uc-program'));
+  if (!bar || !out || !programs.length) return;
+  var pills = [].slice.call(bar.querySelectorAll('.uc-pill'));
+  var total = document.querySelectorAll('.uc-card').length;
+  function show(id){
+    var n = 0;
+    programs.forEach(function(p){
+      var on = id === 'all' || p.getAttribute('data-program') === id;
+      p.hidden = !on;
+      if (on) n += p.querySelectorAll('.uc-card').length;
+    });
+    pills.forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-show') === id)); });
+    out.textContent = id === 'all' ? 'Showing all three programs · ' + total + ' courses' : 'Showing ' + n + ' of ' + total + ' courses';
+  }
+  pills.forEach(function(b){ b.addEventListener('click', function(){ show(b.getAttribute('data-show')); }); });
+  bar.hidden = false;
+  show('all');
+})();
+</script>
+</body>
+</html>
