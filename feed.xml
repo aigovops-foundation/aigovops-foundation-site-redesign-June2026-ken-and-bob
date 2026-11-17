@@ -5,13 +5,21 @@
     <link>https://www.aigovops-foundation.com</link>
     <description>The latest posts from Ken Johnston and Bob Rapp on AI governance, policy-as-code, and open-source compliance tooling.</description>
     <language>en-us</language>
-    <lastBuildDate>Tue, 17 Nov 2026 05:22:49 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 17 Nov 2026 05:33:53 +0000</lastBuildDate>
     <atom:link href="https://www.aigovops-foundation.com/feed.xml" rel="self" type="application/rss+xml"/>
     <image>
       <url>https://www.aigovops-foundation.com/images/logo.png</url>
       <title>AiGovOps Foundation</title>
       <link>https://www.aigovops-foundation.com</link>
     </image>
+    <item><!-- content -->
+      <title>The word &quot;women&#x27;s&quot; — Amazon&#x27;s resume screener, and the test before the ranking</title>
+      <link>https://www.aigovops-foundation.com/blog/the-word-womens.html</link>
+      <guid isPermaLink="true">https://www.aigovops-foundation.com/blog/the-word-womens.html</guid>
+      <pubDate>Tue, 17 Nov 2026 09:00:00 +0000</pubDate>
+      <dc:creator>Bob Rapp</dc:creator>
+      <description>Amazon&#x27;s experimental resume-screening model, trained on ten years of its own résumés, learned to penalize the word &quot;women&#x27;s&quot;. Amazon scrapped it before it decided anything on its own. The gate is that bias from historical data is tested before any screen ranks human beings. Level 100, the beginning.</description>
+    </item>
     <item><!-- content -->
       <title>Asking the bot to check the bot — Mata v. Avianca, and the citations nobody opened</title>
       <link>https://www.aigovops-foundation.com/blog/asking-the-bot-to-check-the-bot.html</link>

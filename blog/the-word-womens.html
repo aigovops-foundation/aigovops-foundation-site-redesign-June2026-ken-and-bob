@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https:; script-src 'self' 'unsafe-inline' https://plausible.io https://www.aigovops-foundation.com https://community.aigovops-foundation.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https:; frame-src https://aigovops-foundation.github.io https://buy.stripe.com; connect-src 'self' https://plausible.io https://community.aigovops-foundation.com https://raw.githubusercontent.com; object-src 'none'; base-uri 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The word &quot;women&#x27;s&quot; — Amazon&#x27;s resume screener, and the test before the ranking | AiGovOps Foundation</title>
+  <meta name="description" content="Amazon&#x27;s experimental resume-screening model, trained on ten years of its own résumés, learned to penalize the word &quot;women&#x27;s&quot;. Amazon scrapped it before it decided anything on its own. The gate is that bias from historical data is tested before any screen ranks human beings. Level 100, the beginning." />
+  <link rel="canonical" href="https://www.aigovops-foundation.com/blog/the-word-womens.html" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../images/favicon-32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../images/apple-touch-icon.png" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="The word &quot;women&#x27;s&quot; — Amazon&#x27;s resume screener, and the test before the ranking" />
+  <meta property="og:description" content="Amazon&#x27;s experimental resume-screening model, trained on ten years of its own résumés, learned to penalize the word &quot;women&#x27;s&quot;. Amazon scrapped it before it decided anything on its own. The gate is that bias from historical data is tested before any screen ranks human beings. Level 100, the beginning." />
+  <meta property="og:image" content="https://www.aigovops-foundation.com/images/story-default.png" />
+  <meta property="og:url" content="https://www.aigovops-foundation.com/blog/the-word-womens.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="author" content="Bob Rapp" />
+  <link rel="stylesheet" href="../css/style.css?v=20261011b" />
+  <!-- M6b garden-warm skin (shared system) -->
+  <link rel="stylesheet" href="/fonts/fonts.css?v=20261011b" />
+  <link rel="stylesheet" href="../css/garden.css?v=20261011b" />
+  <link rel="stylesheet" href="../css/wren-cafe.css?v=20261011b" />
+  <script defer data-domain="aigovops-foundation.com" src="https://plausible.io/js/script.js"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "The word &quot;women&#x27;s&quot; — Amazon&#x27;s resume screener, and the test before the ranking",
+    "datePublished": "2026-11-17",
+    "author": { "@type": "Person", "name": "Bob Rapp" },
+    "publisher": {
+      "@type": "Organization",
+      "name": "AiGovOps Foundation",
+      "logo": { "@type": "ImageObject", "url": "https://www.aigovops-foundation.com/images/logo.png" }
+    },
+    "image": "/images/blog/what-is-aigovops.webp",
+    "mainEntityOfPage": "https://www.aigovops-foundation.com/blog/the-word-womens.html",
+    "url": "https://www.aigovops-foundation.com/blog/the-word-womens.html"
+  }
+  </script>
+  <style>
+    /* ── Blog post — garden-warm skin (M6b) ── */
+    /* re-point the vars the inline article styles consume */
+    :root {
+      --teal-accessible: #1F5E3A;         /* eyebrow + back-links go garden green-ink */
+      --text: var(--garden-charcoal);     /* long-form body copy: charcoal on cream */
+      --muted: var(--garden-ink-soft);
+      --light: var(--garden-deep-cream);  /* "read the full article" panel ground */
+      --border: var(--garden-line);
+    }
+    /* footer-brand's mission paragraph is not the motto — keep it readable */
+    .footer-brand p:nth-of-type(2) { font-size: .85rem; font-weight: 400; letter-spacing: normal; text-transform: none; color: var(--garden-on-dark-dim); }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container nav-inner">
+    <a href="../index.html" class="logo-link">
+      <span class="logo-text">AiGovOps Foundation</span>
+    </a>
+    <nav class="main-nav">
+      <a href="../index.html">Home</a>
+      <a href="../library.html">Library</a>
+      <a href="../open-source.html">Open source</a>
+      <a href="../blog.html" class="active">Blog</a>
+      <a href="https://community.aigovops-foundation.com/signin.html" class="nav-join">Become a member</a>
+    </nav>
+    <button class="nav-toggle" aria-label="Toggle menu">&#9776;</button>
+  </div>
+</header>
+
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
+<main id="main-content">
+<article class="post-article" style="max-width:760px;margin:0 auto;padding:0 24px 64px">
+
+  <nav style="padding:24px 0 8px"><a href="../blog.html" style="color:var(--teal-accessible);font-size:.85rem;text-decoration:none">&larr; All posts</a></nav>
+
+  <header style="padding:16px 0 8px">
+    <p style="font-size:.72rem;font-weight:700;font-family:'Courier New',monospace;text-transform:uppercase;letter-spacing:.12em;color:var(--teal-accessible);margin-bottom:14px">AiGovOps Foundation &middot; Blog</p>
+    <h1 style="font-size:clamp(1.6rem,4vw,2.5rem);line-height:1.15;margin-bottom:18px">The word &quot;women&#x27;s&quot; — Amazon&#x27;s resume screener, and the test before the ranking</h1>
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:.9rem">
+      <span style="font-weight:600;color:var(--text)">Bob Rapp</span>
+      <span>&middot;</span><span>November 2026</span>
+      <span>&middot;</span><span>2 min read</span>
+    </div>
+  </header>
+
+  <img src="https://www.aigovops-foundation.com/images/story-default.png" alt="The word &quot;women&#x27;s&quot; — Amazon&#x27;s resume screener, and the test before the ranking" loading="lazy" style="width:100%;border-radius:14px;margin:24px 0 32px;aspect-ratio:16/9;object-fit:cover" />
+
+  <div class="post-body" style="font-size:1.05rem;line-height:1.75;color:var(--text)">
+<p style="margin-bottom:20px">In 2018 Reuters reported on an experiment inside Amazon. A team had built a model to screen
+résumés: feed it the pile, and it hands back the best candidates, ranked. To teach it what
+&ldquo;best&rdquo; looked like, they trained it on ten years of résumés the company had actually received.</p>
+<p style="margin-bottom:20px">That history was overwhelmingly male. The model did what a model does with a pattern. It learned
+that being male looked like being hired, and it learned to penalize the word <em>women&rsquo;s</em>, as in
+&ldquo;women&rsquo;s chess club captain&rdquo;. It downgraded graduates of two women&rsquo;s colleges.</p>
+<h2>What the corpus says happened next</h2>
+<p style="margin-bottom:20px">Amazon scrapped the project. Engineers could not guarantee the model was neutral, and the company
+has said it was never used as the sole basis for a hiring decision. That is the good version of
+this story. The harm that would have followed, a screen that systematically ranked women lower,
+was caught inside the building, before it reached a single applicant.</p>
+<p style="margin-bottom:20px">Hold on to why it was caught. Nobody got hurt first. Somebody looked at what the model had learned
+before the model was allowed to rank people.</p>
+<h2>The gate</h2>
+<p style="margin-bottom:20px">The corpus puts it in one line: <em>bias from historical data is tested and mitigated before any
+screen ranks human beings.</em></p>
+<p style="margin-bottom:20px">Notice what the gate does not say. It does not say the data was bad on purpose, and it was not.
+It was a faithful record of who had been hired. The problem is that a faithful record of the
+past is an instruction to repeat it. The test has to be run on the model&rsquo;s output, by someone who
+did not build it, and it has to happen before the first real applicant is ranked, not after the
+first complaint.</p>
+<h2>Level 100 is where you start if you have not started</h2>
+<p style="margin-bottom:20px">Level 100 is for the person who has not yet put AI into the work and wants to do it with a gate
+in place from day one. It asks one small thing of one workflow: <em>what is the decision, who does it
+affect, and what would we check before we let the tool influence it?</em></p>
+<p style="margin-bottom:20px">If your answer to the last part is &ldquo;nothing yet&rdquo;, that is the right place to be standing. You are
+earlier than Amazon&rsquo;s engineers were, and the whole exercise fits in an hour.</p>
+<h2>The hour</h2>
+<p style="margin-bottom:20px">This is the first door in the café: <em>we are about to start using AI and want to do it properly.</em>
+Pick one decision about people that you would like help with. Hiring, scheduling, who gets a
+callback. Write down what data the tool would learn from, what that data says about the past, and
+what test you would run on its output before it touched a real person. Then bring it on Thursday
+at 15:00 Pacific, where a host marks it.</p>
+<p style="margin-bottom:20px">Do not trust a ranking because it is tidy. Sit down. What brought you in?</p>
+<p style="margin-bottom:20px">— <a href="https://www.aigovops-foundation.com/academy.html?src=letter#problem">The café</a> · <a href="https://practice.aigovops-foundation.com/levels/100-begin/WORKSHEET.html">Level 100 worksheet</a> · <a href="https://www.aigovops-foundation.com/f-ai-friday.html?id=VH-016">VH-016 in the cases</a></p>
+  </div>
+
+  <div style="margin-top:40px;padding:28px;background:var(--light);border:1px solid var(--border);border-radius:14px">
+    <p style="font-size:.78rem;font-weight:700;font-family:'Courier New',monospace;text-transform:uppercase;letter-spacing:.1em;color:var(--teal-accessible);margin-bottom:10px">Read the full article</p>
+    <p style="margin-bottom:18px;color:var(--muted)">This is an editorial summary. The complete article is published on the AiGovOps Foundation blog.</p>
+    
+  </div>
+
+  <nav style="margin-top:40px;padding-top:24px;border-top:1px solid var(--border)">
+    <a href="../blog.html" style="color:var(--teal-accessible);text-decoration:none">&larr; Back to all posts</a>
+  </nav>
+
+</article>
+</main>
+
+<footer class="site-footer site-footer--line">
+  <div class="footer-bottom">
+    <div class="container">
+      <p>© 2026 AiGovOps Foundation. All rights reserved. · <a href="../privacy.html">Privacy</a> · <a href="../terms.html">Terms</a> · <a href="mailto:bob.rapp@aigovops.community">Contact</a></p>
+    </div>
+  </div>
+</footer>
+
+<script src="../js/main.js?v=20261011b"></script>
+</body>
+</html>
