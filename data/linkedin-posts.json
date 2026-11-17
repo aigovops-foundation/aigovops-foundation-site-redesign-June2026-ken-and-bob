@@ -1,10 +1,10 @@
 {
-  "updated": "2026-11-16T07:10:44Z",
+  "updated": "2026-11-17T07:05:25Z",
   "feed_health": {
     "bob": {
       "ok": true,
       "fetched": 10,
-      "published": 10,
+      "published": 9,
       "error": null
     },
     "ken": {
@@ -15,6 +15,22 @@
     }
   },
   "bob": [
+    {
+      "title": "LEVEL UP YOUR AI GOVERNANCE: Access should expire unless renewal is justified. Problem: Long-lived agent permissions accumulate; y...",
+      "link": "https://www.linkedin.com/posts/bobrapp_level-up-your-ai-governance-access-should-activity-7528230595794104321-bzJ8",
+      "date": "Mon, 16 Nov 2026 23:00:42 GMT",
+      "summary": "LEVEL UP YOUR AI GOVERNANCE: Access should expire unless renewal is justified. Problem: Long-lived agent permissions accumulate; yesterday’s exception becomes tomorrow’s default. Solution: Set purpose-bound expiry; require renewal evidence; compare requested scope with actual use",
+      "image": null,
+      "author": "Bob Rapp"
+    },
+    {
+      "title": "A model can remain available while behavior quietly changes. Problem: Prompt, tool, data, or provider changes can alter refusals,...",
+      "link": "https://www.linkedin.com/posts/bobrapp_a-model-can-remain-available-while-behavior-activity-7528095531554881537-kvDe",
+      "date": "Mon, 16 Nov 2026 14:04:00 GMT",
+      "summary": "A model can remain available while behavior quietly changes. Problem: Prompt, tool, data, or provider changes can alter refusals, escalations, errors, and actions. Solution: Set behavior baselines. Monitor drift by use case, language, population, and action type. Set thresholds;",
+      "image": null,
+      "author": "Bob Rapp"
+    },
     {
       "title": "LEVEL UP YOUR AI GOVERNANCE: Memory is a write privilege, not a convenience feature. Problem: Agents can persist incorrect, sensit...",
       "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7527868560677814272-KjJP",
@@ -68,30 +84,6 @@
       "link": "https://www.linkedin.com/posts/bobrapp_activity-7527042555813892096-Jh8G",
       "date": "Fri, 13 Nov 2026 16:19:51 GMT",
       "summary": "Insurance, Insurers, and Indemnification was our biggest event yet! More people in the room and more people online than any event before, and the questions and audience engagement were off the charts. Insurance is where AI governance gets real. When carriers start asking what you",
-      "image": null,
-      "author": "Bob Rapp"
-    },
-    {
-      "title": "An agent can sound credible without being authorized. Problem: AI-generated profiles, messages, and approvals can pressure humans...",
-      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7527008277868662785-xXAH",
-      "date": "Fri, 13 Nov 2026 14:03:38 GMT",
-      "summary": "An agent can sound credible without being authorized. Problem: AI-generated profiles, messages, and approvals can pressure humans to trust a false identity or authority. Solution: Separate identity from presentation. Independently verify humans or machines; confirm high-impact ap",
-      "image": null,
-      "author": "Bob Rapp"
-    },
-    {
-      "title": "Great to have Redberry in person at yesterday event Ken Johnston",
-      "link": "https://www.linkedin.com/posts/bobrapp_great-to-have-redberry-in-person-at-yesterday-activity-7526738292118118400-gcWe",
-      "date": "Thu, 12 Nov 2026 20:10:49 GMT",
-      "summary": "Great to have Redberry in person at yesterday event Ken Johnston",
-      "image": null,
-      "author": "Bob Rapp"
-    },
-    {
-      "title": "When an AI agent is retired, its credentials must retire too. Problem: Dormant API keys, service accounts and delegated permission...",
-      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7526645999306649601--0Ax",
-      "date": "Thu, 12 Nov 2026 14:04:05 GMT",
-      "summary": "When an AI agent is retired, its credentials must retire too. Problem: Dormant API keys, service accounts and delegated permissions can outlive it. An invisible attack path. Solution: Govern shutdown: revoke credentials; remove secrets; assign an owner; sweep orphan identities; t",
       "image": null,
       "author": "Bob Rapp"
     }
