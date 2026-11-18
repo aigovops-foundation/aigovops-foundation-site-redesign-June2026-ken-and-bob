@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-17T07:05:25Z",
+  "updated": "2026-11-18T07:05:18Z",
   "feed_health": {
     "bob": {
       "ok": true,
@@ -15,6 +15,22 @@
     }
   },
   "bob": [
+    {
+      "title": "LEVEL UP YOUR AI GOVERNANCE: Boards need evidence, not assurances. Problem: Quarterly slides can miss live deployments, incidents,...",
+      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7528593391916466176-9pjd",
+      "date": "Tue, 17 Nov 2026 23:02:19 GMT",
+      "summary": "LEVEL UP YOUR AI GOVERNANCE: Boards need evidence, not assurances. Problem: Quarterly slides can miss live deployments, incidents, exceptions, and affected people. Solution: Give boards a register of material systems, owners, risk thresholds, exceptions, incident trends, oversigh",
+      "image": null,
+      "author": "Bob Rapp"
+    },
+    {
+      "title": "Incident response is a capability you rehearse, not a document you file. Problem: In failure, who pauses, notifies affected people...",
+      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7528457695348240384-r7dl",
+      "date": "Tue, 17 Nov 2026 14:03:07 GMT",
+      "summary": "Incident response is a capability you rehearse, not a document you file. Problem: In failure, who pauses, notifies affected people, preserves evidence, and approves recovery? Solution: Exercise technical, legal, communications, and business teams. Test unclear ownership, incomple",
+      "image": null,
+      "author": "Bob Rapp"
+    },
     {
       "title": "LEVEL UP YOUR AI GOVERNANCE: Access should expire unless renewal is justified. Problem: Long-lived agent permissions accumulate; y...",
       "link": "https://www.linkedin.com/posts/bobrapp_level-up-your-ai-governance-access-should-activity-7528230595794104321-bzJ8",
@@ -70,32 +86,18 @@
       "summary": "LEVEL UP YOUR AI GOVERNANCE: Every autonomous identity needs a human accountable for its actions. Problem: Service accounts and agent identities fall between security, engineering, and business ownership. Solution: Maintain an agent identity record: purpose, capabilities, data ac",
       "image": null,
       "author": "Bob Rapp"
-    },
-    {
-      "title": "Walter Bacon is #hiring. Know anyone who might be interested? https://lnkd.in/g6F5B3Xz",
-      "link": "https://www.linkedin.com/posts/bobrapp_hiring-activity-7527042635417419776-5SXE",
-      "date": "Fri, 13 Nov 2026 16:20:10 GMT",
-      "summary": "Walter Bacon is #hiring. Know anyone who might be interested?",
-      "image": null,
-      "author": "Bob Rapp"
-    },
-    {
-      "title": "Insurance, Insurers, and Indemnification was our biggest event yet! More people in the room and more people online than any event...",
-      "link": "https://www.linkedin.com/posts/bobrapp_activity-7527042555813892096-Jh8G",
-      "date": "Fri, 13 Nov 2026 16:19:51 GMT",
-      "summary": "Insurance, Insurers, and Indemnification was our biggest event yet! More people in the room and more people online than any event before, and the questions and audience engagement were off the charts. Insurance is where AI governance gets real. When carriers start asking what you",
-      "image": null,
-      "author": "Bob Rapp"
     }
   ],
   "ken": [
     {
-      "title": "Paul Li, Ph.D. “Ken and I were some of the first people to join the Windows 10 Core Data Science organization. Working with Ken, I always appreciated his strategic vision, and collaborative leadership style. During our time together at Microsoft, Ken consistently demonstrated a remarkable talent for balancing cutting-edge innovation with ethical considerations, particularly in his pioneering work implementing responsible AI standards across a 5,000-person organization. Any organization would be fortunate to have Ken—he brings technical excellence, ethical leadership, and a proven ability to scale data science practices across large enterprises. His rare combination of deep technical knowledg",
+      "title": "Building Ethical AI at Scale: A Leadership Perspective",
       "link": "https://www.linkedin.com/in/paul-l-li?trk=public_profile_recommendations",
       "date": "",
-      "summary": "",
+      "summary": "A testimonial highlighting strategic vision and collaborative leadership in implementing responsible AI standards across a 5,000-person organization at Microsoft.",
       "image": null,
-      "author": "Ken Johnston"
+      "author": "Ken Johnston",
+      "lang": "en",
+      "content_type": "thought_leadership"
     }
   ]
 }
