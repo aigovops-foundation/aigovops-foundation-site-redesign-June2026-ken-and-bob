@@ -117,7 +117,7 @@ for page in HTML:
 # A floor, not an equality: the publish job adds a feedback page with every new story.
 check(len(feedback_tags) == 0, f"no page loads the retired feedback strip ({len(feedback_tags)} found)")
 check(
-    all('data-theme="light"' in tag and "?v=20261011b" in tag for tag in feedback_tags),
+    all('data-theme="light"' in tag and "?v=20261119a" in tag for tag in feedback_tags),
     "feedback pages use the light palette and bumped script version",
 )
 check(

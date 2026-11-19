@@ -171,3 +171,6 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   color: var(--garden-on-dark-dim);
   margin-top: 10px;
 }
+
+/* Programmatic focus targets (skip link, in-page anchors) need no ring. */
+[tabindex="-1"]:focus { outline: none; }

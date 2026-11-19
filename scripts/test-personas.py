@@ -104,18 +104,18 @@ for filename, label in PAGES.items():
         if not urlsplit(href).scheme and not urlsplit(href).netloc
     ]
     check(
-        local_scripts == ["js/main.js?v=20261011b"],
+        local_scripts == ["js/main.js?v=20261119a"],
         f"{filename}: main.js is the only local script and is versioned",
     )
     feedback_loader = re.search(
-        r"""<script\b(?=[^>]*\bsrc=["']feedback\.js\?v=20261011b["'])(?=[^>]*\bclass=["']aig-feedback-loader["'])(?=[^>]*\bdefer(?:\s|>))[^>]*></script>""",
+        r"""<script\b(?=[^>]*\bsrc=["']feedback\.js\?v=20261119a["'])(?=[^>]*\bclass=["']aig-feedback-loader["'])(?=[^>]*\bdefer(?:\s|>))[^>]*></script>""",
         page,
         re.IGNORECASE,
     )
     check(feedback_loader is None, f"{filename}: no feedback strip (retired 2026-10-19)")
     local_stylesheets = [
         href for href in re.findall(r"<link\b[^>]*\bhref=[\"']([^\"']+)[\"'][^>]*>", page, re.IGNORECASE)
-        if href.endswith(".css?v=20261011b")
+        if href.endswith(".css?v=20261119a")
     ]
     check(len(local_stylesheets) == 4, f"{filename}: all four local stylesheets (tokens, style, page, fonts) are versioned")
     check(font_stylesheet(page) == reference_fonts, f"{filename}: font stylesheet href matches open-source.html")
