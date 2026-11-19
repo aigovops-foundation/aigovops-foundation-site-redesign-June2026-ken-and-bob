@@ -104,7 +104,7 @@ for filename, label in PAGES.items():
         if not urlsplit(href).scheme and not urlsplit(href).netloc
     ]
     check(
-        local_scripts == ["js/main.js?v=20261011b"],
+        local_scripts == ["js/main.js?v=20261119a"],
         f"{filename}: main.js is the only local script and is versioned",
     )
     feedback_loader = re.search(
