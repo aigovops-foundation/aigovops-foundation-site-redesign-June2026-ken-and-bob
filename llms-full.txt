@@ -163,6 +163,11 @@ The front door offers six actions: become a member, give, join a meeting, read t
   - H1: ISO 42001 as controls you can run, not a binder you file
   - H2: Start with the controls that already map to an action
   - H2: The test that tells you it is real
+- [How AI Works, Level 100 is live: a free course for everyone who uses AI | AiGovOps Foundation](https://www.aigovops-foundation.com/blog/how-ai-works-level-100.html): Level 100 of How AI Works is published. It has 11 free lessons, each in three reading levels, with a quiz in every module and a placement test, and every claim is checked against its source. No account, no tracking.
+  - H1: How AI Works, Level 100 is live: a free course for everyone who uses AI
+  - H2: What is in Level 100
+  - H2: How we checked it
+  - H2: What comes next
 - [The word "women's" — Amazon's resume screener, and the test before the ranking | AiGovOps Foundation](https://www.aigovops-foundation.com/blog/the-word-womens.html): Amazon's experimental resume-screening model, trained on ten years of its own résumés, learned to penalize the word "women's". Amazon scrapped it before it decided anything on its own. The gate is that bias from historical data is tested before any screen ranks human beings. Level 100, the beginning.
   - H1: The word "women's" — Amazon's resume screener, and the test before the ranking
   - H2: What the corpus says happened next
