@@ -19,8 +19,8 @@ The foundation's logo is the Lantern — an SVG illustration of a governance lan
 ### Variants
 | Variant | Use | File |
 |---------|-----|------|
-| Animated (searchlight sweep) | Nav header only | Inline SVG in `<header>` |
-| Static dark (medalion) | Footer, favicon contexts | `images/logo.png`, `images/logo.svg` |
+| Official infinity logo (Bob, 15 Nov 2026) | Nav header on every page | `images/logo-infinity-512.png` |
+| Full-size infinity logo | Schema.org / print | `images/logo.png` |
 | 32px favicon | Browser tab | `images/favicon-32.png` |
 | 16px favicon | Older contexts | `images/favicon-16.png` |
 | Apple touch | iOS home screen | `images/apple-touch-icon.png` |
