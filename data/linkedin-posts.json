@@ -1,20 +1,36 @@
 {
-  "updated": "2026-11-18T07:05:18Z",
+  "updated": "2026-11-19T07:05:20Z",
   "feed_health": {
     "bob": {
       "ok": true,
       "fetched": 10,
-      "published": 9,
+      "published": 8,
       "error": null
     },
     "ken": {
       "ok": true,
       "fetched": 10,
-      "published": 1,
+      "published": 2,
       "error": null
     }
   },
   "bob": [
+    {
+      "title": "LEVEL UP YOUR AI GOVERNANCE: The riskiest agent change may be the one called “just a configuration update.” Problem: Prompt, tool,...",
+      "link": "https://www.linkedin.com/posts/bobrapp_level-up-your-ai-governance-the-riskiest-activity-7528955712861863937-jVWt",
+      "date": "Wed, 18 Nov 2026 23:02:03 GMT",
+      "summary": "LEVEL UP YOUR AI GOVERNANCE: The riskiest agent change may be the one called “just a configuration update.” Problem: Prompt, tool, routing, threshold, or memory-policy changes can alter behavior without a new model release. Solution: Define material-change criteria; require two-p",
+      "image": null,
+      "author": "Bob Rapp"
+    },
+    {
+      "title": "A human click is not meaningful oversight if the reviewer lacks time, context, or authority. Problem: Incomplete evidence and spee...",
+      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7528820264319569920-fcMn",
+      "date": "Wed, 18 Nov 2026 14:03:50 GMT",
+      "summary": "A human click is not meaningful oversight if the reviewer lacks time, context, or authority. Problem: Incomplete evidence and speed-only metrics create rubber-stamping. Solution: Set qualifications, minimum evidence, workload/time limits, escalation, and power to reject or pause.",
+      "image": null,
+      "author": "Bob Rapp"
+    },
     {
       "title": "LEVEL UP YOUR AI GOVERNANCE: Boards need evidence, not assurances. Problem: Quarterly slides can miss live deployments, incidents,...",
       "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7528593391916466176-9pjd",
@@ -62,42 +78,24 @@
       "summary": "LEVEL UP YOUR AI GOVERNANCE: If an agent can change the record of what it did, the audit trail is not an audit trail. Problem: Mutable logs, missing timestamps, and disconnected tool records make incident reconstruction unreliable. Solution: Capture ordered prompts, decisions, to",
       "image": null,
       "author": "Bob Rapp"
-    },
-    {
-      "title": "A convincing voice or email must never be the final payment control. Problem: AI-assisted impersonation exploits urgency, familiar...",
-      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7527505908885544960-MSGI",
-      "date": "Sat, 14 Nov 2026 23:01:03 GMT",
-      "summary": "A convincing voice or email must never be the final payment control. Problem: AI-assisted impersonation exploits urgency, familiarity, and normal approval workflows. Solution: Require independent confirmation, known callback channels, dual authorization, and a cooling-off period",
-      "image": null,
-      "author": "Bob Rapp"
-    },
-    {
-      "title": "A kill switch that has never been tested is a hope, not a control. Problem: Shutdown plans fail across endpoints, queues, caches,...",
-      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7527370050757033984-rFYB",
-      "date": "Sat, 14 Nov 2026 14:01:12 GMT",
-      "summary": "A kill switch that has never been tested is a hope, not a control. Problem: Shutdown plans fail across endpoints, queues, caches, agents, and escalation paths. Solution: Run controlled drills. Define trigger, authority, response time, communication, evidence, rollback, and restar",
-      "image": null,
-      "author": "Bob Rapp"
-    },
-    {
-      "title": "LEVEL UP YOUR AI GOVERNANCE: Every autonomous identity needs a human accountable for its actions. Problem: Service accounts and ag...",
-      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7527144086403788800-YN-s",
-      "date": "Fri, 13 Nov 2026 23:03:18 GMT",
-      "summary": "LEVEL UP YOUR AI GOVERNANCE: Every autonomous identity needs a human accountable for its actions. Problem: Service accounts and agent identities fall between security, engineering, and business ownership. Solution: Maintain an agent identity record: purpose, capabilities, data ac",
-      "image": null,
-      "author": "Bob Rapp"
     }
   ],
   "ken": [
     {
-      "title": "Building Ethical AI at Scale: A Leadership Perspective",
+      "title": "Girish Bablani “Ken has a lot of experience around managing test and quality. He is always willing to think of new frontiers to push and how to best use technology to enhance quality.”",
+      "link": "https://www.linkedin.com/in/gbablani?trk=public_profile_recommendations",
+      "date": "",
+      "summary": "",
+      "image": null,
+      "author": "Ken Johnston"
+    },
+    {
+      "title": "Paul Li, Ph.D. “Ken and I were some of the first people to join the Windows 10 Core Data Science organization. Working with Ken, I always appreciated his strategic vision, and collaborative leadership style. During our time together at Microsoft, Ken consistently demonstrated a remarkable talent for balancing cutting-edge innovation with ethical considerations, particularly in his pioneering work implementing responsible AI standards across a 5,000-person organization. Any organization would be fortunate to have Ken—he brings technical excellence, ethical leadership, and a proven ability to scale data science practices across large enterprises. His rare combination of deep technical knowledg",
       "link": "https://www.linkedin.com/in/paul-l-li?trk=public_profile_recommendations",
       "date": "",
-      "summary": "A testimonial highlighting strategic vision and collaborative leadership in implementing responsible AI standards across a 5,000-person organization at Microsoft.",
+      "summary": "",
       "image": null,
-      "author": "Ken Johnston",
-      "lang": "en",
-      "content_type": "thought_leadership"
+      "author": "Ken Johnston"
     }
   ]
 }
