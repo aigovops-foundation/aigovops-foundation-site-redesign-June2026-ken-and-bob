@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-19T07:05:20Z",
+  "updated": "2026-11-20T07:05:19Z",
   "feed_health": {
     "bob": {
       "ok": true,
@@ -15,6 +15,22 @@
     }
   },
   "bob": [
+    {
+      "title": "An efficiency gain is not a benefit if harm is merely moved to someone else. Problem: AI programs report cost, speed, or adoption...",
+      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7529318173544796160-KJlJ",
+      "date": "Thu, 19 Nov 2026 23:02:21 GMT",
+      "summary": "An efficiency gain is not a benefit if harm is merely moved to someone else. Problem: AI programs report cost, speed, or adoption while ignoring burden, exclusion, error correction, complaints, and downstream harm. Solution: Define benefit and harm metrics before deployment. Segm",
+      "image": null,
+      "author": "Bob Rapp"
+    },
+    {
+      "title": "A technically correct notice can still fail the person who needs it. Problem: AI disclosures, errors, appeals and safety instructi...",
+      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7529182536221134850-Zeor",
+      "date": "Thu, 19 Nov 2026 14:03:22 GMT",
+      "summary": "A technically correct notice can still fail the person who needs it. Problem: AI disclosures, errors, appeals and safety instructions may be inaccessible by language, disability, literacy or channel. Solution: Test with affected users. Provide plain language, accessible formats,",
+      "image": null,
+      "author": "Bob Rapp"
+    },
     {
       "title": "LEVEL UP YOUR AI GOVERNANCE: The riskiest agent change may be the one called “just a configuration update.” Problem: Prompt, tool,...",
       "link": "https://www.linkedin.com/posts/bobrapp_level-up-your-ai-governance-the-riskiest-activity-7528955712861863937-jVWt",
@@ -60,22 +76,6 @@
       "link": "https://www.linkedin.com/posts/bobrapp_a-model-can-remain-available-while-behavior-activity-7528095531554881537-kvDe",
       "date": "Mon, 16 Nov 2026 14:04:00 GMT",
       "summary": "A model can remain available while behavior quietly changes. Problem: Prompt, tool, data, or provider changes can alter refusals, escalations, errors, and actions. Solution: Set behavior baselines. Monitor drift by use case, language, population, and action type. Set thresholds;",
-      "image": null,
-      "author": "Bob Rapp"
-    },
-    {
-      "title": "LEVEL UP YOUR AI GOVERNANCE: Memory is a write privilege, not a convenience feature. Problem: Agents can persist incorrect, sensit...",
-      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7527868560677814272-KjJP",
-      "date": "Sun, 15 Nov 2026 23:02:06 GMT",
-      "summary": "LEVEL UP YOUR AI GOVERNANCE: Memory is a write privilege, not a convenience feature. Problem: Agents can persist incorrect, sensitive, or unauthorized information. Solution: Classify memory, minimize retention, require provenance, validate sensitive writes, enable correction and",
-      "image": null,
-      "author": "Bob Rapp"
-    },
-    {
-      "title": "LEVEL UP YOUR AI GOVERNANCE: If an agent can change the record of what it did, the audit trail is not an audit trail. Problem: Mut...",
-      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7527732946292723712-OB7_",
-      "date": "Sun, 15 Nov 2026 14:03:13 GMT",
-      "summary": "LEVEL UP YOUR AI GOVERNANCE: If an agent can change the record of what it did, the audit trail is not an audit trail. Problem: Mutable logs, missing timestamps, and disconnected tool records make incident reconstruction unreliable. Solution: Capture ordered prompts, decisions, to",
       "image": null,
       "author": "Bob Rapp"
     }
