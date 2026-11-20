@@ -131,3 +131,25 @@ anything there you want to keep.
 `update_sitemap()` runs *after* `render_translations()` so a `blog/es/` page written on the same run
 gets listed. Before 2026-09-30 nothing wrote it at all and five of fourteen posts were missing, so
 `scripts/test-publish-contract.py` now asserts every page under `blog/` appears in it.
+
+## Floorplan: a map of this repo
+
+Agents on Claude Code or Codex keep a [Floorplan](https://github.com/CoreyScherrer/CS-Agent-Tools/blob/main/docs/wiki/Floorplan.md)
+map: a plain-English, clickable map of the site's pages, scripts, workflows and the outside services
+they call.
+
+- **Install once** (Node.js 18+), then start a new session:
+  `claude plugin marketplace add CoreyScherrer/CS-Agent-Tools` and
+  `claude plugin install floorplan@cs-agent-tools`.
+- **First map:** ask for "a floorplan of this project". To see how a course launch reaches the site,
+  open the folder that holds this repo and `aigovops-foundation/how-ai-works` side by side.
+- **After each piece of work:** "update the floorplan".
+- **The map never reaches a public URL.** `main` is what Pages serves, so `floorplan/` is in
+  `.gitignore` and stays out of git and out of the publish job's `OUTPUTS`. Never commit it, export it
+  to a page here, or link it.
+- **Read Health first here.** `data/linkedin-posts.json` carries other people's text and
+  `index.html`'s CSP allows `'unsafe-inline'`. A Health finding is a lead, not a verdict: open the
+  file and line before acting, never paste a secret's value into chat, and rotate a real secret in a
+  tracked file.
+- **A map is not a check.** It never replaces the Cloud-Mary tests or
+  `scripts/test-publish-contract.py`.
