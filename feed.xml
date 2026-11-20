@@ -5,13 +5,21 @@
     <link>https://www.aigovops-foundation.com</link>
     <description>The latest posts from Ken Johnston and Bob Rapp on AI governance, policy-as-code, and open-source compliance tooling.</description>
     <language>en-us</language>
-    <lastBuildDate>Thu, 19 Nov 2026 04:46:03 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 20 Nov 2026 22:38:19 +0000</lastBuildDate>
     <atom:link href="https://www.aigovops-foundation.com/feed.xml" rel="self" type="application/rss+xml"/>
     <image>
       <url>https://www.aigovops-foundation.com/images/logo.png</url>
       <title>AiGovOps Foundation</title>
       <link>https://www.aigovops-foundation.com</link>
     </image>
+    <item><!-- content -->
+      <title>How AI Works, Levels 100 to 500 are live: the whole free course</title>
+      <link>https://www.aigovops-foundation.com/blog/how-ai-works-levels-100-to-500.html</link>
+      <guid isPermaLink="true">https://www.aigovops-foundation.com/blog/how-ai-works-levels-100-to-500.html</guid>
+      <pubDate>Fri, 20 Nov 2026 09:00:00 +0000</pubDate>
+      <dc:creator>Bob Rapp</dc:creator>
+      <description>All five levels of How AI Works are published, from complete beginner to research depth. That is 55 free modules, each in three reading levels with a quiz and a workbook, and every claim is checked against its source. No account, no tracking.</description>
+    </item>
     <item><!-- content -->
       <title>How AI Works, Level 100 is live: a free course for everyone who uses AI</title>
       <link>https://www.aigovops-foundation.com/blog/how-ai-works-level-100.html</link>

@@ -163,6 +163,10 @@ The front door offers six actions: become a member, give, join a meeting, read t
   - H1: ISO 42001 as controls you can run, not a binder you file
   - H2: Start with the controls that already map to an action
   - H2: The test that tells you it is real
+- [How AI Works, Levels 100 to 500 are live: the whole free course | AiGovOps Foundation](https://www.aigovops-foundation.com/blog/how-ai-works-levels-100-to-500.html): All five levels of How AI Works are published, from complete beginner to research depth. That is 55 free modules, each in three reading levels with a quiz and a workbook, and every claim is checked against its source. No account, no tracking.
+  - H1: How AI Works, Levels 100 to 500 are live: the whole free course
+  - H2: The five levels
+  - H2: How we checked it
 - [How AI Works, Level 100 is live: a free course for everyone who uses AI | AiGovOps Foundation](https://www.aigovops-foundation.com/blog/how-ai-works-level-100.html): Level 100 of How AI Works is published. It has 11 free lessons, each in three reading levels, with a quiz in every module and a placement test, and every claim is checked against its source. No account, no tracking.
   - H1: How AI Works, Level 100 is live: a free course for everyone who uses AI
   - H2: What is in Level 100
