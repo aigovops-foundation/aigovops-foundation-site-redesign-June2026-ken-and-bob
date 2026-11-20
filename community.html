@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Thursday | AiGovOps Foundation</title>
 <link rel="canonical" href="https://www.aigovops-foundation.com/community.html" />
-  <meta name="description" content="Thursday at 15:00 Pacific is where receipts are shown and marks are made. Join free, come on Thursday, give an hour. Ship safe AI — never unsafe AI." />
+  <meta name="description" content="The meetings on Luma are where receipts are shown and marks are made. Join free, come to a meeting, give an hour. Ship safe AI — never unsafe AI." />
   <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png" />
   <meta property="og:title" content="Thursday | AiGovOps Foundation" />
   <meta property="og:url" content="https://www.aigovops-foundation.com/community.html" />
@@ -17,7 +17,7 @@
     "@context": "https://schema.org",
     "@type": "Event",
     "name": "Thursday",
-    "description": "Thursday at 15:00 Pacific is where receipts are shown and marks are made. Join free, come on Thursday, give an hour. Ship safe AI — never unsafe AI.",
+    "description": "The meetings on Luma are where receipts are shown and marks are made. Join free, come to a meeting, give an hour. Ship safe AI — never unsafe AI.",
     "eventSchedule": {
       "@type": "Schedule",
       "byDay": "https://schema.org/Thursday",
@@ -108,7 +108,7 @@
 <main id="main-content">
   <section class="comm-hero">
     <div class="container">
-      <p class="hero-eyebrow">Every Thursday · 15:00 Pacific · Ken hosts</p>
+      <p class="hero-eyebrow"><span data-next-meeting>Next meetings on Luma</span> · Ken hosts</p>
       <h1>Thursday.</h1>
       <p>The first five minutes are for receipts — show yours to one person and say the rule you wrote; a host marks your level. Then the case of the week.</p>
     </div>
@@ -129,7 +129,7 @@
       <div class="wc-step">
         <span class="wc-step-n">2</span>
         <span class="wc-eyebrow">Return</span>
-        <h3>Thursday at 15:00 Pacific</h3>
+        <h3>The next meeting</h3>
         <p><b data-thursday="line">Next Thursday · 15:00 Pacific · Ken hosts</b> · <a data-thursday="join" href="https://practice.aigovops-foundation.com/docs/THURSDAY.html" target="_blank" rel="noopener">the join link is on the Thursday page</a>.</p>
         <p>Bring a receipt from the café’s worksheet, or come to watch one. The first five minutes are for receipts; a host marks levels.</p>
         <a class="btn btn-outline" href="https://practice.aigovops-foundation.com/docs/THURSDAY.html" onclick="if(window.plausible)plausible('Community: step 2')">The run-of-show →</a>
@@ -187,5 +187,22 @@ if (t && n) t.addEventListener('click', () => { const o = n.classList.toggle('op
 
 </script>
 <script src="https://practice.aigovops-foundation.com/assets/thursday.js" defer></script>
+<script>
+// Next meeting: data/next-meeting.json is written daily from the public Luma calendar (luma.com/aigovops).
+(function () {
+  var els = document.querySelectorAll('[data-next-meeting]'), local = document.getElementById('rr-local');
+  if ((!els.length && !local) || !window.fetch || !window.Intl) return;
+  fetch('/data/next-meeting.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+    if (!d || typeof d.start !== 'string') return;
+    var t = new Date(d.start);
+    if (isNaN(t.getTime()) || t < new Date()) return;
+    var o = { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZoneName: 'short' };
+    var la = new Intl.DateTimeFormat('en-US', Object.assign({ timeZone: 'America/Los_Angeles' }, o)).format(t);
+    els.forEach(function (el) { el.textContent = 'Next meeting: ' + la; });
+    if (local && Intl.DateTimeFormat().resolvedOptions().timeZone !== 'America/Los_Angeles')
+      local.textContent = ' (' + t.toLocaleString(undefined, o) + ' where you are)';
+  }).catch(function () {});
+})();
+</script>
 </body>
 </html>

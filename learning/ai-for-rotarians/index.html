@@ -691,9 +691,9 @@
           <h2 class="rr-h2">Stay in the loop</h2>
           <div class="rr-offers">
             <div class="rr-offer rr-card">
-              <p class="rr-label">Every Tuesday</p>
-              <h3 class="rr-h3">The Tuesday Letter</h3>
-              <p class="rr-optd">A short weekly note from the Foundation on using AI safely.</p>
+              <p class="rr-label">On Substack</p>
+              <h3 class="rr-h3">The Substack posts</h3>
+              <p class="rr-optd">Short posts from the Foundation on using AI safely.</p>
               <div class="rr-actions"><a class="rr-btn rr-btn--warm" href="https://aigovops.substack.com/?utm_source=ai-for-rotarians" target="_blank" rel="noopener" data-ev="Rotarians: Substack">Subscribe on Substack</a></div>
             </div>
             <div class="rr-offer rr-card">
@@ -768,7 +768,7 @@
 
     <div class="rr-closing">
       <div class="rr-nextstep">
-        <p><span class="rr-label">Want help?</span><br><strong>Thursdays at 15:00 Pacific<span id="rr-local"></span>.</strong> Join the Foundation's free weekly session, ask your club's AI question, and see the guidelines put to work.</p>
+        <p><span class="rr-label">Want help?</span><br><strong><span data-next-meeting>The next meeting is on Luma</span><span id="rr-local"></span>.</strong> Join a free Foundation meeting, ask your club's AI question, and see the guidelines put to work.</p>
         <a class="rr-btn rr-btn--solid" href="https://www.aigovops-foundation.com/community.html" target="_blank" rel="noopener" data-ev="Rotarians: Thursday">Come on Thursday</a>
       </div>
       <div class="rr-ask">
@@ -1123,26 +1123,8 @@
     }
   });
 
-  // "Want help?": show the Thursday 15:00 Pacific session in the viewer's own time.
-  (function(){
-    var el = $("#rr-local");
-    try {
-      if (!el || !window.Intl) return;
-      var mine = Intl.DateTimeFormat().resolvedOptions().timeZone;
-      if (mine === "America/Los_Angeles") return;
-      var la = function(t, o){ return new Intl.DateTimeFormat("en-US", Object.assign({ timeZone:"America/Los_Angeles" }, o)).format(t); };
-      var now = new Date();
-      for (var i = 0; i < 8; i++) {
-        var noonUTC = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + i, 12));
-        var off = (+la(noonUTC, { hour:"numeric", hourCycle:"h23" })) - 12;          // Pacific offset that day: -8 or -7
-        var start = new Date(noonUTC.getTime() + (15 - off - 12) * 3600000);
-        if (la(start, { weekday:"short" }) === "Thu" && start > now) {
-          el.textContent = " (" + start.toLocaleString(undefined, { weekday:"long", hour:"numeric", minute:"2-digit" }) + " where you are)";
-          return;
-        }
-      }
-    } catch (_) {}
-  })();
+
+  // "Want help?": #rr-local shows the next Luma meeting in the viewer's own time (script at the end of the page).
 
   $("#rr-barbtn").addEventListener("click", function(){
     verdictEl.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block:"start" });
@@ -1419,5 +1401,22 @@
 })();
 </script>
 <!-- art:js:end -->
+<script>
+// Next meeting: data/next-meeting.json is written daily from the public Luma calendar (luma.com/aigovops).
+(function () {
+  var els = document.querySelectorAll('[data-next-meeting]'), local = document.getElementById('rr-local');
+  if ((!els.length && !local) || !window.fetch || !window.Intl) return;
+  fetch('/data/next-meeting.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+    if (!d || typeof d.start !== 'string') return;
+    var t = new Date(d.start);
+    if (isNaN(t.getTime()) || t < new Date()) return;
+    var o = { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZoneName: 'short' };
+    var la = new Intl.DateTimeFormat('en-US', Object.assign({ timeZone: 'America/Los_Angeles' }, o)).format(t);
+    els.forEach(function (el) { el.textContent = 'Next meeting: ' + la; });
+    if (local && Intl.DateTimeFormat().resolvedOptions().timeZone !== 'America/Los_Angeles')
+      local.textContent = ' (' + t.toLocaleString(undefined, o) + ' where you are)';
+  }).catch(function () {});
+})();
+</script>
 </body>
 </html>

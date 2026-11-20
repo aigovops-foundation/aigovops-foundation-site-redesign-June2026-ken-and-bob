@@ -32,7 +32,7 @@ The front door offers six actions: become a member, give, join a meeting, read t
   - H2: Ken Johnston
   - H2: Bob Rapp
   - H2: In their words
-- [Thursday | AiGovOps Foundation](https://www.aigovops-foundation.com/community.html): Thursday at 15:00 Pacific is where receipts are shown and marks are made. Join free, come on Thursday, give an hour. Ship safe AI — never unsafe AI.
+- [Thursday | AiGovOps Foundation](https://www.aigovops-foundation.com/community.html): The meetings on Luma are where receipts are shown and marks are made. Join free, come to a meeting, give an hour. Ship safe AI — never unsafe AI.
   - H1: Thursday.
   - H2: One path, three steps
 - [AI governance for startup founders | AiGovOps Foundation](https://www.aigovops-foundation.com/for-founders.html): A practical starting path for startup founders exploring AI risk, the AiGovOps practice, and a 10-minute Gate Check.
