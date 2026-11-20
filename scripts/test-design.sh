@@ -163,8 +163,8 @@ for p in sorted(glob.glob("*.html")):
         continue
     labels = [re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", a)).strip()
               for a in re.findall(r"<a\b[^>]*>(.*?)</a>", m.group(1), re.S)]
-    if p == "index.html":
-        expected = ["Library", "Meetings", "Newsletter", "Give", "Become a member"]
+    if p in ("index.html", "sponsor.html"):  # sponsor.html carries the home nav (scripts/test-sponsor.py)
+        expected = ["Library", "Meetings", "Newsletter", "Give", "Sponsor", "Become a member"]
         if labels != expected:
             print(f"homepage nav: {p}|expected {' | '.join(expected)}; got {' | '.join(labels)}")
         else:

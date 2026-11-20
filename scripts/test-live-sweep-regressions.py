@@ -33,7 +33,8 @@ class LinkNameParser(HTMLParser):
         attrs = dict(attrs)
         parent = self.frames[-1] if self.frames else {}
         in_svg = parent.get("in_svg", False) or tag == "svg"
-        hidden = parent.get("hidden", False) or attrs.get("aria-hidden", "").lower() == "true" or "hidden" in attrs
+        self_hidden = attrs.get("aria-hidden", "").lower() == "true" or "hidden" in attrs
+        hidden = parent.get("hidden", False) or self_hidden
         if tag == "a" and "href" in attrs:
             link = {
                 "href": attrs.get("href", ""),
@@ -41,18 +42,24 @@ class LinkNameParser(HTMLParser):
                 "text": [],
                 "svg_title": [],
                 "image_alt": False,
+                # A link inside a `hidden` view (a tab or step the page reveals with JS) still has
+                # its name; only something hidden *inside* the link takes text out of it.
+                "depth": len(self.frames),
             }
             self.links.append(link)
             self.active_links.append(link)
-        elif not hidden and (attrs.get("aria-label", "").strip() or attrs.get("aria-labelledby", "").strip()):
+        elif attrs.get("aria-label", "").strip() or attrs.get("aria-labelledby", "").strip():
             for link in self.active_links:
-                link["aria_name"] = True
-        if tag == "img" and attrs.get("alt", "").strip() and not hidden:
+                if not self._hidden_within(link, self_hidden):
+                    link["aria_name"] = True
+        if tag == "img" and attrs.get("alt", "").strip():
             for link in self.active_links:
-                link["image_alt"] = True
+                if not self._hidden_within(link, self_hidden):
+                    link["image_alt"] = True
         frame = {
             "tag": tag,
             "hidden": hidden,
+            "self_hidden": self_hidden,
             "skip_text": parent.get("skip_text", False) or tag in ("script", "style"),
             "in_svg": in_svg,
             "in_svg_title": parent.get("in_svg_title", False) or (tag == "title" and in_svg),
@@ -78,15 +85,24 @@ class LinkNameParser(HTMLParser):
         if not self.active_links or not self.frames:
             return
         frame = self.frames[-1]
-        if frame["hidden"] or frame["skip_text"]:
+        if frame["skip_text"]:
             return
         if frame["tag"] == "title" and not frame["in_svg"]:
             return
         for link in self.active_links:
+            if self._hidden_within(link, False):
+                continue
             if frame["in_svg_title"]:
                 link["svg_title"].append(data)
             else:
                 link["text"].append(data)
+
+    def _hidden_within(self, link, self_hidden):
+        """True when something between `link` and the current node (inclusive) is hidden."""
+        if self_hidden:
+            return True
+        start = link["depth"] if link else 0
+        return any(f["self_hidden"] for f in self.frames[start:])
 
     def unnamed_links(self):
         return [
