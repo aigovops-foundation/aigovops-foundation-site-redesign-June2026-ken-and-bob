@@ -196,7 +196,7 @@
     <ul class="six-grid">
       <li><a class="six-card" href="https://community.aigovops-foundation.com/signin.html" onclick="if(window.plausible)plausible('Six: member')"><span class="six-eyebrow">Free · 30 seconds</span><b>Become a member</b><span class="six-d">One email, no password. The Library, Thursdays and the community.</span><span class="six-go" aria-hidden="true">→</span></a></li>
       <li><a class="six-card" href="support.html" onclick="if(window.plausible)plausible('Six: give')"><span class="six-eyebrow">From $25 · tax-deductible</span><b>Give some money</b><span class="six-d">Keep the gates free for everyone. One-time or monthly.</span><span class="six-go" aria-hidden="true">→</span></a></li>
-      <li><a class="six-card" href="https://luma.com/aigovops" target="_blank" rel="noopener" onclick="if(window.plausible)plausible('Six: meet')"><span class="six-eyebrow">Thursdays · 15:00 Pacific</span><b>Join a meeting</b><span class="six-d">One hour. Bring a case, leave with a mark.</span><span class="six-go" aria-hidden="true">→</span></a></li>
+      <li><a class="six-card" href="https://luma.com/aigovops" target="_blank" rel="noopener" onclick="if(window.plausible)plausible('Six: meet')"><span class="six-eyebrow" data-next-meeting>Next meetings on Luma</span><b>Join a meeting</b><span class="six-d">One hour. Bring a case, leave with a mark.</span><span class="six-go" aria-hidden="true">→</span></a></li>
       <li><a class="six-card" href="https://aigovops.substack.com/subscribe" target="_blank" rel="noopener" onclick="if(window.plausible)plausible('Six: newsletter')"><span class="six-eyebrow">Free · on Substack</span><b>Read the newsletter</b><span class="six-d">What changed in AI governance, and one thing to do about it.</span><span class="six-go" aria-hidden="true">→</span></a></li>
       <li><a class="six-card" href="https://community.aigovops-foundation.com/gate-check.html?src=home-six" target="_blank" rel="noopener" onclick="if(window.plausible)plausible('Six: audit plan')"><span class="six-eyebrow">Ten minutes · no account</span><b>Get an audit plan</b><span class="six-d">Answer ten questions about one AI system; get a Gate Card with a verdict and the exact gaps.</span><span class="six-go" aria-hidden="true">→</span></a></li>
       <li><a class="six-card" href="founders.html" onclick="if(window.plausible)plausible('Six: book founders')"><span class="six-eyebrow">20 minutes</span><b>Book time with the founders</b><span class="six-d">Ken or Bob. Pick a time that suits you.</span><span class="six-go" aria-hidden="true">→</span></a></li>
@@ -244,7 +244,7 @@
     <ol class="ten-steps">
       <li><b>Run the Gate Check.</b> Ten questions about one AI you know. No account, nothing installed.</li>
       <li><b>Keep the Gate Card.</b> Your verdict and your gaps — never your answers. It is your first receipt.</li>
-      <li><b>Pick the door that stung.</b> One hour on a real case; a rule in your own words; a signed receipt; then Thursday at 15:00 Pacific, where a host marks it.</li>
+      <li><b>Pick the door that stung.</b> One hour on a real case; a rule in your own words; a signed receipt; then the next meeting on <a href="https://luma.com/aigovops" target="_blank" rel="noopener">Luma</a>, where a host marks it.</li>
     </ol>
     <p class="ten-cta"><a href="https://community.aigovops-foundation.com/gate-check.html?src=home-ten" target="_blank" rel="noopener" class="btn btn-primary" onclick="if(window.plausible)plausible('Home: Ten minutes')">Run the ten-minute Gate Check →</a> <span class="ten-note">Then everything else on this site is one click away: <a href="library.html">the Library</a> to read, <a href="open-source.html">the open source</a> to build, <a href="community.html">the community</a> to return to.</span></p>
   </div>
@@ -311,8 +311,8 @@
 <!-- NEWSLETTER CTA -->
 <section class="section-dark newsletter-section">
   <div class="container narrow-center">
-    <h2>The Tuesday Letter.</h2>
-    <p>One story from the practice, the week’s marks by level, the countdown to 2 December 2027.</p>
+    <h2>The Substack posts.</h2>
+    <p>Stories from the practice, from Bob, Ken and volunteers.</p>
     <form id="newsletterForm" style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-bottom:14px" onsubmit="handleNewsletterSubmit(event)">
       <input type="email" id="newsletterEmail" placeholder="you@company.com" required
         style="padding:12px 16px;border:1.5px solid rgba(255,255,255,.25);border-radius:8px;background:rgba(255,255,255,.1);color:#fff;font-size:.9rem;width:280px;outline:none"
@@ -387,6 +387,23 @@ function handleNewsletterSubmit(e) {
   });
 })();
 
+</script>
+<script>
+// Next meeting: data/next-meeting.json is written daily from the public Luma calendar (luma.com/aigovops).
+(function () {
+  var els = document.querySelectorAll('[data-next-meeting]'), local = document.getElementById('rr-local');
+  if ((!els.length && !local) || !window.fetch || !window.Intl) return;
+  fetch('/data/next-meeting.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+    if (!d || typeof d.start !== 'string') return;
+    var t = new Date(d.start);
+    if (isNaN(t.getTime()) || t < new Date()) return;
+    var o = { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZoneName: 'short' };
+    var la = new Intl.DateTimeFormat('en-US', Object.assign({ timeZone: 'America/Los_Angeles' }, o)).format(t);
+    els.forEach(function (el) { el.textContent = 'Next meeting: ' + la; });
+    if (local && Intl.DateTimeFormat().resolvedOptions().timeZone !== 'America/Los_Angeles')
+      local.textContent = ' (' + t.toLocaleString(undefined, o) + ' where you are)';
+  }).catch(function () {});
+})();
 </script>
 </body>
 </html>

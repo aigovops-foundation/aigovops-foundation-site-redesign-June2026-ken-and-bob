@@ -135,8 +135,8 @@
       <div class="wc-step">
         <span class="wc-step-n">3</span>
         <span class="wc-eyebrow">Return</span>
-        <h3>Bring it Thursday</h3>
-        <p>15:00 Pacific. The first five minutes are for receipts; a host marks your level. That mark is the credential, and the credential is a receipt.</p>
+        <h3>Bring it to a meeting</h3>
+        <p><span data-next-meeting>Next meetings on Luma</span>. The first five minutes are for receipts; a host marks your level. That mark is the credential, and the credential is a receipt.</p>
         <a class="btn btn-outline" href="https://practice.aigovops-foundation.com/docs/THURSDAY.html" onclick="if(window.plausible)plausible('Open source: step 3')">The run-of-show →</a>
       </div>
       </div>
@@ -191,6 +191,23 @@ if (navToggle && mainNav) {
     });
     injected = true;
   });
+})();
+</script>
+<script>
+// Next meeting: data/next-meeting.json is written daily from the public Luma calendar (luma.com/aigovops).
+(function () {
+  var els = document.querySelectorAll('[data-next-meeting]'), local = document.getElementById('rr-local');
+  if ((!els.length && !local) || !window.fetch || !window.Intl) return;
+  fetch('/data/next-meeting.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+    if (!d || typeof d.start !== 'string') return;
+    var t = new Date(d.start);
+    if (isNaN(t.getTime()) || t < new Date()) return;
+    var o = { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZoneName: 'short' };
+    var la = new Intl.DateTimeFormat('en-US', Object.assign({ timeZone: 'America/Los_Angeles' }, o)).format(t);
+    els.forEach(function (el) { el.textContent = 'Next meeting: ' + la; });
+    if (local && Intl.DateTimeFormat().resolvedOptions().timeZone !== 'America/Los_Angeles')
+      local.textContent = ' (' + t.toLocaleString(undefined, o) + ' where you are)';
+  }).catch(function () {});
 })();
 </script>
 </body>
