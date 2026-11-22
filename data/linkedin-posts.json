@@ -1,10 +1,10 @@
 {
-  "updated": "2026-11-21T07:04:30Z",
+  "updated": "2026-11-22T07:04:43Z",
   "feed_health": {
     "bob": {
       "ok": true,
       "fetched": 10,
-      "published": 10,
+      "published": 9,
       "error": null
     },
     "ken": {
@@ -16,104 +16,76 @@
   },
   "bob": [
     {
-      "title": "What Makes a True Thought Leader",
+      "title": "Voice cloning and synthetic likeness are one prompt away. Consent must be executable, not inferred from a recording. Problem: A vo...",
+      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7530027519014707201-eA0e",
+      "date": "Sat, 21 Nov 2026 22:01:02 GMT",
+      "summary": "Voice cloning and synthetic likeness are one prompt away. Consent must be executable, not inferred from a recording. Problem: A voice, face, movement, or writing style may be replicated without valid scope. Employees are not blanket-consenting. Deceased-person use requires docume",
+      "image": null,
+      "author": "Bob Rapp"
+    },
+    {
+      "title": "An acknowledged alert is not containment. PROBLEM: OpenAI research (20/25 Sep 2026) reports detection in ~15m, human acknowledgmen...",
+      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7529801319511916544-b8m0",
+      "date": "Sat, 21 Nov 2026 07:02:12 GMT",
+      "summary": "An acknowledged alert is not containment. PROBLEM: OpenAI research (20/25 Sep 2026) reports detection in ~15m, human acknowledgment ~3m later, and shutdown ~2.5h later. This is the containment gap, not stop-command or quarantine liveness, and not generic incident response. SOLUTI",
+      "image": null,
+      "author": "Bob Rapp"
+    },
+    {
+      "title": "A true thought leader - what an asset to any team !!!",
       "link": "https://www.linkedin.com/posts/bobrapp_a-true-thought-leader-what-an-asset-to-activity-7529676639945850880-Q7nu",
       "date": "Fri, 20 Nov 2026 22:46:46 GMT",
-      "summary": "Characteristics of thought leaders and their value to organizations.",
+      "summary": "A true thought leader - what an asset to any team !!!",
       "image": null,
-      "author": "Bob Rapp",
-      "lang": "en",
-      "content_type": "thought_leadership"
+      "author": "Bob Rapp"
     },
     {
-      "title": "Legendary Investors, Inventors and Connectors",
+      "title": "Legendary investors inventors and connectors",
       "link": "https://www.linkedin.com/posts/bobrapp_legendary-investors-inventors-and-connectors-activity-7529672092867407872--NK8",
       "date": "Fri, 20 Nov 2026 22:28:41 GMT",
-      "summary": "Recognition of influential figures in business and innovation.",
+      "summary": "Legendary investors inventors and connectors",
       "image": null,
-      "author": "Bob Rapp",
-      "lang": "en",
-      "content_type": "personal"
+      "author": "Bob Rapp"
     },
     {
-      "title": "Exception Handling in Controls and Recovery",
+      "title": "Yes needs replay, not rhetoric. Problem/Tatizo: Exceptions alter people, controls, escalation, recovery. Generic tools, and policy...",
       "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7529665566320730112-RPnu",
       "date": "Fri, 20 Nov 2026 22:02:45 GMT",
-      "summary": "Exceptions affect people, controls, and escalation procedures. Generic tools and policy testing cannot prove exception handling integrity.",
+      "summary": "Yes needs replay, not rhetoric. Problem/Tatizo: Exceptions alter people, controls, escalation, recovery. Generic tools, and policy testing, escrow, aging, evaluation integrity, cannot prove exception delta. Solution/Suluhisho: Replay each exception on representative historical+sy",
       "image": null,
-      "author": "Bob Rapp",
-      "lang": "en",
-      "content_type": "thought_leadership"
+      "author": "Bob Rapp"
     },
     {
-      "title": "Recognition of Professional Value",
+      "title": "They are lucky to have gotten you !!!",
       "link": "https://www.linkedin.com/posts/bobrapp_they-are-lucky-to-have-gotten-you-activity-7529642159768268800-FIgL",
       "date": "Fri, 20 Nov 2026 20:29:45 GMT",
-      "summary": "Appreciation for someone's professional contributions to their organization.",
+      "summary": "They are lucky to have gotten you !!!",
       "image": null,
-      "author": "Bob Rapp",
-      "lang": "en",
-      "content_type": "personal"
+      "author": "Bob Rapp"
     },
     {
-      "title": "AI Benefits Must Account for Burden Distribution",
+      "title": "An efficiency gain is not a benefit if harm is merely moved to someone else. Problem: AI programs report cost, speed, or adoption...",
       "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7529318173544796160-KJlJ",
       "date": "Thu, 19 Nov 2026 23:02:21 GMT",
-      "summary": "Efficiency gains mean nothing if harm shifts to others. AI programs must measure burden, exclusion, error correction, and complaints alongside speed.",
+      "summary": "An efficiency gain is not a benefit if harm is merely moved to someone else. Problem: AI programs report cost, speed, or adoption while ignoring burden, exclusion, error correction, complaints, and downstream harm. Solution: Define benefit and harm metrics before deployment. Segm",
       "image": null,
-      "author": "Bob Rapp",
-      "lang": "en",
-      "content_type": "thought_leadership"
+      "author": "Bob Rapp"
     },
     {
-      "title": "AI Disclosures Must Be Accessible to All Users",
+      "title": "A technically correct notice can still fail the person who needs it. Problem: AI disclosures, errors, appeals and safety instructi...",
       "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7529182536221134850-Zeor",
       "date": "Thu, 19 Nov 2026 14:03:22 GMT",
-      "summary": "Technical correctness of AI notices fails when inaccessible by language, disability, literacy, or communication channel.",
+      "summary": "A technically correct notice can still fail the person who needs it. Problem: AI disclosures, errors, appeals and safety instructions may be inaccessible by language, disability, literacy or channel. Solution: Test with affected users. Provide plain language, accessible formats,",
       "image": null,
-      "author": "Bob Rapp",
-      "lang": "en",
-      "content_type": "thought_leadership"
+      "author": "Bob Rapp"
     },
     {
-      "title": "Configuration Changes Pose Hidden AI Governance Risks",
+      "title": "LEVEL UP YOUR AI GOVERNANCE: The riskiest agent change may be the one called “just a configuration update.” Problem: Prompt, tool,...",
       "link": "https://www.linkedin.com/posts/bobrapp_level-up-your-ai-governance-the-riskiest-activity-7528955712861863937-jVWt",
       "date": "Wed, 18 Nov 2026 23:02:03 GMT",
-      "summary": "Prompt, tool, routing, threshold, or memory-policy changes can significantly alter AI behavior without adequate oversight.",
+      "summary": "LEVEL UP YOUR AI GOVERNANCE: The riskiest agent change may be the one called “just a configuration update.” Problem: Prompt, tool, routing, threshold, or memory-policy changes can alter behavior without a new model release. Solution: Define material-change criteria; require two-p",
       "image": null,
-      "author": "Bob Rapp",
-      "lang": "en",
-      "content_type": "thought_leadership"
-    },
-    {
-      "title": "Brief recognition post about legendary figures.",
-      "link": "https://www.linkedin.com/posts/bobrapp_legends-activity-7528938423835992064-71TF",
-      "date": "Wed, 18 Nov 2026 21:53:21 GMT",
-      "summary": "Brief recognition post about legendary figures.",
-      "image": null,
-      "author": "Bob Rapp",
-      "lang": "en",
-      "content_type": "personal"
-    },
-    {
-      "title": "Human Oversight Requires Proper Authority and Context",
-      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7528820264319569920-fcMn",
-      "date": "Wed, 18 Nov 2026 14:03:50 GMT",
-      "summary": "Meaningful oversight demands reviewers have sufficient time, context, and authority. Speed-only metrics create rubber-stamping risks.",
-      "image": null,
-      "author": "Bob Rapp",
-      "lang": "en",
-      "content_type": "thought_leadership"
-    },
-    {
-      "title": "Board Governance Needs Evidence Over Assurances",
-      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7528593391916466176-9pjd",
-      "date": "Tue, 17 Nov 2026 23:02:19 GMT",
-      "summary": "Quarterly slides miss live deployments, incidents, and affected people. Boards need a register of actual AI governance events.",
-      "image": null,
-      "author": "Bob Rapp",
-      "lang": "en",
-      "content_type": "thought_leadership"
+      "author": "Bob Rapp"
     }
   ],
   "ken": [
