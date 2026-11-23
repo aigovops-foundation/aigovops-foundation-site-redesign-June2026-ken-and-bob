@@ -1,10 +1,10 @@
 {
-  "updated": "2026-11-22T07:04:43Z",
+  "updated": "2026-11-23T07:05:32Z",
   "feed_health": {
     "bob": {
       "ok": true,
       "fetched": 10,
-      "published": 9,
+      "published": 10,
       "error": null
     },
     "ken": {
@@ -16,76 +16,104 @@
   },
   "bob": [
     {
-      "title": "Voice cloning and synthetic likeness are one prompt away. Consent must be executable, not inferred from a recording. Problem: A vo...",
+      "title": "Holiday Reading: A Book to Prepare for Years Ahead",
+      "link": "https://www.linkedin.com/posts/bobrapp_the-lean-ai-handbook-building-deploying-activity-7530492717039190016-zxO1",
+      "date": "Mon, 23 Nov 2026 04:49:34 GMT",
+      "summary": "A book recommendation for the holidays that prepares readers for the years ahead.",
+      "image": null,
+      "author": "Bob Rapp",
+      "lang": "en",
+      "content_type": "promotional"
+    },
+    {
+      "title": "Community Data Rights: Beyond Individual Consent",
+      "link": "https://www.linkedin.com/posts/bobrapp_community-data-isnt-free-ai-fuel-problem-activity-7530390359072473088-W9Q-",
+      "date": "Sun, 22 Nov 2026 22:02:49 GMT",
+      "summary": "Community data requires collective free, prior and informed consent rather than individual consent alone to protect collective authority and cultural limits.",
+      "image": null,
+      "author": "Bob Rapp",
+      "lang": "en",
+      "content_type": "thought_leadership"
+    },
+    {
+      "title": "Worker Exposure Tracking Across Employment Lifetime",
+      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7530163440061960192-gKMH",
+      "date": "Sun, 22 Nov 2026 07:01:08 GMT",
+      "summary": "Worker exposure records must follow individuals across employers and decades with lifetime rolling ledgers to reconcile conflicts rather than relying on badge tracking.",
+      "image": null,
+      "author": "Bob Rapp",
+      "lang": "en",
+      "content_type": "thought_leadership"
+    },
+    {
+      "title": "Executable Consent for Voice Cloning and Synthetic Media",
       "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7530027519014707201-eA0e",
       "date": "Sat, 21 Nov 2026 22:01:02 GMT",
-      "summary": "Voice cloning and synthetic likeness are one prompt away. Consent must be executable, not inferred from a recording. Problem: A voice, face, movement, or writing style may be replicated without valid scope. Employees are not blanket-consenting. Deceased-person use requires docume",
+      "summary": "Voice, face, and writing style replication requires executable consent that cannot be inferred from recordings alone to prevent unauthorized synthetic likeness creation.",
       "image": null,
-      "author": "Bob Rapp"
+      "author": "Bob Rapp",
+      "lang": "en",
+      "content_type": "thought_leadership"
     },
     {
-      "title": "An acknowledged alert is not containment. PROBLEM: OpenAI research (20/25 Sep 2026) reports detection in ~15m, human acknowledgmen...",
+      "title": "The AI Containment Gap in Crisis Response",
       "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7529801319511916544-b8m0",
       "date": "Sat, 21 Nov 2026 07:02:12 GMT",
-      "summary": "An acknowledged alert is not containment. PROBLEM: OpenAI research (20/25 Sep 2026) reports detection in ~15m, human acknowledgment ~3m later, and shutdown ~2.5h later. This is the containment gap, not stop-command or quarantine liveness, and not generic incident response. SOLUTI",
+      "summary": "Research shows detection takes 15 minutes but human acknowledgment and shutdown takes hours, creating a critical containment gap in AI incident response.",
       "image": null,
-      "author": "Bob Rapp"
+      "author": "Bob Rapp",
+      "lang": "en",
+      "content_type": "thought_leadership"
     },
     {
-      "title": "A true thought leader - what an asset to any team !!!",
+      "title": "Recognizing a thought leader as a valuable asset to their team.",
       "link": "https://www.linkedin.com/posts/bobrapp_a-true-thought-leader-what-an-asset-to-activity-7529676639945850880-Q7nu",
       "date": "Fri, 20 Nov 2026 22:46:46 GMT",
-      "summary": "A true thought leader - what an asset to any team !!!",
+      "summary": "Recognizing a thought leader as a valuable asset to their team.",
       "image": null,
-      "author": "Bob Rapp"
+      "author": "Bob Rapp",
+      "lang": "en",
+      "content_type": "personal"
     },
     {
-      "title": "Legendary investors inventors and connectors",
+      "title": "Legendary Investors, Inventors and Connectors",
       "link": "https://www.linkedin.com/posts/bobrapp_legendary-investors-inventors-and-connectors-activity-7529672092867407872--NK8",
       "date": "Fri, 20 Nov 2026 22:28:41 GMT",
-      "summary": "Legendary investors inventors and connectors",
+      "summary": "Recognition of individuals who are legendary investors, inventors and connectors.",
       "image": null,
-      "author": "Bob Rapp"
+      "author": "Bob Rapp",
+      "lang": "en",
+      "content_type": "personal"
     },
     {
-      "title": "Yes needs replay, not rhetoric. Problem/Tatizo: Exceptions alter people, controls, escalation, recovery. Generic tools, and policy...",
+      "title": "Exception Handling and System Integrity in Testing",
       "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7529665566320730112-RPnu",
       "date": "Fri, 20 Nov 2026 22:02:45 GMT",
-      "summary": "Yes needs replay, not rhetoric. Problem/Tatizo: Exceptions alter people, controls, escalation, recovery. Generic tools, and policy testing, escrow, aging, evaluation integrity, cannot prove exception delta. Solution/Suluhisho: Replay each exception on representative historical+sy",
+      "summary": "Generic tools and policy testing cannot prove exception handling integrity when exceptions alter people, controls, escalation and recovery processes.",
       "image": null,
-      "author": "Bob Rapp"
+      "author": "Bob Rapp",
+      "lang": "en",
+      "content_type": "thought_leadership"
     },
     {
-      "title": "They are lucky to have gotten you !!!",
+      "title": "Expression of gratitude for a team member's contribution and value.",
       "link": "https://www.linkedin.com/posts/bobrapp_they-are-lucky-to-have-gotten-you-activity-7529642159768268800-FIgL",
       "date": "Fri, 20 Nov 2026 20:29:45 GMT",
-      "summary": "They are lucky to have gotten you !!!",
+      "summary": "Expression of gratitude for a team member's contribution and value.",
       "image": null,
-      "author": "Bob Rapp"
+      "author": "Bob Rapp",
+      "lang": "en",
+      "content_type": "personal"
     },
     {
-      "title": "An efficiency gain is not a benefit if harm is merely moved to someone else. Problem: AI programs report cost, speed, or adoption...",
+      "title": "AI Benefits Cannot Ignore Hidden Harms",
       "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7529318173544796160-KJlJ",
       "date": "Thu, 19 Nov 2026 23:02:21 GMT",
-      "summary": "An efficiency gain is not a benefit if harm is merely moved to someone else. Problem: AI programs report cost, speed, or adoption while ignoring burden, exclusion, error correction, complaints, and downstream harm. Solution: Define benefit and harm metrics before deployment. Segm",
+      "summary": "AI programs reporting cost and speed gains must account for burden, exclusion, error correction and complaints rather than merely moving harm to others.",
       "image": null,
-      "author": "Bob Rapp"
-    },
-    {
-      "title": "A technically correct notice can still fail the person who needs it. Problem: AI disclosures, errors, appeals and safety instructi...",
-      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7529182536221134850-Zeor",
-      "date": "Thu, 19 Nov 2026 14:03:22 GMT",
-      "summary": "A technically correct notice can still fail the person who needs it. Problem: AI disclosures, errors, appeals and safety instructions may be inaccessible by language, disability, literacy or channel. Solution: Test with affected users. Provide plain language, accessible formats,",
-      "image": null,
-      "author": "Bob Rapp"
-    },
-    {
-      "title": "LEVEL UP YOUR AI GOVERNANCE: The riskiest agent change may be the one called “just a configuration update.” Problem: Prompt, tool,...",
-      "link": "https://www.linkedin.com/posts/bobrapp_level-up-your-ai-governance-the-riskiest-activity-7528955712861863937-jVWt",
-      "date": "Wed, 18 Nov 2026 23:02:03 GMT",
-      "summary": "LEVEL UP YOUR AI GOVERNANCE: The riskiest agent change may be the one called “just a configuration update.” Problem: Prompt, tool, routing, threshold, or memory-policy changes can alter behavior without a new model release. Solution: Define material-change criteria; require two-p",
-      "image": null,
-      "author": "Bob Rapp"
+      "author": "Bob Rapp",
+      "lang": "en",
+      "content_type": "thought_leadership"
     }
   ],
   "ken": [
