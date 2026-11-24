@@ -163,6 +163,11 @@ The front door offers six actions: become a member, give, join a meeting, read t
   - H1: ISO 42001 as controls you can run, not a binder you file
   - H2: Start with the controls that already map to an action
   - H2: The test that tells you it is real
+- [The algorithm that brought down a cabinet — the Dutch childcare-benefit scandal, and the appeal that never came | AiGovOps Foundation](https://www.aigovops-foundation.com/blog/the-algorithm-that-took-a-cabinet.html): A self-learning risk-scoring system at the Dutch tax authority treated dual nationality and low income as fraud signals, and tens of thousands of families were wrongly branded fraudsters. The gate is that protected attributes and their proxies are barred as risk features, and every adverse decision gets meaningful human review and appeal. Level 300, the hold.
+  - H1: The algorithm that brought down a cabinet — the Dutch childcare-benefit scandal, and the appeal that never came
+  - H2: What happened next
+  - H2: The gate that would have caught it
+  - H2: The hour
 - [How AI Works, Levels 100 to 500 are live: the whole free course | AiGovOps Foundation](https://www.aigovops-foundation.com/blog/how-ai-works-levels-100-to-500.html): All five levels of How AI Works are published, from complete beginner to research depth. That is 55 free modules, each in three reading levels with a quiz and a workbook, and every claim is checked against its source. No account, no tracking.
   - H1: How AI Works, Levels 100 to 500 are live: the whole free course
   - H2: The five levels

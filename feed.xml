@@ -5,13 +5,21 @@
     <link>https://www.aigovops-foundation.com</link>
     <description>The latest posts from Ken Johnston and Bob Rapp on AI governance, policy-as-code, and open-source compliance tooling.</description>
     <language>en-us</language>
-    <lastBuildDate>Mon, 23 Nov 2026 15:14:08 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 24 Nov 2026 06:04:22 +0000</lastBuildDate>
     <atom:link href="https://www.aigovops-foundation.com/feed.xml" rel="self" type="application/rss+xml"/>
     <image>
       <url>https://www.aigovops-foundation.com/images/logo.png</url>
       <title>AiGovOps Foundation</title>
       <link>https://www.aigovops-foundation.com</link>
     </image>
+    <item><!-- content -->
+      <title>The algorithm that brought down a cabinet — the Dutch childcare-benefit scandal, and the appeal that never came</title>
+      <link>https://www.aigovops-foundation.com/blog/the-algorithm-that-took-a-cabinet.html</link>
+      <guid isPermaLink="true">https://www.aigovops-foundation.com/blog/the-algorithm-that-took-a-cabinet.html</guid>
+      <pubDate>Tue, 24 Nov 2026 09:00:00 +0000</pubDate>
+      <dc:creator>Bob Rapp</dc:creator>
+      <description>A self-learning risk-scoring system at the Dutch tax authority treated dual nationality and low income as fraud signals, and tens of thousands of families were wrongly branded fraudsters. The gate is that protected attributes and their proxies are barred as risk features, and every adverse decision gets meaningful human review and appeal. Level 300, the hold.</description>
+    </item>
     <item><!-- content -->
       <title>How AI Works, Levels 100 to 500 are live: the whole free course</title>
       <link>https://www.aigovops-foundation.com/blog/how-ai-works-levels-100-to-500.html</link>
