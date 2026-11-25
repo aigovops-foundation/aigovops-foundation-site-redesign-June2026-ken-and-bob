@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-24T07:05:03Z",
+  "updated": "2026-11-25T07:05:29Z",
   "feed_health": {
     "bob": {
       "ok": true,
@@ -16,104 +16,84 @@
   },
   "bob": [
     {
-      "title": "Massimo Re Ferrè: A Legend and Gentleman",
+      "title": "At healthcare meetups, ask: did clinical AI change who waits, gets referred, or receives care? PROBLEM/SOLUTION",
+      "link": "https://www.linkedin.com/posts/bobrapp_at-healthcare-meetups-ask-did-clinical-activity-7531115165644419072-uC7d",
+      "date": "Tue, 24 Nov 2026 22:02:57 GMT",
+      "summary": "At healthcare meetups, ask: did clinical AI change who waits, gets referred, or receives care? PROBLEM/SOLUTION | PROBLÈME/SOLUTION Track group-level waits, referral completion, service availability, and missingness. Name a human owner; enable patient/clinician escalation; contin",
+      "image": null,
+      "author": "Bob Rapp"
+    },
+    {
+      "title": "“Everyone owns AI governance” often means no one can stop the system. Problem: In healthcare, deployment, model change, exceptions...",
+      "link": "https://www.linkedin.com/posts/bobrapp_everyone-owns-ai-governance-often-means-activity-7530888471587094528-5XXq",
+      "date": "Tue, 24 Nov 2026 07:02:09 GMT",
+      "summary": "“Everyone owns AI governance” often means no one can stop the system. Problem: In healthcare, deployment, model change, exceptions and stop decisions can drift between model owners, platform teams, legal and clinical/business units. Solution: Name one accountable executive with a",
+      "image": null,
+      "author": "Bob Rapp"
+    },
+    {
+      "title": "Massimo Re Ferrè a legend and a gentleman don’t miss",
       "link": "https://www.linkedin.com/posts/bobrapp_massimo-re-ferr%C3%A8-a-legend-and-a-gentleman-activity-7530815623635845122-pPQL",
       "date": "Tue, 24 Nov 2026 02:12:40 GMT",
-      "summary": "Tribute to Massimo Re Ferrè highlighting his legendary status and character.",
+      "summary": "Massimo Re Ferrè a legend and a gentleman don’t miss",
       "image": null,
-      "author": "Bob Rapp",
-      "lang": "en",
-      "content_type": "personal"
+      "author": "Bob Rapp"
     },
     {
-      "title": "AI Incidents Require Founder-Level Escalation",
+      "title": "An AI incident needs a founder-level escalation ladder, not hope. Problem / Problème: Without severity thresholds, named human own...",
       "link": "https://www.linkedin.com/posts/bobrapp_an-ai-incident-needs-a-founder-level-escalation-activity-7530752701232701440-dUF8",
       "date": "Mon, 23 Nov 2026 22:02:39 GMT",
-      "summary": "AI incidents need severity thresholds, named owners, scoped authority, and response SLAs to prevent harm escalation.",
+      "summary": "An AI incident needs a founder-level escalation ladder, not hope. Problem / Problème: Without severity thresholds, named human owners, scoped authority, and response SLAs, harm compounds. Sans ces garde-fous, le risque augmente. Solution / Solution: Monitor continuously / surveil",
       "image": null,
-      "author": "Bob Rapp",
-      "lang": "en",
-      "content_type": "thought_leadership"
+      "author": "Bob Rapp"
     },
     {
-      "title": "Performance Anomalies Signal AI System Faults",
+      "title": "40× faster than baseline is a fault signal—not efficiency: runaway loop, stolen credential, prompt injection, or drift. PROBLEM: A...",
       "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7530525938413907968-8YFY",
       "date": "Mon, 23 Nov 2026 07:01:34 GMT",
-      "summary": "40x faster performance than baseline indicates potential security or system faults like prompt injection or model drift, requiring governance telemetry.",
+      "summary": "40× faster than baseline is a fault signal—not efficiency: runaway loop, stolen credential, prompt injection, or drift. PROBLEM: Action velocity is governance telemetry—not API rate limiting, resource quotas, reconnaissance detection, or public-impact hysteresis. SOLUTION: Contin",
       "image": null,
-      "author": "Bob Rapp",
-      "lang": "en",
-      "content_type": "thought_leadership"
+      "author": "Bob Rapp"
     },
     {
-      "title": "Recommended Holiday Reading for Future Preparedness",
+      "title": "This book might be the best thing for the holidays - if you have a bit of time after the big family gathering",
       "link": "https://www.linkedin.com/posts/bobrapp_the-lean-ai-handbook-building-deploying-activity-7530492717039190016-zxO1",
       "date": "Mon, 23 Nov 2026 04:49:34 GMT",
-      "summary": "A book recommendation for post-holiday reading that offers valuable insights for the years ahead.",
+      "summary": "This book might be the best thing for the holidays - if you have a bit of time after the big family gathering - this book will prepare you for the years ahead - get it now - amazing",
       "image": null,
-      "author": "Bob Rapp",
-      "lang": "en",
-      "content_type": "personal"
+      "author": "Bob Rapp"
     },
     {
-      "title": "Community Data Requires Collective Consent",
+      "title": "Community data isn’t free AI fuel. Problem: individual consent ≠ collective authority. Solution: obtain collective free, prior and...",
       "link": "https://www.linkedin.com/posts/bobrapp_community-data-isnt-free-ai-fuel-problem-activity-7530390359072473088-W9Q-",
       "date": "Sun, 22 Nov 2026 22:02:49 GMT",
-      "summary": "Individual consent alone is insufficient for using community data in AI. Collective free, prior, and informed consent is required before training.",
+      "summary": "Community data isn’t free AI fuel. Problem: individual consent ≠ collective authority. Solution: obtain collective free, prior and informed consent (FPIC); agree cultural limits and benefits before training or inference; honor collective withdrawal. Summary: community control. Th",
       "image": null,
-      "author": "Bob Rapp",
-      "lang": "en",
-      "content_type": "thought_leadership"
+      "author": "Bob Rapp"
     },
     {
-      "title": "Lifetime Worker Radiation Exposure Tracking",
+      "title": "AI forecasts; a named RPO clears. PROBLEM: Dose follows the worker across employers, contractors, sites and decades, not the badge...",
       "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7530163440061960192-gKMH",
       "date": "Sun, 22 Nov 2026 07:01:08 GMT",
-      "summary": "Worker radiation exposure must be tracked across all employers and decades through a lifetime ledger to ensure accurate dose monitoring.",
+      "summary": "AI forecasts; a named RPO clears. PROBLEM: Dose follows the worker across employers, contractors, sites and decades, not the badge. SOLUTION: Keep a lifetime + rolling ledger; reconcile conflicts and duplicates; include personal, extremity and neutron doses, intakes/bioassays, se",
       "image": null,
-      "author": "Bob Rapp",
-      "lang": "en",
-      "content_type": "thought_leadership"
+      "author": "Bob Rapp"
     },
     {
-      "title": "Voice Cloning Requires Executable Consent",
+      "title": "Voice cloning and synthetic likeness are one prompt away. Consent must be executable, not inferred from a recording. Problem: A vo...",
       "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7530027519014707201-eA0e",
       "date": "Sat, 21 Nov 2026 22:01:02 GMT",
-      "summary": "Voice, face, and writing style replication via AI requires explicit, executable consent rather than inferred permission from recordings.",
+      "summary": "Voice cloning and synthetic likeness are one prompt away. Consent must be executable, not inferred from a recording. Problem: A voice, face, movement, or writing style may be replicated without valid scope. Employees are not blanket-consenting. Deceased-person use requires docume",
       "image": null,
-      "author": "Bob Rapp",
-      "lang": "en",
-      "content_type": "thought_leadership"
+      "author": "Bob Rapp"
     },
     {
-      "title": "Alert Acknowledgment Is Not System Containment",
+      "title": "An acknowledged alert is not containment. PROBLEM: OpenAI research (20/25 Sep 2026) reports detection in ~15m, human acknowledgmen...",
       "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7529801319511916544-b8m0",
       "date": "Sat, 21 Nov 2026 07:02:12 GMT",
-      "summary": "Research shows significant delays between AI incident detection, human acknowledgment, and shutdown, creating a critical containment gap.",
+      "summary": "An acknowledged alert is not containment. PROBLEM: OpenAI research (20/25 Sep 2026) reports detection in ~15m, human acknowledgment ~3m later, and shutdown ~2.5h later. This is the containment gap, not stop-command or quarantine liveness, and not generic incident response. SOLUTI",
       "image": null,
-      "author": "Bob Rapp",
-      "lang": "en",
-      "content_type": "thought_leadership"
-    },
-    {
-      "title": "Recognition of Thought Leadership Excellence",
-      "link": "https://www.linkedin.com/posts/bobrapp_a-true-thought-leader-what-an-asset-to-activity-7529676639945850880-Q7nu",
-      "date": "Fri, 20 Nov 2026 22:46:46 GMT",
-      "summary": "Recognition of a true thought leader as a valuable team asset.",
-      "image": null,
-      "author": "Bob Rapp",
-      "lang": "en",
-      "content_type": "personal"
-    },
-    {
-      "title": "Legendary Investors, Inventors, and Connectors",
-      "link": "https://www.linkedin.com/posts/bobrapp_legendary-investors-inventors-and-connectors-activity-7529672092867407872--NK8",
-      "date": "Fri, 20 Nov 2026 22:28:41 GMT",
-      "summary": "Recognition of exceptional individuals who are legendary investors, inventors, and connectors.",
-      "image": null,
-      "author": "Bob Rapp",
-      "lang": "en",
-      "content_type": "personal"
+      "author": "Bob Rapp"
     }
   ],
   "ken": [
