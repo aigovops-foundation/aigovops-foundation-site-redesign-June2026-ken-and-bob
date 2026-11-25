@@ -1,0 +1,111 @@
+name: fo-add-widget
+
+on:
+  push:
+    paths:
+      - '.github/workflows/fo-add-widget.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: fo-add-widget
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  widget:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: true
+
+      - name: Insert Fo widget tag and CSP allowance into every page (sanity-checked)
+        run: |
+          python3 - <<'PY'
+          import pathlib, re, sys
+
+          TAG = '<script defer src="https://wajo.ai/widget/loader.js" data-wajo-widget="29bf697e-e4df-45fa-9b6f-1445de323fbf"></script>'
+          DIRECTIVES = ('script-src', 'style-src', 'frame-src', 'connect-src', 'font-src')
+
+          edited, skipped, failed = [], [], []
+          CSP_RE = re.compile(r'(<meta[^>]*http-equiv=["\']Content-Security-Policy["\'][^>]*>)', re.I)
+          CONTENT_RE = re.compile(r'content="([^"]*)"')
+
+          for path in sorted(pathlib.Path('.').rglob('*.html')):
+              s = str(path)
+              if '/.backups/' in s or s.startswith('.github/') or '/.git/' in s:
+                  continue
+              text = path.read_text(encoding='utf-8', errors='strict')
+              orig = text
+
+              if 'wajo.ai/widget/loader.js' in text:
+                  continue
+
+              # CSP: append https://wajo.ai to the needed directives
+              def fix_csp(m):
+                  block = m.group(1)
+                  cm = CONTENT_RE.search(block)
+                  if not cm:
+                      return block
+                  parts = cm.group(1).split(';')
+                  out = []
+                  for p in parts:
+                      dp = p.strip()
+                      if dp.split(' ')[0] in DIRECTIVES and 'wajo.ai' not in dp:
+                          p = p + ' https://wajo.ai'
+                      out.append(p)
+                  new_content = ';'.join(out)
+                  return block[:cm.start(1)] + new_content + block[cm.end(1):]
+              text = CSP_RE.sub(fix_csp, text)
+
+              # insert the widget tag before </head>
+              idx = text.lower().rfind('</head>')
+              if idx == -1:
+                  idx = text.lower().find('<body')
+                  if idx == -1:
+                      failed.append((s, 'no </head> or <body>'))
+                      continue
+              text = text[:idx] + TAG + '\n  ' + text[idx:]
+
+              # sanity checks before writing: doctype, closing html, infinity logo or AiGovOps marker
+              ok = (
+                  text.lstrip().lower().startswith('<!doctype')
+                  and '</html>' in text.lower()
+                  and ('logo-infinity' in text or 'aigovops' in text.lower())
+              )
+              if not ok:
+                  failed.append((s, 'sanity check failed'))
+                  continue
+
+              path.write_text(text, encoding='utf-8')
+              if text != orig:
+                  edited.append(s)
+
+          print(f'edited={len(edited)} failed={len(failed)}')
+          for s, why in failed:
+              print(f'FAILED {s}: {why}')
+          if failed:
+              sys.exit(1)
+          PY
+
+      - name: Commit the bounded output (modified *.html only)
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          CHANGED=$(git diff --name-only | grep '\.html$' || true)
+          if [ -z "$CHANGED" ]; then
+            echo "No page changes to commit."
+            exit 0
+          fi
+          git add -- $CHANGED
+          STRAY=$(git status --porcelain | grep -v '\.html$' || true)
+          if [ -n "$STRAY" ]; then
+            echo "::error::the widget job touched files outside *.html:"; echo "$STRAY"; exit 1
+          fi
+          git commit -m "Add Fo chat widget (Wajo) with CSP allowance to all pages [automated $(date -u +%Y-%m-%d)]"
+          git push
