@@ -52,6 +52,10 @@ jobs:
       # 2026-09-30). They are deliberately separate from the unit lanes: the inner half
       # is JS at the innerHTML sink, the outer half is Python in the fetcher, and
       # either one alone is one edit away from being the only one.
+      # Every page's CSP must allow the external scripts it loads (wajo.ai also in
+      # connect-src). Bot commits that edit pages, like the Fo widget insert, skip CI.
+      - name: CSP allows every external script host
+        run: bash scripts/test-csp.sh
       - name: Feed-to-DOM injection guard (the sink)
         run: node scripts/test-xss.js
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
