@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-25T07:05:29Z",
+  "updated": "2026-11-26T07:05:20Z",
   "feed_health": {
     "bob": {
       "ok": true,
@@ -15,6 +15,22 @@
     }
   },
   "bob": [
+    {
+      "title": "AI audits need independence. Problem/Solution/Summary: Separate delivery/audit; rotate lead ≤3y; no self-review; declare conflicts...",
+      "link": "https://www.linkedin.com/posts/bobrapp_ai-audits-need-independence-problemsolution-activity-7531477457145667584-cGEG",
+      "date": "Wed, 25 Nov 2026 22:02:34 GMT",
+      "summary": "AI audits need independence. Problem/Solution/Summary: Separate delivery/audit; rotate lead ≤3y; no self-review; declare conflicts/cooling-off; oversee firms/non-audit work. Attest each engagement; monitor continuously; retain crypto-auditable immutable evidence; test rollback/qu",
+      "image": null,
+      "author": "Bob Rapp"
+    },
+    {
+      "title": "You cannot answer a deletion request with “we would have to retrain the model.” Problem: Agent data spans session memory, rolling...",
+      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7531250873889648641-30xL",
+      "date": "Wed, 25 Nov 2026 07:02:12 GMT",
+      "summary": "You cannot answer a deletion request with “we would have to retrain the model.” Problem: Agent data spans session memory, rolling summaries, embeddings, caches, fine-tuning corpora, evaluation fixtures and logs. Deleting the primary store ≠ fulfillment. Solution: Bind a resolvabl",
+      "image": null,
+      "author": "Bob Rapp"
+    },
     {
       "title": "At healthcare meetups, ask: did clinical AI change who waits, gets referred, or receives care? PROBLEM/SOLUTION",
       "link": "https://www.linkedin.com/posts/bobrapp_at-healthcare-meetups-ask-did-clinical-activity-7531115165644419072-uC7d",
@@ -76,22 +92,6 @@
       "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7530163440061960192-gKMH",
       "date": "Sun, 22 Nov 2026 07:01:08 GMT",
       "summary": "AI forecasts; a named RPO clears. PROBLEM: Dose follows the worker across employers, contractors, sites and decades, not the badge. SOLUTION: Keep a lifetime + rolling ledger; reconcile conflicts and duplicates; include personal, extremity and neutron doses, intakes/bioassays, se",
-      "image": null,
-      "author": "Bob Rapp"
-    },
-    {
-      "title": "Voice cloning and synthetic likeness are one prompt away. Consent must be executable, not inferred from a recording. Problem: A vo...",
-      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7530027519014707201-eA0e",
-      "date": "Sat, 21 Nov 2026 22:01:02 GMT",
-      "summary": "Voice cloning and synthetic likeness are one prompt away. Consent must be executable, not inferred from a recording. Problem: A voice, face, movement, or writing style may be replicated without valid scope. Employees are not blanket-consenting. Deceased-person use requires docume",
-      "image": null,
-      "author": "Bob Rapp"
-    },
-    {
-      "title": "An acknowledged alert is not containment. PROBLEM: OpenAI research (20/25 Sep 2026) reports detection in ~15m, human acknowledgmen...",
-      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7529801319511916544-b8m0",
-      "date": "Sat, 21 Nov 2026 07:02:12 GMT",
-      "summary": "An acknowledged alert is not containment. PROBLEM: OpenAI research (20/25 Sep 2026) reports detection in ~15m, human acknowledgment ~3m later, and shutdown ~2.5h later. This is the containment gap, not stop-command or quarantine liveness, and not generic incident response. SOLUTI",
       "image": null,
       "author": "Bob Rapp"
     }
