@@ -126,8 +126,9 @@ done
 # ── 5. External scripts limited to the allowlist ───────────────────────────
 echo ""
 echo "  [External <script src> allowlist]"
-# The estate's sanctioned third-party script hosts:
-ALLOW_HOSTS='plausible\.io|fonts\.googleapis\.com|fonts\.gstatic\.com|js\.stripe\.com|community\.aigovops-foundation\.com|practice\.aigovops-foundation\.com|aigovops-foundation\.github\.io'
+# The estate's sanctioned third-party script hosts. wajo.ai is the Fo chat widget, put on every
+# page by Bob's fo-add-widget run on 2026-11-25 (df09bb0); test-csp.sh checks its CSP allowance.
+ALLOW_HOSTS='wajo\.ai|plausible\.io|fonts\.googleapis\.com|fonts\.gstatic\.com|js\.stripe\.com|community\.aigovops-foundation\.com|practice\.aigovops-foundation\.com|aigovops-foundation\.github\.io'
 for f in "${PAGES[@]}"; do
   rel="${f#$REPO/}"
   srcs=$(grep -oE '<script[^>]+src="https?://[^"]+"' "$f" | grep -oE 'src="[^"]+"' | sed 's/^src="//; s/"$//')
