@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-26T07:05:20Z",
+  "updated": "2026-11-27T07:05:22Z",
   "feed_health": {
     "bob": {
       "ok": true,
@@ -15,6 +15,22 @@
     }
   },
   "bob": [
+    {
+      "title": "Who gets throttled, and why? When AI decides who is a bot, every decision needs provenance, limits, and a human stop. Problem / ال...",
+      "link": "https://www.linkedin.com/posts/bobrapp_who-gets-throttled-and-why-when-ai-decides-activity-7531839707463196673-STvE",
+      "date": "Thu, 26 Nov 2026 22:02:01 GMT",
+      "summary": "Who gets throttled, and why? When AI decides who is a bot, every decision needs provenance, limits, and a human stop. Problem / المشكلة: Bot-mitigation can misclassify real people. Solution / الحل: use signed reason codes, request-origin attestation, purpose-limited retention, ti",
+      "image": null,
+      "author": "Bob Rapp"
+    },
+    {
+      "title": "At healthcare AI meetups: override counts are not quality metrics. Problem: totals hide reason, subgroup, workflow and safety impa...",
+      "link": "https://www.linkedin.com/posts/bobrapp_at-healthcare-ai-meetups-override-counts-activity-7531613117177458688-SdIe",
+      "date": "Thu, 26 Nov 2026 07:01:38 GMT",
+      "summary": "At healthcare AI meetups: override counts are not quality metrics. Problem: totals hide reason, subgroup, workflow and safety impact. Solution: code reasons; compare subgroup/workflow patterns; close feedback; escalate clusters to safety review; name clinician/governance owners.",
+      "image": null,
+      "author": "Bob Rapp"
+    },
     {
       "title": "AI audits need independence. Problem/Solution/Summary: Separate delivery/audit; rotate lead ≤3y; no self-review; declare conflicts...",
       "link": "https://www.linkedin.com/posts/bobrapp_ai-audits-need-independence-problemsolution-activity-7531477457145667584-cGEG",
@@ -78,40 +94,28 @@
       "summary": "This book might be the best thing for the holidays - if you have a bit of time after the big family gathering - this book will prepare you for the years ahead - get it now - amazing",
       "image": null,
       "author": "Bob Rapp"
-    },
-    {
-      "title": "Community data isn’t free AI fuel. Problem: individual consent ≠ collective authority. Solution: obtain collective free, prior and...",
-      "link": "https://www.linkedin.com/posts/bobrapp_community-data-isnt-free-ai-fuel-problem-activity-7530390359072473088-W9Q-",
-      "date": "Sun, 22 Nov 2026 22:02:49 GMT",
-      "summary": "Community data isn’t free AI fuel. Problem: individual consent ≠ collective authority. Solution: obtain collective free, prior and informed consent (FPIC); agree cultural limits and benefits before training or inference; honor collective withdrawal. Summary: community control. Th",
-      "image": null,
-      "author": "Bob Rapp"
-    },
-    {
-      "title": "AI forecasts; a named RPO clears. PROBLEM: Dose follows the worker across employers, contractors, sites and decades, not the badge...",
-      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7530163440061960192-gKMH",
-      "date": "Sun, 22 Nov 2026 07:01:08 GMT",
-      "summary": "AI forecasts; a named RPO clears. PROBLEM: Dose follows the worker across employers, contractors, sites and decades, not the badge. SOLUTION: Keep a lifetime + rolling ledger; reconcile conflicts and duplicates; include personal, extremity and neutron doses, intakes/bioassays, se",
-      "image": null,
-      "author": "Bob Rapp"
     }
   ],
   "ken": [
     {
-      "title": "Girish Bablani “Ken has a lot of experience around managing test and quality. He is always willing to think of new frontiers to push and how to best use technology to enhance quality.”",
+      "title": "Managing Test and Quality with Strategic Innovation",
       "link": "https://www.linkedin.com/in/gbablani?trk=public_profile_recommendations",
       "date": "",
-      "summary": "",
+      "summary": "Leadership endorsement highlighting experience in test and quality management, with focus on innovative technology approaches to enhance quality practices.",
       "image": null,
-      "author": "Ken Johnston"
+      "author": "Ken Johnston",
+      "lang": "en",
+      "content_type": "personal"
     },
     {
-      "title": "Paul Li, Ph.D. “Ken and I were some of the first people to join the Windows 10 Core Data Science organization. Working with Ken, I always appreciated his strategic vision, and collaborative leadership style. During our time together at Microsoft, Ken consistently demonstrated a remarkable talent for balancing cutting-edge innovation with ethical considerations, particularly in his pioneering work implementing responsible AI standards across a 5,000-person organization. Any organization would be fortunate to have Ken—he brings technical excellence, ethical leadership, and a proven ability to scale data science practices across large enterprises. His rare combination of deep technical knowledg",
+      "title": "Building Responsible AI at Scale in Large Organizations",
       "link": "https://www.linkedin.com/in/paul-l-li?trk=public_profile_recommendations",
       "date": "",
-      "summary": "",
+      "summary": "Peer recognition for strategic vision and collaborative leadership, particularly for pioneering responsible AI standards implementation across 5,000-person data science organization.",
       "image": null,
-      "author": "Ken Johnston"
+      "author": "Ken Johnston",
+      "lang": "en",
+      "content_type": "personal"
     }
   ]
 }
