@@ -207,6 +207,13 @@ done <<< "$LINES"
 # (Café Walk run 5). Kept as a plain grep so bash never has to carry an escape.
 echo ""
 echo "  [thursday fallback]"
+# Since practice #48 (2026-11-20) the date and time come from the next Luma event, so the text
+# shown before thursday.js runs (and to readers without JavaScript) must not promise a fixed hour.
+if grep -E 'data-thursday="line"[^<]*>[^<]*[0-9]{1,2}:[0-9]{2}' community.html >/dev/null || grep -q '"startTime"' community.html; then
+  check "community.html: Thursday fallback and JSON-LD state no fixed hour" "no"
+else
+  check "community.html: Thursday fallback and JSON-LD state no fixed hour" "ok"
+fi
 if grep -q 'community.aigovops-foundation.com/events.html' community.html; then
   check "community.html: Thursday join fallback is not the dead events.html" "no"
 else
