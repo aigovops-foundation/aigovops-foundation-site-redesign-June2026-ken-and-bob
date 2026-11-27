@@ -212,7 +212,8 @@ function loadPosts(data) {
   if (!nav) return;
   if (nav.querySelector('a[href$="meet.html"]')) return;
   var link = document.createElement('a');
-  link.href = 'meet.html';
+  var me = document.currentScript && document.currentScript.src;
+  link.href = me ? new URL('../meet.html', me).href : '/meet.html';
   link.textContent = 'Meet the founders';
   var join = nav.querySelector('.nav-join');
   if (join) nav.insertBefore(link, join); else nav.appendChild(link);
