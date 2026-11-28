@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-27T07:05:22Z",
+  "updated": "2026-11-28T07:04:37Z",
   "feed_health": {
     "bob": {
       "ok": true,
@@ -15,6 +15,22 @@
     }
   },
   "bob": [
+    {
+      "title": "One unchecked compute transfer can turn an AI program into an export-control incident. ENGLISH Problem: Models/weights, chips, com...",
+      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7532202302665830401-uJwp",
+      "date": "Fri, 27 Nov 2026 22:02:51 GMT",
+      "summary": "One unchecked compute transfer can turn an AI program into an export-control incident. ENGLISH Problem: Models/weights, chips, compute, datasets, customers and end uses change. Name-only screening misses ownership, destination and purpose. Solution: Classify controlled items, inc",
+      "image": null,
+      "author": "Bob Rapp"
+    },
+    {
+      "title": "GETTING TO YES: Risk should escalate with human impact, not only with technical confidence. PROBLEM A high-confidence output can s...",
+      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7531975630909997057-N129",
+      "date": "Fri, 27 Nov 2026 07:02:08 GMT",
+      "summary": "GETTING TO YES: Risk should escalate with human impact, not only with technical confidence. PROBLEM A high-confidence output can still create unacceptable consequences in housing, employment, healthcare, education, benefits, safety or liberty. SOLUTION Implement Agent Human-Impac",
+      "image": null,
+      "author": "Bob Rapp"
+    },
     {
       "title": "Who gets throttled, and why? When AI decides who is a bot, every decision needs provenance, limits, and a human stop. Problem / ال...",
       "link": "https://www.linkedin.com/posts/bobrapp_who-gets-throttled-and-why-when-ai-decides-activity-7531839707463196673-STvE",
@@ -78,44 +94,24 @@
       "summary": "An AI incident needs a founder-level escalation ladder, not hope. Problem / Problème: Without severity thresholds, named human owners, scoped authority, and response SLAs, harm compounds. Sans ces garde-fous, le risque augmente. Solution / Solution: Monitor continuously / surveil",
       "image": null,
       "author": "Bob Rapp"
-    },
-    {
-      "title": "40× faster than baseline is a fault signal—not efficiency: runaway loop, stolen credential, prompt injection, or drift. PROBLEM: A...",
-      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7530525938413907968-8YFY",
-      "date": "Mon, 23 Nov 2026 07:01:34 GMT",
-      "summary": "40× faster than baseline is a fault signal—not efficiency: runaway loop, stolen credential, prompt injection, or drift. PROBLEM: Action velocity is governance telemetry—not API rate limiting, resource quotas, reconnaissance detection, or public-impact hysteresis. SOLUTION: Contin",
-      "image": null,
-      "author": "Bob Rapp"
-    },
-    {
-      "title": "This book might be the best thing for the holidays - if you have a bit of time after the big family gathering",
-      "link": "https://www.linkedin.com/posts/bobrapp_the-lean-ai-handbook-building-deploying-activity-7530492717039190016-zxO1",
-      "date": "Mon, 23 Nov 2026 04:49:34 GMT",
-      "summary": "This book might be the best thing for the holidays - if you have a bit of time after the big family gathering - this book will prepare you for the years ahead - get it now - amazing",
-      "image": null,
-      "author": "Bob Rapp"
     }
   ],
   "ken": [
     {
-      "title": "Managing Test and Quality with Strategic Innovation",
+      "title": "Girish Bablani “Ken has a lot of experience around managing test and quality. He is always willing to think of new frontiers to push and how to best use technology to enhance quality.”",
       "link": "https://www.linkedin.com/in/gbablani?trk=public_profile_recommendations",
       "date": "",
-      "summary": "Leadership endorsement highlighting experience in test and quality management, with focus on innovative technology approaches to enhance quality practices.",
+      "summary": "",
       "image": null,
-      "author": "Ken Johnston",
-      "lang": "en",
-      "content_type": "personal"
+      "author": "Ken Johnston"
     },
     {
-      "title": "Building Responsible AI at Scale in Large Organizations",
+      "title": "Paul Li, Ph.D. “Ken and I were some of the first people to join the Windows 10 Core Data Science organization. Working with Ken, I always appreciated his strategic vision, and collaborative leadership style. During our time together at Microsoft, Ken consistently demonstrated a remarkable talent for balancing cutting-edge innovation with ethical considerations, particularly in his pioneering work implementing responsible AI standards across a 5,000-person organization. Any organization would be fortunate to have Ken—he brings technical excellence, ethical leadership, and a proven ability to scale data science practices across large enterprises. His rare combination of deep technical knowledg",
       "link": "https://www.linkedin.com/in/paul-l-li?trk=public_profile_recommendations",
       "date": "",
-      "summary": "Peer recognition for strategic vision and collaborative leadership, particularly for pioneering responsible AI standards implementation across 5,000-person data science organization.",
+      "summary": "",
       "image": null,
-      "author": "Ken Johnston",
-      "lang": "en",
-      "content_type": "personal"
+      "author": "Ken Johnston"
     }
   ]
 }
