@@ -142,6 +142,33 @@ def main():
     check("removed story → no feed item", "<item><!-- content -->" not in open(os.path.join(tmp, "feed.xml"), encoding="utf-8").read())
     check("removed story → no drafts", not os.path.exists(os.path.join(tmp, "content", "drafts", "a-test-story.linkedin.md")))
 
+    print("[source] a story that names its original source ends on a box that links it")
+    box_re = r'Read the (?:full article|original source)</p>.*?</div>'
+    plain = bc.render_post(bc.parse_text(STORY, path="2026-09-a-test-story.md"))
+    check("no source: the skeleton's closing box is left exactly as it is",
+          plain == html and "Read the full article" in plain and "Read the original source" not in plain)
+    sourced_md = STORY.replace("author: Ken Johnston\n", "author: Ken Johnston\nsource: https://example.org/case?id=1&doc=54\n"
+                               "source_title: Example v. Example: the court's order <2023>\n", 1)
+    sourced = bc.render_post(bc.parse_text(sourced_md, path="2026-09-a-test-story.md"))
+    box = re.search(box_re, sourced, re.S)
+    box = box.group(0) if box else ""
+    check("source: the box says what it links", box.startswith("Read the original source</p>") and "Read the full article" not in sourced)
+    check("source: the box links the source, escaped", box.count("<a ") == 1 and '<a href="https://example.org/case?id=1&amp;doc=54"' in box)
+    check("source: the link carries the story's own words, escaped",
+          "Example v. Example: the court&#x27;s order &lt;2023&gt; &rarr;</a>" in box)
+    check("source: the box no longer says the article is somewhere else", "complete article is published" not in sourced)
+    check("source: nothing outside the box changes", re.sub(box_re, "", sourced, flags=re.S) == re.sub(box_re, "", plain, flags=re.S))
+    untitled = bc.render_post(bc.parse_text(sourced_md.replace("source_title: Example v. Example: the court's order <2023>\n", "", 1),
+                                            path="2026-09-a-test-story.md"))
+    check("source without source_title: a plain default on the link", ">Open the original source &rarr;</a>" in untitled)
+    for bad in ("javascript:alert(1)", "https://example.org/ onclick=alert(1)", "example.org/case", 'https://example.org/"><script>'):
+        try:
+            bc.render_post(bc.parse_text(sourced_md.replace("https://example.org/case?id=1&doc=54", bad, 1), path="2026-09-a-test-story.md"))
+            refused = False
+        except SystemExit:
+            refused = True
+        check(f"source that is not one http(s) URL stops the build: {bad}", refused)
+
     print("[founders] founders.html renders from content/founders.md (plan 2.3)")
     os.makedirs(os.path.join(tmp, "content"), exist_ok=True)
     shutil.copy(os.path.join(ROOT, "founders.html"), tmp)

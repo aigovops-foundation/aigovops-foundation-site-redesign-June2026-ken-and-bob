@@ -2,6 +2,8 @@
 title: Asking the bot to check the bot — Mata v. Avianca, and the citations nobody opened
 date: 2026-11-10
 author: Bob Rapp
+source: https://law.justia.com/cases/federal/district-courts/new-york/nysdce/1:2022cv01461/575368/54
+source_title: Mata v. Avianca, Opinion and Order on Sanctions (S.D.N.Y., 22 June 2023), on Justia
 summary: In 2023 two New York lawyers filed a federal brief with six case citations invented by ChatGPT, then asked ChatGPT to confirm the cases were real and filed its answer. The gate is that every consequential AI output is checked against the system of record before it is used. Level 200, the retrofit.
 ---
 In 2023 a personal-injury case against the airline Avianca was heading through the federal court in

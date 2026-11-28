@@ -12,6 +12,8 @@ Ken writes Markdown with three lines of front matter and never touches HTML, a P
     summary: One sentence for the card and the feed.   # optional; default first paragraph
     image: https://…              # optional; default the Foundation logo
     slug: doing-ai-better-september   # optional; default from the filename
+    source: https://…             # optional; the original source the story retells (a court record, a report)
+    source_title: The words on the link   # optional; default "Open the original source"
     ---
     The story, in Markdown.
 
@@ -103,6 +105,33 @@ def month_year(d):
     return dt.date.fromisoformat(d).strftime("%B %Y")
 
 
+# The skeleton's closing box says "Read the full article" and links nothing. A story that names its
+# original source (`source:` in the front matter) gets that box with a true label and a real link.
+# A story without `source:` keeps the skeleton's box exactly as it is.
+FULL_ARTICLE_BOX = re.compile(r'(<p style="[^"]*">)Read the full article(</p>\s*<p style="[^"]*">)[^<]*(</p>)\s*(</div>)')
+SOURCE_LINK_STYLE = "display:inline-block;padding:12px 0;color:var(--teal-accessible);font-weight:600;text-decoration:underline"
+
+
+def source_box(t, meta):
+    """Turn the skeleton's closing box into a link to the story's original source."""
+    where = meta.get("path") or meta["slug"]
+    url = meta["source"]
+    # Front matter is ours, but it lands in an href on a public page: one http(s) URL or the build stops.
+    if not re.fullmatch(r"https?://[^\s\"'<>]+", url):
+        raise SystemExit(f"{where}: 'source:' must be one http(s) URL, got {url!r}")
+    label = html.escape(meta.get("source_title") or "Open the original source")
+    link = f'<a href="{html.escape(url)}" style="{SOURCE_LINK_STYLE}">{label} &rarr;</a>'
+    t, n = FULL_ARTICLE_BOX.subn(
+        lambda m: (m.group(1) + "Read the original source" + m.group(2)
+                   + "This is an editorial summary. The original source is linked below." + m.group(3)
+                   + "\n    " + link + "\n  " + m.group(4)),
+        t, count=1)
+    if n != 1:
+        raise SystemExit(f"{where}: 'source:' is set, but {os.path.relpath(TEMPLATE, ROOT)} has no "
+                         "\"Read the full article\" box to put the link in")
+    return t
+
+
 def render_post(meta):
     t = open(TEMPLATE, encoding="utf-8").read()
     title = html.escape(meta["title"])
@@ -123,6 +152,9 @@ def render_post(meta):
                rf'\g<1>{month_year(meta["date"])}\g<2>{meta["minutes"]} min read\g<3>', t, count=1)
     # hero image alt
     t = re.sub(r'(<img src=")[^"]+(" alt=")[^"]*(" loading="lazy" style="width:100%)', rf'\g<1>{html.escape(meta["image"])}\g<2>{title}\g<3>', t, count=1)
+    # closing box: before the body goes in, so nothing a story says can be mistaken for the skeleton's box
+    if meta.get("source"):
+        t = source_box(t, meta)
     # body: everything inside the post-body div
     body_html = render_md(meta["body_md"])
     t = re.sub(r'(<div class="post-body"[^>]*>)(.*?)(\n  </div>)', lambda m: m.group(1) + "\n" + body_html + m.group(3), t, count=1, flags=re.S)
