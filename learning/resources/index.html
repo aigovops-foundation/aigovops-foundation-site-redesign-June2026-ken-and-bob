@@ -222,6 +222,7 @@
     </div>
   </div>
 </footer>
+<script src="/js/next-meeting.js?v=20261119a"></script>
 <script>
 (function(){
   var t = document.querySelector('.nav-toggle'), n = document.querySelector('.main-nav');
@@ -246,12 +247,13 @@
   if (!box || !link || !window.fetch) return;
   fetch('/data/next-meeting.json', { cache: 'no-store' }).then(function(r){ return r.ok ? r.json() : null; }).then(function(m){
     if (!m || typeof m.title !== 'string' || typeof m.start !== 'string' || typeof m.url !== 'string') return;
-    var when = new Date(m.start);
-    if (isNaN(when.getTime()) || when.getTime() < Date.now()) return;
+    var t = new Date(m.start);
+    if (isNaN(t.getTime()) || t.getTime() < Date.now()) return;
     if (!/^https:\/\/(luma\.com|lu\.ma)\/[A-Za-z0-9_\-\/]+$/.test(m.url)) return;
-    var day = when.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', timeZone: 'America/Los_Angeles' });
-    var time = when.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'America/Los_Angeles' });
-    box.textContent = 'Next: ' + m.title.slice(0, 140) + ', ' + day + ' at ' + time + ' Pacific';
+    var day = t.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', timeZone: 'America/Los_Angeles' });
+    var time = t.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'America/Los_Angeles' });
+    var s = window.AiGovOpsNextMeeting ? window.AiGovOpsNextMeeting.when(t) : day + ' at ' + time + ' Pacific';
+    box.textContent = 'Next: ' + m.title.slice(0, 140) + ', ' + s;
     box.hidden = false;
     link.href = m.url;
     link.textContent = 'Register on Luma';

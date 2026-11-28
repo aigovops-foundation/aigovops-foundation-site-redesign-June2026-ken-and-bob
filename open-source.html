@@ -194,6 +194,7 @@ if (navToggle && mainNav) {
   });
 })();
 </script>
+<script src="js/next-meeting.js?v=20261119a"></script>
 <script>
 // Next meeting: data/next-meeting.json is written daily from the public Luma calendar (luma.com/aigovops).
 (function () {
@@ -205,6 +206,7 @@ if (navToggle && mainNav) {
     if (isNaN(t.getTime()) || t < new Date()) return;
     var o = { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZoneName: 'short' };
     var la = new Intl.DateTimeFormat('en-US', Object.assign({ timeZone: 'America/Los_Angeles' }, o)).format(t);
+    if (window.AiGovOpsNextMeeting && !local) la = window.AiGovOpsNextMeeting.when(t);
     els.forEach(function (el) { el.textContent = 'Next meeting: ' + la; });
     if (local && Intl.DateTimeFormat().resolvedOptions().timeZone !== 'America/Los_Angeles')
       local.textContent = ' (' + t.toLocaleString(undefined, o) + ' where you are)';
