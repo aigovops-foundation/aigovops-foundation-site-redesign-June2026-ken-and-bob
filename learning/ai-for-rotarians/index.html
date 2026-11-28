@@ -63,6 +63,7 @@
 /* tabs */
 .rr-nav{position:sticky;top:var(--rr-stick);z-index:50;background:var(--wc-cream);border-bottom:1px solid var(--wc-line)}
 .rr-tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));max-width:720px}
+.rr-anchor{display:block;scroll-margin-top:calc(var(--rr-stick) + 72px)}
 .rr-tab{display:flex;align-items:center;justify-content:center;min-height:54px;font-family:var(--wc-sans);font-weight:600;font-size:16px;color:var(--wc-ink-soft);text-decoration:none;position:relative}
 .rr-tab:hover{color:var(--wc-charcoal)}
 .rr-tab[aria-current="page"]{color:var(--wc-charcoal)}
@@ -385,7 +386,7 @@
   <div class="rr-main rr-wrap">
 
     <!-- CHECK -->
-    <section id="rr-view-check" class="rr-view">
+    <section id="rr-view-check" class="rr-view"><span id="check" class="rr-anchor"></span>
       <div class="rr-narrow">
         <h2 class="rr-h2">Can I use AI for this?</h2>
         <p class="rr-sub">Tap what you're making and what you'd paste in. The verdict updates as you go.</p>
@@ -482,7 +483,7 @@
     </section>
 
     <!-- SHARE -->
-    <section id="rr-view-share" class="rr-view rr-narrow" hidden>
+    <section id="rr-view-share" class="rr-view rr-narrow" hidden><span id="share" class="rr-anchor"></span>
       <div class="rr-stack">
         <div>
           <h2 class="rr-h2">Before you share it</h2>
@@ -520,7 +521,7 @@
     </section>
 
     <!-- RULES -->
-    <section id="rr-view-rules" class="rr-view rr-narrow" hidden>
+    <section id="rr-view-rules" class="rr-view rr-narrow" hidden><span id="rules" class="rr-anchor"></span>
       <h2 class="rr-h2">The guidelines in plain language</h2>
       <p class="rr-sub">The short version first, then all eleven sections in the order Rotary International wrote them.</p>
       <div class="rr-pocket">
@@ -649,7 +650,7 @@
     </section>
 
     <!-- QUIZ -->
-    <section id="rr-view-quiz" class="rr-view rr-narrow" hidden>
+    <section id="rr-view-quiz" class="rr-view rr-narrow" hidden><span id="quiz" class="rr-anchor"></span>
       <h2 class="rr-h2">Make the call</h2>
       <p class="rr-sub" id="rr-quiz-sub">Six pieces of AI-made club content. Does each one pass, need a specific edit, or fail?</p>
       <div class="rr-modes" role="group" aria-label="Quiz round">
@@ -660,7 +661,7 @@
     </section>
 
     <!-- CONNECT -->
-    <section id="rr-view-connect" class="rr-view rr-narrow" hidden>
+    <section id="rr-view-connect" class="rr-view rr-narrow" hidden><span id="connect" class="rr-anchor"></span>
       <div class="rr-stack">
         <div>
           <h2 class="rr-h2">Talk with Bob and Ken</h2>
