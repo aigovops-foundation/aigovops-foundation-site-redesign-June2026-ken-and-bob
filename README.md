@@ -1,3 +1,9 @@
+> **Stale June-2026 artifact — not current policy.** This README describes the pre-Wren-Café
+> redesign and is kept as history. For how this repo works now, read [`CLAUDE.md`](CLAUDE.md)
+> (house rules and how to verify a change) and
+> [`docs/version-control/VERSION-CONTROL.md`](docs/version-control/VERSION-CONTROL.md)
+> (branching, the PR checklist, CI, deploy source).
+
 # AiGovOps Foundation — Site Redesign (June 2026)
 
 Private review repository for Ken Johnston and Bob Rapp. This is a simplified, action-first redesign of https://www.aigovops-foundation.com/ — same content, easier to navigate, mobile-first, accessibility-aware, and tested across major browsers.
