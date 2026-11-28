@@ -264,6 +264,7 @@
 </footer>
 
 <script src="js/main.js?v=20261119a"></script>
+<script src="js/next-meeting.js?v=20261119a"></script>
 <script>
 // Old home-page anchors now live on the Academy page.
 (function () {
@@ -278,7 +279,7 @@
     if (!d || typeof d.start !== 'string') return;
     var t = new Date(d.start);
     if (isNaN(t.getTime())) return;
-    var s = new Intl.DateTimeFormat('en-US', { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZone: 'America/Los_Angeles', timeZoneName: 'short' }).format(t);
+    var s = window.AiGovOpsNextMeeting ? window.AiGovOpsNextMeeting.when(t) : new Intl.DateTimeFormat('en-US', { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZone: 'America/Los_Angeles', timeZoneName: 'short' }).format(t);
     when.textContent = 'Next: ' + s + ' · AI House + online';
     if (typeof d.url === 'string' && /^https:\/\/(luma\.com|lu\.ma)\//.test(d.url)) link.href = d.url;
   }).catch(function () {});
