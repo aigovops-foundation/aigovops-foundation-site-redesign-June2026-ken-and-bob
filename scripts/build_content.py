@@ -32,6 +32,7 @@ import html
 import os
 import re
 import sys
+from urllib.parse import urlsplit
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STORIES = os.path.join(ROOT, "content", "stories")
@@ -112,12 +113,24 @@ FULL_ARTICLE_BOX = re.compile(r'(<p style="[^"]*">)Read the full article(</p>\s*
 SOURCE_LINK_STYLE = "display:inline-block;padding:12px 0;color:var(--teal-accessible);font-weight:600;text-decoration:underline"
 
 
+def _http_url(url):
+    """One absolute http(s) address with a host, holding nothing an address cannot (spaces, double quotes,
+    angle brackets, control characters). An apostrophe is allowed: it is valid in a path, and the href is escaped."""
+    if re.search(r'[\s"<>\x00-\x1f\x7f]', url):
+        return False
+    try:
+        parts = urlsplit(url)
+    except ValueError:
+        return False
+    return parts.scheme in ("http", "https") and bool(parts.hostname)
+
+
 def source_box(t, meta):
     """Turn the skeleton's closing box into a link to the story's original source."""
     where = meta.get("path") or meta["slug"]
     url = meta["source"]
     # Front matter is ours, but it lands in an href on a public page: one http(s) URL or the build stops.
-    if not re.fullmatch(r"https?://[^\s\"'<>]+", url):
+    if not _http_url(url):
         raise SystemExit(f"{where}: 'source:' must be one http(s) URL, got {url!r}")
     label = html.escape(meta.get("source_title") or "Open the original source")
     link = f'<a href="{html.escape(url)}" style="{SOURCE_LINK_STYLE}">{label} &rarr;</a>'
@@ -488,7 +501,8 @@ def main():
     os.makedirs(os.path.join(ROOT, "blog"), exist_ok=True)
     for m in metas:
         out = os.path.join(ROOT, "blog", f"{m['slug']}.html")
-        open(out, "w", encoding="utf-8").write(render_post(m))
+        page = render_post(m)   # render BEFORE opening: open(…, "w") empties the file, so a story the build rejects must fail first
+        open(out, "w", encoding="utf-8").write(page)
         print(f"build_content: blog/{m['slug']}.html  ({m['date']}, {m['minutes']} min, {m['author']})")
     update_index(metas)          # zero stories -> an empty marker block, never a stale card
     update_feed(metas)

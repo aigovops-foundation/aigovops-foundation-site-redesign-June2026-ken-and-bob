@@ -161,13 +161,30 @@ def main():
     untitled = bc.render_post(bc.parse_text(sourced_md.replace("source_title: Example v. Example: the court's order <2023>\n", "", 1),
                                             path="2026-09-a-test-story.md"))
     check("source without source_title: a plain default on the link", ">Open the original source &rarr;</a>" in untitled)
-    for bad in ("javascript:alert(1)", "https://example.org/ onclick=alert(1)", "example.org/case", 'https://example.org/"><script>'):
+    for bad in ("javascript:alert(1)", "https://example.org/ onclick=alert(1)", "example.org/case", 'https://example.org/"><script>', "https:///no-host"):
         try:
             bc.render_post(bc.parse_text(sourced_md.replace("https://example.org/case?id=1&doc=54", bad, 1), path="2026-09-a-test-story.md"))
             refused = False
         except SystemExit:
             refused = True
         check(f"source that is not one http(s) URL stops the build: {bad}", refused)
+    apostrophe = bc.render_post(bc.parse_text(sourced_md.replace("https://example.org/case?id=1&doc=54", "https://example.org/wiki/O'Brien", 1),
+                                              path="2026-09-a-test-story.md"))
+    check("source with an apostrophe in its path is accepted, and escaped in the href",
+          '<a href="https://example.org/wiki/O&#x27;Brien"' in apostrophe)
+    # A rejected source must not cost the page that is already published: open(…, "w") empties a file,
+    # so the build has to fail before it opens one.
+    story_path = os.path.join(tmp, "content", "stories", "2026-09-a-test-story.md")
+    open(post, "w", encoding="utf-8").write(html)
+    open(story_path, "w", encoding="utf-8").write(sourced_md.replace("https://example.org/case?id=1&doc=54", "example.org/case", 1))
+    try:
+        bc.main()
+        refused = False
+    except SystemExit:
+        refused = True
+    check("a rejected source stops the whole build", refused)
+    check("…and leaves the page that was already rendered exactly as it was", open(post, encoding="utf-8").read() == html)
+    os.remove(story_path)
 
     print("[founders] founders.html renders from content/founders.md (plan 2.3)")
     os.makedirs(os.path.join(tmp, "content"), exist_ok=True)
