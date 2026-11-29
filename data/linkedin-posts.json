@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-28T07:04:37Z",
+  "updated": "2026-11-29T07:04:37Z",
   "feed_health": {
     "bob": {
       "ok": true,
@@ -15,6 +15,22 @@
     }
   },
   "bob": [
+    {
+      "title": "Beacon is a map, not a magistrate. It finds the right artifact, framework, or peer, never approves, certifies, or signs off. Probl...",
+      "link": "https://www.linkedin.com/posts/bobrapp_beacon-is-a-map-not-a-magistrate-it-finds-activity-7532564688912568320-k5zE",
+      "date": "Sat, 28 Nov 2026 22:02:50 GMT",
+      "summary": "Beacon is a map, not a magistrate. It finds the right artifact, framework, or peer, never approves, certifies, or signs off. Problem / समस्या: Stale, uncited guidance creates false confidence. Solution / समाधान: Use indexed sources only; cite every answer and as-of date; refuse o",
+      "image": null,
+      "author": "Bob Rapp"
+    },
+    {
+      "title": "A model that works in English but fails in Quechua, Wolof or Hmong is not globally safe. / Un modèle performant en anglais mais dé...",
+      "link": "https://www.linkedin.com/posts/bobrapp_a-model-that-works-in-english-but-fails-in-activity-7532337988320600065-EJuN",
+      "date": "Sat, 28 Nov 2026 07:02:00 GMT",
+      "summary": "A model that works in English but fails in Quechua, Wolof or Hmong is not globally safe. / Un modèle performant en anglais mais défaillant dans ces langues n’est pas sûr. PROBLEM / PROBLÈME: English-only or machine-translation-only QA, silent degradation in unmeasured languages,",
+      "image": null,
+      "author": "Bob Rapp"
+    },
     {
       "title": "One unchecked compute transfer can turn an AI program into an export-control incident. ENGLISH Problem: Models/weights, chips, com...",
       "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7532202302665830401-uJwp",
@@ -76,22 +92,6 @@
       "link": "https://www.linkedin.com/posts/bobrapp_everyone-owns-ai-governance-often-means-activity-7530888471587094528-5XXq",
       "date": "Tue, 24 Nov 2026 07:02:09 GMT",
       "summary": "“Everyone owns AI governance” often means no one can stop the system. Problem: In healthcare, deployment, model change, exceptions and stop decisions can drift between model owners, platform teams, legal and clinical/business units. Solution: Name one accountable executive with a",
-      "image": null,
-      "author": "Bob Rapp"
-    },
-    {
-      "title": "Massimo Re Ferrè a legend and a gentleman don’t miss",
-      "link": "https://www.linkedin.com/posts/bobrapp_massimo-re-ferr%C3%A8-a-legend-and-a-gentleman-activity-7530815623635845122-pPQL",
-      "date": "Tue, 24 Nov 2026 02:12:40 GMT",
-      "summary": "Massimo Re Ferrè a legend and a gentleman don’t miss",
-      "image": null,
-      "author": "Bob Rapp"
-    },
-    {
-      "title": "An AI incident needs a founder-level escalation ladder, not hope. Problem / Problème: Without severity thresholds, named human own...",
-      "link": "https://www.linkedin.com/posts/bobrapp_an-ai-incident-needs-a-founder-level-escalation-activity-7530752701232701440-dUF8",
-      "date": "Mon, 23 Nov 2026 22:02:39 GMT",
-      "summary": "An AI incident needs a founder-level escalation ladder, not hope. Problem / Problème: Without severity thresholds, named human owners, scoped authority, and response SLAs, harm compounds. Sans ces garde-fous, le risque augmente. Solution / Solution: Monitor continuously / surveil",
       "image": null,
       "author": "Bob Rapp"
     }
