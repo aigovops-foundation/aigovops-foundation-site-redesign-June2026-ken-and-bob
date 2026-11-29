@@ -124,3 +124,21 @@ print('ok' if ratio>=4.5 else f'fail:{ratio:.2f}')
   || check "Teal (#1d9e75) on dark bg passes WCAG AA (≥4.5:1)" "contrast below 4.5"
 
 echo ""
+echo "  [blog stories — a link in the text looks like a link (WCAG 1.4.1)]"
+# The check is a real file, not a string inside this script (CLAUDE.md says why).
+# Its own lines are shown only when it fails.
+if STORY_LINKS=$(python3 "$REPO/scripts/test-story-links.py" 2>&1); then
+  check "Links inside a story body are underlined (scripts/test-story-links.py)" "ok"
+else
+  echo "$STORY_LINKS" | sed 's/^/    /'
+  check "Links inside a story body are underlined (scripts/test-story-links.py)" "see its lines above"
+fi
+
+# A failed check has to fail the run. Until this ending was added the script always
+# exited 0, so the accessibility job in CI could not go red.
+echo ""
+echo "  ${PASS} passed, ${FAIL} failed"
+echo ""
+[ $FAIL -eq 0 ] && echo "  ✅  All accessibility tests passed" || echo "  ❌  ${FAIL} accessibility test(s) failed"
+echo ""
+exit $((FAIL > 0 ? 1 : 0))
