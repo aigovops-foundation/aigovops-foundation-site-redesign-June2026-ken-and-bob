@@ -58,6 +58,16 @@ def parse(path):
     return meta
 
 
+def unquote(value):
+    """Take ONE matching pair of quote marks off a front matter value, and only when the same mark both
+    opens and closes the whole value. Stripping each end separately cost a value its own quote marks:
+    `"Maybe" is expensive` lost its first mark, and a web address ending in an apostrophe became a
+    different address."""
+    if len(value) >= 2 and value[0] == value[-1] and value[0] in "\"'":
+        return value[1:-1]
+    return value
+
+
 def parse_text(raw, slug=None, date=None, image=None, path="<text>"):
     """Front matter + body → meta. Used for story files and for their cached translations (which keep
     the English slug, date and image so the Spanish page sits beside the English one)."""
@@ -68,7 +78,7 @@ def parse_text(raw, slug=None, date=None, image=None, path="<text>"):
     for line in m.group(1).splitlines():
         if ":" in line and not line.lstrip().startswith("#"):
             k, v = line.split(":", 1)
-            meta[k.strip().lower()] = v.split("  #")[0].strip().strip('"').strip("'")
+            meta[k.strip().lower()] = unquote(v.split("  #")[0].strip())
     body = m.group(2).strip()
     for k in ("title", "date"):
         if not meta.get(k):

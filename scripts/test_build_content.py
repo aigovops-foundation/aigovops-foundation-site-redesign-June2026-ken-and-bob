@@ -186,6 +186,33 @@ def main():
     check("…and leaves the page that was already rendered exactly as it was", open(post, encoding="utf-8").read() == html)
     os.remove(story_path)
 
+    print("[front matter] a value keeps its own quote marks; only one pair wrapped around all of it comes off")
+    def front(line):
+        """The value parse_text() reads from one front matter line."""
+        key = line.split(":", 1)[0]
+        story = (STORY.replace("title: A test story about gates", line, 1) if key == "title"
+                 else STORY.replace("author: Ken Johnston\n", "author: Ken Johnston\n" + line + "\n", 1))
+        return bc.parse_text(story, path="2026-09-a-test-story.md")[key]
+    for line, want in (
+        # the four rows of aigovops-foundation/aigovops#67: a quote mark of the value's own, at either end
+        ('title: "Maybe" is expensive', '"Maybe" is expensive'),
+        ("summary: 'Yes' is not a plan", "'Yes' is not a plan"),
+        ("title: Rock 'n' roll'", "Rock 'n' roll'"),
+        ("source: https://example.org/wiki/I'm-just-sayin'", "https://example.org/wiki/I'm-just-sayin'"),
+        # one pair around the whole value still comes off, and only that pair
+        ('title: "A quoted title"', "A quoted title"),
+        ("summary: 'A quoted summary'", "A quoted summary"),
+        ('title: "It\'s a \'yes\'"', "It's a 'yes'"),
+        ('summary: "Two different marks\'', '"Two different marks\''),
+    ):
+        got = front(line)
+        check(f"front matter `{line}` is read as `{want}` (got `{got}`)", got == want)
+    kept = bc.render_post(bc.parse_text(STORY.replace("title: A test story about gates", 'title: "Maybe" is expensive', 1)
+                                        .replace("author: Ken Johnston\n", "author: Ken Johnston\nsource: https://example.org/wiki/I'm-just-sayin'\n", 1),
+                                        path="2026-09-a-test-story.md"))
+    check("the page title keeps both of the value's own quote marks, escaped", "<title>&quot;Maybe&quot; is expensive" in kept)
+    check("the source link keeps the apostrophe its address ends on", '<a href="https://example.org/wiki/I&#x27;m-just-sayin&#x27;"' in kept)
+
     print("[founders] founders.html renders from content/founders.md (plan 2.3)")
     os.makedirs(os.path.join(tmp, "content"), exist_ok=True)
     shutil.copy(os.path.join(ROOT, "founders.html"), tmp)
