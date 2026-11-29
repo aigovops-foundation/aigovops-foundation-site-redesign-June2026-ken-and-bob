@@ -24,7 +24,7 @@ const summer = when(new Date('2026-07-09T21:00:00Z'), 'Asia/Singapore');
 check(summer === 'Thu, Jul 9, 2:00 PM PDT · Fri, Jul 10, 5:00 AM GMT+8 your time', `daylight time is labelled PDT (${summer})`);
 
 const root = path.join(__dirname, '..');
-for (const page of ['index.html', 'academy.html']) {
+for (const page of ['index.html', 'academy.html', 'community.html', 'open-source.html', 'learning/resources/index.html']) {
   const html = fs.readFileSync(path.join(root, page), 'utf8');
   check(/<script src="\/?js\/next-meeting\.js(\?v=[\w.]+)?"><\/script>/.test(html), `${page} loads js/next-meeting.js`);
   check(html.includes('AiGovOpsNextMeeting.when(t)'), `${page} formats its next-meeting line with it`);
