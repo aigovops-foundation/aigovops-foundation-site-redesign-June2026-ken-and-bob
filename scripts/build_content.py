@@ -147,6 +147,9 @@ def source_box(t, meta):
 
 def render_post(meta):
     t = open(TEMPLATE, encoding="utf-8").read()
+    # DELIBERATE BREAK for aigovops-foundation/aigovops#63: the story is never rendered into the page.
+    # This commit exists only to show the CI check go red. The next commit reverts it.
+    return t
     title = html.escape(meta["title"])
     desc = html.escape(meta["summary"])
     url = f"{SITE}/blog/{meta['slug']}.html"
