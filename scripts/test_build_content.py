@@ -144,9 +144,14 @@ def main():
 
     print("[source] a story that names its original source ends on a box that links it")
     box_re = r'Read the (?:full article|original source)</p>.*?</div>'
+    # the whole box, wrapper and the blank line after it: what a sourced story adds to an unsourced one
+    box_div_re = r'  <div style="[^"]*">\s*<p style="[^"]*">Read the original source</p>.*?</div>\n\n'
     plain = bc.render_post(bc.parse_text(STORY, path="2026-09-a-test-story.md"))
-    check("no source: the skeleton's closing box is left exactly as it is",
-          plain == html and "Read the full article" in plain and "Read the original source" not in plain)
+    # aigovops-foundation/aigovops#61: the skeleton used to end on a "Read the full article" box that linked nothing
+    check("no source: the story ends with no closing box",
+          plain == html and not re.search(box_re, plain, re.S) and "editorial summary" not in plain)
+    check("no source: the story still ends on the link back to all posts",
+          plain.count("&larr; Back to all posts</a>") == 1)
     sourced_md = STORY.replace("author: Ken Johnston\n", "author: Ken Johnston\nsource: https://example.org/case?id=1&doc=54\n"
                                "source_title: Example v. Example: the court's order <2023>\n", 1)
     sourced = bc.render_post(bc.parse_text(sourced_md, path="2026-09-a-test-story.md"))
@@ -157,7 +162,9 @@ def main():
     check("source: the link carries the story's own words, escaped",
           "Example v. Example: the court&#x27;s order &lt;2023&gt; &rarr;</a>" in box)
     check("source: the box no longer says the article is somewhere else", "complete article is published" not in sourced)
-    check("source: nothing outside the box changes", re.sub(box_re, "", sourced, flags=re.S) == re.sub(box_re, "", plain, flags=re.S))
+    check("source: the box sits between the story and the link back to all posts",
+          re.search(r'</div>\n\n' + box_div_re + r'  <nav style="[^"]*">\s*<a href="\.\./blog\.html"[^>]*>&larr; Back to all posts</a>', sourced, re.S) is not None)
+    check("source: nothing outside the box changes", re.sub(box_div_re, "", sourced, count=1, flags=re.S) == plain)
     untitled = bc.render_post(bc.parse_text(sourced_md.replace("source_title: Example v. Example: the court's order <2023>\n", "", 1),
                                             path="2026-09-a-test-story.md"))
     check("source without source_title: a plain default on the link", ">Open the original source &rarr;</a>" in untitled)
@@ -172,6 +179,25 @@ def main():
                                               path="2026-09-a-test-story.md"))
     check("source with an apostrophe in its path is accepted, and escaped in the href",
           '<a href="https://example.org/wiki/O&#x27;Brien"' in apostrophe)
+    # A story body cannot place the box: it goes in before the body does, anchored on the skeleton's own link.
+    decoy_link = '<a href="../blog.html">&larr; Back to all posts</a>'
+    decoy = sourced_md + '\n\n<div>\n  <nav style="x">\n    ' + decoy_link + '</nav>\n</div>\n'
+    decoyed = bc.render_post(bc.parse_text(decoy, path="2026-09-a-test-story.md"))
+    check("source: the look-alike link reaches the page as the anchor would read it",
+          bc.BACK_TO_POSTS.search(decoyed[:decoyed.index("Read the original source</p>")]) is not None)
+    check("source: a look-alike link in the story body does not move or repeat the box",
+          decoyed.count("Read the original source</p>") == 1
+          and decoyed.index("Read the original source</p>") > decoyed.index(decoy_link))
+    # A skeleton with nowhere to put the box stops the build instead of publishing a sourced story without its source.
+    skeleton = open(bc.TEMPLATE, encoding="utf-8").read()
+    open(bc.TEMPLATE, "w", encoding="utf-8").write(skeleton.replace("&larr; Back to all posts", "&larr; Blog", 1))
+    try:
+        bc.render_post(bc.parse_text(sourced_md, path="2026-09-a-test-story.md"))
+        refused = False
+    except SystemExit:
+        refused = True
+    open(bc.TEMPLATE, "w", encoding="utf-8").write(skeleton)
+    check("source: a skeleton with no \"Back to all posts\" link stops the build", refused)
     # A rejected source must not cost the page that is already published: open(…, "w") empties a file,
     # so the build has to fail before it opens one.
     story_path = os.path.join(tmp, "content", "stories", "2026-09-a-test-story.md")
