@@ -68,6 +68,14 @@ jobs:
       # was blocked. Verified to fail when founders.html is removed from the list again.
       - name: Publish output contract
         run: python3 scripts/test-publish-contract.py
+      # The story renderer's own self-test, on a throwaway copy: nothing real is touched.
+      # It used to run only inside publish-content.yml, after a merge to main, so a broken
+      # renderer first showed as a failed publish. `markdown` is the renderer's one
+      # dependency, installed the way the publish job installs it.
+      - name: Story pipeline self-test
+        run: |
+          pip install --quiet markdown
+          python3 scripts/test_build_content.py
       - name: AEO answer pages contract
         run: python3 scripts/test-answer-pages.py
       - name: Persona paths contract
