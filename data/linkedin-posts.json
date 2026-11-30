@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-29T07:04:37Z",
+  "updated": "2026-11-30T07:08:10Z",
   "feed_health": {
     "bob": {
       "ok": true,
@@ -15,6 +15,22 @@
     }
   },
   "bob": [
+    {
+      "title": "AI can imitate a vendor’s voice, name and thread. Not authorization. PROBLEM: AI-drafted payment, vendor-bank and urgent-wire chan...",
+      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7532926580134838272-VroK",
+      "date": "Sun, 29 Nov 2026 22:00:52 GMT",
+      "summary": "AI can imitate a vendor’s voice, name and thread. Not authorization. PROBLEM: AI-drafted payment, vendor-bank and urgent-wire changes can look real while redirecting funds. SOLUTION: Verify out of band via a pre-registered trusted contact plus independently sourced details. High-",
+      "image": null,
+      "author": "Bob Rapp"
+    },
+    {
+      "title": "Heat, water and grid carbon are governance inputs, not externalities. Problem: Climate-blind compute plans fail under heat, drough...",
+      "link": "https://www.linkedin.com/posts/bobrapp_heat-water-and-grid-carbon-are-governance-activity-7532700112305819648-qlf4",
+      "date": "Sun, 29 Nov 2026 07:00:58 GMT",
+      "summary": "Heat, water and grid carbon are governance inputs, not externalities. Problem: Climate-blind compute plans fail under heat, drought or grid stress. Solution: Per site, govern cooling, heat/water risk, water targets, carbon-aware load-shifting, climate curtailment, graceful degrad",
+      "image": null,
+      "author": "Bob Rapp"
+    },
     {
       "title": "Beacon is a map, not a magistrate. It finds the right artifact, framework, or peer, never approves, certifies, or signs off. Probl...",
       "link": "https://www.linkedin.com/posts/bobrapp_beacon-is-a-map-not-a-magistrate-it-finds-activity-7532564688912568320-k5zE",
@@ -78,40 +94,28 @@
       "summary": "You cannot answer a deletion request with “we would have to retrain the model.” Problem: Agent data spans session memory, rolling summaries, embeddings, caches, fine-tuning corpora, evaluation fixtures and logs. Deleting the primary store ≠ fulfillment. Solution: Bind a resolvabl",
       "image": null,
       "author": "Bob Rapp"
-    },
-    {
-      "title": "At healthcare meetups, ask: did clinical AI change who waits, gets referred, or receives care? PROBLEM/SOLUTION",
-      "link": "https://www.linkedin.com/posts/bobrapp_at-healthcare-meetups-ask-did-clinical-activity-7531115165644419072-uC7d",
-      "date": "Tue, 24 Nov 2026 22:02:57 GMT",
-      "summary": "At healthcare meetups, ask: did clinical AI change who waits, gets referred, or receives care? PROBLEM/SOLUTION | PROBLÈME/SOLUTION Track group-level waits, referral completion, service availability, and missingness. Name a human owner; enable patient/clinician escalation; contin",
-      "image": null,
-      "author": "Bob Rapp"
-    },
-    {
-      "title": "“Everyone owns AI governance” often means no one can stop the system. Problem: In healthcare, deployment, model change, exceptions...",
-      "link": "https://www.linkedin.com/posts/bobrapp_everyone-owns-ai-governance-often-means-activity-7530888471587094528-5XXq",
-      "date": "Tue, 24 Nov 2026 07:02:09 GMT",
-      "summary": "“Everyone owns AI governance” often means no one can stop the system. Problem: In healthcare, deployment, model change, exceptions and stop decisions can drift between model owners, platform teams, legal and clinical/business units. Solution: Name one accountable executive with a",
-      "image": null,
-      "author": "Bob Rapp"
     }
   ],
   "ken": [
     {
-      "title": "Girish Bablani “Ken has a lot of experience around managing test and quality. He is always willing to think of new frontiers to push and how to best use technology to enhance quality.”",
+      "title": "Ken's Experience in Test Quality and Technology Innovation",
       "link": "https://www.linkedin.com/in/gbablani?trk=public_profile_recommendations",
       "date": "",
-      "summary": "",
+      "summary": "Ken demonstrates extensive experience managing test and quality while exploring new frontiers to enhance quality through technology.",
       "image": null,
-      "author": "Ken Johnston"
+      "author": "Ken Johnston",
+      "lang": "en",
+      "content_type": "personal"
     },
     {
-      "title": "Paul Li, Ph.D. “Ken and I were some of the first people to join the Windows 10 Core Data Science organization. Working with Ken, I always appreciated his strategic vision, and collaborative leadership style. During our time together at Microsoft, Ken consistently demonstrated a remarkable talent for balancing cutting-edge innovation with ethical considerations, particularly in his pioneering work implementing responsible AI standards across a 5,000-person organization. Any organization would be fortunate to have Ken—he brings technical excellence, ethical leadership, and a proven ability to scale data science practices across large enterprises. His rare combination of deep technical knowledg",
+      "title": "Strategic Vision and Ethical Leadership at Microsoft",
       "link": "https://www.linkedin.com/in/paul-l-li?trk=public_profile_recommendations",
       "date": "",
-      "summary": "",
+      "summary": "Ken pioneered responsible AI standards across a 5,000-person organization, combining technical excellence with ethical leadership and proven ability to scale data science practices.",
       "image": null,
-      "author": "Ken Johnston"
+      "author": "Ken Johnston",
+      "lang": "en",
+      "content_type": "thought_leadership"
     }
   ]
 }
