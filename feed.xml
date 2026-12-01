@@ -5,13 +5,21 @@
     <link>https://www.aigovops-foundation.com</link>
     <description>The latest posts from Ken Johnston and Bob Rapp on AI governance, policy-as-code, and open-source compliance tooling.</description>
     <language>en-us</language>
-    <lastBuildDate>Sat, 28 Nov 2026 17:54:17 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 01 Dec 2026 06:07:02 +0000</lastBuildDate>
     <atom:link href="https://www.aigovops-foundation.com/feed.xml" rel="self" type="application/rss+xml"/>
     <image>
       <url>https://www.aigovops-foundation.com/images/logo.png</url>
       <title>AiGovOps Foundation</title>
       <link>https://www.aigovops-foundation.com</link>
     </image>
+    <item><!-- content -->
+      <title>The update nobody tested — DPD&#x27;s chatbot, and the angry customer it was never tried against</title>
+      <link>https://www.aigovops-foundation.com/blog/the-update-nobody-tested.html</link>
+      <guid isPermaLink="true">https://www.aigovops-foundation.com/blog/the-update-nobody-tested.html</guid>
+      <pubDate>Tue, 01 Dec 2026 09:00:00 +0000</pubDate>
+      <dc:creator>Bob Rapp</dc:creator>
+      <description>In 2024, after a system update, the parcel firm DPD&#x27;s customer-service chatbot swore at a customer, wrote a haiku about its own uselessness and called DPD the worst delivery firm in the world. The gate is that a chatbot carrying your brand has its refusal and escalation patterns tested against angry, hostile input before launch. Level 200, the retrofit.</description>
+    </item>
     <item><!-- content -->
       <title>The algorithm that brought down a cabinet — the Dutch childcare-benefit scandal, and the appeal that never came</title>
       <link>https://www.aigovops-foundation.com/blog/the-algorithm-that-took-a-cabinet.html</link>

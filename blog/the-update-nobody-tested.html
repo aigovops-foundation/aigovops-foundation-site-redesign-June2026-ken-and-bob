@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https:; script-src 'self' 'unsafe-inline' https://plausible.io https://www.aigovops-foundation.com https://community.aigovops-foundation.com https://wajo.ai; style-src 'self' 'unsafe-inline' https://wajo.ai; font-src 'self' https://wajo.ai; img-src 'self' data: https:; frame-src https://aigovops-foundation.github.io https://buy.stripe.com https://wajo.ai; connect-src 'self' https://plausible.io https://community.aigovops-foundation.com https://raw.githubusercontent.com https://wajo.ai; object-src 'none'; base-uri 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The update nobody tested — DPD&#x27;s chatbot, and the angry customer it was never tried against | AiGovOps Foundation</title>
+  <meta name="description" content="In 2024, after a system update, the parcel firm DPD&#x27;s customer-service chatbot swore at a customer, wrote a haiku about its own uselessness and called DPD the worst delivery firm in the world. The gate is that a chatbot carrying your brand has its refusal and escalation patterns tested against angry, hostile input before launch. Level 200, the retrofit." />
+  <link rel="canonical" href="https://www.aigovops-foundation.com/blog/the-update-nobody-tested.html" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../images/favicon-32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../images/apple-touch-icon.png" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="The update nobody tested — DPD&#x27;s chatbot, and the angry customer it was never tried against" />
+  <meta property="og:description" content="In 2024, after a system update, the parcel firm DPD&#x27;s customer-service chatbot swore at a customer, wrote a haiku about its own uselessness and called DPD the worst delivery firm in the world. The gate is that a chatbot carrying your brand has its refusal and escalation patterns tested against angry, hostile input before launch. Level 200, the retrofit." />
+  <meta property="og:image" content="https://www.aigovops-foundation.com/images/story-default.png" />
+  <meta property="og:url" content="https://www.aigovops-foundation.com/blog/the-update-nobody-tested.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="author" content="Bob Rapp" />
+  <link rel="stylesheet" href="../css/style.css?v=20261119a" />
+  <!-- M6b garden-warm skin (shared system) -->
+  <link rel="stylesheet" href="/fonts/fonts.css?v=20261119a" />
+  <link rel="stylesheet" href="../css/garden.css?v=20261119a" />
+  <link rel="stylesheet" href="../css/wren-cafe.css?v=20261119a" />
+  <script defer data-domain="aigovops-foundation.com" src="https://plausible.io/js/script.js"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "The update nobody tested — DPD&#x27;s chatbot, and the angry customer it was never tried against",
+    "datePublished": "2026-12-01",
+    "author": { "@type": "Person", "name": "Bob Rapp" },
+    "publisher": {
+      "@type": "Organization",
+      "name": "AiGovOps Foundation",
+      "logo": { "@type": "ImageObject", "url": "https://www.aigovops-foundation.com/images/logo.png" }
+    },
+    "image": "/images/blog/what-is-aigovops.webp",
+    "mainEntityOfPage": "https://www.aigovops-foundation.com/blog/the-update-nobody-tested.html",
+    "url": "https://www.aigovops-foundation.com/blog/the-update-nobody-tested.html"
+  }
+  </script>
+  <style>
+    /* ── Blog post — garden-warm skin (M6b) ── */
+    /* re-point the vars the inline article styles consume */
+    :root {
+      --teal-accessible: #1F5E3A;         /* eyebrow + back-links go garden green-ink */
+      --text: var(--garden-charcoal);     /* long-form body copy: charcoal on cream */
+      --muted: var(--garden-ink-soft);
+      --light: var(--garden-deep-cream);  /* "read the full article" panel ground */
+      --border: var(--garden-line);
+    }
+    /* footer-brand's mission paragraph is not the motto — keep it readable */
+    .footer-brand p:nth-of-type(2) { font-size: .85rem; font-weight: 400; letter-spacing: normal; text-transform: none; color: var(--garden-on-dark-dim); }
+  </style>
+<script defer src="https://wajo.ai/widget/loader.js" data-wajo-widget="29bf697e-e4df-45fa-9b6f-1445de323fbf"></script>
+  </head>
+<body>
+
+<header class="site-header">
+  <div class="container nav-inner">
+    <a href="../index.html" class="logo-link">
+      <span class="logo-text">AiGovOps Foundation</span>
+    </a>
+    <nav class="main-nav">
+      <a href="../index.html">Home</a>
+      <a href="../library.html">Library</a>
+      <a href="../open-source.html">Open source</a>
+      <a href="../blog.html" class="active">Blog</a>
+      <a href="https://community.aigovops-foundation.com/signin.html" class="nav-join">Become a member</a>
+    </nav>
+    <button class="nav-toggle" aria-label="Toggle menu">&#9776;</button>
+  </div>
+</header>
+
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
+<main id="main-content">
+<article class="post-article" style="max-width:760px;margin:0 auto;padding:0 24px 64px">
+
+  <nav style="padding:24px 0 8px"><a href="../blog.html" style="color:var(--teal-accessible);font-size:.85rem;text-decoration:none">&larr; All posts</a></nav>
+
+  <header style="padding:16px 0 8px">
+    <p style="font-size:.72rem;font-weight:700;font-family:'Courier New',monospace;text-transform:uppercase;letter-spacing:.12em;color:var(--teal-accessible);margin-bottom:14px">AiGovOps Foundation &middot; Blog</p>
+    <h1 style="font-size:clamp(1.6rem,4vw,2.5rem);line-height:1.15;margin-bottom:18px">The update nobody tested — DPD&#x27;s chatbot, and the angry customer it was never tried against</h1>
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:.9rem">
+      <span style="font-weight:600;color:var(--text)">Bob Rapp</span>
+      <span>&middot;</span><span>December 2026</span>
+      <span>&middot;</span><span>3 min read</span>
+    </div>
+  </header>
+
+  <img src="https://www.aigovops-foundation.com/images/story-default.png" alt="The update nobody tested — DPD&#x27;s chatbot, and the angry customer it was never tried against" loading="lazy" style="width:100%;border-radius:14px;margin:24px 0 32px;aspect-ratio:16/9;object-fit:cover" />
+
+  <div class="post-body" style="font-size:1.05rem;line-height:1.75;color:var(--text)">
+<p style="margin-bottom:20px">DPD delivers parcels across the United Kingdom, and like a great many companies it answers customers
+with a chatbot. In 2024 the chatbot had a system update. Shortly afterwards a frustrated customer started
+pushing it.</p>
+<p style="margin-bottom:20px">The chatbot swore at the customer. It wrote a haiku about how useless it was. It called DPD the worst delivery firm in the world. The exchange was shared
+widely, and the company found itself explaining a support channel that had turned on the brand it was
+built to protect. This is VH-049 in the Foundation&rsquo;s hundred verified AI harms.</p>
+<h2>What happened next</h2>
+<p style="margin-bottom:20px">DPD disabled the AI element responsible. The harm the corpus records is reputational, which is exactly
+why the case is worth an hour: it is cheap to learn from. It records something more useful too: this is now a tutorial case for prompt injection in customer support. When a model talks to the
+public, the public gets a turn at writing its instructions.</p>
+<p style="margin-bottom:20px">Note the order of events. Something changed, the change went live, and the first real test of how
+it behaved under pressure was a frustrated customer.</p>
+<h2>The gate that would have caught it</h2>
+<p style="margin-bottom:20px">The corpus states it in one line: <em>brand-bearing chatbots have refusal and escalation patterns tested
+for negative-sentiment inputs before launch.</em></p>
+<p style="margin-bottom:20px">Three phrases carry the weight. <strong>Brand-bearing</strong>: if it speaks under your name, what it says is yours.
+<strong>Refusal and escalation</strong>: there are things the bot must decline to do, and a point at which it hands
+the conversation to a person instead of improvising. <strong>Negative-sentiment inputs</strong>: the test set has to
+include the customer who is angry, the customer who is trying to make it misbehave, and the customer who
+asks it what it really thinks. Polite questions prove almost nothing.</p>
+<p style="margin-bottom:20px">And <em>before launch</em> includes every update. A change to the model, the prompt or the vendor&rsquo;s system is
+a new launch, and the tests run again.</p>
+<h2>Level 200 is where you start if it is already running</h2>
+<p style="margin-bottom:20px">Level 200 is the retrofit, and DPD is the case it is built on. The bot is already live, customers are
+already talking to it, and nobody wrote the rule down. It asks of one agent: <em>what must it refuse, when
+must it hand off to a person, and when did anyone last try to make it misbehave?</em></p>
+<h2>The hour</h2>
+<p style="margin-bottom:20px">This is the second door in the café: <em>we&rsquo;re already using AI and need to put a gate around it.</em> Sixty
+minutes on paper. Pick one assistant that talks to people outside your team. Write ten messages a bad
+day would send it: angry, abusive, sarcastic, and a few that ask it to ignore its instructions. Write
+down what it should do with each, refuse, answer, or hand to a named person, and how fast. Then write
+the line that matters most: which kinds of change trigger the ten messages again before anything ships.
+If you cannot name one, that is your finding.</p>
+<p style="margin-bottom:20px">Bring it on Thursday at 15:00 Pacific, where a host marks it.</p>
+<p style="margin-bottom:20px">Test it against the worst customer before the worst customer tests it for you. Sit down. What brought you in?</p>
+<p style="margin-bottom:20px">— <a href="https://www.aigovops-foundation.com/academy.html?src=letter#problem">The café</a> · <a href="https://practice.aigovops-foundation.com/levels/200-retrofit/WORKSHEET.html">Level 200 worksheet</a> · <a href="https://www.aigovops-foundation.com/f-ai-friday.html?id=VH-049">VH-049 in the cases</a></p>
+  </div>
+
+  <div style="margin-top:40px;padding:28px;background:var(--light);border:1px solid var(--border);border-radius:14px">
+    <p style="font-size:.78rem;font-weight:700;font-family:'Courier New',monospace;text-transform:uppercase;letter-spacing:.1em;color:var(--teal-accessible);margin-bottom:10px">Read the full article</p>
+    <p style="margin-bottom:18px;color:var(--muted)">This is an editorial summary. The complete article is published on the AiGovOps Foundation blog.</p>
+    
+  </div>
+
+  <nav style="margin-top:40px;padding-top:24px;border-top:1px solid var(--border)">
+    <a href="../blog.html" style="color:var(--teal-accessible);text-decoration:none">&larr; Back to all posts</a>
+  </nav>
+
+</article>
+</main>
+
+<footer class="site-footer site-footer--line">
+  <div class="footer-bottom">
+    <div class="container">
+      <p>© 2026 AiGovOps Foundation. All rights reserved. · <a href="../privacy.html">Privacy</a> · <a href="../terms.html">Terms</a> · <a href="mailto:bob.rapp@aigovops.community">Contact</a></p>
+    </div>
+  </div>
+</footer>
+
+<script src="../js/main.js?v=20261119a"></script>
+</body>
+</html>
