@@ -70,7 +70,9 @@ for page in "${TOP_PAGES[@]}"; do
     check "garden.css: $page (standalone — token re-point, exempt from link)" "ok"
     continue;;
   esac
-  if grep -Eq 'href="css/garden\.css(\?v=[^"]+)?"' "$REPO/$page"; then
+  # A page may link the shared stylesheet site-relative (/css/garden.css), as a
+  # 404 page must since it can be served at any depth.
+  if grep -Eq 'href="/css/garden\.css(\?v=[^"]+)?"|href="css/garden\.css(\?v=[^"]+)?"' "$REPO/$page"; then
     check "garden.css: $page" "ok"
   else
     check "garden.css: $page" "no <link> to css/garden.css"
