@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-30T07:08:10Z",
+  "updated": "2026-12-01T07:11:40Z",
   "feed_health": {
     "bob": {
       "ok": true,
@@ -15,6 +15,30 @@
     }
   },
   "bob": [
+    {
+      "title": "And bring a holiday treat for you and a new friend as we share the spirit of the holidays and the joy of being human",
+      "link": "https://www.linkedin.com/posts/bobrapp_ai-fear-is-a-governance-challenge-activity-7533290257853648896-kiIs",
+      "date": "Mon, 30 Nov 2026 22:05:59 GMT",
+      "summary": "And bring a holiday treat for you and a new friend as we share the spirit of the holidays and the joy of being human",
+      "image": null,
+      "author": "Bob Rapp"
+    },
+    {
+      "title": "A real AI agent and a spoofed one look identical in your logs. Identity—not the user-agent string—is the perimeter. PROBLEM: Imper...",
+      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7533289186091536384-2h5X",
+      "date": "Mon, 30 Nov 2026 22:01:44 GMT",
+      "summary": "A real AI agent and a spoofed one look identical in your logs. Identity—not the user-agent string—is the perimeter. PROBLEM: Impersonation is industrialised. Microsoft documented 1M+ emails spoofing executives and vendors, with fabricated invoices pushing ~$50,000 ACH payments. D",
+      "image": null,
+      "author": "Bob Rapp"
+    },
+    {
+      "title": "Repeated evidence is not independent evidence. Score every critical control by its independence distance from the governed AI: sha...",
+      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7533062756816846848-QBZu",
+      "date": "Mon, 30 Nov 2026 07:01:59 GMT",
+      "summary": "Repeated evidence is not independent evidence. Score every critical control by its independence distance from the governed AI: shared model, credentials, data path, operator, and failure domain. Set a minimum score before treating a result as authoritative. Correlated controls ca",
+      "image": null,
+      "author": "Bob Rapp"
+    },
     {
       "title": "AI can imitate a vendor’s voice, name and thread. Not authorization. PROBLEM: AI-drafted payment, vendor-bank and urgent-wire chan...",
       "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7532926580134838272-VroK",
@@ -70,52 +94,24 @@
       "summary": "Who gets throttled, and why? When AI decides who is a bot, every decision needs provenance, limits, and a human stop. Problem / المشكلة: Bot-mitigation can misclassify real people. Solution / الحل: use signed reason codes, request-origin attestation, purpose-limited retention, ti",
       "image": null,
       "author": "Bob Rapp"
-    },
-    {
-      "title": "At healthcare AI meetups: override counts are not quality metrics. Problem: totals hide reason, subgroup, workflow and safety impa...",
-      "link": "https://www.linkedin.com/posts/bobrapp_at-healthcare-ai-meetups-override-counts-activity-7531613117177458688-SdIe",
-      "date": "Thu, 26 Nov 2026 07:01:38 GMT",
-      "summary": "At healthcare AI meetups: override counts are not quality metrics. Problem: totals hide reason, subgroup, workflow and safety impact. Solution: code reasons; compare subgroup/workflow patterns; close feedback; escalate clusters to safety review; name clinician/governance owners.",
-      "image": null,
-      "author": "Bob Rapp"
-    },
-    {
-      "title": "AI audits need independence. Problem/Solution/Summary: Separate delivery/audit; rotate lead ≤3y; no self-review; declare conflicts...",
-      "link": "https://www.linkedin.com/posts/bobrapp_ai-audits-need-independence-problemsolution-activity-7531477457145667584-cGEG",
-      "date": "Wed, 25 Nov 2026 22:02:34 GMT",
-      "summary": "AI audits need independence. Problem/Solution/Summary: Separate delivery/audit; rotate lead ≤3y; no self-review; declare conflicts/cooling-off; oversee firms/non-audit work. Attest each engagement; monitor continuously; retain crypto-auditable immutable evidence; test rollback/qu",
-      "image": null,
-      "author": "Bob Rapp"
-    },
-    {
-      "title": "You cannot answer a deletion request with “we would have to retrain the model.” Problem: Agent data spans session memory, rolling...",
-      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7531250873889648641-30xL",
-      "date": "Wed, 25 Nov 2026 07:02:12 GMT",
-      "summary": "You cannot answer a deletion request with “we would have to retrain the model.” Problem: Agent data spans session memory, rolling summaries, embeddings, caches, fine-tuning corpora, evaluation fixtures and logs. Deleting the primary store ≠ fulfillment. Solution: Bind a resolvabl",
-      "image": null,
-      "author": "Bob Rapp"
     }
   ],
   "ken": [
     {
-      "title": "Ken's Experience in Test Quality and Technology Innovation",
+      "title": "Girish Bablani “Ken has a lot of experience around managing test and quality. He is always willing to think of new frontiers to push and how to best use technology to enhance quality.”",
       "link": "https://www.linkedin.com/in/gbablani?trk=public_profile_recommendations",
       "date": "",
-      "summary": "Ken demonstrates extensive experience managing test and quality while exploring new frontiers to enhance quality through technology.",
+      "summary": "",
       "image": null,
-      "author": "Ken Johnston",
-      "lang": "en",
-      "content_type": "personal"
+      "author": "Ken Johnston"
     },
     {
-      "title": "Strategic Vision and Ethical Leadership at Microsoft",
+      "title": "Paul Li, Ph.D. “Ken and I were some of the first people to join the Windows 10 Core Data Science organization. Working with Ken, I always appreciated his strategic vision, and collaborative leadership style. During our time together at Microsoft, Ken consistently demonstrated a remarkable talent for balancing cutting-edge innovation with ethical considerations, particularly in his pioneering work implementing responsible AI standards across a 5,000-person organization. Any organization would be fortunate to have Ken—he brings technical excellence, ethical leadership, and a proven ability to scale data science practices across large enterprises. His rare combination of deep technical knowledg",
       "link": "https://www.linkedin.com/in/paul-l-li?trk=public_profile_recommendations",
       "date": "",
-      "summary": "Ken pioneered responsible AI standards across a 5,000-person organization, combining technical excellence with ethical leadership and proven ability to scale data science practices.",
+      "summary": "",
       "image": null,
-      "author": "Ken Johnston",
-      "lang": "en",
-      "content_type": "thought_leadership"
+      "author": "Ken Johnston"
     }
   ]
 }
