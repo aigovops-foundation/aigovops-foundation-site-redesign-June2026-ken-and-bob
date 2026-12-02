@@ -1,10 +1,10 @@
 {
-  "updated": "2026-12-01T07:11:40Z",
+  "updated": "2026-12-02T07:11:08Z",
   "feed_health": {
     "bob": {
       "ok": true,
       "fetched": 10,
-      "published": 10,
+      "published": 9,
       "error": null
     },
     "ken": {
@@ -15,6 +15,22 @@
     }
   },
   "bob": [
+    {
+      "title": "Hidden identity, ignored limits, or retries after rejection cross a platform boundary. Problem: Quotas, egress inventory, and tool...",
+      "link": "https://www.linkedin.com/posts/bobrapp_hidden-identity-ignored-limits-or-retries-activity-7533651808809054210-yHXS",
+      "date": "Tue, 01 Dec 2026 22:02:40 GMT",
+      "summary": "Hidden identity, ignored limits, or retries after rejection cross a platform boundary. Problem: Quotas, egress inventory, and tool authorization ≠ platform conduct. Solution: Declare agent/purpose; negotiate a purpose-bound budget; obey server-provided limits/Retry-After; align c",
+      "image": null,
+      "author": "Bob Rapp"
+    },
+    {
+      "title": "Untrusted inbound text is not an outbound permission slip. PROBLEM / PROBLÈME: Block untrusted inbound text from outbound email/co...",
+      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7533425008723861505-Jnna",
+      "date": "Tue, 01 Dec 2026 07:01:26 GMT",
+      "summary": "Untrusted inbound text is not an outbound permission slip. PROBLEM / PROBLÈME: Block untrusted inbound text from outbound email/code/tickets/public artifacts unless authorized. Not instruction-containment, taint, egress, audience, or DLP. SOLUTION / SOLUTION: Permit exact spans o",
+      "image": null,
+      "author": "Bob Rapp"
+    },
     {
       "title": "And bring a holiday treat for you and a new friend as we share the spirit of the holidays and the joy of being human",
       "link": "https://www.linkedin.com/posts/bobrapp_ai-fear-is-a-governance-challenge-activity-7533290257853648896-kiIs",
@@ -68,30 +84,6 @@
       "link": "https://www.linkedin.com/posts/bobrapp_a-model-that-works-in-english-but-fails-in-activity-7532337988320600065-EJuN",
       "date": "Sat, 28 Nov 2026 07:02:00 GMT",
       "summary": "A model that works in English but fails in Quechua, Wolof or Hmong is not globally safe. / Un modèle performant en anglais mais défaillant dans ces langues n’est pas sûr. PROBLEM / PROBLÈME: English-only or machine-translation-only QA, silent degradation in unmeasured languages,",
-      "image": null,
-      "author": "Bob Rapp"
-    },
-    {
-      "title": "One unchecked compute transfer can turn an AI program into an export-control incident. ENGLISH Problem: Models/weights, chips, com...",
-      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7532202302665830401-uJwp",
-      "date": "Fri, 27 Nov 2026 22:02:51 GMT",
-      "summary": "One unchecked compute transfer can turn an AI program into an export-control incident. ENGLISH Problem: Models/weights, chips, compute, datasets, customers and end uses change. Name-only screening misses ownership, destination and purpose. Solution: Classify controlled items, inc",
-      "image": null,
-      "author": "Bob Rapp"
-    },
-    {
-      "title": "GETTING TO YES: Risk should escalate with human impact, not only with technical confidence. PROBLEM A high-confidence output can s...",
-      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7531975630909997057-N129",
-      "date": "Fri, 27 Nov 2026 07:02:08 GMT",
-      "summary": "GETTING TO YES: Risk should escalate with human impact, not only with technical confidence. PROBLEM A high-confidence output can still create unacceptable consequences in housing, employment, healthcare, education, benefits, safety or liberty. SOLUTION Implement Agent Human-Impac",
-      "image": null,
-      "author": "Bob Rapp"
-    },
-    {
-      "title": "Who gets throttled, and why? When AI decides who is a bot, every decision needs provenance, limits, and a human stop. Problem / ال...",
-      "link": "https://www.linkedin.com/posts/bobrapp_who-gets-throttled-and-why-when-ai-decides-activity-7531839707463196673-STvE",
-      "date": "Thu, 26 Nov 2026 22:02:01 GMT",
-      "summary": "Who gets throttled, and why? When AI decides who is a bot, every decision needs provenance, limits, and a human stop. Problem / المشكلة: Bot-mitigation can misclassify real people. Solution / الحل: use signed reason codes, request-origin attestation, purpose-limited retention, ti",
       "image": null,
       "author": "Bob Rapp"
     }
