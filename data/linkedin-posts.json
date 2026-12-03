@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-02T07:11:08Z",
+  "updated": "2026-12-03T07:12:15Z",
   "feed_health": {
     "bob": {
       "ok": true,
@@ -15,6 +15,22 @@
     }
   },
   "bob": [
+    {
+      "title": "RAG can be fluent—and still cite the wrong truth. PROBLEM / SOLUTION / SUMMARY An uncontrolled knowledge base can leak restricted...",
+      "link": "https://www.linkedin.com/posts/bobrapp_rag-can-be-fluentand-still-cite-the-wrong-activity-7534014204270460928-QOBA",
+      "date": "Wed, 02 Dec 2026 22:02:42 GMT",
+      "summary": "RAG can be fluent—and still cite the wrong truth. PROBLEM / SOLUTION / SUMMARY An uncontrolled knowledge base can leak restricted text, retain stale or superseded records, admit poisoned injections, and produce citations that do not resolve. Old evidence must never silently overr",
+      "image": null,
+      "author": "Bob Rapp"
+    },
+    {
+      "title": "Retiring an AI version is a governed change—not cleanup. EN | Problem: Models, prompts, fine-tunes and agent versions retire. Sile...",
+      "link": "https://www.linkedin.com/posts/bobrapp_retiring-an-ai-version-is-a-governed-changenot-activity-7533787495893766145-r_YR",
+      "date": "Wed, 02 Dec 2026 07:01:50 GMT",
+      "summary": "Retiring an AI version is a governed change—not cleanup. EN | Problem: Models, prompts, fine-tunes and agent versions retire. Silent swaps lose notice and evidence while old access remains. Solution: Notify users at least one migration window ahead; archive cryptographically audi",
+      "image": null,
+      "author": "Bob Rapp"
+    },
     {
       "title": "Hidden identity, ignored limits, or retries after rejection cross a platform boundary. Problem: Quotas, egress inventory, and tool...",
       "link": "https://www.linkedin.com/posts/bobrapp_hidden-identity-ignored-limits-or-retries-activity-7533651808809054210-yHXS",
@@ -68,22 +84,6 @@
       "link": "https://www.linkedin.com/posts/bobrapp_heat-water-and-grid-carbon-are-governance-activity-7532700112305819648-qlf4",
       "date": "Sun, 29 Nov 2026 07:00:58 GMT",
       "summary": "Heat, water and grid carbon are governance inputs, not externalities. Problem: Climate-blind compute plans fail under heat, drought or grid stress. Solution: Per site, govern cooling, heat/water risk, water targets, carbon-aware load-shifting, climate curtailment, graceful degrad",
-      "image": null,
-      "author": "Bob Rapp"
-    },
-    {
-      "title": "Beacon is a map, not a magistrate. It finds the right artifact, framework, or peer, never approves, certifies, or signs off. Probl...",
-      "link": "https://www.linkedin.com/posts/bobrapp_beacon-is-a-map-not-a-magistrate-it-finds-activity-7532564688912568320-k5zE",
-      "date": "Sat, 28 Nov 2026 22:02:50 GMT",
-      "summary": "Beacon is a map, not a magistrate. It finds the right artifact, framework, or peer, never approves, certifies, or signs off. Problem / समस्या: Stale, uncited guidance creates false confidence. Solution / समाधान: Use indexed sources only; cite every answer and as-of date; refuse o",
-      "image": null,
-      "author": "Bob Rapp"
-    },
-    {
-      "title": "A model that works in English but fails in Quechua, Wolof or Hmong is not globally safe. / Un modèle performant en anglais mais dé...",
-      "link": "https://www.linkedin.com/posts/bobrapp_a-model-that-works-in-english-but-fails-in-activity-7532337988320600065-EJuN",
-      "date": "Sat, 28 Nov 2026 07:02:00 GMT",
-      "summary": "A model that works in English but fails in Quechua, Wolof or Hmong is not globally safe. / Un modèle performant en anglais mais défaillant dans ces langues n’est pas sûr. PROBLEM / PROBLÈME: English-only or machine-translation-only QA, silent degradation in unmeasured languages,",
       "image": null,
       "author": "Bob Rapp"
     }
