@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-03T07:12:15Z",
+  "updated": "2026-12-04T07:05:04Z",
   "feed_health": {
     "bob": {
       "ok": true,
@@ -15,6 +15,30 @@
     }
   },
   "bob": [
+    {
+      "title": "Your agent wasn’t hacked. It followed instructions, from an email. Problem: Emails, documents, web pages, retrieved passages and t...",
+      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7534376131098087426-XkdJ",
+      "date": "Thu, 03 Dec 2026 22:00:52 GMT",
+      "summary": "Your agent wasn’t hacked. It followed instructions, from an email. Problem: Emails, documents, web pages, retrieved passages and tool outputs are data, not authority. Treating them as commands lets one untrusted message trigger elevated action with ambient authority. Solution: Si",
+      "image": null,
+      "author": "Bob Rapp"
+    },
+    {
+      "title": "An AI score is not an evaluation. It is a claim waiting for evidence. Problem: procurement scoring tools rank suppliers on proxies...",
+      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-events-events-calendar-activity-7534346387728019456-y4gO",
+      "date": "Thu, 03 Dec 2026 20:02:40 GMT",
+      "summary": "An AI score is not an evaluation. It is a claim waiting for evidence. Problem: procurement scoring tools rank suppliers on proxies no evaluator can reconstruct, and a losing bidder has no route to challenge the arithmetic. Solution: bind every score to a published criterion, a we",
+      "image": null,
+      "author": "Bob Rapp"
+    },
+    {
+      "title": "Signed logs ≠ execution proof. PROBLEM: Authorization evidence ≠ actual execution; logs may omit, reorder, or hide effects. SOLUTI...",
+      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7534149800603090944-weOr",
+      "date": "Thu, 03 Dec 2026 07:01:30 GMT",
+      "summary": "Signed logs ≠ execution proof. PROBLEM: Authorization evidence ≠ actual execution; logs may omit, reorder, or hide effects. SOLUTION: Sign-chain input→policy→tool→output→effect. Verify continuity, signer, completeness, and tamper status externally. Monitor continuously. Break/unv",
+      "image": null,
+      "author": "Bob Rapp"
+    },
     {
       "title": "RAG can be fluent—and still cite the wrong truth. PROBLEM / SOLUTION / SUMMARY An uncontrolled knowledge base can leak restricted...",
       "link": "https://www.linkedin.com/posts/bobrapp_rag-can-be-fluentand-still-cite-the-wrong-activity-7534014204270460928-QOBA",
@@ -60,30 +84,6 @@
       "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7533289186091536384-2h5X",
       "date": "Mon, 30 Nov 2026 22:01:44 GMT",
       "summary": "A real AI agent and a spoofed one look identical in your logs. Identity—not the user-agent string—is the perimeter. PROBLEM: Impersonation is industrialised. Microsoft documented 1M+ emails spoofing executives and vendors, with fabricated invoices pushing ~$50,000 ACH payments. D",
-      "image": null,
-      "author": "Bob Rapp"
-    },
-    {
-      "title": "Repeated evidence is not independent evidence. Score every critical control by its independence distance from the governed AI: sha...",
-      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7533062756816846848-QBZu",
-      "date": "Mon, 30 Nov 2026 07:01:59 GMT",
-      "summary": "Repeated evidence is not independent evidence. Score every critical control by its independence distance from the governed AI: shared model, credentials, data path, operator, and failure domain. Set a minimum score before treating a result as authoritative. Correlated controls ca",
-      "image": null,
-      "author": "Bob Rapp"
-    },
-    {
-      "title": "AI can imitate a vendor’s voice, name and thread. Not authorization. PROBLEM: AI-drafted payment, vendor-bank and urgent-wire chan...",
-      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7532926580134838272-VroK",
-      "date": "Sun, 29 Nov 2026 22:00:52 GMT",
-      "summary": "AI can imitate a vendor’s voice, name and thread. Not authorization. PROBLEM: AI-drafted payment, vendor-bank and urgent-wire changes can look real while redirecting funds. SOLUTION: Verify out of band via a pre-registered trusted contact plus independently sourced details. High-",
-      "image": null,
-      "author": "Bob Rapp"
-    },
-    {
-      "title": "Heat, water and grid carbon are governance inputs, not externalities. Problem: Climate-blind compute plans fail under heat, drough...",
-      "link": "https://www.linkedin.com/posts/bobrapp_heat-water-and-grid-carbon-are-governance-activity-7532700112305819648-qlf4",
-      "date": "Sun, 29 Nov 2026 07:00:58 GMT",
-      "summary": "Heat, water and grid carbon are governance inputs, not externalities. Problem: Climate-blind compute plans fail under heat, drought or grid stress. Solution: Per site, govern cooling, heat/water risk, water targets, carbon-aware load-shifting, climate curtailment, graceful degrad",
       "image": null,
       "author": "Bob Rapp"
     }
