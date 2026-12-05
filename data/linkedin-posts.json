@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-04T07:05:04Z",
+  "updated": "2026-12-05T07:04:34Z",
   "feed_health": {
     "bob": {
       "ok": true,
@@ -16,76 +16,94 @@
   },
   "bob": [
     {
-      "title": "Your agent wasn’t hacked. It followed instructions, from an email. Problem: Emails, documents, web pages, retrieved passages and t...",
+      "title": "Data Provenance and AI Context Contamination",
+      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7534739104794578944-RjMO",
+      "date": "Fri, 04 Dec 2026 22:03:11 GMT",
+      "summary": "External data sources like web, CRM, and email can taint AI system context and outputs. Provenance of data is not equivalent to permission to use it.",
+      "image": null,
+      "author": "Bob Rapp",
+      "lang": "en",
+      "content_type": "thought_leadership"
+    },
+    {
+      "title": "AI Controls Need Change Audit Trails",
+      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-events-events-calendar-activity-7534708999112384512-VYJr",
+      "date": "Fri, 04 Dec 2026 20:03:34 GMT",
+      "summary": "AI systems in critical infrastructure lack proper change records, creating control gaps when model updates outpace asset registries.",
+      "image": null,
+      "author": "Bob Rapp",
+      "lang": "en",
+      "content_type": "thought_leadership"
+    },
+    {
+      "title": "Expression of appreciation for community members and positive atmosphere.",
+      "link": "https://www.linkedin.com/posts/bobrapp_love-our-community-and-the-vibe-activity-7534690794310422528-xHfY",
+      "date": "Fri, 04 Dec 2026 18:51:13 GMT",
+      "summary": "Expression of appreciation for community members and positive atmosphere.",
+      "image": null,
+      "author": "Bob Rapp",
+      "lang": "en",
+      "content_type": "personal"
+    },
+    {
+      "title": "Cross-Border AI Inference as Data Transfer",
+      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-events-events-calendar-activity-7534527594847821824-vY6o",
+      "date": "Fri, 04 Dec 2026 08:02:43 GMT",
+      "summary": "Sending prompts to models in other regions constitutes data transfer of personal information, not merely a technical feature.",
+      "image": null,
+      "author": "Bob Rapp",
+      "lang": "en",
+      "content_type": "thought_leadership"
+    },
+    {
+      "title": "Safety-Critical Systems Need Event Reconstruction",
+      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7534512176124981248-IrjT",
+      "date": "Fri, 04 Dec 2026 07:01:27 GMT",
+      "summary": "Autonomous vehicles and safety systems must preserve complete evidence to reconstruct events, not just log final outcomes.",
+      "image": null,
+      "author": "Bob Rapp",
+      "lang": "en",
+      "content_type": "thought_leadership"
+    },
+    {
+      "title": "AI Agents Following Unverified Instructions",
       "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7534376131098087426-XkdJ",
       "date": "Thu, 03 Dec 2026 22:00:52 GMT",
-      "summary": "Your agent wasn’t hacked. It followed instructions, from an email. Problem: Emails, documents, web pages, retrieved passages and tool outputs are data, not authority. Treating them as commands lets one untrusted message trigger elevated action with ambient authority. Solution: Si",
+      "summary": "AI agents can be misled by treating unverified data sources like emails and web pages as commands rather than data.",
       "image": null,
-      "author": "Bob Rapp"
+      "author": "Bob Rapp",
+      "lang": "en",
+      "content_type": "thought_leadership"
     },
     {
-      "title": "An AI score is not an evaluation. It is a claim waiting for evidence. Problem: procurement scoring tools rank suppliers on proxies...",
+      "title": "AI Scores Are Claims Without Evidence",
       "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-events-events-calendar-activity-7534346387728019456-y4gO",
       "date": "Thu, 03 Dec 2026 20:02:40 GMT",
-      "summary": "An AI score is not an evaluation. It is a claim waiting for evidence. Problem: procurement scoring tools rank suppliers on proxies no evaluator can reconstruct, and a losing bidder has no route to challenge the arithmetic. Solution: bind every score to a published criterion, a we",
+      "summary": "Procurement scoring tools rank suppliers using opaque proxies that losing bidders cannot challenge or reconstruct.",
       "image": null,
-      "author": "Bob Rapp"
+      "author": "Bob Rapp",
+      "lang": "en",
+      "content_type": "thought_leadership"
     },
     {
-      "title": "Signed logs ≠ execution proof. PROBLEM: Authorization evidence ≠ actual execution; logs may omit, reorder, or hide effects. SOLUTI...",
+      "title": "Signed Logs Don't Prove Execution",
       "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7534149800603090944-weOr",
       "date": "Thu, 03 Dec 2026 07:01:30 GMT",
-      "summary": "Signed logs ≠ execution proof. PROBLEM: Authorization evidence ≠ actual execution; logs may omit, reorder, or hide effects. SOLUTION: Sign-chain input→policy→tool→output→effect. Verify continuity, signer, completeness, and tamper status externally. Monitor continuously. Break/unv",
+      "summary": "Authorization records differ from actual execution; logs can omit, reorder, or conceal effects. Full sign-chain verification is needed.",
       "image": null,
-      "author": "Bob Rapp"
+      "author": "Bob Rapp",
+      "lang": "en",
+      "content_type": "thought_leadership"
     },
     {
-      "title": "RAG can be fluent—and still cite the wrong truth. PROBLEM / SOLUTION / SUMMARY An uncontrolled knowledge base can leak restricted...",
+      "title": "RAG Systems Can Fluently Cite Wrong Information",
       "link": "https://www.linkedin.com/posts/bobrapp_rag-can-be-fluentand-still-cite-the-wrong-activity-7534014204270460928-QOBA",
       "date": "Wed, 02 Dec 2026 22:02:42 GMT",
-      "summary": "RAG can be fluent—and still cite the wrong truth. PROBLEM / SOLUTION / SUMMARY An uncontrolled knowledge base can leak restricted text, retain stale or superseded records, admit poisoned injections, and produce citations that do not resolve. Old evidence must never silently overr",
+      "summary": "Uncontrolled knowledge bases in retrieval systems risk leaking restricted content, retaining stale data, and accepting poisoned inputs.",
       "image": null,
-      "author": "Bob Rapp"
-    },
-    {
-      "title": "Retiring an AI version is a governed change—not cleanup. EN | Problem: Models, prompts, fine-tunes and agent versions retire. Sile...",
-      "link": "https://www.linkedin.com/posts/bobrapp_retiring-an-ai-version-is-a-governed-changenot-activity-7533787495893766145-r_YR",
-      "date": "Wed, 02 Dec 2026 07:01:50 GMT",
-      "summary": "Retiring an AI version is a governed change—not cleanup. EN | Problem: Models, prompts, fine-tunes and agent versions retire. Silent swaps lose notice and evidence while old access remains. Solution: Notify users at least one migration window ahead; archive cryptographically audi",
-      "image": null,
-      "author": "Bob Rapp"
-    },
-    {
-      "title": "Hidden identity, ignored limits, or retries after rejection cross a platform boundary. Problem: Quotas, egress inventory, and tool...",
-      "link": "https://www.linkedin.com/posts/bobrapp_hidden-identity-ignored-limits-or-retries-activity-7533651808809054210-yHXS",
-      "date": "Tue, 01 Dec 2026 22:02:40 GMT",
-      "summary": "Hidden identity, ignored limits, or retries after rejection cross a platform boundary. Problem: Quotas, egress inventory, and tool authorization ≠ platform conduct. Solution: Declare agent/purpose; negotiate a purpose-bound budget; obey server-provided limits/Retry-After; align c",
-      "image": null,
-      "author": "Bob Rapp"
-    },
-    {
-      "title": "Untrusted inbound text is not an outbound permission slip. PROBLEM / PROBLÈME: Block untrusted inbound text from outbound email/co...",
-      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7533425008723861505-Jnna",
-      "date": "Tue, 01 Dec 2026 07:01:26 GMT",
-      "summary": "Untrusted inbound text is not an outbound permission slip. PROBLEM / PROBLÈME: Block untrusted inbound text from outbound email/code/tickets/public artifacts unless authorized. Not instruction-containment, taint, egress, audience, or DLP. SOLUTION / SOLUTION: Permit exact spans o",
-      "image": null,
-      "author": "Bob Rapp"
-    },
-    {
-      "title": "And bring a holiday treat for you and a new friend as we share the spirit of the holidays and the joy of being human",
-      "link": "https://www.linkedin.com/posts/bobrapp_ai-fear-is-a-governance-challenge-activity-7533290257853648896-kiIs",
-      "date": "Mon, 30 Nov 2026 22:05:59 GMT",
-      "summary": "And bring a holiday treat for you and a new friend as we share the spirit of the holidays and the joy of being human",
-      "image": null,
-      "author": "Bob Rapp"
-    },
-    {
-      "title": "A real AI agent and a spoofed one look identical in your logs. Identity—not the user-agent string—is the perimeter. PROBLEM: Imper...",
-      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7533289186091536384-2h5X",
-      "date": "Mon, 30 Nov 2026 22:01:44 GMT",
-      "summary": "A real AI agent and a spoofed one look identical in your logs. Identity—not the user-agent string—is the perimeter. PROBLEM: Impersonation is industrialised. Microsoft documented 1M+ emails spoofing executives and vendors, with fabricated invoices pushing ~$50,000 ACH payments. D",
-      "image": null,
-      "author": "Bob Rapp"
+      "author": "Bob Rapp",
+      "lang": "en",
+      "content_type": "thought_leadership"
     }
   ],
   "ken": [
