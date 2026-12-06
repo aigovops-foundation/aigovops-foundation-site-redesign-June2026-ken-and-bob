@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-05T07:04:34Z",
+  "updated": "2026-12-06T07:04:46Z",
   "feed_health": {
     "bob": {
       "ok": true,
@@ -16,112 +16,98 @@
   },
   "bob": [
     {
-      "title": "Data Provenance and AI Context Contamination",
+      "title": "Agents must not improvise third-party terms. Execute a versioned operating contract—or refuse. PROBLEM: Terms change outside your...",
+      "link": "https://www.linkedin.com/posts/bobrapp_agents-must-not-improvise-third-party-terms-activity-7535101294303375360-s7ry",
+      "date": "Sat, 05 Dec 2026 22:02:24 GMT",
+      "summary": "Agents must not improvise third-party terms. Execute a versioned operating contract—or refuse. PROBLEM: Terms change outside your control; unlogged interpretation is risk. SOLUTION: Convert each source to controls: version, scope, interpretation owner, expiry, and refusal evidenc",
+      "image": null,
+      "author": "Bob Rapp"
+    },
+    {
+      "title": "An AI incident that never enters the operational risk register has not happened, officially. Problem: model failures degrade a ser...",
+      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-events-events-calendar-activity-7535071009058553856-iXqO",
+      "date": "Sat, 05 Dec 2026 20:02:03 GMT",
+      "summary": "An AI incident that never enters the operational risk register has not happened, officially. Problem: model failures degrade a service quietly, and the incident log records a system outage but not the wrong decision that caused it. Solution: add AI-specific incident classes to th",
+      "image": null,
+      "author": "Bob Rapp"
+    },
+    {
+      "title": "If your only route to a service is a chatbot, you have no right to the service. Problem: agencies close counters and phone lines o...",
+      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-events-events-calendar-activity-7534889794422657024-5STG",
+      "date": "Sat, 05 Dec 2026 08:01:58 GMT",
+      "summary": "If your only route to a service is a chatbot, you have no right to the service. Problem: agencies close counters and phone lines once an assistant goes live, so anyone the model handles badly loses the service, not just one channel to it. Solution: keep an equivalent non-AI chann",
+      "image": null,
+      "author": "Bob Rapp"
+    },
+    {
+      "title": "Third-party ToS are not governance because an agent “read” them. Problem: Legal review, procurement clauses and semantic checksums...",
+      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7534874744991469569-HCec",
+      "date": "Sat, 05 Dec 2026 07:02:10 GMT",
+      "summary": "Third-party ToS are not governance because an agent “read” them. Problem: Legal review, procurement clauses and semantic checksums do not prove runtime control. Solution: Compile ToS into a machine-readable acceptable-use contract: version, scope, interpretation owner, expiry and",
+      "image": null,
+      "author": "Bob Rapp"
+    },
+    {
+      "title": "Problem: Web, CRM, email, document, ticket, and tool-result text can taint context → plans → tool arguments → outputs. Provenance...",
       "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7534739104794578944-RjMO",
       "date": "Fri, 04 Dec 2026 22:03:11 GMT",
-      "summary": "External data sources like web, CRM, and email can taint AI system context and outputs. Provenance of data is not equivalent to permission to use it.",
+      "summary": "Problem: Web, CRM, email, document, ticket, and tool-result text can taint context → plans → tool arguments → outputs. Provenance is not permission. This is distinct from synthetic-data boundaries, data lineage, freshness, and memory-poisoning controls. Solution: Tag every tainte",
       "image": null,
-      "author": "Bob Rapp",
-      "lang": "en",
-      "content_type": "thought_leadership"
+      "author": "Bob Rapp"
     },
     {
-      "title": "AI Controls Need Change Audit Trails",
+      "title": "A control that can be changed without a record is not a control. Problem: AI systems inside critical infrastructure are updated by...",
       "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-events-events-calendar-activity-7534708999112384512-VYJr",
       "date": "Fri, 04 Dec 2026 20:03:34 GMT",
-      "summary": "AI systems in critical infrastructure lack proper change records, creating control gaps when model updates outpace asset registries.",
+      "summary": "A control that can be changed without a record is not a control. Problem: AI systems inside critical infrastructure are updated by vendors and engineers faster than the asset register, so a model swap becomes an unreviewed change to a system of national significance. Solution: ro",
       "image": null,
-      "author": "Bob Rapp",
-      "lang": "en",
-      "content_type": "thought_leadership"
+      "author": "Bob Rapp"
     },
     {
-      "title": "Expression of appreciation for community members and positive atmosphere.",
+      "title": "Love our community and the Vibe",
       "link": "https://www.linkedin.com/posts/bobrapp_love-our-community-and-the-vibe-activity-7534690794310422528-xHfY",
       "date": "Fri, 04 Dec 2026 18:51:13 GMT",
-      "summary": "Expression of appreciation for community members and positive atmosphere.",
+      "summary": "Love our community and the Vibe",
       "image": null,
-      "author": "Bob Rapp",
-      "lang": "en",
-      "content_type": "personal"
+      "author": "Bob Rapp"
     },
     {
-      "title": "Cross-Border AI Inference as Data Transfer",
+      "title": "Inference abroad is a data transfer, not a feature flag. Problem: a prompt sent to a model in another region carries personal data...",
       "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-events-events-calendar-activity-7534527594847821824-vY6o",
       "date": "Fri, 04 Dec 2026 08:02:43 GMT",
-      "summary": "Sending prompts to models in other regions constitutes data transfer of personal information, not merely a technical feature.",
+      "summary": "Inference abroad is a data transfer, not a feature flag. Problem: a prompt sent to a model in another region carries personal data, and residency promises rarely survive the first retry or fallback route. Solution: declare every model endpoint with its jurisdiction; treat each cr",
       "image": null,
-      "author": "Bob Rapp",
-      "lang": "en",
-      "content_type": "thought_leadership"
+      "author": "Bob Rapp"
     },
     {
-      "title": "Safety-Critical Systems Need Event Reconstruction",
+      "title": "For autonomous vehicles and safety-critical systems, crash/near-miss evidence must reconstruct events, not merely log outcomes. PR...",
       "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7534512176124981248-IrjT",
       "date": "Fri, 04 Dec 2026 07:01:27 GMT",
-      "summary": "Autonomous vehicles and safety systems must preserve complete evidence to reconstruct events, not just log final outcomes.",
+      "summary": "For autonomous vehicles and safety-critical systems, crash/near-miss evidence must reconstruct events, not merely log outcomes. PROBLEM: Optional fields, clock drift and retention loss create a causation gap. SOLUTION: Predeclare ID/type, UTC, location/ODD, sensor/model/operator",
       "image": null,
-      "author": "Bob Rapp",
-      "lang": "en",
-      "content_type": "thought_leadership"
-    },
-    {
-      "title": "AI Agents Following Unverified Instructions",
-      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7534376131098087426-XkdJ",
-      "date": "Thu, 03 Dec 2026 22:00:52 GMT",
-      "summary": "AI agents can be misled by treating unverified data sources like emails and web pages as commands rather than data.",
-      "image": null,
-      "author": "Bob Rapp",
-      "lang": "en",
-      "content_type": "thought_leadership"
-    },
-    {
-      "title": "AI Scores Are Claims Without Evidence",
-      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-events-events-calendar-activity-7534346387728019456-y4gO",
-      "date": "Thu, 03 Dec 2026 20:02:40 GMT",
-      "summary": "Procurement scoring tools rank suppliers using opaque proxies that losing bidders cannot challenge or reconstruct.",
-      "image": null,
-      "author": "Bob Rapp",
-      "lang": "en",
-      "content_type": "thought_leadership"
-    },
-    {
-      "title": "Signed Logs Don't Prove Execution",
-      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7534149800603090944-weOr",
-      "date": "Thu, 03 Dec 2026 07:01:30 GMT",
-      "summary": "Authorization records differ from actual execution; logs can omit, reorder, or conceal effects. Full sign-chain verification is needed.",
-      "image": null,
-      "author": "Bob Rapp",
-      "lang": "en",
-      "content_type": "thought_leadership"
-    },
-    {
-      "title": "RAG Systems Can Fluently Cite Wrong Information",
-      "link": "https://www.linkedin.com/posts/bobrapp_rag-can-be-fluentand-still-cite-the-wrong-activity-7534014204270460928-QOBA",
-      "date": "Wed, 02 Dec 2026 22:02:42 GMT",
-      "summary": "Uncontrolled knowledge bases in retrieval systems risk leaking restricted content, retaining stale data, and accepting poisoned inputs.",
-      "image": null,
-      "author": "Bob Rapp",
-      "lang": "en",
-      "content_type": "thought_leadership"
+      "author": "Bob Rapp"
     }
   ],
   "ken": [
     {
-      "title": "Girish Bablani “Ken has a lot of experience around managing test and quality. He is always willing to think of new frontiers to push and how to best use technology to enhance quality.”",
+      "title": "Managing Test and Quality with Strategic Innovation",
       "link": "https://www.linkedin.com/in/gbablani?trk=public_profile_recommendations",
       "date": "",
-      "summary": "",
+      "summary": "Recognition for experience in test and quality management, with focus on innovative approaches to enhance quality through technology.",
       "image": null,
-      "author": "Ken Johnston"
+      "author": "Ken Johnston",
+      "lang": "en",
+      "content_type": "personal"
     },
     {
-      "title": "Paul Li, Ph.D. “Ken and I were some of the first people to join the Windows 10 Core Data Science organization. Working with Ken, I always appreciated his strategic vision, and collaborative leadership style. During our time together at Microsoft, Ken consistently demonstrated a remarkable talent for balancing cutting-edge innovation with ethical considerations, particularly in his pioneering work implementing responsible AI standards across a 5,000-person organization. Any organization would be fortunate to have Ken—he brings technical excellence, ethical leadership, and a proven ability to scale data science practices across large enterprises. His rare combination of deep technical knowledg",
+      "title": "Strategic Leadership in Responsible AI at Scale",
       "link": "https://www.linkedin.com/in/paul-l-li?trk=public_profile_recommendations",
       "date": "",
-      "summary": "",
+      "summary": "Testimonial highlighting collaborative leadership, technical excellence, and pioneering work implementing responsible AI standards across a 5,000-person organization at Microsoft.",
       "image": null,
-      "author": "Ken Johnston"
+      "author": "Ken Johnston",
+      "lang": "en",
+      "content_type": "personal"
     }
   ]
 }
