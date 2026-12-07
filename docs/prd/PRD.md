@@ -53,12 +53,14 @@ The site is a static HTML/CSS/JS application deployed via GitHub Pages to a Host
 | `blog.html` | LinkedIn posts feed with freshness timestamp |
 | `events.html` | Luma redirect |
 | `404.html` | Branded error page |
+| `cases.html` / `cases/vh-NNN.html` | The 100 source-cited AI-harm cases as crawlable pages, grouped by domain; generated from f-ai-friday.html by `scripts/build_cases.py` |
 
 ### Cross-cutting features
 - EN/ES language toggle with full string files
 - AI chatbot — 10 intents: frameworks (Claude Haiku agent), scheduling (M365 free/busy), voice (Web Speech API), support, newsletter, event, ken, bob, opensource, beacon, lantern
 - Plausible Analytics with 15+ custom events
 - Schema.org JSON-LD on all major pages (Organization, Person, ItemList)
+- IndexNow pings for changed sitemap URLs (`scripts/indexnow.py`), off until the repo variable `INDEXNOW_ENABLED` is `true`
 - RSS feed (`feed.xml`) auto-generated on every LinkedIn post fetch
 - WCAG 2.2 AA (skip links, aria roles, 44px touch targets, reduced-motion)
 - Animated Lantern SVG logo with prefers-reduced-motion support
