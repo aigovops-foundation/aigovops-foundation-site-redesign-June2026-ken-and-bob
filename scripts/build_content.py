@@ -29,6 +29,7 @@ In CI:        .github/workflows/publish-content.yml runs this on every push to c
 import datetime as dt
 import glob
 import html
+import json
 import os
 import re
 import sys
@@ -145,6 +146,61 @@ def source_box(t, meta):
     return t
 
 
+# Structured data for a post (2026-12-07). The skeleton's JSON-LD used to be patched by string
+# replacement, which left three faults on every generated post: the headline carried HTML entities
+# (&#x27;), the image was the skeleton's own picture rather than the story's, and the author had no
+# link to the founders page. It is now built as data and serialised with json.dumps, so nothing a
+# story says can break out of the <script> block.
+FOUNDER_IDS = {
+    "Ken Johnston": (f"{SITE}/founders.html#ken-johnston", f"{SITE}/founders.html#ken"),
+    "Bob Rapp": (f"{SITE}/founders.html#bob-rapp", f"{SITE}/founders.html#bob"),
+}
+LD_BLOCK = re.compile(r'(<script type="application/ld\+json">\n)(.*?)(\n  </script>)', re.S)
+
+
+def absolute_image(image):
+    if isinstance(image, str) and image.startswith("/") and not image.startswith("//"):
+        return SITE + image
+    return image if isinstance(image, str) and _http_url(image) else DEFAULT_IMAGE
+
+
+def post_jsonld(meta):
+    url = f"{SITE}/blog/{meta['slug']}.html"
+    author = {"@type": "Person", "name": meta["author"]}
+    if meta["author"] in FOUNDER_IDS:
+        author["@id"], author["url"] = FOUNDER_IDS[meta["author"]]
+    data = {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "headline": meta["title"],
+        "description": meta["summary"],
+        "datePublished": meta["date"],
+        "dateModified": meta.get("modified", meta["date"]),
+        "author": author,
+        "publisher": {
+            "@type": "Organization",
+            "@id": f"{SITE}/#organization",
+            "name": "AiGovOps Foundation",
+            "logo": {"@type": "ImageObject", "url": f"{SITE}/images/logo.png"},
+        },
+        "image": absolute_image(meta["image"]),
+        "mainEntityOfPage": url,
+        "url": url,
+        "inLanguage": "en",
+        "isPartOf": {"@type": "Blog", "@id": f"{SITE}/blog.html#blog", "name": "AiGovOps Foundation blog"},
+    }
+    text = json.dumps(data, ensure_ascii=False, indent=2)
+    text = text.replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
+    return "\n".join("  " + line for line in text.splitlines())
+
+
+def set_post_jsonld(t, meta):
+    t, n = LD_BLOCK.subn(lambda m: m.group(1) + post_jsonld(meta) + m.group(3), t, count=1)
+    if n != 1:
+        raise SystemExit(f"{os.path.relpath(TEMPLATE, ROOT)} has no JSON-LD block to fill")
+    return t
+
+
 def render_post(meta):
     t = open(TEMPLATE, encoding="utf-8").read()
     title = html.escape(meta["title"])
@@ -156,9 +212,8 @@ def render_post(meta):
     old_url = re.search(r'<link rel="canonical" href="(.*?)" />', t).group(1)
     old_img = re.search(r'<meta property="og:image" content="(.*?)" />', t).group(1)
     t = t.replace(old_title, title).replace(old_desc, desc).replace(old_url, url).replace(old_img, html.escape(meta["image"]))
-    t = re.sub(r'"datePublished": "[^"]+"', f'"datePublished": "{meta["date"]}"', t)
     t = re.sub(r'<meta name="author" content="[^"]+" />', f'<meta name="author" content="{html.escape(meta["author"])}" />', t)
-    t = re.sub(r'"author": \{ "@type": "Person", "name": "[^"]+" \}', f'"author": {{ "@type": "Person", "name": "{html.escape(meta["author"])}" }}', t)
+    t = set_post_jsonld(t, meta)
     # visible header: author · month · read time
     t = re.sub(r'(<span style="font-weight:600;color:var\(--text\)">)[^<]+(</span>)', rf'\g<1>{html.escape(meta["author"])}\g<2>', t, count=1)
     t = re.sub(r'(<span>&middot;</span><span>)[^<]+(</span>\s*<span>&middot;</span><span>)[^<]+(</span>)',
@@ -462,6 +517,7 @@ def render_translations(metas):
             tm = parse_text(md, m["slug"], m["date"], m.get("image"))
             page = render_post(tm)
             page = page.replace('<html lang="en">', f'<html lang="{lang}">', 1)
+            page = page.replace('"inLanguage": "en"', f'"inLanguage": "{lang}"', 1)
             page = page.replace(f'{SITE}/blog/{m["slug"]}.html', f'{SITE}/blog/{lang}/{m["slug"]}.html')
             page = page.replace('href="../', 'href="../../').replace('src="../', 'src="../../')
             page = page.replace('<div class="post-body"', f'<p class="lang-switch"><a href="../{m["slug"]}.html" hreflang="en">Read in English →</a></p>\n  <div class="post-body"', 1)

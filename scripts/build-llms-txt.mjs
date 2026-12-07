@@ -119,6 +119,7 @@ const TOPICS_PATHS = [
   '/nonprofit.html',
   '/overt.html',
   '/glossary.html',
+  '/cases.html',
   '/beacon.html',
   '/audit.html',
   '/starter-kits.html',
