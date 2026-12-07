@@ -179,6 +179,29 @@ with contextlib.redirect_stdout(io.StringIO()) as out:
 check("cases.html, cases/*.html and their sitemap entries match the f-ai-friday.html corpus", code == 0,
       out.getvalue().strip()[:300])
 cases = build_cases.load_cases()
+# The blog publisher re-appends its own <!-- content --> block before </urlset> on every run.
+# Run it and the case writer in turn on a copy: neither may move the other's block, or
+# --check fails on main after every publish (it did, the day the case pages merged).
+sitemap_now = read("sitemap.xml")
+content_metas = [{"slug": slug, "date": date} for slug, date in re.findall(
+    r"<url><!-- content --><loc>[^<]*/blog/([a-z0-9-]+)\.html</loc><lastmod>([0-9-]+)</lastmod>", sitemap_now)]
+with tempfile.TemporaryDirectory() as tmp:
+    copy = os.path.join(tmp, "sitemap.xml")
+    open(copy, "w", encoding="utf-8").write(sitemap_now)
+    real_sitemap = build_content.SITEMAP
+    build_content.SITEMAP = copy
+    try:
+        with contextlib.redirect_stdout(io.StringIO()):
+            build_content.update_sitemap(content_metas)
+            after_publish = open(copy, encoding="utf-8").read()
+            after_cases = build_cases.sitemap_text(cases, after_publish)
+            open(copy, "w", encoding="utf-8").write(after_cases)
+            build_content.update_sitemap(content_metas)
+            after_both = open(copy, encoding="utf-8").read()
+    finally:
+        build_content.SITEMAP = real_sitemap
+check("the blog publisher and the case writer leave each other's sitemap entries where they are",
+      content_metas and after_cases == after_publish and after_both == after_cases)
 check("one page per case", sorted(os.listdir(os.path.join(ROOT, "cases"))) ==
       sorted(f"{c['id'].lower()}.html" for c in cases))
 sample = read("cases/vh-001.html")

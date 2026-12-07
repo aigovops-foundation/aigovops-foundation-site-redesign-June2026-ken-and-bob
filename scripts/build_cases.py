@@ -413,16 +413,31 @@ def render_hub(cases):
             + body + page_foot(0))
 
 
+CASE_ENTRY = re.compile(r"(\s*)<url><!-- case -->(?:(?!</url>).)*?</url>", re.S)
+
+
 def sitemap_text(cases, current):
-    """sitemap.xml with the `<!-- case -->` entries rewritten and everything else left exactly alone."""
-    text = re.sub(r"\s*<url><!-- case -->(?:(?!</url>).)*?</url>", "", current, flags=re.S)
+    """sitemap.xml with the `<!-- case -->` entries rewritten and everything else left exactly alone.
+
+    The block is rewritten where it already stands. build_content.py also rewrites its own
+    `<!-- content -->` block by appending it before </urlset>, so a writer that always appended
+    would swap places with it on every run and `--check` would fail after each publish.
+    Only a sitemap with no case entries yet gets the block appended before </urlset>.
+    """
+    first = CASE_ENTRY.search(current)
+    text = CASE_ENTRY.sub("", current)
     entries = [f'\n  <url><!-- case --><loc>{SITE}/{HUB}</loc><lastmod>{max(c["last_verified"] for c in cases)}</lastmod>'
                f'<changefreq>monthly</changefreq><priority>0.8</priority></url>']
     entries += [f'\n  <url><!-- case --><loc>{case_url(c)}</loc><lastmod>{c["last_verified"]}</lastmod>'
                 f'<changefreq>yearly</changefreq><priority>0.6</priority></url>' for c in cases]
+    block = "".join(entries)
+    if first:
+        # Keep the blank lines that stood before the first entry; each entry brings its own "\n  ".
+        gap = "\n" * max(first.group(1).count("\n") - 1, 0)
+        return text[:first.start()] + gap + block + text[first.start():]
     if "</urlset>" not in text:
         raise SystemExit("build_cases: sitemap.xml has no </urlset>")
-    return text.replace("</urlset>", "".join(entries) + "\n</urlset>", 1)
+    return text.replace("</urlset>", block + "\n</urlset>", 1)
 
 
 def expected_files(cases):
