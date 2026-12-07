@@ -1,10 +1,10 @@
 {
-  "updated": "2026-12-06T07:04:46Z",
+  "updated": "2026-12-07T07:07:21Z",
   "feed_health": {
     "bob": {
       "ok": true,
       "fetched": 10,
-      "published": 9,
+      "published": 8,
       "error": null
     },
     "ken": {
@@ -15,6 +15,38 @@
     }
   },
   "bob": [
+    {
+      "title": "Same control. Every runtime. Every jurisdiction. Problem: governance drifts across on-prem, cloud, regional models and laws. Solut...",
+      "link": "https://www.linkedin.com/posts/bobrapp_same-control-every-runtime-every-jurisdiction-activity-7535463563633741825-8ZYS",
+      "date": "Sun, 06 Dec 2026 22:01:56 GMT",
+      "summary": "Same control. Every runtime. Every jurisdiction. Problem: governance drifts across on-prem, cloud, regional models and laws. Solution: one versioned control with continuous monitoring, cryptographically immutable evidence, tested rollback/quarantine, scoped authority, named human",
+      "image": null,
+      "author": "Bob Rapp"
+    },
+    {
+      "title": "A decision made by a system nobody can explain is still a decision about a person. Problem: eligibility and enforcement decisions...",
+      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-events-events-calendar-activity-7535433185938264064-Mtyd",
+      "date": "Sun, 06 Dec 2026 20:01:13 GMT",
+      "summary": "A decision made by a system nobody can explain is still a decision about a person. Problem: eligibility and enforcement decisions are made with computer assistance, and the notice given to the person describes a process that never happened the way it is written. Solution: publish",
+      "image": null,
+      "author": "Bob Rapp"
+    },
+    {
+      "title": "A model that needs the cloud cannot serve a clinic with no signal. Problem: edge deployments assume bandwidth and power a site doe...",
+      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-events-events-calendar-activity-7535252352321228800-mftk",
+      "date": "Sun, 06 Dec 2026 08:02:39 GMT",
+      "summary": "A model that needs the cloud cannot serve a clinic with no signal. Problem: edge deployments assume bandwidth and power a site does not have, then stall or fail open where nobody tested the floor. Solution: declare a capability envelope per site (bandwidth, latency, power, storag",
+      "image": null,
+      "author": "Bob Rapp"
+    },
+    {
+      "title": "Synthetic data is not evidence. It is a governed artifact. Problem: Lineage, quality, consent propagation, and protected evaluatio...",
+      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7535236948798656512-H6vZ",
+      "date": "Sun, 06 Dec 2026 07:01:27 GMT",
+      "summary": "Synthetic data is not evidence. It is a governed artifact. Problem: Lineage, quality, consent propagation, and protected evaluation evidence answer different questions, not boundary control. Solution: For training, testing, evaluation, or decision support, tag every generated rec",
+      "image": null,
+      "author": "Bob Rapp"
+    },
     {
       "title": "Agents must not improvise third-party terms. Execute a versioned operating contract—or refuse. PROBLEM: Terms change outside your...",
       "link": "https://www.linkedin.com/posts/bobrapp_agents-must-not-improvise-third-party-terms-activity-7535101294303375360-s7ry",
@@ -46,64 +78,24 @@
       "summary": "Third-party ToS are not governance because an agent “read” them. Problem: Legal review, procurement clauses and semantic checksums do not prove runtime control. Solution: Compile ToS into a machine-readable acceptable-use contract: version, scope, interpretation owner, expiry and",
       "image": null,
       "author": "Bob Rapp"
-    },
-    {
-      "title": "Problem: Web, CRM, email, document, ticket, and tool-result text can taint context → plans → tool arguments → outputs. Provenance...",
-      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7534739104794578944-RjMO",
-      "date": "Fri, 04 Dec 2026 22:03:11 GMT",
-      "summary": "Problem: Web, CRM, email, document, ticket, and tool-result text can taint context → plans → tool arguments → outputs. Provenance is not permission. This is distinct from synthetic-data boundaries, data lineage, freshness, and memory-poisoning controls. Solution: Tag every tainte",
-      "image": null,
-      "author": "Bob Rapp"
-    },
-    {
-      "title": "A control that can be changed without a record is not a control. Problem: AI systems inside critical infrastructure are updated by...",
-      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-events-events-calendar-activity-7534708999112384512-VYJr",
-      "date": "Fri, 04 Dec 2026 20:03:34 GMT",
-      "summary": "A control that can be changed without a record is not a control. Problem: AI systems inside critical infrastructure are updated by vendors and engineers faster than the asset register, so a model swap becomes an unreviewed change to a system of national significance. Solution: ro",
-      "image": null,
-      "author": "Bob Rapp"
-    },
-    {
-      "title": "Love our community and the Vibe",
-      "link": "https://www.linkedin.com/posts/bobrapp_love-our-community-and-the-vibe-activity-7534690794310422528-xHfY",
-      "date": "Fri, 04 Dec 2026 18:51:13 GMT",
-      "summary": "Love our community and the Vibe",
-      "image": null,
-      "author": "Bob Rapp"
-    },
-    {
-      "title": "Inference abroad is a data transfer, not a feature flag. Problem: a prompt sent to a model in another region carries personal data...",
-      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-events-events-calendar-activity-7534527594847821824-vY6o",
-      "date": "Fri, 04 Dec 2026 08:02:43 GMT",
-      "summary": "Inference abroad is a data transfer, not a feature flag. Problem: a prompt sent to a model in another region carries personal data, and residency promises rarely survive the first retry or fallback route. Solution: declare every model endpoint with its jurisdiction; treat each cr",
-      "image": null,
-      "author": "Bob Rapp"
-    },
-    {
-      "title": "For autonomous vehicles and safety-critical systems, crash/near-miss evidence must reconstruct events, not merely log outcomes. PR...",
-      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7534512176124981248-IrjT",
-      "date": "Fri, 04 Dec 2026 07:01:27 GMT",
-      "summary": "For autonomous vehicles and safety-critical systems, crash/near-miss evidence must reconstruct events, not merely log outcomes. PROBLEM: Optional fields, clock drift and retention loss create a causation gap. SOLUTION: Predeclare ID/type, UTC, location/ODD, sensor/model/operator",
-      "image": null,
-      "author": "Bob Rapp"
     }
   ],
   "ken": [
     {
-      "title": "Managing Test and Quality with Strategic Innovation",
+      "title": "Ken's Experience Managing Test, Quality & Innovation",
       "link": "https://www.linkedin.com/in/gbablani?trk=public_profile_recommendations",
       "date": "",
-      "summary": "Recognition for experience in test and quality management, with focus on innovative approaches to enhance quality through technology.",
+      "summary": "Testimonial highlighting Ken's expertise in test and quality management, with a focus on innovative technology adoption.",
       "image": null,
       "author": "Ken Johnston",
       "lang": "en",
       "content_type": "personal"
     },
     {
-      "title": "Strategic Leadership in Responsible AI at Scale",
+      "title": "Strategic Vision & Ethical AI Leadership at Scale",
       "link": "https://www.linkedin.com/in/paul-l-li?trk=public_profile_recommendations",
       "date": "",
-      "summary": "Testimonial highlighting collaborative leadership, technical excellence, and pioneering work implementing responsible AI standards across a 5,000-person organization at Microsoft.",
+      "summary": "Peer endorsement praising Ken's strategic vision, collaborative leadership, and pioneering work implementing responsible AI standards across a large organization.",
       "image": null,
       "author": "Ken Johnston",
       "lang": "en",
