@@ -1,0 +1,56 @@
+name: indexnow
+
+# Tell Bing and the other IndexNow engines which pages changed, right after they change.
+# OFF until someone sets the repository variable INDEXNOW_ENABLED to "true" (Settings ›
+# Secrets and variables › Actions › Variables): a ping is a submission to outside search
+# engines, so it is an explicit choice, not a side effect of merging this file.
+#
+# A push made by publish-content.yml (the github-actions bot) does not start other workflows,
+# so this also listens for that workflow finishing.
+
+on:
+  push:
+    branches: [main]
+    paths: ["sitemap.xml"]
+  workflow_run:
+    workflows: ["publish-content"]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      scope:
+        description: "changed = URLs changed in the last commit; all = every URL in sitemap.xml"
+        required: false
+        default: "changed"
+        type: choice
+        options: ["changed", "all"]
+
+concurrency:
+  group: indexnow
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  ping:
+    if: >-
+      vars.INDEXNOW_ENABLED == 'true' &&
+      (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: main
+          fetch-depth: 2
+      - name: Wait for GitHub Pages to serve the new pages
+        run: sleep 90
+      - name: Ping IndexNow
+        env:
+          SCOPE: ${{ github.event.inputs.scope || 'changed' }}
+        run: |
+          if [ "$SCOPE" = "all" ]; then
+            python3 scripts/indexnow.py --all
+          else
+            python3 scripts/indexnow.py --changed-since HEAD~1
+          fi

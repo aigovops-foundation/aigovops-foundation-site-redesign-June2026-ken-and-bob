@@ -103,6 +103,21 @@ The front door offers six actions: become a member, give, join a meeting, read t
   - H2: Take the next step
 - [Glossary | AiGovOps Foundation](https://www.aigovops-foundation.com/glossary.html): Plain-language definitions for AiGovOps Foundation tools, evidence, and practice.
   - H1: Glossary
+- [100 verified AI-harm cases, each with the gate that would have caught it | AiGovOps Foundation](https://www.aigovops-foundation.com/cases.html): 100 real AI failures from 1999 to 2025, each with primary or strong secondary sources, the frameworks that apply and the governance gate that would have caught it.
+  - H1: 100 verified AI-harm cases
+  - H2: Biometrics and face recognition (17)
+  - H2: Chatbots and large language models (17)
+  - H2: Content and data provenance (14)
+  - H2: Public benefits (11)
+  - H2: Healthcare (9)
+  - H2: Deepfakes and fraud (8)
+  - H2: Autonomous vehicles (6)
+  - H2: Hiring (5)
+  - H2: Finance (4)
+  - H2: Content moderation (3)
+  - H2: Education (2)
+  - H2: Justice (2)
+  - H2: Physical safety (2)
 - [What Is Beacon? | AiGovOps Foundation](https://www.aigovops-foundation.com/beacon.html): Beacon is an OVERT 1.0-conformant runtime that produces signed, verifiable receipts of AI decisions.
   - H1: What is Beacon?
   - H2: Key facts
