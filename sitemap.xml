@@ -55,23 +55,6 @@
   <url><loc>https://www.aigovops-foundation.com/members.html</loc><lastmod>2026-11-19</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://www.aigovops-foundation.com/write.html</loc><lastmod>2026-11-19</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 
-  <url><!-- content --><loc>https://www.aigovops-foundation.com/blog/the-update-nobody-tested.html</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><!-- content --><loc>https://www.aigovops-foundation.com/blog/the-algorithm-that-took-a-cabinet.html</loc><lastmod>2026-11-24</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><!-- content --><loc>https://www.aigovops-foundation.com/blog/how-ai-works-levels-100-to-500.html</loc><lastmod>2026-11-20</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><!-- content --><loc>https://www.aigovops-foundation.com/blog/how-ai-works-level-100.html</loc><lastmod>2026-11-18</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><!-- content --><loc>https://www.aigovops-foundation.com/blog/the-word-womens.html</loc><lastmod>2026-11-17</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><!-- content --><loc>https://www.aigovops-foundation.com/blog/asking-the-bot-to-check-the-bot.html</loc><lastmod>2026-11-10</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><!-- content --><loc>https://www.aigovops-foundation.com/blog/the-chatbot-is-the-company.html</loc><lastmod>2026-11-03</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><!-- content --><loc>https://www.aigovops-foundation.com/blog/a-face-is-not-a-signature.html</loc><lastmod>2026-10-27</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><!-- content --><loc>https://www.aigovops-foundation.com/blog/not-evidence-on-its-own.html</loc><lastmod>2026-10-20</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><!-- content --><loc>https://www.aigovops-foundation.com/blog/the-premise.html</loc><lastmod>2026-10-13</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><!-- content --><loc>https://www.aigovops-foundation.com/blog/seconds-each.html</loc><lastmod>2026-10-06</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><!-- content --><loc>https://www.aigovops-foundation.com/blog/forty-five-minutes-at-knight.html</loc><lastmod>2026-09-29</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><!-- content --><loc>https://www.aigovops-foundation.com/blog/the-one-dollar-tahoe.html</loc><lastmod>2026-09-22</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><!-- content --><loc>https://www.aigovops-foundation.com/blog/the-cafe-is-open.html</loc><lastmod>2026-09-15</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><!-- content --><loc>https://www.aigovops-foundation.com/blog/the-fall-2026-release.html</loc><lastmod>2026-09-11</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><!-- content --><loc>https://www.aigovops-foundation.com/blog/the-ten-minute-gate-check.html</loc><lastmod>2026-09-02</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-
   <url><!-- case --><loc>https://www.aigovops-foundation.com/cases.html</loc><lastmod>2026-06-10</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><!-- case --><loc>https://www.aigovops-foundation.com/cases/vh-001.html</loc><lastmod>2026-06-10</lastmod><changefreq>yearly</changefreq><priority>0.6</priority></url>
   <url><!-- case --><loc>https://www.aigovops-foundation.com/cases/vh-002.html</loc><lastmod>2026-06-10</lastmod><changefreq>yearly</changefreq><priority>0.6</priority></url>
@@ -173,4 +156,21 @@
   <url><!-- case --><loc>https://www.aigovops-foundation.com/cases/vh-098.html</loc><lastmod>2026-06-10</lastmod><changefreq>yearly</changefreq><priority>0.6</priority></url>
   <url><!-- case --><loc>https://www.aigovops-foundation.com/cases/vh-099.html</loc><lastmod>2026-06-10</lastmod><changefreq>yearly</changefreq><priority>0.6</priority></url>
   <url><!-- case --><loc>https://www.aigovops-foundation.com/cases/vh-100.html</loc><lastmod>2026-06-10</lastmod><changefreq>yearly</changefreq><priority>0.6</priority></url>
+
+  <url><!-- content --><loc>https://www.aigovops-foundation.com/blog/the-update-nobody-tested.html</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><!-- content --><loc>https://www.aigovops-foundation.com/blog/the-algorithm-that-took-a-cabinet.html</loc><lastmod>2026-11-24</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><!-- content --><loc>https://www.aigovops-foundation.com/blog/how-ai-works-levels-100-to-500.html</loc><lastmod>2026-11-20</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><!-- content --><loc>https://www.aigovops-foundation.com/blog/how-ai-works-level-100.html</loc><lastmod>2026-11-18</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><!-- content --><loc>https://www.aigovops-foundation.com/blog/the-word-womens.html</loc><lastmod>2026-11-17</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><!-- content --><loc>https://www.aigovops-foundation.com/blog/asking-the-bot-to-check-the-bot.html</loc><lastmod>2026-11-10</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><!-- content --><loc>https://www.aigovops-foundation.com/blog/the-chatbot-is-the-company.html</loc><lastmod>2026-11-03</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><!-- content --><loc>https://www.aigovops-foundation.com/blog/a-face-is-not-a-signature.html</loc><lastmod>2026-10-27</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><!-- content --><loc>https://www.aigovops-foundation.com/blog/not-evidence-on-its-own.html</loc><lastmod>2026-10-20</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><!-- content --><loc>https://www.aigovops-foundation.com/blog/the-premise.html</loc><lastmod>2026-10-13</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><!-- content --><loc>https://www.aigovops-foundation.com/blog/seconds-each.html</loc><lastmod>2026-10-06</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><!-- content --><loc>https://www.aigovops-foundation.com/blog/forty-five-minutes-at-knight.html</loc><lastmod>2026-09-29</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><!-- content --><loc>https://www.aigovops-foundation.com/blog/the-one-dollar-tahoe.html</loc><lastmod>2026-09-22</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><!-- content --><loc>https://www.aigovops-foundation.com/blog/the-cafe-is-open.html</loc><lastmod>2026-09-15</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><!-- content --><loc>https://www.aigovops-foundation.com/blog/the-fall-2026-release.html</loc><lastmod>2026-09-11</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><!-- content --><loc>https://www.aigovops-foundation.com/blog/the-ten-minute-gate-check.html</loc><lastmod>2026-09-02</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 </urlset>
