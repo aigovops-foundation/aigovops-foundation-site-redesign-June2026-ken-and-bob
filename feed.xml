@@ -5,13 +5,21 @@
     <link>https://www.aigovops-foundation.com</link>
     <description>The latest posts from Ken Johnston and Bob Rapp on AI governance, policy-as-code, and open-source compliance tooling.</description>
     <language>en-us</language>
-    <lastBuildDate>Mon, 07 Dec 2026 18:42:57 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 08 Dec 2026 06:04:52 +0000</lastBuildDate>
     <atom:link href="https://www.aigovops-foundation.com/feed.xml" rel="self" type="application/rss+xml"/>
     <image>
       <url>https://www.aigovops-foundation.com/images/logo.png</url>
       <title>AiGovOps Foundation</title>
       <link>https://www.aigovops-foundation.com</link>
     </image>
+    <item><!-- content -->
+      <title>The vendor&#x27;s number — Epic&#x27;s sepsis model, and the patients nobody checked it against</title>
+      <link>https://www.aigovops-foundation.com/blog/the-vendors-number.html</link>
+      <guid isPermaLink="true">https://www.aigovops-foundation.com/blog/the-vendors-number.html</guid>
+      <pubDate>Tue, 08 Dec 2026 09:00:00 +0000</pubDate>
+      <dc:creator>Bob Rapp</dc:creator>
+      <description>Epic&#x27;s sepsis prediction model was adopted by hospitals on the vendor&#x27;s reported performance. When Michigan Medicine validated it on its own patients in 2021, it missed about 67% of sepsis cases while flooding clinicians with false alerts. The gate is that no clinical model goes live on vendor metrics alone. Level 400, the audit gate.</description>
+    </item>
     <item><!-- content -->
       <title>The update nobody tested — DPD&#x27;s chatbot, and the angry customer it was never tried against</title>
       <link>https://www.aigovops-foundation.com/blog/the-update-nobody-tested.html</link>
