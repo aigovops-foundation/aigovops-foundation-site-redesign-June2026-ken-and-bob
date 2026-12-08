@@ -240,6 +240,18 @@ for filename, label in PAGES.items():
         )
 
 index = (ROOT / "academy.html").read_text(encoding="utf-8")
+labs_match = re.search(r"<li><span>Labs:</span> (.*?)</li>", index, re.DOTALL)
+lab_links = [
+    ("https://aigovops-foundation.github.io/aigovops-beacon/#demo", "Beacon"),
+    ("https://aigovops-foundation.github.io/umbrella-govops/#journeys", "Umbrella"),
+    ("https://aigovops-foundation.github.io/aigovops-lantern/#quick-start", "Lantern"),
+    ("https://aigovops-foundation.github.io/aigovops/#gate", "Yes-Gate"),
+    ("https://aigovops-foundation.github.io/aigovops-vendor-rfi/vendor-rfi-advisor.html", "Vendor RFI"),
+]
+expected_labs = " · ".join(
+    f'<a href="{href}" target="_blank" rel="noopener">{label}</a>' for href, label in lab_links
+)
+check(labs_match is not None and labs_match.group(1) == expected_labs, "academy.html: Labs row has the five expected links and separators")
 chips_match = re.search(
     r"<nav\b(?=[^>]*\bclass=[\"'][^\"']*\bpersona-chips\b[^\"']*[\"'])[^>]*>(.*?)</nav>",
     index,
