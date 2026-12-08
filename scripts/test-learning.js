@@ -637,5 +637,15 @@ section("[16] University AI courses");
   ok(/<loc>https:\/\/www\.aigovops-foundation\.com\/learning\/university-ai-courses\/<\/loc>/.test(read("sitemap.xml")), "it is in the sitemap");
 }
 
+section("Academy Labs row");
+{
+  const row = (read("academy.html").match(/<li><span>Labs:<\/span>[\s\S]*?<\/li>/) || [""])[0];
+  const names = [...row.matchAll(/<a\s[^>]*>([^<]*)<\/a>/g)].map((m) => m[1]);
+  ok(row !== "", "academy.html has a Labs row");
+  ok(!/openclaw/i.test(row), "the Labs row no longer links OpenClaw");
+  ok(names.join(",") === "Beacon,Umbrella,Lantern,Yes-Gate,Vendor RFI", "the Labs row keeps Beacon, Umbrella, Lantern, Yes-Gate, Vendor RFI in order");
+  ok(!/·\s*·/.test(row) && !/·\s*<\/li>/.test(row), "no doubled or trailing separator dot");
+}
+
 console.log("\nLEARNING: " + pass + " passed, " + fail + " failed");
 process.exit(fail ? 1 : 0);
