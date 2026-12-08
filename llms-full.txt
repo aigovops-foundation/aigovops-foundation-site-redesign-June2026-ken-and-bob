@@ -118,7 +118,7 @@ The front door offers six actions: become a member, give, join a meeting, read t
   - H2: Education (2)
   - H2: Justice (2)
   - H2: Physical safety (2)
-- [What Is Beacon? | AiGovOps Foundation](https://www.aigovops-foundation.com/beacon.html): Beacon is an OVERT 1.0-conformant runtime that produces signed, verifiable receipts of AI decisions.
+- [What Is Beacon? | AiGovOps Foundation](https://www.aigovops-foundation.com/beacon.html): Beacon is a runtime that targets OVERT 1.1 conformance and produces signed, verifiable receipts of AI decisions.
   - H1: What is Beacon?
   - H2: Key facts
   - H2: Related resources
