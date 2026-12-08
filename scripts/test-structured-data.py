@@ -158,6 +158,11 @@ check("Ken's Person data matches his visible title",
       f"jobTitle={ken.get('jobTitle')!r} worksFor={ken.get('worksFor', {}).get('name')!r} visible={visible!r}")
 org = next((n for n in nodes(ld_blocks(read("index.html"))) if "Organization" in types(n)), {})
 check("the Organization's sameAs holds no personal profile", not [s for s in org.get("sameAs", []) if "/in/" in s])
+site_links = set(re.findall(r"""href:? *=? *["'](https://[^"']+)["']""",
+                            "".join(read(f) for f in ("index.html", "community.html", "estate-footer.js"))))
+check("the Organization's sameAs names its LinkedIn page and Luma calendar, each linked on the site or its footer",
+      {"https://www.linkedin.com/company/aigovops-foundation", "https://luma.com/aigovops"} <= set(org.get("sameAs", []))
+      and not [s for s in org.get("sameAs", []) if ("linkedin.com" in s or "luma.com" in s) and s not in site_links])
 founder_ids = {f.get("@id") for f in org.get("founder", [])}
 check("the Organization's founders point at the founders page entities",
       founder_ids == {v[0] for v in build_content.FOUNDER_IDS.values()} and
