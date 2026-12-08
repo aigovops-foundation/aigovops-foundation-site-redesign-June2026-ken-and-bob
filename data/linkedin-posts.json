@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-07T07:07:21Z",
+  "updated": "2026-12-08T07:04:45Z",
   "feed_health": {
     "bob": {
       "ok": true,
@@ -15,6 +15,38 @@
     }
   },
   "bob": [
+    {
+      "title": "AI-assisted close needs evidence, not optimism. Problem/Solution/Summary: Entries, reconciliations and disclosures can drift from...",
+      "link": "https://www.linkedin.com/posts/bobrapp_ai-assisted-close-needs-evidence-not-optimism-activity-7535826302625320960-6T1y",
+      "date": "Mon, 07 Dec 2026 22:03:19 GMT",
+      "summary": "AI-assisted close needs evidence, not optimism. Problem/Solution/Summary: Entries, reconciliations and disclosures can drift from source systems. Tie out, segregate duties, record lineage, approve above thresholds and review anomalies before close. Use scoped authority, named hum",
+      "image": null,
+      "author": "Bob Rapp"
+    },
+    {
+      "title": "Data about a community is not the deployer's data. Problem: AI systems serving remote communities ingest cultural, health and land...",
+      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-events-events-calendar-activity-7535796246205124610--n03",
+      "date": "Mon, 07 Dec 2026 20:03:53 GMT",
+      "summary": "Data about a community is not the deployer's data. Problem: AI systems serving remote communities ingest cultural, health and land data without any governing body deciding how it may be used, so consent is assumed rather than granted. Solution: require a data governance agreement",
+      "image": null,
+      "author": "Bob Rapp"
+    },
+    {
+      "title": "Screening a village is not a software rollout. Problem: outreach models select households without community agreement, and a high...",
+      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-events-events-calendar-activity-7535614459248259072-rOeI",
+      "date": "Mon, 07 Dec 2026 08:01:32 GMT",
+      "summary": "Screening a village is not a software rollout. Problem: outreach models select households without community agreement, and a high response rate hides a community that never consented. Solution: require a recorded community consent with named representatives before activation, pub",
+      "image": null,
+      "author": "Bob Rapp"
+    },
+    {
+      "title": "Privacy rights are not a chatbot benchmark. Fast answers can still misidentify people, over-apply exemptions, or “delete” data tha...",
+      "link": "https://www.linkedin.com/posts/bobrapp_privacy-rights-are-not-a-chatbot-benchmark-activity-7535599359661395968-nOJo",
+      "date": "Mon, 07 Dec 2026 07:01:32 GMT",
+      "summary": "Privacy rights are not a chatbot benchmark. Fast answers can still misidentify people, over-apply exemptions, or “delete” data that survives in vendors or models. Problem / समस्या: AI-driven access, correction and deletion workflows can be wrong, late and unauditable. Solution /",
+      "image": null,
+      "author": "Bob Rapp"
+    },
     {
       "title": "Same control. Every runtime. Every jurisdiction. Problem: governance drifts across on-prem, cloud, regional models and laws. Solut...",
       "link": "https://www.linkedin.com/posts/bobrapp_same-control-every-runtime-every-jurisdiction-activity-7535463563633741825-8ZYS",
@@ -46,60 +78,28 @@
       "summary": "Synthetic data is not evidence. It is a governed artifact. Problem: Lineage, quality, consent propagation, and protected evaluation evidence answer different questions, not boundary control. Solution: For training, testing, evaluation, or decision support, tag every generated rec",
       "image": null,
       "author": "Bob Rapp"
-    },
-    {
-      "title": "Agents must not improvise third-party terms. Execute a versioned operating contract—or refuse. PROBLEM: Terms change outside your...",
-      "link": "https://www.linkedin.com/posts/bobrapp_agents-must-not-improvise-third-party-terms-activity-7535101294303375360-s7ry",
-      "date": "Sat, 05 Dec 2026 22:02:24 GMT",
-      "summary": "Agents must not improvise third-party terms. Execute a versioned operating contract—or refuse. PROBLEM: Terms change outside your control; unlogged interpretation is risk. SOLUTION: Convert each source to controls: version, scope, interpretation owner, expiry, and refusal evidenc",
-      "image": null,
-      "author": "Bob Rapp"
-    },
-    {
-      "title": "An AI incident that never enters the operational risk register has not happened, officially. Problem: model failures degrade a ser...",
-      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-events-events-calendar-activity-7535071009058553856-iXqO",
-      "date": "Sat, 05 Dec 2026 20:02:03 GMT",
-      "summary": "An AI incident that never enters the operational risk register has not happened, officially. Problem: model failures degrade a service quietly, and the incident log records a system outage but not the wrong decision that caused it. Solution: add AI-specific incident classes to th",
-      "image": null,
-      "author": "Bob Rapp"
-    },
-    {
-      "title": "If your only route to a service is a chatbot, you have no right to the service. Problem: agencies close counters and phone lines o...",
-      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-events-events-calendar-activity-7534889794422657024-5STG",
-      "date": "Sat, 05 Dec 2026 08:01:58 GMT",
-      "summary": "If your only route to a service is a chatbot, you have no right to the service. Problem: agencies close counters and phone lines once an assistant goes live, so anyone the model handles badly loses the service, not just one channel to it. Solution: keep an equivalent non-AI chann",
-      "image": null,
-      "author": "Bob Rapp"
-    },
-    {
-      "title": "Third-party ToS are not governance because an agent “read” them. Problem: Legal review, procurement clauses and semantic checksums...",
-      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7534874744991469569-HCec",
-      "date": "Sat, 05 Dec 2026 07:02:10 GMT",
-      "summary": "Third-party ToS are not governance because an agent “read” them. Problem: Legal review, procurement clauses and semantic checksums do not prove runtime control. Solution: Compile ToS into a machine-readable acceptable-use contract: version, scope, interpretation owner, expiry and",
-      "image": null,
-      "author": "Bob Rapp"
     }
   ],
   "ken": [
     {
-      "title": "Ken's Experience Managing Test, Quality & Innovation",
+      "title": "Managing Test and Quality with Strategic Innovation",
       "link": "https://www.linkedin.com/in/gbablani?trk=public_profile_recommendations",
       "date": "",
-      "summary": "Testimonial highlighting Ken's expertise in test and quality management, with a focus on innovative technology adoption.",
+      "summary": "Recognition for experience in test and quality management with focus on leveraging new technology to enhance quality standards.",
       "image": null,
       "author": "Ken Johnston",
       "lang": "en",
       "content_type": "personal"
     },
     {
-      "title": "Strategic Vision & Ethical AI Leadership at Scale",
+      "title": "Leadership Excellence in Data Science and Responsible AI",
       "link": "https://www.linkedin.com/in/paul-l-li?trk=public_profile_recommendations",
       "date": "",
-      "summary": "Peer endorsement praising Ken's strategic vision, collaborative leadership, and pioneering work implementing responsible AI standards across a large organization.",
+      "summary": "Testimonial highlighting strategic vision, collaborative leadership, and pioneering work implementing responsible AI standards across large enterprises.",
       "image": null,
       "author": "Ken Johnston",
       "lang": "en",
-      "content_type": "personal"
+      "content_type": "thought_leadership"
     }
   ]
 }
