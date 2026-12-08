@@ -235,7 +235,11 @@ check("IndexNow payload names this host and its key file, and only this site's U
       body["host"] == "www.aigovops-foundation.com" and body["keyLocation"] == f"{SITE}/{key}.txt"
       and all(u.startswith(SITE + "/") for u in body["urlList"]) and len(body["urlList"]) == len(locs))
 workflow = read(".github/workflows/indexnow.yml")
-check("the IndexNow workflow stays off unless INDEXNOW_ENABLED is 'true'", "vars.INDEXNOW_ENABLED == 'true'" in workflow)
+check("the IndexNow workflow runs unless INDEXNOW_ENABLED is 'false'",
+      "vars.INDEXNOW_ENABLED != 'false'" in workflow and "vars.INDEXNOW_ENABLED == 'true'" not in workflow)
+check("a change to the IndexNow workflow starts it and resubmits every URL once",
+      '".github/workflows/indexnow.yml"' in workflow.split("paths:", 1)[1].split("\n", 1)[0]
+      and "grep -qx '.github/workflows/indexnow.yml'" in workflow and "indexnow.py --all" in workflow)
 
 print(f"\nStructured data and search contract: {passed} passed, {failed} failed")
 sys.exit(1 if failed else 0)

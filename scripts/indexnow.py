@@ -10,9 +10,9 @@ key file at its root (<key>.txt), and a ping is one POST.
     python3 scripts/indexnow.py --all                            # every URL in sitemap.xml
     python3 scripts/indexnow.py --changed-since HEAD~1 --dry-run # print, send nothing
 
-Pinging is a submission to outside search engines, so the workflow that runs this
-(.github/workflows/indexnow.yml) only runs when the repository variable INDEXNOW_ENABLED is
-set to "true". Nothing is sent until someone turns that on.
+Pinging is a submission to outside search engines. Bob switched it on on 7 Dec 2026; the
+workflow that runs this (.github/workflows/indexnow.yml) stops only when the repository
+variable INDEXNOW_ENABLED is set to "false".
 """
 import argparse
 import glob
