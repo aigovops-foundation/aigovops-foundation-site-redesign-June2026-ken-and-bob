@@ -1,10 +1,10 @@
 {
-  "updated": "2026-12-08T07:04:45Z",
+  "updated": "2026-12-09T07:05:50Z",
   "feed_health": {
     "bob": {
       "ok": true,
       "fetched": 10,
-      "published": 8,
+      "published": 10,
       "error": null
     },
     "ken": {
@@ -15,6 +15,46 @@
     }
   },
   "bob": [
+    {
+      "title": "Trusted agent ≠ trusted instruction. Re-authorize every hop, or create a confused deputy. Problem/Problème: Relays let hostile ins...",
+      "link": "https://www.linkedin.com/posts/bobrapp_trusted-agent-trusted-instruction-re-authorize-activity-7536188550690697218-D4LH",
+      "date": "Tue, 08 Dec 2026 22:02:46 GMT",
+      "summary": "Trusted agent ≠ trusted instruction. Re-authorize every hop, or create a confused deputy. Problem/Problème: Relays let hostile instructions borrow a trusted agent’s reputation; transport/caller identity proves delivery, not permission. Solution/Solution: Re-authorize per hop; nar",
+      "image": null,
+      "author": "Bob Rapp"
+    },
+    {
+      "title": "An automated debt notice is a legal demand written by a system that cannot be cross-examined. Problem: income averaging and reconc...",
+      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-events-events-calendar-activity-7536158527472508928-TcPO",
+      "date": "Tue, 08 Dec 2026 20:03:28 GMT",
+      "summary": "An automated debt notice is a legal demand written by a system that cannot be cross-examined. Problem: income averaging and reconciliation build debts at scale, and the person asked to pay cannot see the calculation or find the human who stands behind it. Solution: ban automated",
+      "image": null,
+      "author": "Bob Rapp"
+    },
+    {
+      "title": "Love our global community #aigovops Africa",
+      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-activity-7536093096615313408-0MHa",
+      "date": "Tue, 08 Dec 2026 15:43:28 GMT",
+      "summary": "Love our global community #aigovops Africa",
+      "image": null,
+      "author": "Bob Rapp"
+    },
+    {
+      "title": "A haul truck has no undo button. Problem: autonomous haulage gets a geofence drawn from a survey file nobody re-verified, so proxi...",
+      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-events-events-calendar-activity-7535976897336348672-rwty",
+      "date": "Tue, 08 Dec 2026 08:01:44 GMT",
+      "summary": "A haul truck has no undo button. Problem: autonomous haulage gets a geofence drawn from a survey file nobody re-verified, so proximity to people is only as good as the map. Solution: enforce a physical exclusion zone from a verified survey, add independent proximity detection, ke",
+      "image": null,
+      "author": "Bob Rapp"
+    },
+    {
+      "title": "Accent ≠ error. Unequal AI interaction is a governance failure. PROBLEM/SOLUTION/SUMMARY: Measure refusal/error rates by dialect,...",
+      "link": "https://www.linkedin.com/posts/bobrapp_accent-error-unequal-ai-interaction-is-activity-7535961594300665856-kGlJ",
+      "date": "Tue, 08 Dec 2026 07:00:55 GMT",
+      "summary": "Accent ≠ error. Unequal AI interaction is a governance failure. PROBLEM/SOLUTION/SUMMARY: Measure refusal/error rates by dialect, accent, language variant and disability; calibrate confidence; use human fallback when confidence is low; offer text, captions and keyboard alternativ",
+      "image": null,
+      "author": "Bob Rapp"
+    },
     {
       "title": "AI-assisted close needs evidence, not optimism. Problem/Solution/Summary: Entries, reconciliations and disclosures can drift from...",
       "link": "https://www.linkedin.com/posts/bobrapp_ai-assisted-close-needs-evidence-not-optimism-activity-7535826302625320960-6T1y",
@@ -54,52 +94,24 @@
       "summary": "Same control. Every runtime. Every jurisdiction. Problem: governance drifts across on-prem, cloud, regional models and laws. Solution: one versioned control with continuous monitoring, cryptographically immutable evidence, tested rollback/quarantine, scoped authority, named human",
       "image": null,
       "author": "Bob Rapp"
-    },
-    {
-      "title": "A decision made by a system nobody can explain is still a decision about a person. Problem: eligibility and enforcement decisions...",
-      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-events-events-calendar-activity-7535433185938264064-Mtyd",
-      "date": "Sun, 06 Dec 2026 20:01:13 GMT",
-      "summary": "A decision made by a system nobody can explain is still a decision about a person. Problem: eligibility and enforcement decisions are made with computer assistance, and the notice given to the person describes a process that never happened the way it is written. Solution: publish",
-      "image": null,
-      "author": "Bob Rapp"
-    },
-    {
-      "title": "A model that needs the cloud cannot serve a clinic with no signal. Problem: edge deployments assume bandwidth and power a site doe...",
-      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-events-events-calendar-activity-7535252352321228800-mftk",
-      "date": "Sun, 06 Dec 2026 08:02:39 GMT",
-      "summary": "A model that needs the cloud cannot serve a clinic with no signal. Problem: edge deployments assume bandwidth and power a site does not have, then stall or fail open where nobody tested the floor. Solution: declare a capability envelope per site (bandwidth, latency, power, storag",
-      "image": null,
-      "author": "Bob Rapp"
-    },
-    {
-      "title": "Synthetic data is not evidence. It is a governed artifact. Problem: Lineage, quality, consent propagation, and protected evaluatio...",
-      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7535236948798656512-H6vZ",
-      "date": "Sun, 06 Dec 2026 07:01:27 GMT",
-      "summary": "Synthetic data is not evidence. It is a governed artifact. Problem: Lineage, quality, consent propagation, and protected evaluation evidence answer different questions, not boundary control. Solution: For training, testing, evaluation, or decision support, tag every generated rec",
-      "image": null,
-      "author": "Bob Rapp"
     }
   ],
   "ken": [
     {
-      "title": "Managing Test and Quality with Strategic Innovation",
+      "title": "Girish Bablani “Ken has a lot of experience around managing test and quality. He is always willing to think of new frontiers to push and how to best use technology to enhance quality.”",
       "link": "https://www.linkedin.com/in/gbablani?trk=public_profile_recommendations",
       "date": "",
-      "summary": "Recognition for experience in test and quality management with focus on leveraging new technology to enhance quality standards.",
+      "summary": "",
       "image": null,
-      "author": "Ken Johnston",
-      "lang": "en",
-      "content_type": "personal"
+      "author": "Ken Johnston"
     },
     {
-      "title": "Leadership Excellence in Data Science and Responsible AI",
+      "title": "Paul Li, Ph.D. “Ken and I were some of the first people to join the Windows 10 Core Data Science organization. Working with Ken, I always appreciated his strategic vision, and collaborative leadership style. During our time together at Microsoft, Ken consistently demonstrated a remarkable talent for balancing cutting-edge innovation with ethical considerations, particularly in his pioneering work implementing responsible AI standards across a 5,000-person organization. Any organization would be fortunate to have Ken—he brings technical excellence, ethical leadership, and a proven ability to scale data science practices across large enterprises. His rare combination of deep technical knowledg",
       "link": "https://www.linkedin.com/in/paul-l-li?trk=public_profile_recommendations",
       "date": "",
-      "summary": "Testimonial highlighting strategic vision, collaborative leadership, and pioneering work implementing responsible AI standards across large enterprises.",
+      "summary": "",
       "image": null,
-      "author": "Ken Johnston",
-      "lang": "en",
-      "content_type": "thought_leadership"
+      "author": "Ken Johnston"
     }
   ]
 }
