@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-09T07:05:50Z",
+  "updated": "2026-12-10T07:06:46Z",
   "feed_health": {
     "bob": {
       "ok": true,
@@ -15,6 +15,54 @@
     }
   },
   "bob": [
+    {
+      "title": "A model can remain technically unchanged—and still become unsafe. PROBLEM / SOLUTION / SUMMARY Performance drift, data-quality fai...",
+      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7536550751981027328-1zp2",
+      "date": "Wed, 09 Dec 2026 22:02:02 GMT",
+      "summary": "A model can remain technically unchanged—and still become unsafe. PROBLEM / SOLUTION / SUMMARY Performance drift, data-quality failures, and silent retraining can change real-world outcomes. Monitor use-case metrics continuously; set documented drift and data-quality thresholds;",
+      "image": null,
+      "author": "Bob Rapp"
+    },
+    {
+      "title": "A shared health record is not a shared permission. Problem: assistants summarising a national health record can read across a pati...",
+      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-events-events-calendar-activity-7536520955578224640-eBfJ",
+      "date": "Wed, 09 Dec 2026 20:03:38 GMT",
+      "summary": "A shared health record is not a shared permission. Problem: assistants summarising a national health record can read across a patient's history for any purpose the user claims, and access is granted to a role rather than to a reason. Solution: bind each read to a declared purpose",
+      "image": null,
+      "author": "Bob Rapp"
+    },
+    {
+      "title": "An advisory model can authorise a spray it has never seen the field for. Problem: agronomy assistants recommend dosage and timing...",
+      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-events-events-calendar-activity-7536339031719292928-KTyj",
+      "date": "Wed, 09 Dec 2026 08:00:44 GMT",
+      "summary": "An advisory model can authorise a spray it has never seen the field for. Problem: agronomy assistants recommend dosage and timing from incomplete field data, and a confident answer becomes an instruction with residue and cost consequences. Solution: cap advisory authority at reco",
+      "image": null,
+      "author": "Bob Rapp"
+    },
+    {
+      "title": "AI operations do not degrade gracefully by accident. Problem: Efficiency erases reserve; silent collapse hides harm. Solution: For...",
+      "link": "https://www.linkedin.com/posts/bobrapp_ai-operations-do-not-degrade-gracefully-by-activity-7536324294277185536-yubH",
+      "date": "Wed, 09 Dec 2026 07:02:10 GMT",
+      "summary": "AI operations do not degrade gracefully by accident. Problem: Efficiency erases reserve; silent collapse hides harm. Solution: For each consequential service, declare trigger/mode, ordered shedding, safety protection, human fallback, and capacity/vendor reserve. Monitor continuou",
+      "image": null,
+      "author": "Bob Rapp"
+    },
+    {
+      "title": "Great leader, great team, amazing work - and a bright future",
+      "link": "https://www.linkedin.com/posts/bobrapp_staff-data-engineer-activity-7536281202853343232-PuE2",
+      "date": "Wed, 09 Dec 2026 04:10:56 GMT",
+      "summary": "Great leader, great team, amazing work - and a bright future - come join",
+      "image": null,
+      "author": "Bob Rapp"
+    },
+    {
+      "title": "Watch this company - it will be a rocket ship - invest now before the rocket is out of the atmosphere",
+      "link": "https://www.linkedin.com/posts/bobrapp_watch-this-company-it-will-be-a-rocket-activity-7536280816931237888-Fm2Y",
+      "date": "Wed, 09 Dec 2026 04:09:24 GMT",
+      "summary": "Watch this company - it will be a rocket ship - invest now before the rocket is out of the atmosphere",
+      "image": null,
+      "author": "Bob Rapp"
+    },
     {
       "title": "Trusted agent ≠ trusted instruction. Re-authorize every hop, or create a confused deputy. Problem/Problème: Relays let hostile ins...",
       "link": "https://www.linkedin.com/posts/bobrapp_trusted-agent-trusted-instruction-re-authorize-activity-7536188550690697218-D4LH",
@@ -44,54 +92,6 @@
       "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-events-events-calendar-activity-7535976897336348672-rwty",
       "date": "Tue, 08 Dec 2026 08:01:44 GMT",
       "summary": "A haul truck has no undo button. Problem: autonomous haulage gets a geofence drawn from a survey file nobody re-verified, so proximity to people is only as good as the map. Solution: enforce a physical exclusion zone from a verified survey, add independent proximity detection, ke",
-      "image": null,
-      "author": "Bob Rapp"
-    },
-    {
-      "title": "Accent ≠ error. Unequal AI interaction is a governance failure. PROBLEM/SOLUTION/SUMMARY: Measure refusal/error rates by dialect,...",
-      "link": "https://www.linkedin.com/posts/bobrapp_accent-error-unequal-ai-interaction-is-activity-7535961594300665856-kGlJ",
-      "date": "Tue, 08 Dec 2026 07:00:55 GMT",
-      "summary": "Accent ≠ error. Unequal AI interaction is a governance failure. PROBLEM/SOLUTION/SUMMARY: Measure refusal/error rates by dialect, accent, language variant and disability; calibrate confidence; use human fallback when confidence is low; offer text, captions and keyboard alternativ",
-      "image": null,
-      "author": "Bob Rapp"
-    },
-    {
-      "title": "AI-assisted close needs evidence, not optimism. Problem/Solution/Summary: Entries, reconciliations and disclosures can drift from...",
-      "link": "https://www.linkedin.com/posts/bobrapp_ai-assisted-close-needs-evidence-not-optimism-activity-7535826302625320960-6T1y",
-      "date": "Mon, 07 Dec 2026 22:03:19 GMT",
-      "summary": "AI-assisted close needs evidence, not optimism. Problem/Solution/Summary: Entries, reconciliations and disclosures can drift from source systems. Tie out, segregate duties, record lineage, approve above thresholds and review anomalies before close. Use scoped authority, named hum",
-      "image": null,
-      "author": "Bob Rapp"
-    },
-    {
-      "title": "Data about a community is not the deployer's data. Problem: AI systems serving remote communities ingest cultural, health and land...",
-      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-events-events-calendar-activity-7535796246205124610--n03",
-      "date": "Mon, 07 Dec 2026 20:03:53 GMT",
-      "summary": "Data about a community is not the deployer's data. Problem: AI systems serving remote communities ingest cultural, health and land data without any governing body deciding how it may be used, so consent is assumed rather than granted. Solution: require a data governance agreement",
-      "image": null,
-      "author": "Bob Rapp"
-    },
-    {
-      "title": "Screening a village is not a software rollout. Problem: outreach models select households without community agreement, and a high...",
-      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-events-events-calendar-activity-7535614459248259072-rOeI",
-      "date": "Mon, 07 Dec 2026 08:01:32 GMT",
-      "summary": "Screening a village is not a software rollout. Problem: outreach models select households without community agreement, and a high response rate hides a community that never consented. Solution: require a recorded community consent with named representatives before activation, pub",
-      "image": null,
-      "author": "Bob Rapp"
-    },
-    {
-      "title": "Privacy rights are not a chatbot benchmark. Fast answers can still misidentify people, over-apply exemptions, or “delete” data tha...",
-      "link": "https://www.linkedin.com/posts/bobrapp_privacy-rights-are-not-a-chatbot-benchmark-activity-7535599359661395968-nOJo",
-      "date": "Mon, 07 Dec 2026 07:01:32 GMT",
-      "summary": "Privacy rights are not a chatbot benchmark. Fast answers can still misidentify people, over-apply exemptions, or “delete” data that survives in vendors or models. Problem / समस्या: AI-driven access, correction and deletion workflows can be wrong, late and unauditable. Solution /",
-      "image": null,
-      "author": "Bob Rapp"
-    },
-    {
-      "title": "Same control. Every runtime. Every jurisdiction. Problem: governance drifts across on-prem, cloud, regional models and laws. Solut...",
-      "link": "https://www.linkedin.com/posts/bobrapp_same-control-every-runtime-every-jurisdiction-activity-7535463563633741825-8ZYS",
-      "date": "Sun, 06 Dec 2026 22:01:56 GMT",
-      "summary": "Same control. Every runtime. Every jurisdiction. Problem: governance drifts across on-prem, cloud, regional models and laws. Solution: one versioned control with continuous monitoring, cryptographically immutable evidence, tested rollback/quarantine, scoped authority, named human",
       "image": null,
       "author": "Bob Rapp"
     }
