@@ -214,6 +214,13 @@ if grep -E 'data-thursday="line"[^<]*>[^<]*[0-9]{1,2}:[0-9]{2}' community.html >
 else
   check "community.html: Thursday fallback and JSON-LD state no fixed hour" "ok"
 fi
+# Café Walk run 15: the persona pages (visible steps and FAQPage JSON-LD) and llms.txt still
+# promised "Thursdays at 15:00 Pacific" while Luma listed no meeting. Point at the Thursday page.
+if grep -lE 'Thursdays? (meeting )?(is |at )?15:00|Thursdays at 15:00' for-*.html llms.txt llms-full.txt scripts/build-llms-txt.mjs 2>/dev/null | grep -q .; then
+  check "persona pages and llms.txt state no fixed Thursday hour" "no"
+else
+  check "persona pages and llms.txt state no fixed Thursday hour" "ok"
+fi
 if grep -q 'community.aigovops-foundation.com/events.html' community.html; then
   check "community.html: Thursday join fallback is not the dead events.html" "no"
 else
