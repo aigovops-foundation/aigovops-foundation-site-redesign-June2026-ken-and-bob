@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-10T07:06:46Z",
+  "updated": "2026-12-11T07:06:16Z",
   "feed_health": {
     "bob": {
       "ok": true,
@@ -15,6 +15,46 @@
     }
   },
   "bob": [
+    {
+      "title": "Rock and roll legends",
+      "link": "https://www.linkedin.com/posts/bobrapp_rock-and-roll-legends-activity-7536914028397383681-euyF",
+      "date": "Thu, 10 Dec 2026 22:05:33 GMT",
+      "summary": "Rock and roll legends",
+      "image": null,
+      "author": "Bob Rapp"
+    },
+    {
+      "title": "IP rights are a release gate—not cleanup. Distributed Cross-Border Peer Review makes clearance evidence auditable. Problem / Solut...",
+      "link": "https://www.linkedin.com/posts/bobrapp_ip-rights-are-a-release-gatenot-cleanup-activity-7536912955678953474-EFLC",
+      "date": "Thu, 10 Dec 2026 22:01:18 GMT",
+      "summary": "IP rights are a release gate—not cleanup. Distributed Cross-Border Peer Review makes clearance evidence auditable. Problem / Solution / Summary Clear rights before training, fine-tuning, deployment, release. Record basis per data/component: licence, assignment, permission, public",
+      "image": null,
+      "author": "Bob Rapp"
+    },
+    {
+      "title": "Care minutes are not a reporting artefact. They are someone's shower and lunch. Problem: rostering and care-minute systems allocat...",
+      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-events-events-calendar-activity-7536882860935544833-B0WZ",
+      "date": "Thu, 10 Dec 2026 20:01:43 GMT",
+      "summary": "Care minutes are not a reporting artefact. They are someone's shower and lunch. Problem: rostering and care-minute systems allocate staff to hit a reported average, and the record shows compliant minutes while a resident waits. Solution: bind care-minute reporting to verified att",
+      "image": null,
+      "author": "Bob Rapp"
+    },
+    {
+      "title": "A warning that never reaches the valley is not a warning. Problem: alerting models send through channels that may be down, in a la...",
+      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-events-events-calendar-activity-7536701769792491523-gBGT",
+      "date": "Thu, 10 Dec 2026 08:02:07 GMT",
+      "summary": "A warning that never reaches the valley is not a warning. Problem: alerting models send through channels that may be down, in a language the household does not read, or to a register that no longer matches who lives there. Solution: bind every alert to a verified recipient regist",
+      "image": null,
+      "author": "Bob Rapp"
+    },
+    {
+      "title": "Different files may mean the same; near-identical files may change who acts, when, and with what consequences. PROBLEM: Text diffs...",
+      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7536686695019220992-w0f_",
+      "date": "Thu, 10 Dec 2026 07:02:13 GMT",
+      "summary": "Different files may mean the same; near-identical files may change who acts, when, and with what consequences. PROBLEM: Text diffs miss thresholds, exceptions, negations, units, jurisdictions, and defaults. SOLUTION: Canonicalize approved policy; checksum subject/action/resource/",
+      "image": null,
+      "author": "Bob Rapp"
+    },
     {
       "title": "A model can remain technically unchanged—and still become unsafe. PROBLEM / SOLUTION / SUMMARY Performance drift, data-quality fai...",
       "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7536550751981027328-1zp2",
@@ -52,46 +92,6 @@
       "link": "https://www.linkedin.com/posts/bobrapp_staff-data-engineer-activity-7536281202853343232-PuE2",
       "date": "Wed, 09 Dec 2026 04:10:56 GMT",
       "summary": "Great leader, great team, amazing work - and a bright future - come join",
-      "image": null,
-      "author": "Bob Rapp"
-    },
-    {
-      "title": "Watch this company - it will be a rocket ship - invest now before the rocket is out of the atmosphere",
-      "link": "https://www.linkedin.com/posts/bobrapp_watch-this-company-it-will-be-a-rocket-activity-7536280816931237888-Fm2Y",
-      "date": "Wed, 09 Dec 2026 04:09:24 GMT",
-      "summary": "Watch this company - it will be a rocket ship - invest now before the rocket is out of the atmosphere",
-      "image": null,
-      "author": "Bob Rapp"
-    },
-    {
-      "title": "Trusted agent ≠ trusted instruction. Re-authorize every hop, or create a confused deputy. Problem/Problème: Relays let hostile ins...",
-      "link": "https://www.linkedin.com/posts/bobrapp_trusted-agent-trusted-instruction-re-authorize-activity-7536188550690697218-D4LH",
-      "date": "Tue, 08 Dec 2026 22:02:46 GMT",
-      "summary": "Trusted agent ≠ trusted instruction. Re-authorize every hop, or create a confused deputy. Problem/Problème: Relays let hostile instructions borrow a trusted agent’s reputation; transport/caller identity proves delivery, not permission. Solution/Solution: Re-authorize per hop; nar",
-      "image": null,
-      "author": "Bob Rapp"
-    },
-    {
-      "title": "An automated debt notice is a legal demand written by a system that cannot be cross-examined. Problem: income averaging and reconc...",
-      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-events-events-calendar-activity-7536158527472508928-TcPO",
-      "date": "Tue, 08 Dec 2026 20:03:28 GMT",
-      "summary": "An automated debt notice is a legal demand written by a system that cannot be cross-examined. Problem: income averaging and reconciliation build debts at scale, and the person asked to pay cannot see the calculation or find the human who stands behind it. Solution: ban automated",
-      "image": null,
-      "author": "Bob Rapp"
-    },
-    {
-      "title": "Love our global community #aigovops Africa",
-      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-activity-7536093096615313408-0MHa",
-      "date": "Tue, 08 Dec 2026 15:43:28 GMT",
-      "summary": "Love our global community #aigovops Africa",
-      "image": null,
-      "author": "Bob Rapp"
-    },
-    {
-      "title": "A haul truck has no undo button. Problem: autonomous haulage gets a geofence drawn from a survey file nobody re-verified, so proxi...",
-      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-events-events-calendar-activity-7535976897336348672-rwty",
-      "date": "Tue, 08 Dec 2026 08:01:44 GMT",
-      "summary": "A haul truck has no undo button. Problem: autonomous haulage gets a geofence drawn from a survey file nobody re-verified, so proximity to people is only as good as the map. Solution: enforce a physical exclusion zone from a verified survey, add independent proximity detection, ke",
       "image": null,
       "author": "Bob Rapp"
     }
