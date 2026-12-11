@@ -12,7 +12,7 @@ three things out, no HTML, no PR, no test suite:
 Front matter: `title` and `date` (YYYY-MM-DD) are required. `author`, `summary`, `image`, `slug` are optional.
 So are `source` (the web address of the original source a story retells, such as a court record or a report)
 and `source_title` (the words on the link). A story that names its source ends on a "Read the original source"
-box that links it; a story that does not keeps the standard closing box.
+box that links it; a story that does not has no closing box.
 Files starting with `_` are ignored. Re-saving a file re-renders it; nothing is duplicated.
 
 The renderer is `scripts/build_content.py`; the workflow is `.github/workflows/publish-content.yml`.
