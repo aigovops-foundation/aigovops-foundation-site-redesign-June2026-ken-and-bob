@@ -1,0 +1,58 @@
+name: indexnow
+
+# Tell Bing and the other IndexNow engines which pages changed, right after they change.
+# ON since 7 Dec 2026, when Bob asked for the off-site search steps to be done. To stop the
+# pings, set the repository variable INDEXNOW_ENABLED to "false" (Settings › Secrets and
+# variables › Actions › Variables); any other value, or no variable, leaves them on.
+# The commit that switches this on (any change to this file) sends every sitemap URL once.
+#
+# A push made by publish-content.yml (the github-actions bot) does not start other workflows,
+# so this also listens for that workflow finishing.
+
+on:
+  push:
+    branches: [main]
+    paths: ["sitemap.xml", ".github/workflows/indexnow.yml"]
+  workflow_run:
+    workflows: ["publish-content"]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      scope:
+        description: "changed = URLs changed in the last commit; all = every URL in sitemap.xml"
+        required: false
+        default: "changed"
+        type: choice
+        options: ["changed", "all"]
+
+concurrency:
+  group: indexnow
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  ping:
+    if: >-
+      vars.INDEXNOW_ENABLED != 'false' &&
+      (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: main
+          fetch-depth: 2
+      - name: Wait for GitHub Pages to serve the new pages
+        run: sleep 90
+      - name: Ping IndexNow
+        env:
+          SCOPE: ${{ github.event.inputs.scope || 'changed' }}
+        run: |
+          # A change to this workflow (the switch-on commit) resubmits every URL once.
+          if [ "$SCOPE" = "all" ] || git diff --name-only HEAD~1 HEAD | grep -qx '.github/workflows/indexnow.yml'; then
+            python3 scripts/indexnow.py --all
+          else
+            python3 scripts/indexnow.py --changed-since HEAD~1
+          fi

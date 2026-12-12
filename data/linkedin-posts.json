@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-30T07:08:10Z",
+  "updated": "2026-12-11T07:06:16Z",
   "feed_health": {
     "bob": {
       "ok": true,
@@ -16,106 +16,102 @@
   },
   "bob": [
     {
-      "title": "AI can imitate a vendor’s voice, name and thread. Not authorization. PROBLEM: AI-drafted payment, vendor-bank and urgent-wire chan...",
-      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7532926580134838272-VroK",
-      "date": "Sun, 29 Nov 2026 22:00:52 GMT",
-      "summary": "AI can imitate a vendor’s voice, name and thread. Not authorization. PROBLEM: AI-drafted payment, vendor-bank and urgent-wire changes can look real while redirecting funds. SOLUTION: Verify out of band via a pre-registered trusted contact plus independently sourced details. High-",
+      "title": "Rock and roll legends",
+      "link": "https://www.linkedin.com/posts/bobrapp_rock-and-roll-legends-activity-7536914028397383681-euyF",
+      "date": "Thu, 10 Dec 2026 22:05:33 GMT",
+      "summary": "Rock and roll legends",
       "image": null,
       "author": "Bob Rapp"
     },
     {
-      "title": "Heat, water and grid carbon are governance inputs, not externalities. Problem: Climate-blind compute plans fail under heat, drough...",
-      "link": "https://www.linkedin.com/posts/bobrapp_heat-water-and-grid-carbon-are-governance-activity-7532700112305819648-qlf4",
-      "date": "Sun, 29 Nov 2026 07:00:58 GMT",
-      "summary": "Heat, water and grid carbon are governance inputs, not externalities. Problem: Climate-blind compute plans fail under heat, drought or grid stress. Solution: Per site, govern cooling, heat/water risk, water targets, carbon-aware load-shifting, climate curtailment, graceful degrad",
+      "title": "IP rights are a release gate—not cleanup. Distributed Cross-Border Peer Review makes clearance evidence auditable. Problem / Solut...",
+      "link": "https://www.linkedin.com/posts/bobrapp_ip-rights-are-a-release-gatenot-cleanup-activity-7536912955678953474-EFLC",
+      "date": "Thu, 10 Dec 2026 22:01:18 GMT",
+      "summary": "IP rights are a release gate—not cleanup. Distributed Cross-Border Peer Review makes clearance evidence auditable. Problem / Solution / Summary Clear rights before training, fine-tuning, deployment, release. Record basis per data/component: licence, assignment, permission, public",
       "image": null,
       "author": "Bob Rapp"
     },
     {
-      "title": "Beacon is a map, not a magistrate. It finds the right artifact, framework, or peer, never approves, certifies, or signs off. Probl...",
-      "link": "https://www.linkedin.com/posts/bobrapp_beacon-is-a-map-not-a-magistrate-it-finds-activity-7532564688912568320-k5zE",
-      "date": "Sat, 28 Nov 2026 22:02:50 GMT",
-      "summary": "Beacon is a map, not a magistrate. It finds the right artifact, framework, or peer, never approves, certifies, or signs off. Problem / समस्या: Stale, uncited guidance creates false confidence. Solution / समाधान: Use indexed sources only; cite every answer and as-of date; refuse o",
+      "title": "Care minutes are not a reporting artefact. They are someone's shower and lunch. Problem: rostering and care-minute systems allocat...",
+      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-events-events-calendar-activity-7536882860935544833-B0WZ",
+      "date": "Thu, 10 Dec 2026 20:01:43 GMT",
+      "summary": "Care minutes are not a reporting artefact. They are someone's shower and lunch. Problem: rostering and care-minute systems allocate staff to hit a reported average, and the record shows compliant minutes while a resident waits. Solution: bind care-minute reporting to verified att",
       "image": null,
       "author": "Bob Rapp"
     },
     {
-      "title": "A model that works in English but fails in Quechua, Wolof or Hmong is not globally safe. / Un modèle performant en anglais mais dé...",
-      "link": "https://www.linkedin.com/posts/bobrapp_a-model-that-works-in-english-but-fails-in-activity-7532337988320600065-EJuN",
-      "date": "Sat, 28 Nov 2026 07:02:00 GMT",
-      "summary": "A model that works in English but fails in Quechua, Wolof or Hmong is not globally safe. / Un modèle performant en anglais mais défaillant dans ces langues n’est pas sûr. PROBLEM / PROBLÈME: English-only or machine-translation-only QA, silent degradation in unmeasured languages,",
+      "title": "A warning that never reaches the valley is not a warning. Problem: alerting models send through channels that may be down, in a la...",
+      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-events-events-calendar-activity-7536701769792491523-gBGT",
+      "date": "Thu, 10 Dec 2026 08:02:07 GMT",
+      "summary": "A warning that never reaches the valley is not a warning. Problem: alerting models send through channels that may be down, in a language the household does not read, or to a register that no longer matches who lives there. Solution: bind every alert to a verified recipient regist",
       "image": null,
       "author": "Bob Rapp"
     },
     {
-      "title": "One unchecked compute transfer can turn an AI program into an export-control incident. ENGLISH Problem: Models/weights, chips, com...",
-      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7532202302665830401-uJwp",
-      "date": "Fri, 27 Nov 2026 22:02:51 GMT",
-      "summary": "One unchecked compute transfer can turn an AI program into an export-control incident. ENGLISH Problem: Models/weights, chips, compute, datasets, customers and end uses change. Name-only screening misses ownership, destination and purpose. Solution: Classify controlled items, inc",
+      "title": "Different files may mean the same; near-identical files may change who acts, when, and with what consequences. PROBLEM: Text diffs...",
+      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7536686695019220992-w0f_",
+      "date": "Thu, 10 Dec 2026 07:02:13 GMT",
+      "summary": "Different files may mean the same; near-identical files may change who acts, when, and with what consequences. PROBLEM: Text diffs miss thresholds, exceptions, negations, units, jurisdictions, and defaults. SOLUTION: Canonicalize approved policy; checksum subject/action/resource/",
       "image": null,
       "author": "Bob Rapp"
     },
     {
-      "title": "GETTING TO YES: Risk should escalate with human impact, not only with technical confidence. PROBLEM A high-confidence output can s...",
-      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7531975630909997057-N129",
-      "date": "Fri, 27 Nov 2026 07:02:08 GMT",
-      "summary": "GETTING TO YES: Risk should escalate with human impact, not only with technical confidence. PROBLEM A high-confidence output can still create unacceptable consequences in housing, employment, healthcare, education, benefits, safety or liberty. SOLUTION Implement Agent Human-Impac",
+      "title": "A model can remain technically unchanged—and still become unsafe. PROBLEM / SOLUTION / SUMMARY Performance drift, data-quality fai...",
+      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7536550751981027328-1zp2",
+      "date": "Wed, 09 Dec 2026 22:02:02 GMT",
+      "summary": "A model can remain technically unchanged—and still become unsafe. PROBLEM / SOLUTION / SUMMARY Performance drift, data-quality failures, and silent retraining can change real-world outcomes. Monitor use-case metrics continuously; set documented drift and data-quality thresholds;",
       "image": null,
       "author": "Bob Rapp"
     },
     {
-      "title": "Who gets throttled, and why? When AI decides who is a bot, every decision needs provenance, limits, and a human stop. Problem / ال...",
-      "link": "https://www.linkedin.com/posts/bobrapp_who-gets-throttled-and-why-when-ai-decides-activity-7531839707463196673-STvE",
-      "date": "Thu, 26 Nov 2026 22:02:01 GMT",
-      "summary": "Who gets throttled, and why? When AI decides who is a bot, every decision needs provenance, limits, and a human stop. Problem / المشكلة: Bot-mitigation can misclassify real people. Solution / الحل: use signed reason codes, request-origin attestation, purpose-limited retention, ti",
+      "title": "A shared health record is not a shared permission. Problem: assistants summarising a national health record can read across a pati...",
+      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-events-events-calendar-activity-7536520955578224640-eBfJ",
+      "date": "Wed, 09 Dec 2026 20:03:38 GMT",
+      "summary": "A shared health record is not a shared permission. Problem: assistants summarising a national health record can read across a patient's history for any purpose the user claims, and access is granted to a role rather than to a reason. Solution: bind each read to a declared purpose",
       "image": null,
       "author": "Bob Rapp"
     },
     {
-      "title": "At healthcare AI meetups: override counts are not quality metrics. Problem: totals hide reason, subgroup, workflow and safety impa...",
-      "link": "https://www.linkedin.com/posts/bobrapp_at-healthcare-ai-meetups-override-counts-activity-7531613117177458688-SdIe",
-      "date": "Thu, 26 Nov 2026 07:01:38 GMT",
-      "summary": "At healthcare AI meetups: override counts are not quality metrics. Problem: totals hide reason, subgroup, workflow and safety impact. Solution: code reasons; compare subgroup/workflow patterns; close feedback; escalate clusters to safety review; name clinician/governance owners.",
+      "title": "An advisory model can authorise a spray it has never seen the field for. Problem: agronomy assistants recommend dosage and timing...",
+      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-events-events-calendar-activity-7536339031719292928-KTyj",
+      "date": "Wed, 09 Dec 2026 08:00:44 GMT",
+      "summary": "An advisory model can authorise a spray it has never seen the field for. Problem: agronomy assistants recommend dosage and timing from incomplete field data, and a confident answer becomes an instruction with residue and cost consequences. Solution: cap advisory authority at reco",
       "image": null,
       "author": "Bob Rapp"
     },
     {
-      "title": "AI audits need independence. Problem/Solution/Summary: Separate delivery/audit; rotate lead ≤3y; no self-review; declare conflicts...",
-      "link": "https://www.linkedin.com/posts/bobrapp_ai-audits-need-independence-problemsolution-activity-7531477457145667584-cGEG",
-      "date": "Wed, 25 Nov 2026 22:02:34 GMT",
-      "summary": "AI audits need independence. Problem/Solution/Summary: Separate delivery/audit; rotate lead ≤3y; no self-review; declare conflicts/cooling-off; oversee firms/non-audit work. Attest each engagement; monitor continuously; retain crypto-auditable immutable evidence; test rollback/qu",
+      "title": "AI operations do not degrade gracefully by accident. Problem: Efficiency erases reserve; silent collapse hides harm. Solution: For...",
+      "link": "https://www.linkedin.com/posts/bobrapp_ai-operations-do-not-degrade-gracefully-by-activity-7536324294277185536-yubH",
+      "date": "Wed, 09 Dec 2026 07:02:10 GMT",
+      "summary": "AI operations do not degrade gracefully by accident. Problem: Efficiency erases reserve; silent collapse hides harm. Solution: For each consequential service, declare trigger/mode, ordered shedding, safety protection, human fallback, and capacity/vendor reserve. Monitor continuou",
       "image": null,
       "author": "Bob Rapp"
     },
     {
-      "title": "You cannot answer a deletion request with “we would have to retrain the model.” Problem: Agent data spans session memory, rolling...",
-      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7531250873889648641-30xL",
-      "date": "Wed, 25 Nov 2026 07:02:12 GMT",
-      "summary": "You cannot answer a deletion request with “we would have to retrain the model.” Problem: Agent data spans session memory, rolling summaries, embeddings, caches, fine-tuning corpora, evaluation fixtures and logs. Deleting the primary store ≠ fulfillment. Solution: Bind a resolvabl",
+      "title": "Great leader, great team, amazing work - and a bright future",
+      "link": "https://www.linkedin.com/posts/bobrapp_staff-data-engineer-activity-7536281202853343232-PuE2",
+      "date": "Wed, 09 Dec 2026 04:10:56 GMT",
+      "summary": "Great leader, great team, amazing work - and a bright future - come join",
       "image": null,
       "author": "Bob Rapp"
     }
   ],
   "ken": [
     {
-      "title": "Ken's Experience in Test Quality and Technology Innovation",
+      "title": "Girish Bablani “Ken has a lot of experience around managing test and quality. He is always willing to think of new frontiers to push and how to best use technology to enhance quality.”",
       "link": "https://www.linkedin.com/in/gbablani?trk=public_profile_recommendations",
       "date": "",
-      "summary": "Ken demonstrates extensive experience managing test and quality while exploring new frontiers to enhance quality through technology.",
+      "summary": "",
       "image": null,
-      "author": "Ken Johnston",
-      "lang": "en",
-      "content_type": "personal"
+      "author": "Ken Johnston"
     },
     {
-      "title": "Strategic Vision and Ethical Leadership at Microsoft",
+      "title": "Paul Li, Ph.D. “Ken and I were some of the first people to join the Windows 10 Core Data Science organization. Working with Ken, I always appreciated his strategic vision, and collaborative leadership style. During our time together at Microsoft, Ken consistently demonstrated a remarkable talent for balancing cutting-edge innovation with ethical considerations, particularly in his pioneering work implementing responsible AI standards across a 5,000-person organization. Any organization would be fortunate to have Ken—he brings technical excellence, ethical leadership, and a proven ability to scale data science practices across large enterprises. His rare combination of deep technical knowledg",
       "link": "https://www.linkedin.com/in/paul-l-li?trk=public_profile_recommendations",
       "date": "",
-      "summary": "Ken pioneered responsible AI standards across a 5,000-person organization, combining technical excellence with ethical leadership and proven ability to scale data science practices.",
+      "summary": "",
       "image": null,
-      "author": "Ken Johnston",
-      "lang": "en",
-      "content_type": "thought_leadership"
+      "author": "Ken Johnston"
     }
   ]
 }

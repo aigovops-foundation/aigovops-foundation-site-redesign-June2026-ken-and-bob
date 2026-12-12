@@ -277,6 +277,21 @@ SCRIPT = """
 })();
 """
 
+# Page-level structured data (2026-12-07), built as data so nothing in it can break the <script> block.
+import json as _json
+_ld = {
+    "@context": "https://schema.org", "@type": "CollectionPage", "@id": U, "url": U,
+    "name": "Free AI Programs at Bachelor's, Master's and PhD Level | AiGovOps Foundation Academy",
+    "description": (f"Three free self-study programs in AI, at Bachelor's, Master's and PhD level, built from {n_courses} free "
+                    f"courses by {n_unis} universities in the QS World University Rankings 2027 top 100: MIT, Stanford, "
+                    "Harvard, Berkeley, CMU, UCL, TUM, Toronto, Tokyo and more. Not degrees."),
+    "inLanguage": "en",
+    "isPartOf": {"@id": "https://www.aigovops-foundation.com/#website"},
+    "publisher": {"@id": "https://www.aigovops-foundation.com/#organization"},
+}
+_ld_text = _json.dumps(_ld, ensure_ascii=False, indent=2).replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
+JSONLD = '  <script type="application/ld+json">\n' + "\n".join("  " + l for l in _ld_text.splitlines()) + "\n  </script>\n"
+
 page = f'''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -295,7 +310,7 @@ page = f'''<!DOCTYPE html>
   <meta name="twitter:card" content="summary_large_image" />
   {css_links}<script defer data-domain="aigovops-foundation.com" src="https://plausible.io/js/script.js"></script>
 <style>{STYLE}</style>
-</head>
+{JSONLD}</head>
 <body>
 {header}<main id="main-content" class="uc">
   <div class="uc-wrap">

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https:; script-src 'self' 'unsafe-inline' https://plausible.io https://www.aigovops-foundation.com https://community.aigovops-foundation.com https://wajo.ai; style-src 'self' 'unsafe-inline' https://wajo.ai; font-src 'self' https://wajo.ai; img-src 'self' data: https:; frame-src https://aigovops-foundation.github.io https://buy.stripe.com https://wajo.ai; connect-src 'self' https://plausible.io https://community.aigovops-foundation.com https://raw.githubusercontent.com https://wajo.ai; object-src 'none'; base-uri 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The vendor&#x27;s number — Epic&#x27;s sepsis model, and the patients nobody checked it against | AiGovOps Foundation</title>
+  <meta name="description" content="Epic&#x27;s sepsis prediction model was adopted by hospitals on the vendor&#x27;s reported performance. When Michigan Medicine validated it on its own patients in 2021, it missed about 67% of sepsis cases while flooding clinicians with false alerts. The gate is that no clinical model goes live on vendor metrics alone. Level 400, the audit gate." />
+  <link rel="canonical" href="https://www.aigovops-foundation.com/blog/the-vendors-number.html" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../images/favicon-32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../images/apple-touch-icon.png" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="The vendor&#x27;s number — Epic&#x27;s sepsis model, and the patients nobody checked it against" />
+  <meta property="og:description" content="Epic&#x27;s sepsis prediction model was adopted by hospitals on the vendor&#x27;s reported performance. When Michigan Medicine validated it on its own patients in 2021, it missed about 67% of sepsis cases while flooding clinicians with false alerts. The gate is that no clinical model goes live on vendor metrics alone. Level 400, the audit gate." />
+  <meta property="og:image" content="https://www.aigovops-foundation.com/images/story-default.png" />
+  <meta property="og:url" content="https://www.aigovops-foundation.com/blog/the-vendors-number.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="author" content="Bob Rapp" />
+  <link rel="stylesheet" href="../css/style.css?v=20261119a" />
+  <!-- M6b garden-warm skin (shared system) -->
+  <link rel="stylesheet" href="/fonts/fonts.css?v=20261119a" />
+  <link rel="stylesheet" href="../css/garden.css?v=20261119a" />
+  <link rel="stylesheet" href="../css/wren-cafe.css?v=20261119a" />
+  <script defer data-domain="aigovops-foundation.com" src="https://plausible.io/js/script.js"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "The vendor's number — Epic's sepsis model, and the patients nobody checked it against",
+    "description": "Epic's sepsis prediction model was adopted by hospitals on the vendor's reported performance. When Michigan Medicine validated it on its own patients in 2021, it missed about 67% of sepsis cases while flooding clinicians with false alerts. The gate is that no clinical model goes live on vendor metrics alone. Level 400, the audit gate.",
+    "datePublished": "2026-12-08",
+    "dateModified": "2026-12-08",
+    "author": {
+      "@type": "Person",
+      "name": "Bob Rapp",
+      "@id": "https://www.aigovops-foundation.com/founders.html#bob-rapp",
+      "url": "https://www.aigovops-foundation.com/founders.html#bob"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "@id": "https://www.aigovops-foundation.com/#organization",
+      "name": "AiGovOps Foundation",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://www.aigovops-foundation.com/images/logo.png"
+      }
+    },
+    "image": "https://www.aigovops-foundation.com/images/story-default.png",
+    "mainEntityOfPage": "https://www.aigovops-foundation.com/blog/the-vendors-number.html",
+    "url": "https://www.aigovops-foundation.com/blog/the-vendors-number.html",
+    "inLanguage": "en",
+    "isPartOf": {
+      "@type": "Blog",
+      "@id": "https://www.aigovops-foundation.com/blog.html#blog",
+      "name": "AiGovOps Foundation blog"
+    }
+  }
+  </script>
+  <style>
+    /* ── Blog post — garden-warm skin (M6b) ── */
+    /* re-point the vars the inline article styles consume */
+    :root {
+      --teal-accessible: #1F5E3A;         /* eyebrow + back-links go garden green-ink */
+      --text: var(--garden-charcoal);     /* long-form body copy: charcoal on cream */
+      --muted: var(--garden-ink-soft);
+      --light: var(--garden-deep-cream);  /* "read the full article" panel ground */
+      --border: var(--garden-line);
+    }
+    /* footer-brand's mission paragraph is not the motto — keep it readable */
+    .footer-brand p:nth-of-type(2) { font-size: .85rem; font-weight: 400; letter-spacing: normal; text-transform: none; color: var(--garden-on-dark-dim); }
+  </style>
+<script defer src="https://wajo.ai/widget/loader.js" data-wajo-widget="29bf697e-e4df-45fa-9b6f-1445de323fbf"></script>
+  </head>
+<body>
+
+<header class="site-header">
+  <div class="container nav-inner">
+    <a href="../index.html" class="logo-link">
+      <span class="logo-text">AiGovOps Foundation</span>
+    </a>
+    <nav class="main-nav">
+      <a href="../index.html">Home</a>
+      <a href="../library.html">Library</a>
+      <a href="../open-source.html">Open source</a>
+      <a href="../blog.html" class="active">Blog</a>
+      <a href="https://community.aigovops-foundation.com/signin.html" class="nav-join">Become a member</a>
+    </nav>
+    <button class="nav-toggle" aria-label="Toggle menu">&#9776;</button>
+  </div>
+</header>
+
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
+<main id="main-content">
+<article class="post-article" style="max-width:760px;margin:0 auto;padding:0 24px 64px">
+
+  <nav style="padding:24px 0 8px"><a href="../blog.html" style="color:var(--teal-accessible);font-size:.85rem;text-decoration:none">&larr; All posts</a></nav>
+
+  <header style="padding:16px 0 8px">
+    <p style="font-size:.72rem;font-weight:700;font-family:'Courier New',monospace;text-transform:uppercase;letter-spacing:.12em;color:var(--teal-accessible);margin-bottom:14px">AiGovOps Foundation &middot; Blog</p>
+    <h1 style="font-size:clamp(1.6rem,4vw,2.5rem);line-height:1.15;margin-bottom:18px">The vendor&#x27;s number — Epic&#x27;s sepsis model, and the patients nobody checked it against</h1>
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:.9rem">
+      <span style="font-weight:600;color:var(--text)">Bob Rapp</span>
+      <span>&middot;</span><span>December 2026</span>
+      <span>&middot;</span><span>3 min read</span>
+    </div>
+  </header>
+
+  <img src="https://www.aigovops-foundation.com/images/story-default.png" alt="The vendor&#x27;s number — Epic&#x27;s sepsis model, and the patients nobody checked it against" loading="lazy" style="width:100%;border-radius:14px;margin:24px 0 32px;aspect-ratio:16/9;object-fit:cover" />
+
+  <div class="post-body" style="font-size:1.05rem;line-height:1.75;color:var(--text)">
+<p style="margin-bottom:20px">Epic Systems sells a model that predicts sepsis, and hospitals switched it on. The corpus is exact
+about how: the model was widely deployed, and it was adopted on vendor-reported performance. That is
+the number that came with the product.</p>
+<p style="margin-bottom:20px">In 2021 the model was checked somewhere else. In external validation at Michigan Medicine, on that
+hospital&rsquo;s own patients, it scored an AUC of about 0.63. It missed roughly 67% of sepsis cases, and it
+flooded clinicians with false alerts while it did so. This is VH-012 in the Foundation&rsquo;s hundred
+verified AI harms.</p>
+<h2>What happened next</h2>
+<p style="margin-bottom:20px">The corpus records that multiple peer-reviewed external validations contradicted the vendor&rsquo;s claims,
+and that Epic later overhauled the model. It also records the harm in one flat sentence: septic patients
+missed, and clinicians flooded with false alerts, across hundreds of hospitals, for years.</p>
+<p style="margin-bottom:20px">Read that twice, because both halves matter. A model that misses most of the cases it exists to catch
+is one failure. A model that also cries wolf all day is a second one, because it teaches the people on
+the ward to stop listening.</p>
+<p style="margin-bottom:20px">Nothing here needed a breach, an attacker or a rogue system. The model did what it did from the first
+day. What was missing was anyone on the buying side who had measured it.</p>
+<h2>The gate that would have caught it</h2>
+<p style="margin-bottom:20px">The corpus writes it: <em>no clinical model goes live on vendor metrics alone; local validation on the
+deploying site&rsquo;s patients is a precondition.</em></p>
+<p style="margin-bottom:20px">Two phrases carry it. <strong>Vendor metrics alone</strong>: the seller&rsquo;s number is a claim, made on the seller&rsquo;s
+data, by the party with the most to gain from it being good. It may be honest and still not be true of
+you. <strong>The deploying site&rsquo;s patients</strong>: the only population that counts is the one the model will
+actually be used on. A precondition means the check comes before go-live, with a result written down.
+A check that arrives after the alerts have been running is a finding. It was never a gate.</p>
+<p style="margin-bottom:20px">Swap the nouns and this is every procurement. A fraud score, a résumé screener, a support bot: each
+arrives with a number. The gate asks who on your side reproduced it, on your data, and where that record is.</p>
+<h2>Level 400 is where a claim meets a stranger</h2>
+<p style="margin-bottom:20px">Level 400 owns the audit gate, and its exercise is this case turned around. You are handed a
+stranger&rsquo;s bundle and you verify it yourself, offline, with nothing but the evidence. Then you write a
+verification statement with your name on it: what the bundle proves, and what it does not. Michigan
+Medicine was the stranger, and its statement said the number did not hold.</p>
+<h2>The hour</h2>
+<p style="margin-bottom:20px">This is the fourth door in the café: <em>someone needs proof of what the AI actually did, a regulator, a
+court, a board.</em> Sixty minutes on paper. Pick one model your organisation runs on someone else&rsquo;s
+say-so. Write down the number you were sold and who measured it. Write down who checked it on your own
+cases, when, and where the result is kept. If there is no record, that is your finding. Bring it on
+Thursday, where a host marks it.</p>
+<p style="margin-bottom:20px">A number you have not checked is still the vendor&rsquo;s number. Sit down. What brought you in?</p>
+<p style="margin-bottom:20px">— <a href="https://www.aigovops-foundation.com/academy.html?src=letter#problem">The café</a> · <a href="https://practice.aigovops-foundation.com/levels/400-prove/WORKSHEET.html">Level 400 worksheet</a> · <a href="https://www.aigovops-foundation.com/f-ai-friday.html?id=VH-012">VH-012 in the cases</a></p>
+  </div>
+
+  <div style="margin-top:40px;padding:28px;background:var(--light);border:1px solid var(--border);border-radius:14px">
+    <p style="font-size:.78rem;font-weight:700;font-family:'Courier New',monospace;text-transform:uppercase;letter-spacing:.1em;color:var(--teal-accessible);margin-bottom:10px">Read the full article</p>
+    <p style="margin-bottom:18px;color:var(--muted)">This is an editorial summary. The complete article is published on the AiGovOps Foundation blog.</p>
+    
+  </div>
+
+  <nav style="margin-top:40px;padding-top:24px;border-top:1px solid var(--border)">
+    <a href="../blog.html" style="color:var(--teal-accessible);text-decoration:none">&larr; Back to all posts</a>
+  </nav>
+
+</article>
+</main>
+
+<footer class="site-footer site-footer--line">
+  <div class="footer-bottom">
+    <div class="container">
+      <p>© 2026 AiGovOps Foundation. All rights reserved. · <a href="../privacy.html">Privacy</a> · <a href="../terms.html">Terms</a> · <a href="mailto:bob.rapp@aigovops.community">Contact</a></p>
+    </div>
+  </div>
+</footer>
+
+<script src="../js/main.js?v=20261119a"></script>
+</body>
+</html>
