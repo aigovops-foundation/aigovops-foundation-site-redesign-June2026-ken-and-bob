@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-12T07:05:17Z",
+  "updated": "2026-12-13T07:05:19Z",
   "feed_health": {
     "bob": {
       "ok": true,
@@ -16,44 +16,94 @@
   },
   "bob": [
     {
+      "title": "Trusted identity does not equal trusted behavior",
+      "link": "https://www.linkedin.com/posts/bobrapp_trusted-identity-trusted-behavior-problem-activity-7537638113200943105-wB5B",
+      "date": "Sat, 12 Dec 2026 22:02:49 GMT",
+      "summary": "Lateral phishing and data exfiltration can originate from inside an organization. Solution involves baselining agent IDs and detecting unauthorized tool usage and data egress.",
+      "image": null,
+      "author": "Bob Rapp",
+      "lang": "en",
+      "content_type": "thought_leadership"
+    },
+    {
+      "title": "Prediction tools cannot decide when to execute decisions",
+      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-events-events-calendar-activity-7537607843403714560-VGtp",
+      "date": "Sat, 12 Dec 2026 20:02:32 GMT",
+      "summary": "Hazard reduction prediction tools rank options, but a ranked option becoming an approved action requires a decision point beyond the forecast window.",
+      "image": null,
+      "author": "Bob Rapp",
+      "lang": "en",
+      "content_type": "thought_leadership"
+    },
+    {
+      "title": "Critical financial controls require multiple approvals",
+      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-events-events-calendar-activity-7537426558479941632-6x9m",
+      "date": "Sat, 12 Dec 2026 08:02:10 GMT",
+      "summary": "Treasury automations that move public money must require multiple credentials to authorize transfers, preventing a single compromised credential from enabling unauthorized transactions.",
+      "image": null,
+      "author": "Bob Rapp",
+      "lang": "en",
+      "content_type": "thought_leadership"
+    },
+    {
+      "title": "Safety requires hard runtime stops in critical systems",
+      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7537411483425550336-e-vg",
+      "date": "Sat, 12 Dec 2026 07:02:16 GMT",
+      "summary": "System failures or policy changes can exceed safe impact thresholds across systems and jurisdictions. Solution involves implementing hard runtime stops at critical boundaries.",
+      "image": null,
+      "author": "Bob Rapp",
+      "lang": "en",
+      "content_type": "thought_leadership"
+    },
+    {
       "title": "Legendary buy it now",
       "link": "https://www.linkedin.com/posts/bobrapp_legendary-buy-it-now-activity-7537298154464145410-Yu8_",
       "date": "Fri, 11 Dec 2026 23:31:56 GMT",
       "summary": "Legendary buy it now",
       "image": null,
-      "author": "Bob Rapp"
+      "author": "Bob Rapp",
+      "lang": "en",
+      "content_type": "promotional"
     },
     {
-      "title": "Runaway loops turn cloud spend into an accountability gap. PROBLEM / SOLUTION / SUMMARY Problem: Fleets can cross caps before attr...",
+      "title": "Cloud spend oversight prevents runaway cost loops",
       "link": "https://www.linkedin.com/posts/bobrapp_runaway-loops-turn-cloud-spend-into-an-accountability-activity-7537275595794141184-qVc4",
       "date": "Fri, 11 Dec 2026 22:02:18 GMT",
-      "summary": "Runaway loops turn cloud spend into an accountability gap. PROBLEM / SOLUTION / SUMMARY Problem: Fleets can cross caps before attribution. Solution: Beacon Tool assigns each agent a budget/quota and named owner; continuously detects loops, throttles pre-cap, chargebacks spend, sc",
+      "summary": "Fleet operations can exceed budget caps before costs are attributed. Solution involves assigning each agent individual budget quotas with accountability tracking.",
       "image": null,
-      "author": "Bob Rapp"
+      "author": "Bob Rapp",
+      "lang": "en",
+      "content_type": "thought_leadership"
     },
     {
-      "title": "A performance scorecard that decides a contract renewal must be auditable, or it is a grudge with a dashboard. Problem: AI-assiste...",
+      "title": "Contract renewal decisions must be auditable and transparent",
       "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-events-events-calendar-activity-7537245737110196224-pP-I",
       "date": "Fri, 11 Dec 2026 20:03:39 GMT",
-      "summary": "A performance scorecard that decides a contract renewal must be auditable, or it is a grudge with a dashboard. Problem: AI-assisted contract management scores vendors on delivery, disputes and incident history pulled from systems with different definitions, and the score drives a",
+      "summary": "AI-assisted contract management systems that score vendors on delivery and disputes require full auditability to remain fair and defensible decisions.",
       "image": null,
-      "author": "Bob Rapp"
+      "author": "Bob Rapp",
+      "lang": "en",
+      "content_type": "thought_leadership"
     },
     {
-      "title": "A frozen wallet is a decision about someone's dinner. Problem: fraud models suspend accounts on a risk score, and the customer get...",
+      "title": "Account freezes have real human consequences",
       "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-events-events-calendar-activity-7537064249437908994-hvm3",
       "date": "Fri, 11 Dec 2026 08:02:29 GMT",
-      "summary": "A frozen wallet is a decision about someone's dinner. Problem: fraud models suspend accounts on a risk score, and the customer gets a silent freeze with no reason, no channel and no reversal time. Solution: require an adverse-action record for every suspension (reason code, model",
+      "summary": "Fraud models suspend accounts based on risk scores, often leaving customers with silent freezes lacking explanation or clear resolution paths.",
       "image": null,
-      "author": "Bob Rapp"
+      "author": "Bob Rapp",
+      "lang": "en",
+      "content_type": "thought_leadership"
     },
     {
-      "title": "Problem / Problème: Web/user/RAG/tool instructions can cross authority boundaries; classify origin, trust, purpose, scope, authori...",
+      "title": "Instructions crossing authority boundaries require classification",
       "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7537049067080601600-hMfN",
       "date": "Fri, 11 Dec 2026 07:02:09 GMT",
-      "summary": "Problem / Problème: Web/user/RAG/tool instructions can cross authority boundaries; classify origin, trust, purpose, scope, authority. Solution / Solution: Default-deny: isolate; non-executable; least privilege; block authority expansion. Monitor continuously; cryptographically au",
+      "summary": "Web, user, and tool instructions may exceed authority boundaries and require classification by origin, trust, scope, and purpose with default-deny isolation.",
       "image": null,
-      "author": "Bob Rapp"
+      "author": "Bob Rapp",
+      "lang": "en",
+      "content_type": "thought_leadership"
     },
     {
       "title": "Rock and roll legends",
@@ -61,57 +111,27 @@
       "date": "Thu, 10 Dec 2026 22:05:33 GMT",
       "summary": "Rock and roll legends",
       "image": null,
-      "author": "Bob Rapp"
-    },
-    {
-      "title": "IP rights are a release gate—not cleanup. Distributed Cross-Border Peer Review makes clearance evidence auditable. Problem / Solut...",
-      "link": "https://www.linkedin.com/posts/bobrapp_ip-rights-are-a-release-gatenot-cleanup-activity-7536912955678953474-EFLC",
-      "date": "Thu, 10 Dec 2026 22:01:18 GMT",
-      "summary": "IP rights are a release gate—not cleanup. Distributed Cross-Border Peer Review makes clearance evidence auditable. Problem / Solution / Summary Clear rights before training, fine-tuning, deployment, release. Record basis per data/component: licence, assignment, permission, public",
-      "image": null,
-      "author": "Bob Rapp"
-    },
-    {
-      "title": "Care minutes are not a reporting artefact. They are someone's shower and lunch. Problem: rostering and care-minute systems allocat...",
-      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-events-events-calendar-activity-7536882860935544833-B0WZ",
-      "date": "Thu, 10 Dec 2026 20:01:43 GMT",
-      "summary": "Care minutes are not a reporting artefact. They are someone's shower and lunch. Problem: rostering and care-minute systems allocate staff to hit a reported average, and the record shows compliant minutes while a resident waits. Solution: bind care-minute reporting to verified att",
-      "image": null,
-      "author": "Bob Rapp"
-    },
-    {
-      "title": "A warning that never reaches the valley is not a warning. Problem: alerting models send through channels that may be down, in a la...",
-      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-events-events-calendar-activity-7536701769792491523-gBGT",
-      "date": "Thu, 10 Dec 2026 08:02:07 GMT",
-      "summary": "A warning that never reaches the valley is not a warning. Problem: alerting models send through channels that may be down, in a language the household does not read, or to a register that no longer matches who lives there. Solution: bind every alert to a verified recipient regist",
-      "image": null,
-      "author": "Bob Rapp"
-    },
-    {
-      "title": "Different files may mean the same; near-identical files may change who acts, when, and with what consequences. PROBLEM: Text diffs...",
-      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7536686695019220992-w0f_",
-      "date": "Thu, 10 Dec 2026 07:02:13 GMT",
-      "summary": "Different files may mean the same; near-identical files may change who acts, when, and with what consequences. PROBLEM: Text diffs miss thresholds, exceptions, negations, units, jurisdictions, and defaults. SOLUTION: Canonicalize approved policy; checksum subject/action/resource/",
-      "image": null,
-      "author": "Bob Rapp"
+      "author": "Bob Rapp",
+      "lang": "en",
+      "content_type": "promotional"
     }
   ],
   "ken": [
     {
-      "title": "Ken's Experience in Test Quality and Technology Innovation",
+      "title": "Experience in Test Quality and Technology Innovation",
       "link": "https://www.linkedin.com/in/gbablani?trk=public_profile_recommendations",
       "date": "",
-      "summary": "Leadership testimonial highlighting Ken's expertise in managing test and quality, with a focus on innovative technology implementation.",
+      "summary": "Leadership endorsement highlighting extensive experience managing test and quality with willingness to explore new frontiers and leverage technology for quality enhancement.",
       "image": null,
       "author": "Ken Johnston",
       "lang": "en",
       "content_type": "personal"
     },
     {
-      "title": "Strategic Leadership and Responsible AI at Scale",
+      "title": "Strategic Vision and Ethical AI Leadership at Scale",
       "link": "https://www.linkedin.com/in/paul-l-li?trk=public_profile_recommendations",
       "date": "",
-      "summary": "Colleague testimonial praising Ken's strategic vision, collaborative leadership, and ability to implement responsible AI standards across large organizations.",
+      "summary": "Peer endorsement praising strategic vision, collaborative leadership, and rare ability to balance innovation with responsible AI implementation across large organizations.",
       "image": null,
       "author": "Ken Johnston",
       "lang": "en",
