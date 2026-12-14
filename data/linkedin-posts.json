@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-13T07:05:19Z",
+  "updated": "2026-12-14T07:16:06Z",
   "feed_health": {
     "bob": {
       "ok": true,
@@ -16,44 +16,68 @@
   },
   "bob": [
     {
-      "title": "Trusted identity does not equal trusted behavior",
+      "title": "Problem: Approved YAML/Rego can compile into runtime rules with changed meaning. Checksums prove bytes, not behavior. Coverage, ca...",
+      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7538000413632163840-qXHJ",
+      "date": "Sun, 13 Dec 2026 22:02:28 GMT",
+      "summary": "Problem: Approved YAML/Rego can compile into runtime rules with changed meaning. Checksums prove bytes, not behavior. Coverage, canaries, and generic tests do not prove equivalence. Solution: Policy Compiler Equivalence-as-Code is a new release gate. Compare approved policy and c",
+      "image": null,
+      "author": "Bob Rapp"
+    },
+    {
+      "title": "A registration cancelled by a risk score closes a service a person depends on. Problem: provider screening tools score suitability...",
+      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-events-events-calendar-activity-7537970227872198656-QE1Z",
+      "date": "Sun, 13 Dec 2026 20:02:31 GMT",
+      "summary": "A registration cancelled by a risk score closes a service a person depends on. Problem: provider screening tools score suitability from proxies, and a suspension removes a service before anyone checks whether the evidence supports it. Solution: require a stated ground and evidenc",
+      "image": null,
+      "author": "Bob Rapp"
+    },
+    {
+      "title": "A vendor excluded by a model deserves a hearing, not a silent door. Problem: integrity screening flags a company on ownership and...",
+      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-events-events-calendar-activity-7537788955224756224-DYu8",
+      "date": "Sun, 13 Dec 2026 08:02:12 GMT",
+      "summary": "A vendor excluded by a model deserves a hearing, not a silent door. Problem: integrity screening flags a company on ownership and litigation proxies, and the flag becomes an exclusion no procurement officer can explain. Solution: require a stated ground per flag with the evidence",
+      "image": null,
+      "author": "Bob Rapp"
+    },
+    {
+      "title": "Your governance cannot depend on a vendor you cannot leave. Problem: outages, price changes or termination can strand models, logs...",
+      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7537773754630852608-7cLw",
+      "date": "Sun, 13 Dec 2026 07:01:48 GMT",
+      "summary": "Your governance cannot depend on a vendor you cannot leave. Problem: outages, price changes or termination can strand models, logs and safety controls. Solution: require exports, ownership, deletion proof, transition help, incident cooperation and a tested fallback. Keep decision",
+      "image": null,
+      "author": "Bob Rapp"
+    },
+    {
+      "title": "Trusted identity ≠ trusted behavior. PROBLEM/المشكلة: Lateral phishing and exfiltration can start inside. يبدأ التصيد والاستخراج م...",
       "link": "https://www.linkedin.com/posts/bobrapp_trusted-identity-trusted-behavior-problem-activity-7537638113200943105-wB5B",
       "date": "Sat, 12 Dec 2026 22:02:49 GMT",
-      "summary": "Lateral phishing and data exfiltration can originate from inside an organization. Solution involves baselining agent IDs and detecting unauthorized tool usage and data egress.",
+      "summary": "Trusted identity ≠ trusted behavior. PROBLEM/المشكلة: Lateral phishing and exfiltration can start inside. يبدأ التصيد والاستخراج من الداخل. SOLUTION/الحل: Baseline every agent ID; detect tool/egress anomalies; continuously monitor; quarantine with written reason; preserve cryptog",
       "image": null,
-      "author": "Bob Rapp",
-      "lang": "en",
-      "content_type": "thought_leadership"
+      "author": "Bob Rapp"
     },
     {
-      "title": "Prediction tools cannot decide when to execute decisions",
+      "title": "A fuel-load model does not decide when to light a burn. Problem: prediction tools score hazard reduction options, and a ranked opt...",
       "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-events-events-calendar-activity-7537607843403714560-VGtp",
       "date": "Sat, 12 Dec 2026 20:02:32 GMT",
-      "summary": "Hazard reduction prediction tools rank options, but a ranked option becoming an approved action requires a decision point beyond the forecast window.",
+      "summary": "A fuel-load model does not decide when to light a burn. Problem: prediction tools score hazard reduction options, and a ranked option becomes an approved burn whose window came from a forecast that has already moved. Solution: cap the model at ranking only; require a certified fi",
       "image": null,
-      "author": "Bob Rapp",
-      "lang": "en",
-      "content_type": "thought_leadership"
+      "author": "Bob Rapp"
     },
     {
-      "title": "Critical financial controls require multiple approvals",
+      "title": "An agent that can move public money must be unable to move it alone. Problem: treasury automations prepare and release payments, a...",
       "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-events-events-calendar-activity-7537426558479941632-6x9m",
       "date": "Sat, 12 Dec 2026 08:02:10 GMT",
-      "summary": "Treasury automations that move public money must require multiple credentials to authorize transfers, preventing a single compromised credential from enabling unauthorized transactions.",
+      "summary": "An agent that can move public money must be unable to move it alone. Problem: treasury automations prepare and release payments, and one compromised credential can authorise a transfer no human ever saw. Solution: separate preparation from authorisation; require two named officer",
       "image": null,
-      "author": "Bob Rapp",
-      "lang": "en",
-      "content_type": "thought_leadership"
+      "author": "Bob Rapp"
     },
     {
-      "title": "Safety requires hard runtime stops in critical systems",
+      "title": "Getting to yes starts with a hard runtime stop. ENGLISH Problem: One failure or policy change can exceed safe impact across system...",
       "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7537411483425550336-e-vg",
       "date": "Sat, 12 Dec 2026 07:02:16 GMT",
-      "summary": "System failures or policy changes can exceed safe impact thresholds across systems and jurisdictions. Solution involves implementing hard runtime stops at critical boundaries.",
+      "summary": "Getting to yes starts with a hard runtime stop. ENGLISH Problem: One failure or policy change can exceed safe impact across systems, populations, jurisdictions and authority edges. Solution: At runtime admission, enforce a machine-readable blast-radius ceiling. If dependency anal",
       "image": null,
-      "author": "Bob Rapp",
-      "lang": "en",
-      "content_type": "thought_leadership"
+      "author": "Bob Rapp"
     },
     {
       "title": "Legendary buy it now",
@@ -61,81 +85,33 @@
       "date": "Fri, 11 Dec 2026 23:31:56 GMT",
       "summary": "Legendary buy it now",
       "image": null,
-      "author": "Bob Rapp",
-      "lang": "en",
-      "content_type": "promotional"
+      "author": "Bob Rapp"
     },
     {
-      "title": "Cloud spend oversight prevents runaway cost loops",
+      "title": "Runaway loops turn cloud spend into an accountability gap. PROBLEM / SOLUTION / SUMMARY Problem: Fleets can cross caps before attr...",
       "link": "https://www.linkedin.com/posts/bobrapp_runaway-loops-turn-cloud-spend-into-an-accountability-activity-7537275595794141184-qVc4",
       "date": "Fri, 11 Dec 2026 22:02:18 GMT",
-      "summary": "Fleet operations can exceed budget caps before costs are attributed. Solution involves assigning each agent individual budget quotas with accountability tracking.",
+      "summary": "Runaway loops turn cloud spend into an accountability gap. PROBLEM / SOLUTION / SUMMARY Problem: Fleets can cross caps before attribution. Solution: Beacon Tool assigns each agent a budget/quota and named owner; continuously detects loops, throttles pre-cap, chargebacks spend, sc",
       "image": null,
-      "author": "Bob Rapp",
-      "lang": "en",
-      "content_type": "thought_leadership"
-    },
-    {
-      "title": "Contract renewal decisions must be auditable and transparent",
-      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-events-events-calendar-activity-7537245737110196224-pP-I",
-      "date": "Fri, 11 Dec 2026 20:03:39 GMT",
-      "summary": "AI-assisted contract management systems that score vendors on delivery and disputes require full auditability to remain fair and defensible decisions.",
-      "image": null,
-      "author": "Bob Rapp",
-      "lang": "en",
-      "content_type": "thought_leadership"
-    },
-    {
-      "title": "Account freezes have real human consequences",
-      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-events-events-calendar-activity-7537064249437908994-hvm3",
-      "date": "Fri, 11 Dec 2026 08:02:29 GMT",
-      "summary": "Fraud models suspend accounts based on risk scores, often leaving customers with silent freezes lacking explanation or clear resolution paths.",
-      "image": null,
-      "author": "Bob Rapp",
-      "lang": "en",
-      "content_type": "thought_leadership"
-    },
-    {
-      "title": "Instructions crossing authority boundaries require classification",
-      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7537049067080601600-hMfN",
-      "date": "Fri, 11 Dec 2026 07:02:09 GMT",
-      "summary": "Web, user, and tool instructions may exceed authority boundaries and require classification by origin, trust, scope, and purpose with default-deny isolation.",
-      "image": null,
-      "author": "Bob Rapp",
-      "lang": "en",
-      "content_type": "thought_leadership"
-    },
-    {
-      "title": "Rock and roll legends",
-      "link": "https://www.linkedin.com/posts/bobrapp_rock-and-roll-legends-activity-7536914028397383681-euyF",
-      "date": "Thu, 10 Dec 2026 22:05:33 GMT",
-      "summary": "Rock and roll legends",
-      "image": null,
-      "author": "Bob Rapp",
-      "lang": "en",
-      "content_type": "promotional"
+      "author": "Bob Rapp"
     }
   ],
   "ken": [
     {
-      "title": "Experience in Test Quality and Technology Innovation",
+      "title": "Girish Bablani “Ken has a lot of experience around managing test and quality. He is always willing to think of new frontiers to push and how to best use technology to enhance quality.”",
       "link": "https://www.linkedin.com/in/gbablani?trk=public_profile_recommendations",
       "date": "",
-      "summary": "Leadership endorsement highlighting extensive experience managing test and quality with willingness to explore new frontiers and leverage technology for quality enhancement.",
+      "summary": "",
       "image": null,
-      "author": "Ken Johnston",
-      "lang": "en",
-      "content_type": "personal"
+      "author": "Ken Johnston"
     },
     {
-      "title": "Strategic Vision and Ethical AI Leadership at Scale",
+      "title": "Paul Li, Ph.D. “Ken and I were some of the first people to join the Windows 10 Core Data Science organization. Working with Ken, I always appreciated his strategic vision, and collaborative leadership style. During our time together at Microsoft, Ken consistently demonstrated a remarkable talent for balancing cutting-edge innovation with ethical considerations, particularly in his pioneering work implementing responsible AI standards across a 5,000-person organization. Any organization would be fortunate to have Ken—he brings technical excellence, ethical leadership, and a proven ability to scale data science practices across large enterprises. His rare combination of deep technical knowledg",
       "link": "https://www.linkedin.com/in/paul-l-li?trk=public_profile_recommendations",
       "date": "",
-      "summary": "Peer endorsement praising strategic vision, collaborative leadership, and rare ability to balance innovation with responsible AI implementation across large organizations.",
+      "summary": "",
       "image": null,
-      "author": "Ken Johnston",
-      "lang": "en",
-      "content_type": "personal"
+      "author": "Ken Johnston"
     }
   ]
 }
