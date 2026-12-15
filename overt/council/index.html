@@ -19,46 +19,36 @@
     <div class="council-width">
       <p class="eyebrow">AiGovOps Foundation · Standards review</p>
       <h1>OVERT RC2 Council</h1>
-      <p>What can a hospital reviewer conclude from the evidence?</p>
+      <p class="council-intro">Joe Braidwood of GLACIS asked how a hospital can tell whether a safety control actually worked. Six council seats reviewed the draft rules and two related software changes.</p>
       <p id="review-status" class="council-status" role="status">Loading review data…</p>
-      <p>Discussion only. These recommendations are not adopted clauses or an assurance assessment.</p>
+      <p class="council-intro">This is advice, not an adopted standard. Demo receipts link to the review record; conformance was not assessed.</p>
+      <p><a id="review-comment">Comment on the whole review</a> <span class="council-meta">· Opens a public GitHub issue draft</span></p>
     </div>
   </header>
   <main id="main-content" class="council-width" tabindex="-1">
     <section aria-labelledby="decision-heading">
-      <h2 id="decision-heading">Decisions at a glance</h2>
+      <h2 id="decision-heading">Six decisions</h2>
       <noscript><p>JavaScript is needed to display the local review data.</p></noscript>
-      <div class="table-scroll" role="region" aria-labelledby="decision-heading" tabindex="0">
-        <table>
-          <caption>Questions, recommendations and council votes</caption>
-          <thead>
-            <tr><th scope="col">Question</th><th scope="col">Asked by</th><th scope="col">Addressed to</th><th scope="col">Date</th><th scope="col">Time</th><th scope="col">Language</th><th scope="col">Recommendation</th><th scope="col">Seat votes</th></tr>
-          </thead>
-          <tbody id="decision-rows"></tbody>
-        </table>
-      </div>
-    </section>
-    <section aria-labelledby="detail-heading">
-      <h2 id="detail-heading">Decision details</h2>
+      <p>Open the details for the original wording and test results. Please keep patient and other sensitive information out of public comments. On GitHub, subscribe to an issue to follow its activity.</p>
       <div id="decisions"></div>
       <details id="council-record">
         <summary>Secretary verification, amendments and assent</summary>
         <p><a href="council-final.md">Read the full council record (Markdown)</a></p>
       </details>
     </section>
-    <section aria-labelledby="evidence-heading">
-      <h2 id="evidence-heading">Reproduced evidence</h2>
+    <details class="council-annex">
+      <summary>Reproduced evidence</summary>
       <p>These are captured results from the pinned review cases, not results for proposed changes.</p>
       <div id="evidence"></div>
-    </section>
-    <section aria-labelledby="ledger-heading">
-      <h2 id="ledger-heading">Change-receipt ledger</h2>
+    </details>
+    <details class="council-annex">
+      <summary>Change-receipt ledger</summary>
       <p>Self-declared demo key. Notary: absent. Inclusion: absent. Conformance: unassessed. This demonstration binds the review snapshot; it does not independently establish the author, time or completeness of the review.</p>
       <p>This page displays the ledger; it does not verify signatures. Use the offline verifier with a separately trusted public key and the exact review data.</p>
       <p><a href="../../data/overt-council-receipts.json">Receipt JSON</a> · <a href="../../data/overt-council-receipts-trust.json">Demo trust file</a> · <a href="../../data/overt-council-demo-public.pem">Demo public key</a></p>
       <div id="ledger"></div>
-    </section>
+    </details>
   </main>
-  <footer class="council-width">AiGovOps Foundation · Internal review</footer>
+  <footer class="council-width">AiGovOps Foundation · Standards review</footer>
 </body>
 </html>

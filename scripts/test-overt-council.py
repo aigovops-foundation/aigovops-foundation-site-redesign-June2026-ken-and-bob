@@ -49,42 +49,76 @@ const {chromium} = require(process.env.PLAYWRIGHT_MODULE || "playwright");
       }
     });
     await page.goto(url);
-    await page.locator("#ledger details").first().waitFor({state: "visible"});
+    await page.locator("#ledger details").first().waitFor({state: "attached"});
     const content = await page.evaluate(async () => {
       const data = await (await fetch("../../data/overt-council.json")).json();
       const items = Array.isArray(data) ? data : data.items;
-      return items.map(({id, question}) => ({id, question}));
+      return items;
     });
-    assert.equal(await page.locator("#decision-rows tr").count(), content.length);
     assert.equal(await page.locator("#decisions article").count(), content.length);
+    assert.equal(await page.locator("#ledger").isVisible(), false);
+    await page.getByText("Change-receipt ledger", {exact: true}).press("Enter");
+    assert.equal(await page.locator("#ledger").isVisible(), true);
     assert.equal(await page.locator("#ledger summary").filter({hasText: "Historical draft"}).count(), 6);
     assert.equal(await page.locator("#ledger summary").filter({hasText: "Council final"}).count(), content.length);
     assert.ok((await page.locator("#review-status").innerText()).includes("council final, 6 seats, 15 Dec 2026"));
-    assert.equal(await page.locator("#decision-rows td").filter({hasText: "overt-editor:"}).count(), content.length);
     assert.ok(await page.locator("#decision-Q0 summary").filter({hasText: "not reproduced by secretary"}).count());
     assert.ok(await page.locator("#decision-Q0 summary").filter({hasText: "no exit code"}).count());
     assert.equal(await page.locator("#evidence article").count(), 5);
     assert.equal(await page.locator("meta[name=robots]").getAttribute("content"), "noindex, nofollow");
-    for (const {id, question} of content) {
-      const link = page.locator('#decision-rows a[href="#decision-' + id + '"]');
-      assert.ok((await link.innerText()).includes(question));
-      await link.press("Enter");
-      const article = page.locator("#decision-" + id);
-      assert.ok((await article.locator("h3").innerText()).includes(question));
-      assert.equal(await article.locator("details").first().getAttribute("open"), "");
+    async function checkComment(link, title) {
+      const href = await link.getAttribute("href");
+      assert.ok(href.includes("title=%5BOVERT+RC2") && href.includes("%0A"));
+      const url = new URL(href);
+      assert.equal(url.origin + url.pathname, "https://github.com/aigovops-foundation/aigovops-foundation-site-redesign-June2026-ken-and-bob/issues/new");
+      assert.equal(url.searchParams.get("title"), title);
+      assert.equal(url.searchParams.get("labels"), "overt-council");
+      assert.equal(url.searchParams.get("body"), "Your position: keep/change/defer\n\nWhy:\n\nExample:\n");
     }
-    const outside = await page.locator("[src], [href]").evaluateAll(nodes =>
+    await checkComment(page.getByRole("link", {name: "Comment on the whole review"}), "[OVERT RC2] Whole review");
+    const normal = text => text.replace(/\s+/g, " ").trim();
+    for (const item of content) {
+      const article = page.locator("#decision-" + item.id);
+      const heading = await article.locator("h3").innerText();
+      assert.ok(heading.startsWith(item.id + " · "));
+      await checkComment(article.getByRole("link", {name: "Comment on this decision (" + item.id + ")"}), "[OVERT RC2 " + item.id + "] " + heading.split(" · ")[1]);
+      assert.equal(await article.locator(".verdict").getAttribute("data-verdict"), item.recommendation);
+      assert.match(await article.locator(".council-meta").innerText(), /Asked by: .+ · For: .+ · Date: .+ · Time: .+ · Language: .+/);
+      const details = article.locator(":scope > details");
+      assert.equal(await details.locator("h4").first().isVisible(), false);
+      await details.locator(":scope > summary").press("Enter");
+      const full = normal(await details.textContent());
+      for (const field of [item.question, item.rationale, item.example, item.proposed_clause_text, ...item.sources]) {
+        assert.ok(full.includes(normal(field)), item.id + " is missing original decision detail");
+      }
+      for (const [seat, position] of Object.entries(item.seat_positions)) {
+        assert.ok(full.includes(seat + ": " + position));
+      }
+      for (const record of [...item.code_changes, ...item.tests, ...item.test_results]) {
+        for (const [key, value] of Object.entries(record)) {
+          assert.ok(full.includes(key === "exit_code" ? (value == null ? "no exit code" : "exit " + value) : normal(value)));
+        }
+      }
+    }
+    assert.deepEqual(external, []);
+    const outside = await page.locator("[src], [href]:not(#review-comment):not(#decisions article > p > a)").evaluateAll(nodes =>
       nodes.map(n => n.getAttribute("src") || n.getAttribute("href")).filter(value => /^(?:[a-z]+:|\/\/)/i.test(value)));
     assert.deepEqual(outside, []);
-    assert.deepEqual(external, []);
     assert.deepEqual(errors, []);
+    await page.setViewportSize({width: 390, height: 844});
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 390);
+    await page.locator("details[open]").evaluateAll(nodes => nodes.forEach(node => { node.open = false; }));
     if (process.env.OVERT_SCREENSHOT) {
+      await page.setViewportSize({width: 1280, height: 1000});
       await page.evaluate(() => { window.scrollTo(0, 0); });
       await page.screenshot({path: process.env.OVERT_SCREENSHOT});
     }
-    await page.setViewportSize({width: 390, height: 844});
-    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 390);
-    console.log(content.length + " decisions, evidence and receipts rendered; keyboard detail links, mobile width and no external requests verified.");
+    if (process.env.OVERT_MOBILE_SCREENSHOT) {
+      await page.setViewportSize({width: 390, height: 844});
+      await page.locator("#decision-Q0").evaluate(node => node.scrollIntoView());
+      await page.screenshot({path: process.env.OVERT_MOBILE_SCREENSHOT});
+    }
+    console.log(content.length + " cards and 7 issue drafts verified; full details, evidence, receipts, keyboard interaction, mobile width and no external requests verified.");
   } finally {
     await browser.close();
   }

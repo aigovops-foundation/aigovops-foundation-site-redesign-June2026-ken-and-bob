@@ -1,6 +1,6 @@
 # OVERT RC2 council snapshot
 
-This is the private council final, not an adoption or release vote. Do not add it to public navigation or deploy it. The page is marked `noindex`; that is not access control. Use a local HTTP server from the checkout root (e.g. `python3 -m http.server --bind 127.0.0.1`) and open `/overt/council/`. It makes no external requests.
+This is the council final, not an adoption or release vote. It is available on the public review branch, but not linked from the site's navigation. The page is marked `noindex`; that is not access control. Use a local HTTP server from the checkout root (e.g. `python3 -m http.server --bind 127.0.0.1`) and open `/overt/council/`. The page makes no external requests on load. Comment links open public GitHub issue drafts without submitting them.
 
 The complete final snapshot is `data/overt-council.json`, with a readable copy in `council-final.md`. The independent reproduction excerpts live in `data/overt-council-evidence.json`, outside the council vote data. The original six draft envelopes are preserved and verified against `data/overt-council-pre-council.json`. The six final envelopes follow them and bind the whole final JSON snapshot as well as each item. Regeneration uses the original demo key, preserves the draft prefix, and replaces the final suffix. The author is self-declared, not a third-party identity attestation.
 
