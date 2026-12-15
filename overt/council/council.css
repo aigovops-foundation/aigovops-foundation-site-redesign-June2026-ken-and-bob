@@ -1,4 +1,4 @@
-.council { margin: 0; line-height: 1.55; overflow-wrap: anywhere; }
+.council { margin: 0; line-height: 1.55; }
 .council-width { width: min(76rem, calc(100% - 2rem)); margin-inline: auto; }
 .council-hero { padding: 2.5rem 0 1.75rem; background: var(--garden-deep-cream); }
 .council h1, .council h2, .council h3 { color: var(--garden-charcoal); line-height: 1.15; }
@@ -18,12 +18,13 @@
 .council th, .council td { text-align: left; vertical-align: top; padding: .65rem .75rem; border-top: 1px solid var(--garden-line); }
 .council thead { background: var(--garden-deep-cream); }
 .council th[scope=row] { min-width: 15rem; }
-.council td:nth-child(4) { white-space: nowrap; }
+.council :is(th, td):nth-child(n+4):nth-child(-n+7) { white-space: nowrap; }
 .council .verdict { display: inline-block; padding: .1rem .55rem; border-radius: var(--wc-r-pill); background: var(--garden-deep-cream); color: var(--garden-green-ink); font-weight: 700; }
 .council [data-verdict="change"] { color: var(--garden-orange-ink); }
 .council article { margin-bottom: .85rem; padding: 1rem 1.2rem; border: 1px solid var(--garden-line); border-radius: var(--wc-r-card); background: #fff; }
 .council article h3 { margin: 0; }
 .council article p { max-width: 76ch; }
+.council article, .council #council-record { overflow-wrap: anywhere; }
 .council .clause-text { white-space: pre-line; }
 .council summary { cursor: pointer; }
 .council summary h3 { display: inline; }
