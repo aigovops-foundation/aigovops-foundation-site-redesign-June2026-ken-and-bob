@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>OVERT RC2 Council | AiGovOps Foundation</title>
+  <link rel="stylesheet" href="../../css/tokens.css">
+  <link rel="stylesheet" href="../../fonts/fonts.css">
+  <link rel="stylesheet" href="../../css/garden.css">
+  <link rel="stylesheet" href="../../css/wren-cafe.css">
+  <link rel="stylesheet" href="council.css">
+  <script src="council.js" defer></script>
+</head>
+<body class="council">
+  <a class="council-skip" href="#main-content">Skip to decisions</a>
+  <header class="council-hero">
+    <div class="council-width">
+      <p class="eyebrow">AiGovOps Foundation · Standards review</p>
+      <h1>OVERT RC2 Council</h1>
+      <p>What can a hospital reviewer conclude from the evidence?</p>
+      <p id="review-status" class="council-status" role="status">Loading review data…</p>
+      <p>Discussion only. These recommendations are not adopted clauses or an assurance assessment.</p>
+    </div>
+  </header>
+  <main id="main-content" class="council-width" tabindex="-1">
+    <section aria-labelledby="decision-heading">
+      <h2 id="decision-heading">Decisions at a glance</h2>
+      <noscript><p>JavaScript is needed to display the local review data.</p></noscript>
+      <div class="table-scroll" role="region" aria-labelledby="decision-heading" tabindex="0">
+        <table>
+          <caption>Questions, recommendations and council votes</caption>
+          <thead>
+            <tr><th scope="col">Question</th><th scope="col">Asked by</th><th scope="col">Addressed to</th><th scope="col">Date</th><th scope="col">Time</th><th scope="col">Language</th><th scope="col">Recommendation</th><th scope="col">Seat votes</th></tr>
+          </thead>
+          <tbody id="decision-rows"></tbody>
+        </table>
+      </div>
+    </section>
+    <section aria-labelledby="detail-heading">
+      <h2 id="detail-heading">Decision details</h2>
+      <div id="decisions"></div>
+    </section>
+    <section aria-labelledby="evidence-heading">
+      <h2 id="evidence-heading">Reproduced evidence</h2>
+      <p>These are captured results from the pinned review cases, not results for proposed changes.</p>
+      <div id="evidence"></div>
+    </section>
+    <section aria-labelledby="ledger-heading">
+      <h2 id="ledger-heading">Change-receipt ledger</h2>
+      <p>Self-declared demo key. Notary: absent. Inclusion: absent. Conformance: unassessed. This demonstration binds the review snapshot; it does not independently establish the author, time or completeness of the review.</p>
+      <p>This page displays the ledger; it does not verify signatures. Use the offline verifier with a separately trusted public key and the exact review data.</p>
+      <p><a href="../../data/overt-council-receipts.json">Receipt JSON</a> · <a href="../../data/overt-council-receipts-trust.json">Demo trust file</a> · <a href="../../data/overt-council-demo-public.pem">Demo public key</a></p>
+      <div id="ledger"></div>
+    </section>
+  </main>
+  <footer class="council-width">AiGovOps Foundation · Internal review</footer>
+</body>
+</html>

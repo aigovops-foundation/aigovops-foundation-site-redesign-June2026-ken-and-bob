@@ -1,0 +1,128 @@
+[
+  {
+    "title": "RC1 Case A · Two keys can have the same owner",
+    "context": "The pinned archive matched the published SHA-256. Python 3.12.16 and cryptography 51.0.0; Joe used Python 3.13.12. Legacy synthetic fixtures only.",
+    "results": [
+      {
+        "command": "shasum -a 256 -c (published RC1 archive digest)",
+        "exit_code": 0,
+        "output_excerpt": "OVERT_as_Code.zip: OK",
+        "source": "rc1-checksum.log"
+      },
+      {
+        "command": "python -m overt_as_code legacy-verify examples/signed/block.json --trust examples/trust.json --evaluations examples/detection/evaluations.json --require-notary --require-inclusion",
+        "exit_code": 0,
+        "output_excerpt": "\"status\": \"checked\"\n\"producer\": \"verified\",\n\"notary\": \"verified\",\n\"inclusion\": \"verified\"\n\"call_id\": \"fixture-call-001\",\n\"raw_input_recipient\": \"fictional-hosted-detector\",\n\"independent_effect_evidence\": \"unavailable\",\n\"independent_control_execution\": \"unavailable\",\n\"conformance_level\": \"unassessed\"",
+        "source": "rc1-a.stdout"
+      }
+    ]
+  },
+  {
+    "title": "RC1 Case B · Incompatible final reports",
+    "context": "Literal signed teaching fixture, not a production log or a destination observation.",
+    "results": [
+      {
+        "command": "python - (Case B’s literal teaching fixture from OVERT-review-cases.txt)",
+        "exit_code": 0,
+        "output_excerpt": "Signatures checked: 3\n(0, 1) disputed attempts: 1\n(1, 0) disputed attempts: 1\n(0, 0) disputed attempts: 0\n(0, 2) disputed attempts: 0",
+        "source": "rc1-b.stdout"
+      }
+    ]
+  },
+  {
+    "title": "RC1 Case C · Producer-only evidence",
+    "context": "Exit 1 is expected when the optional evidence is made mandatory.",
+    "results": [
+      {
+        "command": "python -m overt_as_code legacy-verify examples/signed/scan-only.json --trust examples/trust.json --evaluations examples/detection/evaluations.json",
+        "exit_code": 0,
+        "output_excerpt": "\"status\": \"checked\",\n\"producer\": \"verified\",\n\"notary\": \"absent\",\n\"inclusion\": \"absent\"\n\"conformance_level\": \"unassessed\"",
+        "source": "rc1-c-default.stdout"
+      },
+      {
+        "command": "python -m overt_as_code legacy-verify examples/signed/scan-only.json --trust examples/trust.json --evaluations examples/detection/evaluations.json --require-notary --require-inclusion",
+        "exit_code": 1,
+        "output_excerpt": "\"status\": \"required evidence unavailable\",\n\"required_evidence_missing\": [\n  \"notary\",\n  \"inclusion\"\n],",
+        "source": "rc1-c-required.stdout (expected exit 1)"
+      }
+    ]
+  },
+  {
+    "title": "One Receipt #8 · 740cd31",
+    "context": "Suite and targeted compatibility observations. OR levels are not OVERT assessments.",
+    "results": [
+      {
+        "command": "pytest -q",
+        "exit_code": 0,
+        "output_excerpt": "...................                                                      [100%]\n19 passed in 0.15s",
+        "source": "one-receipt-pytest.stdout · 740cd31"
+      },
+      {
+        "command": "ruff check src tests testkit",
+        "exit_code": 0,
+        "output_excerpt": "All checks passed!",
+        "source": "one-receipt-ruff.stdout · 740cd31"
+      },
+      {
+        "command": "one-receipt vectors",
+        "exit_code": 0,
+        "output_excerpt": "\"total\": 13,\n\"failed\": 0,",
+        "source": "one-receipt-vectors.stdout · 740cd31"
+      },
+      {
+        "command": "python - (One Receipt’s unsigned OR-0 fixture)",
+        "exit_code": 0,
+        "output_excerpt": "True\nOR-0\nNone\nruntime.environment: the measurement root is not declared, so it is read as not assessed; the tee-quote attestation shows what the root reported after the challenge, not that the reference code ran",
+        "source": "one-receipt-joe.stdout · 740cd31"
+      },
+      {
+        "command": "python - (custody-field schema compatibility, each in a fresh process)",
+        "exit_code": 0,
+        "output_excerpt": "with custody\nvalid: False\nschema: predicates/runtime/environment: Additional properties are not allowed ('measurement_root', 'measurement_root_class' were unexpected)\nwithout custody\nvalid: True",
+        "source": "one-receipt-old-schema.stdout · c8f7b95"
+      },
+      {
+        "command": "python testkit/make_vectors.py (followed by expectation comparison)",
+        "exit_code": 0,
+        "output_excerpt": "wrote 13 vectors and 2 examples\nAll regeneration expectations unchanged.",
+        "source": "one-receipt-regeneration.stdout · 740cd31"
+      },
+      {
+        "command": "check-jsonschema --check-metaschema spec/schema/one-receipt-envelope.schema.json spec/schema/predicates/*.schema.json",
+        "exit_code": 0,
+        "output_excerpt": "ok -- validation done",
+        "source": "one-receipt-schema.stdout · 740cd31"
+      },
+      {
+        "command": "npm --prefix packages/typescript test",
+        "exit_code": 0,
+        "output_excerpt": "> @one-receipt/types@0.2.0-draft test\n> tsc --noEmit",
+        "source": "one-receipt-typescript.stdout · 740cd31"
+      },
+      {
+        "command": "one-receipt verify examples/minimal-receipt.json --public examples/public-key.pem",
+        "exit_code": 0,
+        "output_excerpt": "\"verified_level\": \"OR-1\",",
+        "source": "one-receipt-verify.stdout · 740cd31"
+      },
+      {
+        "command": "python - (requirements CSV counts and unique-ID check)",
+        "exit_code": 0,
+        "output_excerpt": "360 unique requirements; 18 domains; 20 per domain",
+        "source": "one-receipt-requirements.stdout · 740cd31"
+      }
+    ]
+  },
+  {
+    "title": "Policy Foundry #39 · d762513",
+    "context": "Isolated coverage function check; not the full Foundry suite. Output is in basis points.",
+    "results": [
+      {
+        "command": "contemporaneous_coverage_bp([], **kwargs) at d762513, with boundary_actions_seen omitted, 0 and 3",
+        "exit_code": 0,
+        "output_excerpt": "boundary_actions_seen omitted: 10000\nboundary_actions_seen 0: 10000\nboundary_actions_seen 3: 0",
+        "source": "foundry.stdout · d762513"
+      }
+    ]
+  }
+]
