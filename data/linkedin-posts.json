@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-14T07:16:06Z",
+  "updated": "2026-12-15T07:06:57Z",
   "feed_health": {
     "bob": {
       "ok": true,
@@ -15,6 +15,38 @@
     }
   },
   "bob": [
+    {
+      "title": "An AI may rank organ offers, not decide who receives one. Problem: Ranking can become allocation. Solution/Summary: AI may rank, e...",
+      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7538362905428365313-bhFo",
+      "date": "Mon, 14 Dec 2026 22:02:53 GMT",
+      "summary": "An AI may rank organ offers, not decide who receives one. Problem: Ranking can become allocation. Solution/Summary: AI may rank, estimate logistics and cold-ischemia windows, and flag data faults. A named transplant physician/surgeon alone accepts or refuses, with recorded reason",
+      "image": null,
+      "author": "Bob Rapp"
+    },
+    {
+      "title": "A water allocation model that decides who gets cut is a policy instrument, not a dashboard. Problem: allocation and forecasting to...",
+      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-events-events-calendar-activity-7538332447155879936-8dmK",
+      "date": "Mon, 14 Dec 2026 20:01:51 GMT",
+      "summary": "A water allocation model that decides who gets cut is a policy instrument, not a dashboard. Problem: allocation and forecasting tools weight entitlement, rainfall and carryover, and a parameter change redistributes water between users with no published rationale. Solution: freeze",
+      "image": null,
+      "author": "Bob Rapp"
+    },
+    {
+      "title": "No model should guess who is a refugee. Problem: eligibility systems infer legal status from address, language and employer patter...",
+      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-events-events-calendar-activity-7538151380704956416-_FwF",
+      "date": "Mon, 14 Dec 2026 08:02:21 GMT",
+      "summary": "No model should guess who is a refugee. Problem: eligibility systems infer legal status from address, language and employer patterns, and the inference becomes a barrier to a service someone is entitled to. Solution: ban inference of legal status, nationality or migration categor",
+      "image": null,
+      "author": "Bob Rapp"
+    },
+    {
+      "title": "Retiring an AI agent is a governance event with an evidence chain, not a delete button. / AI代理退役是必须留证的治理事件，不是简单删除。 Problem/问题: Sil...",
+      "link": "https://www.linkedin.com/posts/bobrapp_retiring-an-ai-agent-is-a-governance-event-activity-7538136197702021120-qxLU",
+      "date": "Mon, 14 Dec 2026 07:02:01 GMT",
+      "summary": "Retiring an AI agent is a governance event with an evidence chain, not a delete button. / AI代理退役是必须留证的治理事件，不是简单删除。 Problem/问题: Silent shutdown leaves access, dependencies, memory/vector stores, derived data, vendors and users behind. Solution/方案: Named human owner + scoped author",
+      "image": null,
+      "author": "Bob Rapp"
+    },
     {
       "title": "Problem: Approved YAML/Rego can compile into runtime rules with changed meaning. Checksums prove bytes, not behavior. Coverage, ca...",
       "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7538000413632163840-qXHJ",
@@ -60,38 +92,6 @@
       "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-events-events-calendar-activity-7537607843403714560-VGtp",
       "date": "Sat, 12 Dec 2026 20:02:32 GMT",
       "summary": "A fuel-load model does not decide when to light a burn. Problem: prediction tools score hazard reduction options, and a ranked option becomes an approved burn whose window came from a forecast that has already moved. Solution: cap the model at ranking only; require a certified fi",
-      "image": null,
-      "author": "Bob Rapp"
-    },
-    {
-      "title": "An agent that can move public money must be unable to move it alone. Problem: treasury automations prepare and release payments, a...",
-      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-events-events-calendar-activity-7537426558479941632-6x9m",
-      "date": "Sat, 12 Dec 2026 08:02:10 GMT",
-      "summary": "An agent that can move public money must be unable to move it alone. Problem: treasury automations prepare and release payments, and one compromised credential can authorise a transfer no human ever saw. Solution: separate preparation from authorisation; require two named officer",
-      "image": null,
-      "author": "Bob Rapp"
-    },
-    {
-      "title": "Getting to yes starts with a hard runtime stop. ENGLISH Problem: One failure or policy change can exceed safe impact across system...",
-      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7537411483425550336-e-vg",
-      "date": "Sat, 12 Dec 2026 07:02:16 GMT",
-      "summary": "Getting to yes starts with a hard runtime stop. ENGLISH Problem: One failure or policy change can exceed safe impact across systems, populations, jurisdictions and authority edges. Solution: At runtime admission, enforce a machine-readable blast-radius ceiling. If dependency anal",
-      "image": null,
-      "author": "Bob Rapp"
-    },
-    {
-      "title": "Legendary buy it now",
-      "link": "https://www.linkedin.com/posts/bobrapp_legendary-buy-it-now-activity-7537298154464145410-Yu8_",
-      "date": "Fri, 11 Dec 2026 23:31:56 GMT",
-      "summary": "Legendary buy it now",
-      "image": null,
-      "author": "Bob Rapp"
-    },
-    {
-      "title": "Runaway loops turn cloud spend into an accountability gap. PROBLEM / SOLUTION / SUMMARY Problem: Fleets can cross caps before attr...",
-      "link": "https://www.linkedin.com/posts/bobrapp_runaway-loops-turn-cloud-spend-into-an-accountability-activity-7537275595794141184-qVc4",
-      "date": "Fri, 11 Dec 2026 22:02:18 GMT",
-      "summary": "Runaway loops turn cloud spend into an accountability gap. PROBLEM / SOLUTION / SUMMARY Problem: Fleets can cross caps before attribution. Solution: Beacon Tool assigns each agent a budget/quota and named owner; continuously detects loops, throttles pre-cap, chargebacks spend, sc",
       "image": null,
       "author": "Bob Rapp"
     }
