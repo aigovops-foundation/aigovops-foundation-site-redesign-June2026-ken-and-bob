@@ -32,7 +32,7 @@ function showResults(parent, results) {
   if (!results.length) add(parent, "p", "No captured result for this item.");
   for (const result of results) {
     const box = add(parent, "details");
-    add(box, "summary", result.source + " · exit " + result.exit_code);
+    add(box, "summary", result.source + " · " + (result.exit_code == null ? "no exit code" : "exit " + result.exit_code));
     add(box, "pre", result.command);
     add(box, "pre", result.output_excerpt);
   }
@@ -61,7 +61,8 @@ function showDecision(item) {
   add(details, "summary", "Proposed changes, tests and sources for " + item.id);
   for (const [label, field] of [["Source", "source"], ["Clauses", "clauses"], ["Example", "example"], ["Proposed clause text", "proposed_clause_text"]]) {
     add(details, "h4", label);
-    add(details, "p", item[field]);
+    const paragraph = add(details, "p", item[field]);
+    if (field === "proposed_clause_text") paragraph.className = "clause-text";
   }
   add(details, "h4", "Code changes and impact");
   list(details, item.code_changes.map(change => change.repo + " · " + change.file + " · " + change.function + ": " + change.change + " Impact: " + change.impact), "No code changes proposed.");
@@ -81,6 +82,17 @@ function showDecision(item) {
   link.addEventListener("click", () => { details.open = true; });
 }
 
+function showCouncilRecord(council) {
+  const record = get("council-record");
+  add(record, "p", council.secretary_verification_note);
+  add(record, "h3", "Additional amendments");
+  for (const amendment of council.additional_amendments) {
+    add(record, "p", amendment.clause + " · " + amendment.item + " · " + amendment.recommendation + ": " + amendment.text);
+  }
+  add(record, "h3", "Assent to the disposition (separate from seat votes)");
+  list(record, Object.entries(council.seat_assent_to_disposition).map(([seat, positions]) => seat + ": " + asText(positions)), "No assent recorded.");
+}
+
 async function load(name) {
   const response = await fetch("../../data/" + name, { redirect: "error" });
   if (!response.ok) throw new Error("Could not load " + name);
@@ -92,6 +104,7 @@ async function init() {
   const items = Array.isArray(data) ? data : data.items;
   get("review-status").textContent = (data.status || "Council review") + " · " + items.length + " items";
   items.forEach(showDecision);
+  if (data.council) showCouncilRecord(data.council);
   if (location.hash) {
     const target = get(location.hash.slice(1));
     if (target && target.matches("article")) {
@@ -107,15 +120,18 @@ async function init() {
     showResults(section, run.results);
   }
   const receipts = await load("overt-council-receipts.json");
-  add(get("ledger"), "p", receipts.length + " signed demo envelopes in this snapshot.");
+  const historical = receipts.filter(receipt => !receipt.payload.snapshot_sha256).length;
+  add(get("ledger"), "p", receipts.length + " signed demo envelopes: " + historical + " historical draft, " + (receipts.length - historical) + " council final.");
   for (const { payload, sha256, producer } of receipts) {
     const entry = add(get("ledger"), "details");
     entry.className = "ledger-entry";
-    add(entry, "summary", payload.item_id + " · " + payload.author + " · " + payload.timestamp);
+    const stage = payload.snapshot_sha256 ? "Council final" : "Historical draft";
+    add(entry, "summary", stage + " · " + payload.item_id + " · " + payload.author + " · " + payload.timestamp);
     const fields = add(entry, "dl");
     for (const [label, value] of [
       ["Producer key ID", producer.key_id], ["Item SHA-256", payload.item_sha256],
       ["Previous envelope SHA-256", payload.previous_envelope_sha256], ["Payload SHA-256", sha256],
+      ...(payload.snapshot_sha256 ? [["Final snapshot SHA-256", payload.snapshot_sha256]] : []),
     ]) {
       add(fields, "dt", label);
       add(add(fields, "dd"), "code", value === null ? "None (first receipt)" : value);

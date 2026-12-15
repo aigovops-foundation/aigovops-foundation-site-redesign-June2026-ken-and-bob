@@ -1,4 +1,4 @@
-.council { margin: 0; line-height: 1.55; }
+.council { margin: 0; line-height: 1.55; overflow-wrap: anywhere; }
 .council-width { width: min(76rem, calc(100% - 2rem)); margin-inline: auto; }
 .council-hero { padding: 2.5rem 0 1.75rem; background: var(--garden-deep-cream); }
 .council h1, .council h2, .council h3 { color: var(--garden-charcoal); line-height: 1.15; }
@@ -24,6 +24,7 @@
 .council article { margin-bottom: .85rem; padding: 1rem 1.2rem; border: 1px solid var(--garden-line); border-radius: var(--wc-r-card); background: #fff; }
 .council article h3 { margin: 0; }
 .council article p { max-width: 76ch; }
+.council .clause-text { white-space: pre-line; }
 .council summary { cursor: pointer; }
 .council summary h3 { display: inline; }
 .council pre { white-space: pre-wrap; overflow-wrap: anywhere; padding: .75rem; background: var(--garden-cream); border-radius: .4rem; }

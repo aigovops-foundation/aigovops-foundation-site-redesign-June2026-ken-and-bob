@@ -118,5 +118,131 @@
       "key_id": "aigovops-overt-council-demo",
       "signature": "02419e5dcce4acab492c69c0eda28775f12d738c891d99c0bda5ac79e1aba690d02a3dff08ac3137c807bde0cc29dd1544872d60c4d7ec83c7692c7fb0e28804"
     }
+  },
+  {
+    "payload": {
+      "profile": "aigovops-council-change.v1",
+      "synthetic": true,
+      "suite": "Ed25519-SHA256",
+      "role": "producer",
+      "key_id": "aigovops-overt-council-demo",
+      "item_id": "Q0",
+      "item_sha256": "d2be1969f4f4d49bdce19d412d7c07959c90219a12e0efd21d751233c3bcbab0",
+      "source_author": "Joe Braidwood (GLACIS)",
+      "author": "AiGovOps Foundation · council final record (AI-assisted)",
+      "timestamp": "2026-12-15T15:11:37Z",
+      "previous_envelope_sha256": "fa3773c5ba3b5dcda5234993d7d0ff69b93a07b802cf8760087ac0ae1a477c22",
+      "snapshot_sha256": "5d5105ed8cdb7b8c5fb7734ab643268fef7e54437a016166c567d106c552e1e0"
+    },
+    "sha256": "324b09e9bc73bb16e1ff280fafcbc02a03ad7e51f81848ed103b50ff20550868",
+    "producer": {
+      "key_id": "aigovops-overt-council-demo",
+      "signature": "5e1e7398d8700366ea9f64674a6ae619a4a07f687365cfd3a0c90e3d16f1ccf3d0ea856480a7967cdafc395519d3f34f1a7474c35d925801eaa32478f44fe005"
+    }
+  },
+  {
+    "payload": {
+      "profile": "aigovops-council-change.v1",
+      "synthetic": true,
+      "suite": "Ed25519-SHA256",
+      "role": "producer",
+      "key_id": "aigovops-overt-council-demo",
+      "item_id": "Q1",
+      "item_sha256": "79d0b118998492dc5578f87b824f87e893fe37f08495153fd7486bf3a805da49",
+      "source_author": "Joe Braidwood (GLACIS)",
+      "author": "AiGovOps Foundation · council final record (AI-assisted)",
+      "timestamp": "2026-12-15T15:11:37Z",
+      "previous_envelope_sha256": "de0ed6c598b83418880b36b3aad2cd552706210aab976f0db311d4a502741d0f",
+      "snapshot_sha256": "5d5105ed8cdb7b8c5fb7734ab643268fef7e54437a016166c567d106c552e1e0"
+    },
+    "sha256": "cb63786abcb6aee22d6850649d56dc9bb303ede8004a8abe403bacb148526e1b",
+    "producer": {
+      "key_id": "aigovops-overt-council-demo",
+      "signature": "0631cadc5f301633ef406851fe76510f15ea2499977135132189274e726581f249f5bed7f3055b55d5f064055c770cdfd67a140d724cfe976b4488da04e81305"
+    }
+  },
+  {
+    "payload": {
+      "profile": "aigovops-council-change.v1",
+      "synthetic": true,
+      "suite": "Ed25519-SHA256",
+      "role": "producer",
+      "key_id": "aigovops-overt-council-demo",
+      "item_id": "Q2",
+      "item_sha256": "251a2db599e093f55c99c84b0c650a601f93997453551ed0fc2e9400d30f902d",
+      "source_author": "Joe Braidwood (GLACIS)",
+      "author": "AiGovOps Foundation · council final record (AI-assisted)",
+      "timestamp": "2026-12-15T15:11:37Z",
+      "previous_envelope_sha256": "41b56cbe0a62bcd47df026e011a8d0114d81484d1706194ecc50324e338f7a2e",
+      "snapshot_sha256": "5d5105ed8cdb7b8c5fb7734ab643268fef7e54437a016166c567d106c552e1e0"
+    },
+    "sha256": "f87df4345ad07b0834ca875ad7055d142d18e0b0ba1acdaf4008b80fba7ffa36",
+    "producer": {
+      "key_id": "aigovops-overt-council-demo",
+      "signature": "d749ccbdbcea1d2317c585d88e1c37efd6083b5915550bfd3220df134fe374a7209909b6ea2ef22df9a3a195f8972fd9aa44fbc57709b6c2ef3a411a5b5d8a0f"
+    }
+  },
+  {
+    "payload": {
+      "profile": "aigovops-council-change.v1",
+      "synthetic": true,
+      "suite": "Ed25519-SHA256",
+      "role": "producer",
+      "key_id": "aigovops-overt-council-demo",
+      "item_id": "Q3",
+      "item_sha256": "e9f91549a23c2527b4d628c5bfecbb85b00b079ca5dbb4cc2a6ca378ed753c87",
+      "source_author": "Joe Braidwood (GLACIS)",
+      "author": "AiGovOps Foundation · council final record (AI-assisted)",
+      "timestamp": "2026-12-15T15:11:37Z",
+      "previous_envelope_sha256": "3b4453a51a593efaf16d16f53b1b2e80b243487253fb6fae43000fa1aeec979d",
+      "snapshot_sha256": "5d5105ed8cdb7b8c5fb7734ab643268fef7e54437a016166c567d106c552e1e0"
+    },
+    "sha256": "fdcb6f2d4dca45d303f072e52ad3e87ae1f01e75bd16885a54a960bebb3fe667",
+    "producer": {
+      "key_id": "aigovops-overt-council-demo",
+      "signature": "0116c4fe0a67922a00ef28fcf31534ea605ba254fcb853fb70053b759dc3baa6691e96718b524eb37cb6c039ffa55482bb760132c1a7b8b81b4bb032d277df01"
+    }
+  },
+  {
+    "payload": {
+      "profile": "aigovops-council-change.v1",
+      "synthetic": true,
+      "suite": "Ed25519-SHA256",
+      "role": "producer",
+      "key_id": "aigovops-overt-council-demo",
+      "item_id": "P1",
+      "item_sha256": "00134f0c4ed892dc36e533ad0a1e0cb7eb3ff8c27fd61e0681ebdfcc6e2570b0",
+      "source_author": "Joe Braidwood (GLACIS)",
+      "author": "AiGovOps Foundation · council final record (AI-assisted)",
+      "timestamp": "2026-12-15T15:11:37Z",
+      "previous_envelope_sha256": "e1ffdd58b01c87015be5383255fc4d06b0e09e3e16c8875de6f1c68299d0d4ca",
+      "snapshot_sha256": "5d5105ed8cdb7b8c5fb7734ab643268fef7e54437a016166c567d106c552e1e0"
+    },
+    "sha256": "3171d09e87d637535567fb2872f6df068e57bc114b4802aaec0def48f2f815a4",
+    "producer": {
+      "key_id": "aigovops-overt-council-demo",
+      "signature": "a4be5348115e7a8bdc81d82620ec3421194ecadfde3a046338fca18a2774a4c62c46d7b1fb6344162809356aee7083f1f5097805c3ec975d044078cfc9cca90d"
+    }
+  },
+  {
+    "payload": {
+      "profile": "aigovops-council-change.v1",
+      "synthetic": true,
+      "suite": "Ed25519-SHA256",
+      "role": "producer",
+      "key_id": "aigovops-overt-council-demo",
+      "item_id": "P2",
+      "item_sha256": "f002ffa8ef4e3c705149673e37ba7d2e02caa54a21e015cb0a651b2301b7dd51",
+      "source_author": "Joe Braidwood (GLACIS)",
+      "author": "AiGovOps Foundation · council final record (AI-assisted)",
+      "timestamp": "2026-12-15T15:11:37Z",
+      "previous_envelope_sha256": "940a00f0659fd8022bffb4f16f52133b7d138731598c59b57437d3209437ac50",
+      "snapshot_sha256": "5d5105ed8cdb7b8c5fb7734ab643268fef7e54437a016166c567d106c552e1e0"
+    },
+    "sha256": "fb9ae694f612a1d4747d43c6f2344bc2478eca1526e0a2d9ea1a6f0cca5aa298",
+    "producer": {
+      "key_id": "aigovops-overt-council-demo",
+      "signature": "e928b71295efd25212392a87f85b1175285c24cbbd9f8cb399bdbdb486aa9e6bfb0065aa0cddc4d0be73095b553eb53c82c99b1ec0808cc4590d7342b03b2b05"
+    }
   }
 ]

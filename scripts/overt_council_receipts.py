@@ -19,6 +19,7 @@ KEY_ID = "aigovops-overt-council-demo"
 PROFILE = "aigovops-council-change.v1"
 PUBLIC = DATA / "overt-council-demo-public.pem"
 TRUST = DATA / "overt-council-receipts-trust.json"
+HISTORY = DATA / "overt-council-pre-council.json"
 
 
 def canonical(value):
@@ -78,13 +79,13 @@ def items_for(data):
     return items
 
 
-def payload_for(item, author, timestamp, previous):
+def payload_for(item, author, timestamp, previous, snapshot=None):
     if not isinstance(author, str) or not author.strip():
         raise ValueError("missing receipt author")
     if not isinstance(timestamp, str) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z", timestamp):
         raise ValueError("expected UTC timestamp")
     datetime.strptime(timestamp, "%Y-%m-%dT%H:%M:%SZ")
-    return {
+    payload = {
         "profile": PROFILE,
         "synthetic": True,
         "suite": "Ed25519-SHA256",
@@ -97,13 +98,17 @@ def payload_for(item, author, timestamp, previous):
         "timestamp": timestamp,
         "previous_envelope_sha256": previous,
     }
+    if snapshot is not None:
+        payload["snapshot_sha256"] = snapshot
+    return payload
 
 
-def make_receipts(data, private, author, timestamp):
-    receipts = []
-    previous = None
+def make_receipts(data, private, author, timestamp, prefix=()):
+    receipts = list(prefix)
+    previous = digest(receipts[-1]) if receipts else None
+    snapshot = digest(data)
     for item in items_for(data):
-        payload = payload_for(item, author, timestamp, previous)
+        payload = payload_for(item, author, timestamp, previous, snapshot)
         sha256 = digest(payload)
         receipts.append({
             "payload": payload,
@@ -114,12 +119,15 @@ def make_receipts(data, private, author, timestamp):
     return receipts
 
 
-def verify_receipts(data, receipts, public):
-    items = items_for(data)
-    if not isinstance(receipts, list) or len(receipts) != len(items):
+def verify_receipts(data, receipts, public, history=None):
+    expected = [(item, None) for item in items_for(history)] if history is not None else []
+    if data is not None:
+        snapshot = digest(data)
+        expected.extend((item, snapshot) for item in items_for(data))
+    if not isinstance(receipts, list) or len(receipts) != len(expected):
         raise ValueError("expected exactly one receipt per snapshot item")
     previous = None
-    for item, envelope in zip(items, receipts):
+    for (item, snapshot), envelope in zip(expected, receipts):
         if not isinstance(envelope, dict) or set(envelope) != {"payload", "sha256", "producer"}:
             raise ValueError("invalid demo envelope members")
         payload, producer = envelope["payload"], envelope["producer"]
@@ -127,8 +135,8 @@ def verify_receipts(data, receipts, public):
             raise ValueError("expected a JSON object payload")
         if payload.get("previous_envelope_sha256") != previous:
             raise ValueError("broken envelope chain at " + item["id"])
-        expected = payload_for(item, payload.get("author"), payload.get("timestamp"), previous)
-        if canonical(payload) != canonical(expected):
+        expected_payload = payload_for(item, payload.get("author"), payload.get("timestamp"), previous, snapshot)
+        if canonical(payload) != canonical(expected_payload):
             raise ValueError("receipt does not bind the expected item or signing context: " + item["id"])
         sha256 = digest(payload)
         if sha256 != envelope["sha256"]:
@@ -155,6 +163,7 @@ def main():
     parser.add_argument("--receipts", type=Path, default=DATA / "overt-council-receipts.json")
     parser.add_argument("--public-key", type=Path, default=PUBLIC)
     parser.add_argument("--trust", type=Path, default=TRUST)
+    parser.add_argument("--history-data", type=Path, default=HISTORY, help="preserved draft snapshot for the existing ledger prefix")
     commands = parser.add_subparsers(dest="action", required=True)
     generate = commands.add_parser("generate", help="emit a snapshot and demo signer pins")
     generate.add_argument("--private-key", type=Path, required=True, help="PEM path outside the checkout; created if absent")
@@ -163,6 +172,7 @@ def main():
     args = parser.parse_args()
     try:
         data = read_json(args.data)
+        history = read_json(args.history_data) if args.history_data.exists() else None
         if args.action == "generate":
             private_path = args.private_key.resolve()
             if private_path.is_relative_to(DATA.parent):
@@ -172,12 +182,21 @@ def main():
                 if not isinstance(private, Ed25519PrivateKey):
                     raise ValueError("expected an Ed25519 private key")
             else:
+                if history is not None:
+                    raise ValueError("the existing demo key is required to preserve the draft chain")
                 private = Ed25519PrivateKey.generate()
                 with os.fdopen(os.open(private_path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600), "wb") as stream:
                     stream.write(private.private_bytes(serialization.Encoding.PEM, serialization.PrivateFormat.PKCS8, serialization.NoEncryption()))
             public = private.public_key()
+            prefix = []
+            if history is not None:
+                existing = read_json(args.receipts)
+                if not isinstance(existing, list):
+                    raise ValueError("expected an existing ledger array")
+                prefix = existing[:len(items_for(history))]
+                verify_receipts(None, prefix, public, history)
             timestamp = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-            receipts = make_receipts(data, private, args.author, timestamp)
+            receipts = make_receipts(data, private, args.author, timestamp, prefix)
             args.public_key.write_bytes(public.public_bytes(serialization.Encoding.PEM, serialization.PublicFormat.SubjectPublicKeyInfo))
             write_json(args.trust, demo_trust(public))
             write_json(args.receipts, receipts)
@@ -188,7 +207,7 @@ def main():
             if read_json(args.trust) != demo_trust(public):
                 raise ValueError("trust file does not match the selected demo public key")
             receipts = read_json(args.receipts)
-            verify_receipts(data, receipts, public)
+            verify_receipts(data, receipts, public, history)
     except (ValueError, OSError, KeyError, TypeError) as exc:
         print(f"Council receipt {args.action} failed: {exc}", file=sys.stderr)
         return 1
