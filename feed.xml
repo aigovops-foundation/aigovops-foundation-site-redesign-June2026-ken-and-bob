@@ -5,13 +5,21 @@
     <link>https://www.aigovops-foundation.com</link>
     <description>The latest posts from Ken Johnston and Bob Rapp on AI governance, policy-as-code, and open-source compliance tooling.</description>
     <language>en-us</language>
-    <lastBuildDate>Sat, 12 Dec 2026 04:37:10 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 15 Dec 2026 06:06:00 +0000</lastBuildDate>
     <atom:link href="https://www.aigovops-foundation.com/feed.xml" rel="self" type="application/rss+xml"/>
     <image>
       <url>https://www.aigovops-foundation.com/images/logo.png</url>
       <title>AiGovOps Foundation</title>
       <link>https://www.aigovops-foundation.com</link>
     </image>
+    <item><!-- content -->
+      <title>The count nobody kept — Rite Aid&#x27;s facial recognition, and the shoppers it got wrong</title>
+      <link>https://www.aigovops-foundation.com/blog/the-count-nobody-kept.html</link>
+      <guid isPermaLink="true">https://www.aigovops-foundation.com/blog/the-count-nobody-kept.html</guid>
+      <pubDate>Tue, 15 Dec 2026 09:00:00 +0000</pubDate>
+      <dc:creator>Bob Rapp</dc:creator>
+      <description>The drugstore chain Rite Aid ran facial recognition in hundreds of stores with low-quality watchlist images and no accuracy testing, and employees followed, searched and ejected shoppers on false matches, disproportionately people of color. The gate is that no biometric surveillance ships without accuracy testing on the real population and harm monitoring once live. Level 300, the hold.</description>
+    </item>
     <item><!-- content -->
       <title>The vendor&#x27;s number — Epic&#x27;s sepsis model, and the patients nobody checked it against</title>
       <link>https://www.aigovops-foundation.com/blog/the-vendors-number.html</link>
