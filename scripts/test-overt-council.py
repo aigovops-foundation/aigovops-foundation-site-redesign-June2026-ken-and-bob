@@ -27,6 +27,7 @@ LEDGER = receipts.read_json(receipts.DATA / "overt-council-receipts.json")
 TRUST = receipts.read_json(receipts.TRUST)
 PUBLIC = serialization.load_pem_public_key(receipts.PUBLIC.read_bytes())
 EVIDENCE = receipts.read_json(receipts.DATA / "overt-council-evidence.json")
+MUST_FAIL = receipts.read_json(receipts.DATA / "overt-council-must-fail.json")
 HISTORY = receipts.read_json(receipts.HISTORY)
 
 BROWSER = r"""
@@ -65,6 +66,20 @@ const {chromium} = require(process.env.PLAYWRIGHT_MODULE || "playwright");
     assert.ok(await page.locator("#decision-Q0 summary").filter({hasText: "not reproduced by secretary"}).count());
     assert.ok(await page.locator("#decision-Q0 summary").filter({hasText: "no exit code"}).count());
     assert.equal(await page.locator("#evidence article").count(), 5);
+    const report = await page.evaluate(async () => (await fetch("../../data/overt-council-must-fail.json")).json());
+    const mustFail = page.locator("#must-fail");
+    assert.equal(await mustFail.isVisible(), false);
+    await page.getByText("Must-fail test results", {exact: true}).press("Enter");
+    assert.equal(await mustFail.isVisible(), true);
+    assert.ok((await mustFail.innerText()).includes("Conformance: unassessed."));
+    assert.equal(await mustFail.locator("details").count(), report.results.length);
+    for (const run of report.results) {
+      const summary = mustFail.getByText(run.decision + " · " + run.id + " · " + run.title, {exact: false});
+      const text = await summary.innerText();
+      assert.ok(text.endsWith(run.status === "not-executable" ? "Not executable" : run.status === "passed" ? "Passed" : "Failed"));
+      await summary.press("Enter");
+      assert.ok((await summary.locator("..").innerText()).includes(run.output));
+    }
     assert.equal(await page.locator("meta[name=robots]").getAttribute("content"), "noindex, nofollow");
     async function checkComment(link, title) {
       const href = await link.getAttribute("href");
@@ -132,6 +147,22 @@ class QuietHandler(SimpleHTTPRequestHandler):
 
 
 class CouncilTest(unittest.TestCase):
+    def test_must_fail_results_distinguish_rc2_vectors_and_related_checks(self):
+        self.assertEqual(MUST_FAIL["conformance"], "unassessed")
+        rows = {row["id"]: row for row in MUST_FAIL["results"]}
+        self.assertEqual(len(rows), len(MUST_FAIL["results"]))
+        expected = {"MF-004", "MF-005", "MF-006", "MF-007", "MF-008", "Q2-reset-replay", "Q2-custody"}
+        self.assertEqual({key for key, row in rows.items() if row["status"] == "not-executable"}, expected)
+        for key in expected:
+            self.assertIsNone(rows[key]["exit_code"])
+            self.assertIsNone(rows[key]["tool"])
+            self.assertTrue(rows[key]["output"])
+        related = {"RC1-unpinned-producer", "RC1-local-only", "Foundry-late-coverage", "Foundry-reserved-bit"}
+        self.assertEqual(set(rows) - expected, related)
+        for key in related:
+            self.assertIn(rows[key]["status"], {"passed", "failed"})
+            self.assertTrue(rows[key]["tool"])
+
     def test_data_schema(self):
         self.assertEqual({item["id"] for item in ITEMS}, {"Q0", "Q1", "Q2", "Q3", "P1", "P2"})
         self.assertEqual(len(set(DATA["council"]["seats"])), 6)
