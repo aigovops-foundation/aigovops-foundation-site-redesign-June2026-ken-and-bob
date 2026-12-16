@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-15T07:06:57Z",
+  "updated": "2026-12-16T07:04:41Z",
   "feed_health": {
     "bob": {
       "ok": true,
@@ -15,6 +15,38 @@
     }
   },
   "bob": [
+    {
+      "title": "Privilege elevation is not identity proof. Problem: Valid identity ≠ privilege. Delegation chains, linked accounts, and context cl...",
+      "link": "https://www.linkedin.com/posts/bobrapp_privilege-elevation-is-not-identity-proof-activity-7538725192798347264-B1H9",
+      "date": "Tue, 15 Dec 2026 22:02:29 GMT",
+      "summary": "Privilege elevation is not identity proof. Problem: Valid identity ≠ privilege. Delegation chains, linked accounts, and context claims can elevate a low-risk agent. Solution: Re-authentication-as-code requires purpose-bound step-up, independent approval, exact scope/expiry, ident",
+      "image": null,
+      "author": "Bob Rapp"
+    },
+    {
+      "title": "A worker exposed to a hazard does not care whether the risk assessment was generated. Problem: AI risk tools classify workplace ha...",
+      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-events-events-calendar-activity-7538695267856846848-qOUE",
+      "date": "Tue, 15 Dec 2026 20:03:34 GMT",
+      "summary": "A worker exposed to a hazard does not care whether the risk assessment was generated. Problem: AI risk tools classify workplace hazards, and a generated assessment is filed as the control while the exposure it described was never measured. Solution: require the AI assessment to n",
+      "image": null,
+      "author": "Bob Rapp"
+    },
+    {
+      "title": "A diploma image is not a qualification. Problem: screening tools check uploaded certificates against a lookup that may be stale, s...",
+      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-events-events-calendar-activity-7538513702921142272-Sw99",
+      "date": "Tue, 15 Dec 2026 08:02:06 GMT",
+      "summary": "A diploma image is not a qualification. Problem: screening tools check uploaded certificates against a lookup that may be stale, so forged or withdrawn qualifications pass a check that looks authoritative. Solution: verify against the issuing authority record, not the document; r",
+      "image": null,
+      "author": "Bob Rapp"
+    },
+    {
+      "title": "One retry can become a cross-border bill. Govern agent spend as a privilege. PROBLEM: Paid calls, retries and credentials run away...",
+      "link": "https://www.linkedin.com/posts/bobrapp_one-retry-can-become-a-cross-border-bill-activity-7538498568953958401-uTMs",
+      "date": "Tue, 15 Dec 2026 07:01:57 GMT",
+      "summary": "One retry can become a cross-border bill. Govern agent spend as a privilege. PROBLEM: Paid calls, retries and credentials run away. SOLUTION: Cap, anomaly-alert, kill, quarantine, reconcile; name a human. SUMMARY: Scope authority; preserve immutable evidence; keep an independent",
+      "image": null,
+      "author": "Bob Rapp"
+    },
     {
       "title": "An AI may rank organ offers, not decide who receives one. Problem: Ranking can become allocation. Solution/Summary: AI may rank, e...",
       "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7538362905428365313-bhFo",
@@ -60,38 +92,6 @@
       "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-events-events-calendar-activity-7537970227872198656-QE1Z",
       "date": "Sun, 13 Dec 2026 20:02:31 GMT",
       "summary": "A registration cancelled by a risk score closes a service a person depends on. Problem: provider screening tools score suitability from proxies, and a suspension removes a service before anyone checks whether the evidence supports it. Solution: require a stated ground and evidenc",
-      "image": null,
-      "author": "Bob Rapp"
-    },
-    {
-      "title": "A vendor excluded by a model deserves a hearing, not a silent door. Problem: integrity screening flags a company on ownership and...",
-      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-events-events-calendar-activity-7537788955224756224-DYu8",
-      "date": "Sun, 13 Dec 2026 08:02:12 GMT",
-      "summary": "A vendor excluded by a model deserves a hearing, not a silent door. Problem: integrity screening flags a company on ownership and litigation proxies, and the flag becomes an exclusion no procurement officer can explain. Solution: require a stated ground per flag with the evidence",
-      "image": null,
-      "author": "Bob Rapp"
-    },
-    {
-      "title": "Your governance cannot depend on a vendor you cannot leave. Problem: outages, price changes or termination can strand models, logs...",
-      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7537773754630852608-7cLw",
-      "date": "Sun, 13 Dec 2026 07:01:48 GMT",
-      "summary": "Your governance cannot depend on a vendor you cannot leave. Problem: outages, price changes or termination can strand models, logs and safety controls. Solution: require exports, ownership, deletion proof, transition help, incident cooperation and a tested fallback. Keep decision",
-      "image": null,
-      "author": "Bob Rapp"
-    },
-    {
-      "title": "Trusted identity ≠ trusted behavior. PROBLEM/المشكلة: Lateral phishing and exfiltration can start inside. يبدأ التصيد والاستخراج م...",
-      "link": "https://www.linkedin.com/posts/bobrapp_trusted-identity-trusted-behavior-problem-activity-7537638113200943105-wB5B",
-      "date": "Sat, 12 Dec 2026 22:02:49 GMT",
-      "summary": "Trusted identity ≠ trusted behavior. PROBLEM/المشكلة: Lateral phishing and exfiltration can start inside. يبدأ التصيد والاستخراج من الداخل. SOLUTION/الحل: Baseline every agent ID; detect tool/egress anomalies; continuously monitor; quarantine with written reason; preserve cryptog",
-      "image": null,
-      "author": "Bob Rapp"
-    },
-    {
-      "title": "A fuel-load model does not decide when to light a burn. Problem: prediction tools score hazard reduction options, and a ranked opt...",
-      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-events-events-calendar-activity-7537607843403714560-VGtp",
-      "date": "Sat, 12 Dec 2026 20:02:32 GMT",
-      "summary": "A fuel-load model does not decide when to light a burn. Problem: prediction tools score hazard reduction options, and a ranked option becomes an approved burn whose window came from a forecast that has already moved. Solution: cap the model at ranking only; require a certified fi",
       "image": null,
       "author": "Bob Rapp"
     }
