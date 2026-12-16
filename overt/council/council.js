@@ -81,6 +81,23 @@ function showResults(parent, results) {
   }
 }
 
+function showMustFail(report) {
+  const panel = get("must-fail");
+  add(panel, "p", "Conformance: " + report.conformance + ".");
+  const proposed = add(panel, "div");
+  const related = add(panel, "div");
+  add(proposed, "h3", "Proposed RC2 vectors");
+  add(related, "h3", "Related checks actually run");
+  for (const run of report.results) {
+    const box = add(run.tool ? related : proposed, "details");
+    const status = {"passed": "Passed", "failed": "Failed", "not-executable": "Not executable"}[run.status];
+    add(box, "summary", run.decision + " · " + run.id + " · " + run.title + " — " + status);
+    add(box, "p", "Expected: " + run.expected);
+    if (run.tool) add(box, "p", run.tool + (run.exit_code == null ? "" : " · exit " + run.exit_code));
+    add(box, "p", run.output);
+  }
+}
+
 function showDecision(item) {
   const [question, why, example] = summaries[item.id] || [item.question, item.rationale, item.example];
   const votes = Object.entries(item.seat_positions || {}).map(([seat, position]) => seat + ": " + asText(position));
@@ -172,6 +189,7 @@ async function init() {
     add(section, "p", run.context);
     showResults(section, run.results);
   }
+  showMustFail(await load("overt-council-must-fail.json"));
   const receipts = await load("overt-council-receipts.json");
   const historical = receipts.filter(receipt => !receipt.payload.snapshot_sha256).length;
   add(get("ledger"), "p", receipts.length + " signed demo envelopes: " + historical + " historical draft, " + (receipts.length - historical) + " council final.");
