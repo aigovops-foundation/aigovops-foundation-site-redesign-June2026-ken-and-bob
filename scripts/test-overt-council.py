@@ -9,8 +9,10 @@ import copy
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 import os
+from pathlib import Path
 import subprocess
 import sys
+from tempfile import TemporaryDirectory
 from threading import Thread
 import unittest
 from datetime import date
@@ -162,6 +164,55 @@ class CouncilTest(unittest.TestCase):
     def test_committed_receipts_verify(self):
         self.assertEqual(TRUST, receipts.demo_trust(PUBLIC))
         receipts.verify_receipts(DATA, LEDGER, PUBLIC, HISTORY)
+
+    def test_missing_history_does_not_replace_ledger(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            ledger = root / "ledger.json"
+            private = root / "private.pem"
+            original = receipts.DATA.joinpath("overt-council-receipts.json").read_bytes()
+            ledger.write_bytes(original)
+            result = self.generate_in(root, private, root / "public.pem", root / "absent.json")
+            self.assertEqual(result.returncode, 1)
+            self.assertIn("history snapshot missing:", result.stderr)
+            self.assertEqual(ledger.read_bytes(), original)
+            self.assertFalse(private.exists())
+
+    def test_key_path_alias_is_rejected_before_writing(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            private = root / "private.pem"
+            public = root / "public.pem"
+            public.symlink_to(private.name)
+            result = self.generate_in(root, private, Path(public.name), root / "absent.json", "--new-chain")
+            self.assertEqual(result.returncode, 1)
+            self.assertIn("public and private key paths must be different", result.stderr)
+            self.assertEqual(set(root.iterdir()), {public})
+
+    def test_explicit_new_chain_can_be_generated_and_verified(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            private = root / "private.pem"
+            public = root / "public.pem"
+            result = self.generate_in(root, private, public, root / "absent.json", "--new-chain")
+            self.assertEqual(result.returncode, 0, result.stderr)
+            ledger = root / "ledger.json"
+            original = ledger.read_bytes()
+            key = serialization.load_pem_public_key(public.read_bytes())
+            receipts.verify_receipts(DATA, receipts.read_json(ledger), key)
+            self.assertEqual(receipts.read_json(root / "trust.json"), receipts.demo_trust(key))
+            result = self.generate_in(root, private, public, root / "absent.json", "--new-chain")
+            self.assertEqual(result.returncode, 1)
+            self.assertIn("--new-chain requires an unused receipt ledger path", result.stderr)
+            self.assertEqual(ledger.read_bytes(), original)
+
+    def generate_in(self, root, private, public, history, *flags):
+        return subprocess.run([
+            sys.executable, str(ROOT / "scripts" / "overt_council_receipts.py"),
+            "--history-data", str(history), "--receipts", str(root / "ledger.json"),
+            "--public-key", str(public), "--trust", str(root / "trust.json"),
+            *flags, "generate", "--private-key", str(private), "--author", "Test signer",
+        ], cwd=root, text=True, capture_output=True, check=False)
 
     def test_tampered_item(self):
         data = copy.deepcopy(DATA)

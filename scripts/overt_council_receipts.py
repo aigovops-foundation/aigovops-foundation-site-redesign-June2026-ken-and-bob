@@ -164,6 +164,7 @@ def main():
     parser.add_argument("--public-key", type=Path, default=PUBLIC)
     parser.add_argument("--trust", type=Path, default=TRUST)
     parser.add_argument("--history-data", type=Path, default=HISTORY, help="preserved draft snapshot for the existing ledger prefix")
+    parser.add_argument("--new-chain", action="store_true", help="generate or verify a standalone ledger with no historical prefix")
     commands = parser.add_subparsers(dest="action", required=True)
     generate = commands.add_parser("generate", help="emit a snapshot and demo signer pins")
     generate.add_argument("--private-key", type=Path, required=True, help="PEM path outside the checkout; created if absent")
@@ -172,9 +173,18 @@ def main():
     args = parser.parse_args()
     try:
         data = read_json(args.data)
-        history = read_json(args.history_data) if args.history_data.exists() else None
+        history = None
+        if not args.new_chain:
+            try:
+                history = read_json(args.history_data)
+            except FileNotFoundError as exc:
+                raise ValueError(f"history snapshot missing: {args.history_data}; use --new-chain only for a standalone ledger") from exc
         if args.action == "generate":
             private_path = args.private_key.resolve()
+            if args.public_key.resolve() == private_path:
+                raise ValueError("public and private key paths must be different")
+            if args.new_chain and (args.receipts.exists() or args.receipts.is_symlink()):
+                raise ValueError("--new-chain requires an unused receipt ledger path")
             if private_path.is_relative_to(DATA.parent):
                 raise ValueError("keep the demo private key outside the checkout")
             if private_path.exists():
