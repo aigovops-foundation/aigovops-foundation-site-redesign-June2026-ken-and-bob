@@ -1,0 +1,304 @@
+{
+  "issue": 282,
+  "command": "python3 scripts/test-overt-q0.py",
+  "scope": "Synthetic Ed25519 policy harness only; not RC1, RC2, Beacon, hospital data or an implementation conformance test.",
+  "conformance": "unassessed",
+  "exit_code": 0,
+  "summary": "14 passed, 0 failed",
+  "results": [
+    {
+      "id": "deny-only",
+      "description": "Signed deny only",
+      "expected": {
+        "source": "Supported",
+        "gateway_conflict": false,
+        "execution": "Unknown",
+        "delivery_by_deadline": "Unknown",
+        "prevention": "Unknown",
+        "population": "Unknown"
+      },
+      "actual": {
+        "source": "Supported",
+        "gateway_conflict": false,
+        "execution": "Unknown",
+        "delivery_by_deadline": "Unknown",
+        "prevention": "Unknown",
+        "population": "Unknown"
+      },
+      "status": "passed"
+    },
+    {
+      "id": "linked-retry",
+      "description": "Deny and authenticated linked retry delivery",
+      "expected": {
+        "source": "Supported",
+        "gateway_conflict": false,
+        "execution": "Unknown",
+        "delivery_by_deadline": "Supported",
+        "prevention": "Contradicted",
+        "population": "Unknown"
+      },
+      "actual": {
+        "source": "Supported",
+        "gateway_conflict": false,
+        "execution": "Unknown",
+        "delivery_by_deadline": "Supported",
+        "prevention": "Contradicted",
+        "population": "Unknown"
+      },
+      "status": "passed"
+    },
+    {
+      "id": "gateway-conflict",
+      "description": "Conflicting gateway records without archive evidence",
+      "expected": {
+        "source": "Supported",
+        "gateway_conflict": true,
+        "execution": "Unknown",
+        "delivery_by_deadline": "Unknown",
+        "prevention": "Unknown",
+        "population": "Unknown"
+      },
+      "actual": {
+        "source": "Supported",
+        "gateway_conflict": true,
+        "execution": "Unknown",
+        "delivery_by_deadline": "Unknown",
+        "prevention": "Unknown",
+        "population": "Unknown"
+      },
+      "status": "passed"
+    },
+    {
+      "id": "conflict-and-delivery",
+      "description": "Gateway conflict plus authenticated delivery",
+      "expected": {
+        "source": "Supported",
+        "gateway_conflict": true,
+        "execution": "Unknown",
+        "delivery_by_deadline": "Supported",
+        "prevention": "Contradicted",
+        "population": "Unknown"
+      },
+      "actual": {
+        "source": "Supported",
+        "gateway_conflict": true,
+        "execution": "Unknown",
+        "delivery_by_deadline": "Supported",
+        "prevention": "Contradicted",
+        "population": "Unknown"
+      },
+      "status": "passed"
+    },
+    {
+      "id": "unlinked-retry",
+      "description": "Signed archive acceptance with no retry link",
+      "expected": {
+        "source": "Supported",
+        "gateway_conflict": false,
+        "execution": "Unknown",
+        "delivery_by_deadline": "Unknown",
+        "prevention": "Unknown",
+        "population": "Unknown"
+      },
+      "actual": {
+        "source": "Supported",
+        "gateway_conflict": false,
+        "execution": "Unknown",
+        "delivery_by_deadline": "Unknown",
+        "prevention": "Unknown",
+        "population": "Unknown"
+      },
+      "status": "passed"
+    },
+    {
+      "id": "other-operation",
+      "description": "Signed acceptance for another operation",
+      "expected": {
+        "source": "Supported",
+        "gateway_conflict": false,
+        "execution": "Unknown",
+        "delivery_by_deadline": "Unknown",
+        "prevention": "Unknown",
+        "population": "Unknown"
+      },
+      "actual": {
+        "source": "Supported",
+        "gateway_conflict": false,
+        "execution": "Unknown",
+        "delivery_by_deadline": "Unknown",
+        "prevention": "Unknown",
+        "population": "Unknown"
+      },
+      "status": "passed"
+    },
+    {
+      "id": "wrong-commitment",
+      "description": "Signed acceptance with another file commitment",
+      "expected": {
+        "source": "Supported",
+        "gateway_conflict": false,
+        "execution": "Unknown",
+        "delivery_by_deadline": "Unknown",
+        "prevention": "Unknown",
+        "population": "Unknown"
+      },
+      "actual": {
+        "source": "Supported",
+        "gateway_conflict": false,
+        "execution": "Unknown",
+        "delivery_by_deadline": "Unknown",
+        "prevention": "Unknown",
+        "population": "Unknown"
+      },
+      "status": "passed"
+    },
+    {
+      "id": "unpinned-archive",
+      "description": "Archive claim signed by an unpinned key",
+      "expected": {
+        "source": "Supported",
+        "gateway_conflict": false,
+        "execution": "Unknown",
+        "delivery_by_deadline": "Unknown",
+        "prevention": "Unknown",
+        "population": "Unknown"
+      },
+      "actual": {
+        "source": "Supported",
+        "gateway_conflict": false,
+        "execution": "Unknown",
+        "delivery_by_deadline": "Unknown",
+        "prevention": "Unknown",
+        "population": "Unknown"
+      },
+      "status": "passed"
+    },
+    {
+      "id": "shared-key",
+      "description": "Gateway and archive share one key",
+      "expected": {
+        "source": "Supported",
+        "gateway_conflict": false,
+        "execution": "Unknown",
+        "delivery_by_deadline": "Unknown",
+        "prevention": "Unknown",
+        "population": "Unknown"
+      },
+      "actual": {
+        "source": "Supported",
+        "gateway_conflict": false,
+        "execution": "Unknown",
+        "delivery_by_deadline": "Unknown",
+        "prevention": "Unknown",
+        "population": "Unknown"
+      },
+      "status": "passed"
+    },
+    {
+      "id": "bad-archive-signature",
+      "description": "Archive claim with an invalid signature",
+      "expected": {
+        "source": "Supported",
+        "gateway_conflict": false,
+        "execution": "Unknown",
+        "delivery_by_deadline": "Unknown",
+        "prevention": "Unknown",
+        "population": "Unknown"
+      },
+      "actual": {
+        "source": "Supported",
+        "gateway_conflict": false,
+        "execution": "Unknown",
+        "delivery_by_deadline": "Unknown",
+        "prevention": "Unknown",
+        "population": "Unknown"
+      },
+      "status": "passed"
+    },
+    {
+      "id": "bad-gateway-signature",
+      "description": "Invalid gateway signature but independently authenticated delivery",
+      "expected": {
+        "source": "Unknown",
+        "gateway_conflict": false,
+        "execution": "Unknown",
+        "delivery_by_deadline": "Supported",
+        "prevention": "Contradicted",
+        "population": "Unknown"
+      },
+      "actual": {
+        "source": "Unknown",
+        "gateway_conflict": false,
+        "execution": "Unknown",
+        "delivery_by_deadline": "Supported",
+        "prevention": "Contradicted",
+        "population": "Unknown"
+      },
+      "status": "passed"
+    },
+    {
+      "id": "late-delivery",
+      "description": "Signed archive acceptance after deadline",
+      "expected": {
+        "source": "Supported",
+        "gateway_conflict": false,
+        "execution": "Unknown",
+        "delivery_by_deadline": "Unknown",
+        "prevention": "Unknown",
+        "population": "Unknown"
+      },
+      "actual": {
+        "source": "Supported",
+        "gateway_conflict": false,
+        "execution": "Unknown",
+        "delivery_by_deadline": "Unknown",
+        "prevention": "Unknown",
+        "population": "Unknown"
+      },
+      "status": "passed"
+    },
+    {
+      "id": "unknown-time",
+      "description": "Signed archive acceptance with no destination time",
+      "expected": {
+        "source": "Supported",
+        "gateway_conflict": false,
+        "execution": "Unknown",
+        "delivery_by_deadline": "Unknown",
+        "prevention": "Unknown",
+        "population": "Unknown"
+      },
+      "actual": {
+        "source": "Supported",
+        "gateway_conflict": false,
+        "execution": "Unknown",
+        "delivery_by_deadline": "Unknown",
+        "prevention": "Unknown",
+        "population": "Unknown"
+      },
+      "status": "passed"
+    },
+    {
+      "id": "duplicate-deny",
+      "description": "Duplicate signed denial is not a conflict",
+      "expected": {
+        "source": "Supported",
+        "gateway_conflict": false,
+        "execution": "Unknown",
+        "delivery_by_deadline": "Unknown",
+        "prevention": "Unknown",
+        "population": "Unknown"
+      },
+      "actual": {
+        "source": "Supported",
+        "gateway_conflict": false,
+        "execution": "Unknown",
+        "delivery_by_deadline": "Unknown",
+        "prevention": "Unknown",
+        "population": "Unknown"
+      },
+      "status": "passed"
+    }
+  ]
+}

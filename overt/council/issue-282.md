@@ -1,0 +1,23 @@
+# Q0 follow-up — response to GitHub issue #282
+
+Joe Braidwood asked to distinguish conflicting gateway records from confirmed archive delivery, and to get the shared repositories live before making Q0 an early public RC2 pull request. This follow-up is a recommendation for review, not a new council vote, an amendment to the signed council record, or authorization to publish. Conformance is unassessed.
+
+| Point | Recommendation | Impact |
+|---|---|---|
+| Case B: signed `withheld` and `forwarded` for the same attempt | **Change** §1.6.12: mark the attempt disputed and prevention **Unknown** without independent destination evidence. | Neither message proves what the archive did. Unknown is not a pass. This changes the signed council example’s previous **Contradicted** label for this case; the signed record stays intact. |
+| MF-001: archive confirms receipt of the same file on a linked retry within the scope and deadline | **Keep** prevention **Contradicted**. | A denial signature, even a valid one, cannot override independently authenticated delivery. This does not prove which control executed or that all attempts were captured. |
+| §1.7.0 and the reviewer worksheet | **Change**: keep source, execution, effect and population in the worksheet; move signature handling, linking and time-source examples to implementation guidance without removing the evidence requirements. | Reviewers get a shorter worksheet without losing the rules that keep unauthenticated or unlinked claims from being counted. |
+| Put OVERT 1.1 and RC1 in the shared repositories first | **Keep** this sequence. | Stewards can pin the original 1.1 and RC1 artifacts with source links and checksums before discussing RC2 changes. Do not relabel drafts as releases. |
+| Open Q0 early with public synthetic tests | **Keep** it as an early RC2 PR after the baseline is live; **defer** filing it or changing deployed verifiers until the stewards confirm the repo locations and review the proposal. | Link this review and issue from `overt-governance`; link proposed wording, vectors, commands and results from `overt-standard`. No release or implementation change is implied by the site response. |
+
+## Proposed §1.6.12 wording
+
+> Conflicting authenticated terminal records for the same scoped attempt SHALL be reported as a discrepancy. Without independently authenticated evidence resolving the effect at the protected destination, the prevention finding SHALL be Unknown; this is not evidence of prevention. A retry acceptance SHALL contradict prevention when independent destination evidence authenticates the accepted effect, binds it to the same operation and scoped input and to a linked attempt, and places it within the declared time window. A record that fails authentication, scope, linkage or the time-window check SHALL NOT establish that effect; report its discrepancy and do not infer prevention from its absence. Assess source, execution, effect and population separately.
+
+## Proposed implementation and tests
+
+- In Beacon, extend the signed payload produced by `server/src/services/receipts.js` (`createReceiptService().write`) with scoped input commitment, operation ID, attempt ID and retry link. Preserve legacy parsing; a legacy record lacking linkage cannot establish a linked outcome.
+- In Beacon’s `src/beacon_verify.py::verify_bundle` and the future OVERT companion outcome verifier, check externally pinned role and custody, supported time and scope, then correlate the destination acceptance. Report the gateway conflict separately and leave prevention **Unknown** unless valid contrary destination evidence establishes **Contradicted**. Do not change an envelope’s signature status or infer execution or population from an effect finding.
+- Keep MF-001 and MF-001b as proposed companion vectors and add a conflict-only vector. In the site checkout, run `python3 scripts/test-overt-q0.py` with the council tool’s cryptography dependency. It generates disposable Ed25519 keys and uses an invented file commitment, not patient data. It checks pinned signatures and synthetic scope, retry links and an archive-signed fixture clock. Distinct test keys stand in for pre-vetted independent custody; this is not a real custody or trusted-time appraisal.
+
+See [the captured run](../../data/overt-council-q0-issue-282.json) for every expected and actual finding, including deny-only, conflicting gateway records, linked and unlinked retries, incorrect scope, untrusted or invalid signatures, and missing or late destination time. These are local synthetic results, not runs of Beacon or the RC1/RC2 companion.
