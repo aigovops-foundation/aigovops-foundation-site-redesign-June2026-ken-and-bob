@@ -4,6 +4,7 @@
 import argparse
 from datetime import datetime, timezone
 import hashlib
+from itertools import combinations
 import json
 import os
 from pathlib import Path
@@ -20,6 +21,8 @@ PROFILE = "aigovops-council-change.v1"
 PUBLIC = DATA / "overt-council-demo-public.pem"
 TRUST = DATA / "overt-council-receipts-trust.json"
 HISTORY = DATA / "overt-council-pre-council.json"
+SNAPSHOT = DATA / "overt-council.json"
+LEDGER = DATA / "overt-council-receipts.json"
 
 
 def canonical(value):
@@ -157,10 +160,60 @@ def demo_trust(public):
     return {"producer": {KEY_ID: public.public_bytes_raw().hex()}, "notary": {}, "logs": {}}
 
 
+def path_identity(path):
+    resolved = path.resolve()
+    try:
+        stat = resolved.stat()
+    except FileNotFoundError:
+        return resolved, None
+    return resolved, (stat.st_dev, stat.st_ino)
+
+
+def same_path(first, second):
+    return first[0] == second[0] or (first[1] is not None and first[1] == second[1])
+
+
+def check_generation_paths(args):
+    outputs = {
+        "--private-key": path_identity(args.private_key),
+        "--public-key": path_identity(args.public_key),
+        "--trust": path_identity(args.trust),
+        "--receipts": path_identity(args.receipts),
+    }
+    for (first_name, first), (second_name, second) in combinations(outputs.items(), 2):
+        if same_path(first, second):
+            if (first_name, second_name) == ("--private-key", "--public-key"):
+                raise ValueError("public and private key paths must be different (--public-key and --private-key)")
+            raise ValueError(f"{first_name} and {second_name} must not refer to the same file")
+
+    protected = {
+        "--data": path_identity(args.data),
+        "--history-data": path_identity(args.history_data),
+        "the council snapshot": path_identity(SNAPSHOT),
+        "the historical snapshot": path_identity(HISTORY),
+    }
+    if args.new_chain:
+        protected.update({
+            "the historical ledger": path_identity(LEDGER),
+            "the historical public key": path_identity(PUBLIC),
+            "the historical trust file": path_identity(TRUST),
+        })
+    for name, path in outputs.items():
+        for protected_name, protected_path in protected.items():
+            if same_path(path, protected_path):
+                raise ValueError(f"{name} must not refer to {protected_name}")
+    if args.new_chain:
+        if args.receipts.exists() or args.receipts.is_symlink():
+            raise ValueError("--new-chain requires an unused receipt ledger path")
+        for name, path in (("--public-key", args.public_key), ("--trust", args.trust)):
+            if path.exists() or path.is_symlink():
+                raise ValueError(f"--new-chain requires an unused {name} path")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--data", type=Path, default=DATA / "overt-council.json")
-    parser.add_argument("--receipts", type=Path, default=DATA / "overt-council-receipts.json")
+    parser.add_argument("--data", type=Path, default=SNAPSHOT)
+    parser.add_argument("--receipts", type=Path, default=LEDGER)
     parser.add_argument("--public-key", type=Path, default=PUBLIC)
     parser.add_argument("--trust", type=Path, default=TRUST)
     parser.add_argument("--history-data", type=Path, default=HISTORY, help="preserved draft snapshot for the existing ledger prefix")
@@ -180,11 +233,8 @@ def main():
             except FileNotFoundError as exc:
                 raise ValueError(f"history snapshot missing: {args.history_data}; use --new-chain only for a standalone ledger") from exc
         if args.action == "generate":
+            check_generation_paths(args)
             private_path = args.private_key.resolve()
-            if args.public_key.resolve() == private_path:
-                raise ValueError("public and private key paths must be different")
-            if args.new_chain and (args.receipts.exists() or args.receipts.is_symlink()):
-                raise ValueError("--new-chain requires an unused receipt ledger path")
             if private_path.is_relative_to(DATA.parent):
                 raise ValueError("keep the demo private key outside the checkout")
             if private_path.exists():
