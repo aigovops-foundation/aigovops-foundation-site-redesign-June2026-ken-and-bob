@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-16T07:04:41Z",
+  "updated": "2026-12-17T07:04:12Z",
   "feed_health": {
     "bob": {
       "ok": true,
@@ -15,6 +15,38 @@
     }
   },
   "bob": [
+    {
+      "title": "Two authoritative sources disagree. Beacon must not average legal/policy duties. Problem: missing source/time/jurisdiction/scope....",
+      "link": "https://www.linkedin.com/posts/bobrapp_two-authoritative-sources-disagree-beacon-activity-7539087575173742592-lb3G",
+      "date": "Wed, 16 Dec 2026 22:02:27 GMT",
+      "summary": "Two authoritative sources disagree. Beacon must not average legal/policy duties. Problem: missing source/time/jurisdiction/scope. Solution: tag claims; detect conflicts; show sources side-by-side; preserve immutable cryptographically auditable evidence; require named human adjudi",
+      "image": null,
+      "author": "Bob Rapp"
+    },
+    {
+      "title": "A dispatch model that is 82 percent sure is not sure enough to send someone the wrong way. Problem: triage and dispatch tools prio...",
+      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-events-events-calendar-activity-7539057094616928256-4h8I",
+      "date": "Wed, 16 Dec 2026 20:01:20 GMT",
+      "summary": "A dispatch model that is 82 percent sure is not sure enough to send someone the wrong way. Problem: triage and dispatch tools prioritise calls from speech and location signals, and a low-confidence classification can downgrade a life-threatening call to a routine queue. Solution:",
+      "image": null,
+      "author": "Bob Rapp"
+    },
+    {
+      "title": "A chatbot that says stay home had better be right. Problem: triage assistants under-refer emergencies when symptoms are described...",
+      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-events-events-calendar-activity-7538876200522256385-skcY",
+      "date": "Wed, 16 Dec 2026 08:02:32 GMT",
+      "summary": "A chatbot that says stay home had better be right. Problem: triage assistants under-refer emergencies when symptoms are described in local idiom, and the transcript is not treated as a clinical record. Solution: set a mandatory referral floor for defined red flags regardless of m",
+      "image": null,
+      "author": "Bob Rapp"
+    },
+    {
+      "title": "Persistent memory is not a notebook: poisoned “facts” can become operating instructions. PROBLEM: Untrusted instructions, preferen...",
+      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7538861009696903168-O6Vg",
+      "date": "Wed, 16 Dec 2026 07:02:10 GMT",
+      "summary": "Persistent memory is not a notebook: poisoned “facts” can become operating instructions. PROBLEM: Untrusted instructions, preferences, and relationships can become durable context. Admission control is distinct from consent-revocation propagation, synthetic-data boundaries, data",
+      "image": null,
+      "author": "Bob Rapp"
+    },
     {
       "title": "Privilege elevation is not identity proof. Problem: Valid identity ≠ privilege. Delegation chains, linked accounts, and context cl...",
       "link": "https://www.linkedin.com/posts/bobrapp_privilege-elevation-is-not-identity-proof-activity-7538725192798347264-B1H9",
@@ -60,38 +92,6 @@
       "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-events-events-calendar-activity-7538332447155879936-8dmK",
       "date": "Mon, 14 Dec 2026 20:01:51 GMT",
       "summary": "A water allocation model that decides who gets cut is a policy instrument, not a dashboard. Problem: allocation and forecasting tools weight entitlement, rainfall and carryover, and a parameter change redistributes water between users with no published rationale. Solution: freeze",
-      "image": null,
-      "author": "Bob Rapp"
-    },
-    {
-      "title": "No model should guess who is a refugee. Problem: eligibility systems infer legal status from address, language and employer patter...",
-      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-events-events-calendar-activity-7538151380704956416-_FwF",
-      "date": "Mon, 14 Dec 2026 08:02:21 GMT",
-      "summary": "No model should guess who is a refugee. Problem: eligibility systems infer legal status from address, language and employer patterns, and the inference becomes a barrier to a service someone is entitled to. Solution: ban inference of legal status, nationality or migration categor",
-      "image": null,
-      "author": "Bob Rapp"
-    },
-    {
-      "title": "Retiring an AI agent is a governance event with an evidence chain, not a delete button. / AI代理退役是必须留证的治理事件，不是简单删除。 Problem/问题: Sil...",
-      "link": "https://www.linkedin.com/posts/bobrapp_retiring-an-ai-agent-is-a-governance-event-activity-7538136197702021120-qxLU",
-      "date": "Mon, 14 Dec 2026 07:02:01 GMT",
-      "summary": "Retiring an AI agent is a governance event with an evidence chain, not a delete button. / AI代理退役是必须留证的治理事件，不是简单删除。 Problem/问题: Silent shutdown leaves access, dependencies, memory/vector stores, derived data, vendors and users behind. Solution/方案: Named human owner + scoped author",
-      "image": null,
-      "author": "Bob Rapp"
-    },
-    {
-      "title": "Problem: Approved YAML/Rego can compile into runtime rules with changed meaning. Checksums prove bytes, not behavior. Coverage, ca...",
-      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7538000413632163840-qXHJ",
-      "date": "Sun, 13 Dec 2026 22:02:28 GMT",
-      "summary": "Problem: Approved YAML/Rego can compile into runtime rules with changed meaning. Checksums prove bytes, not behavior. Coverage, canaries, and generic tests do not prove equivalence. Solution: Policy Compiler Equivalence-as-Code is a new release gate. Compare approved policy and c",
-      "image": null,
-      "author": "Bob Rapp"
-    },
-    {
-      "title": "A registration cancelled by a risk score closes a service a person depends on. Problem: provider screening tools score suitability...",
-      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-events-events-calendar-activity-7537970227872198656-QE1Z",
-      "date": "Sun, 13 Dec 2026 20:02:31 GMT",
-      "summary": "A registration cancelled by a risk score closes a service a person depends on. Problem: provider screening tools score suitability from proxies, and a suspension removes a service before anyone checks whether the evidence supports it. Solution: require a stated ground and evidenc",
       "image": null,
       "author": "Bob Rapp"
     }
