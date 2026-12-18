@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-17T07:04:12Z",
+  "updated": "2026-12-18T07:04:22Z",
   "feed_health": {
     "bob": {
       "ok": true,
@@ -15,6 +15,46 @@
     }
   },
   "bob": [
+    {
+      "title": "An AI message can sound perfect, and still be unauthorized. PROBLEM | Customer, regulator and incident messages need explainable,...",
+      "link": "https://www.linkedin.com/posts/bobrapp_an-ai-message-can-sound-perfect-and-still-activity-7539449935868633088-rLHB",
+      "date": "Thu, 17 Dec 2026 22:02:21 GMT",
+      "summary": "An AI message can sound perfect, and still be unauthorized. PROBLEM | Customer, regulator and incident messages need explainable, provenance-bound review and refusal receipts. SOLUTION | Bind claims to evidence; log model/version/reviewer/time; monitor continuously; preserve cryp",
+      "image": null,
+      "author": "Bob Rapp"
+    },
+    {
+      "title": "A model retired without notice leaves decisions stranded mid-air. Problem: providers deprecate model versions on their own schedul...",
+      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-events-events-calendar-activity-7539419586702544897-xNZE",
+      "date": "Thu, 17 Dec 2026 20:01:45 GMT",
+      "summary": "A model retired without notice leaves decisions stranded mid-air. Problem: providers deprecate model versions on their own schedule, and decisions relying on that version lose their ability to be reproduced or explained. Solution: require a retirement notice period, a reproducibl",
+      "image": null,
+      "author": "Bob Rapp"
+    },
+    {
+      "title": "legendary buy it today",
+      "link": "https://www.linkedin.com/posts/bobrapp_legendary-buy-it-today-activity-7539413823066128387-o6Rf",
+      "date": "Thu, 17 Dec 2026 19:38:51 GMT",
+      "summary": "legendary buy it today",
+      "image": null,
+      "author": "Bob Rapp"
+    },
+    {
+      "title": "A pump that fails silently is a public health event. Problem: failure prediction ranks water points for repair, and the ranking be...",
+      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-events-events-calendar-activity-7539238527717261312-jk-9",
+      "date": "Thu, 17 Dec 2026 08:02:17 GMT",
+      "summary": "A pump that fails silently is a public health event. Problem: failure prediction ranks water points for repair, and the ranking becomes a queue that leaves low-visibility points dry for months. Solution: publish the ranking inputs and a maximum acceptable days-without-service per",
+      "image": null,
+      "author": "Bob Rapp"
+    },
+    {
+      "title": "Level Up | Healthcare Meetups An untrusted clinical alert is a safety hazard. Problem: Low precision and alert volume fuel fatigue...",
+      "link": "https://www.linkedin.com/posts/bobrapp_level-up-healthcare-meetups-an-untrusted-activity-7539223128657408001-Ac7p",
+      "date": "Thu, 17 Dec 2026 07:01:06 GMT",
+      "summary": "Level Up | Healthcare Meetups An untrusted clinical alert is a safety hazard. Problem: Low precision and alert volume fuel fatigue; overrides are safety data. Solution/Summary: Clinicians scope alerts and approve/version thresholds. Review precision and overrides quarterly; measu",
+      "image": null,
+      "author": "Bob Rapp"
+    },
     {
       "title": "Two authoritative sources disagree. Beacon must not average legal/policy duties. Problem: missing source/time/jurisdiction/scope....",
       "link": "https://www.linkedin.com/posts/bobrapp_two-authoritative-sources-disagree-beacon-activity-7539087575173742592-lb3G",
@@ -54,64 +94,28 @@
       "summary": "Privilege elevation is not identity proof. Problem: Valid identity ≠ privilege. Delegation chains, linked accounts, and context claims can elevate a low-risk agent. Solution: Re-authentication-as-code requires purpose-bound step-up, independent approval, exact scope/expiry, ident",
       "image": null,
       "author": "Bob Rapp"
-    },
-    {
-      "title": "A worker exposed to a hazard does not care whether the risk assessment was generated. Problem: AI risk tools classify workplace ha...",
-      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-events-events-calendar-activity-7538695267856846848-qOUE",
-      "date": "Tue, 15 Dec 2026 20:03:34 GMT",
-      "summary": "A worker exposed to a hazard does not care whether the risk assessment was generated. Problem: AI risk tools classify workplace hazards, and a generated assessment is filed as the control while the exposure it described was never measured. Solution: require the AI assessment to n",
-      "image": null,
-      "author": "Bob Rapp"
-    },
-    {
-      "title": "A diploma image is not a qualification. Problem: screening tools check uploaded certificates against a lookup that may be stale, s...",
-      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-events-events-calendar-activity-7538513702921142272-Sw99",
-      "date": "Tue, 15 Dec 2026 08:02:06 GMT",
-      "summary": "A diploma image is not a qualification. Problem: screening tools check uploaded certificates against a lookup that may be stale, so forged or withdrawn qualifications pass a check that looks authoritative. Solution: verify against the issuing authority record, not the document; r",
-      "image": null,
-      "author": "Bob Rapp"
-    },
-    {
-      "title": "One retry can become a cross-border bill. Govern agent spend as a privilege. PROBLEM: Paid calls, retries and credentials run away...",
-      "link": "https://www.linkedin.com/posts/bobrapp_one-retry-can-become-a-cross-border-bill-activity-7538498568953958401-uTMs",
-      "date": "Tue, 15 Dec 2026 07:01:57 GMT",
-      "summary": "One retry can become a cross-border bill. Govern agent spend as a privilege. PROBLEM: Paid calls, retries and credentials run away. SOLUTION: Cap, anomaly-alert, kill, quarantine, reconcile; name a human. SUMMARY: Scope authority; preserve immutable evidence; keep an independent",
-      "image": null,
-      "author": "Bob Rapp"
-    },
-    {
-      "title": "An AI may rank organ offers, not decide who receives one. Problem: Ranking can become allocation. Solution/Summary: AI may rank, e...",
-      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7538362905428365313-bhFo",
-      "date": "Mon, 14 Dec 2026 22:02:53 GMT",
-      "summary": "An AI may rank organ offers, not decide who receives one. Problem: Ranking can become allocation. Solution/Summary: AI may rank, estimate logistics and cold-ischemia windows, and flag data faults. A named transplant physician/surgeon alone accepts or refuses, with recorded reason",
-      "image": null,
-      "author": "Bob Rapp"
-    },
-    {
-      "title": "A water allocation model that decides who gets cut is a policy instrument, not a dashboard. Problem: allocation and forecasting to...",
-      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-events-events-calendar-activity-7538332447155879936-8dmK",
-      "date": "Mon, 14 Dec 2026 20:01:51 GMT",
-      "summary": "A water allocation model that decides who gets cut is a policy instrument, not a dashboard. Problem: allocation and forecasting tools weight entitlement, rainfall and carryover, and a parameter change redistributes water between users with no published rationale. Solution: freeze",
-      "image": null,
-      "author": "Bob Rapp"
     }
   ],
   "ken": [
     {
-      "title": "Girish Bablani “Ken has a lot of experience around managing test and quality. He is always willing to think of new frontiers to push and how to best use technology to enhance quality.”",
+      "title": "Ken's Experience in Test Quality Management and Innovation",
       "link": "https://www.linkedin.com/in/gbablani?trk=public_profile_recommendations",
       "date": "",
-      "summary": "",
+      "summary": "Leadership testimonial highlighting Ken's expertise in quality management and his innovative approach to leveraging technology for quality enhancement.",
       "image": null,
-      "author": "Ken Johnston"
+      "author": "Ken Johnston",
+      "lang": "en",
+      "content_type": "personal"
     },
     {
-      "title": "Paul Li, Ph.D. “Ken and I were some of the first people to join the Windows 10 Core Data Science organization. Working with Ken, I always appreciated his strategic vision, and collaborative leadership style. During our time together at Microsoft, Ken consistently demonstrated a remarkable talent for balancing cutting-edge innovation with ethical considerations, particularly in his pioneering work implementing responsible AI standards across a 5,000-person organization. Any organization would be fortunate to have Ken—he brings technical excellence, ethical leadership, and a proven ability to scale data science practices across large enterprises. His rare combination of deep technical knowledg",
+      "title": "Strategic Vision and Ethical Leadership in Data Science",
       "link": "https://www.linkedin.com/in/paul-l-li?trk=public_profile_recommendations",
       "date": "",
-      "summary": "",
+      "summary": "Colleague endorsement praising Ken's strategic vision, collaborative leadership, and pioneering work implementing responsible AI standards across large organizations.",
       "image": null,
-      "author": "Ken Johnston"
+      "author": "Ken Johnston",
+      "lang": "en",
+      "content_type": "personal"
     }
   ]
 }
