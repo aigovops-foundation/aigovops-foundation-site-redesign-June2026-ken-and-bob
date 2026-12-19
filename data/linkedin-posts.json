@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-18T07:04:22Z",
+  "updated": "2026-12-19T07:03:48Z",
   "feed_health": {
     "bob": {
       "ok": true,
@@ -15,6 +15,38 @@
     }
   },
   "bob": [
+    {
+      "title": "Problem: Generic risk scores miss systemic public-interest impact. Solution: PIIT-as-Code triggers at: essential-service reach≥10k...",
+      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7539812457050038274-FS7B",
+      "date": "Fri, 18 Dec 2026 22:02:53 GMT",
+      "summary": "Problem: Generic risk scores miss systemic public-interest impact. Solution: PIIT-as-Code triggers at: essential-service reach≥10k/day|outage≥30m; vulnerable exposure≥1k|≥5% cohort; democratic participation impact≥1% local eligible participants; amplification≥3 systems; geography",
+      "image": null,
+      "author": "Bob Rapp"
+    },
+    {
+      "title": "A recall triggered by a model still has to name a human who decided it. Problem: anomaly detection on lab and complaint data surfa...",
+      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-events-events-calendar-activity-7539782396414607362-B-8u",
+      "date": "Fri, 18 Dec 2026 20:03:26 GMT",
+      "summary": "A recall triggered by a model still has to name a human who decided it. Problem: anomaly detection on lab and complaint data surfaces contamination signals, and the recall decision escalates faster than the evidence packet that supports it. Solution: require a verified sample cha",
+      "image": null,
+      "author": "Bob Rapp"
+    },
+    {
+      "title": "A route optimiser that ignores a matatu stage has not seen the road. Problem: transit and dispatch models route people through cor...",
+      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-events-events-calendar-activity-7539600837069824000-XTMy",
+      "date": "Fri, 18 Dec 2026 08:01:59 GMT",
+      "summary": "A route optimiser that ignores a matatu stage has not seen the road. Problem: transit and dispatch models route people through corridors nobody surveyed for lighting, flooding or harassment, and safety reports never feed back. Solution: layer verified safety reports onto every ro",
+      "image": null,
+      "author": "Bob Rapp"
+    },
+    {
+      "title": "🚀 Your agent remembers last month. Who governs that memory? 🇨🇳 智能体还记得上月对话。谁来治理？ Problem: Memory can retain personal details and sta...",
+      "link": "https://www.linkedin.com/posts/bobrapp_your-agent-remembers-last-month-who-governs-activity-7539585731963293697-NRTl",
+      "date": "Fri, 18 Dec 2026 07:01:57 GMT",
+      "summary": "🚀 Your agent remembers last month. Who governs that memory? 🇨🇳 智能体还记得上月对话。谁来治理？ Problem: Memory can retain personal details and stale instructions. Solution: Purpose-tag entries; set retention; show users memory; propagate deletion to sessions, summaries and caches. Summary: Gove",
+      "image": null,
+      "author": "Bob Rapp"
+    },
     {
       "title": "An AI message can sound perfect, and still be unauthorized. PROBLEM | Customer, regulator and incident messages need explainable,...",
       "link": "https://www.linkedin.com/posts/bobrapp_an-ai-message-can-sound-perfect-and-still-activity-7539449935868633088-rLHB",
@@ -62,60 +94,24 @@
       "summary": "Two authoritative sources disagree. Beacon must not average legal/policy duties. Problem: missing source/time/jurisdiction/scope. Solution: tag claims; detect conflicts; show sources side-by-side; preserve immutable cryptographically auditable evidence; require named human adjudi",
       "image": null,
       "author": "Bob Rapp"
-    },
-    {
-      "title": "A dispatch model that is 82 percent sure is not sure enough to send someone the wrong way. Problem: triage and dispatch tools prio...",
-      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-events-events-calendar-activity-7539057094616928256-4h8I",
-      "date": "Wed, 16 Dec 2026 20:01:20 GMT",
-      "summary": "A dispatch model that is 82 percent sure is not sure enough to send someone the wrong way. Problem: triage and dispatch tools prioritise calls from speech and location signals, and a low-confidence classification can downgrade a life-threatening call to a routine queue. Solution:",
-      "image": null,
-      "author": "Bob Rapp"
-    },
-    {
-      "title": "A chatbot that says stay home had better be right. Problem: triage assistants under-refer emergencies when symptoms are described...",
-      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-events-events-calendar-activity-7538876200522256385-skcY",
-      "date": "Wed, 16 Dec 2026 08:02:32 GMT",
-      "summary": "A chatbot that says stay home had better be right. Problem: triage assistants under-refer emergencies when symptoms are described in local idiom, and the transcript is not treated as a clinical record. Solution: set a mandatory referral floor for defined red flags regardless of m",
-      "image": null,
-      "author": "Bob Rapp"
-    },
-    {
-      "title": "Persistent memory is not a notebook: poisoned “facts” can become operating instructions. PROBLEM: Untrusted instructions, preferen...",
-      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7538861009696903168-O6Vg",
-      "date": "Wed, 16 Dec 2026 07:02:10 GMT",
-      "summary": "Persistent memory is not a notebook: poisoned “facts” can become operating instructions. PROBLEM: Untrusted instructions, preferences, and relationships can become durable context. Admission control is distinct from consent-revocation propagation, synthetic-data boundaries, data",
-      "image": null,
-      "author": "Bob Rapp"
-    },
-    {
-      "title": "Privilege elevation is not identity proof. Problem: Valid identity ≠ privilege. Delegation chains, linked accounts, and context cl...",
-      "link": "https://www.linkedin.com/posts/bobrapp_privilege-elevation-is-not-identity-proof-activity-7538725192798347264-B1H9",
-      "date": "Tue, 15 Dec 2026 22:02:29 GMT",
-      "summary": "Privilege elevation is not identity proof. Problem: Valid identity ≠ privilege. Delegation chains, linked accounts, and context claims can elevate a low-risk agent. Solution: Re-authentication-as-code requires purpose-bound step-up, independent approval, exact scope/expiry, ident",
-      "image": null,
-      "author": "Bob Rapp"
     }
   ],
   "ken": [
     {
-      "title": "Ken's Experience in Test Quality Management and Innovation",
+      "title": "Girish Bablani “Ken has a lot of experience around managing test and quality. He is always willing to think of new frontiers to push and how to best use technology to enhance quality.”",
       "link": "https://www.linkedin.com/in/gbablani?trk=public_profile_recommendations",
       "date": "",
-      "summary": "Leadership testimonial highlighting Ken's expertise in quality management and his innovative approach to leveraging technology for quality enhancement.",
+      "summary": "",
       "image": null,
-      "author": "Ken Johnston",
-      "lang": "en",
-      "content_type": "personal"
+      "author": "Ken Johnston"
     },
     {
-      "title": "Strategic Vision and Ethical Leadership in Data Science",
+      "title": "Paul Li, Ph.D. “Ken and I were some of the first people to join the Windows 10 Core Data Science organization. Working with Ken, I always appreciated his strategic vision, and collaborative leadership style. During our time together at Microsoft, Ken consistently demonstrated a remarkable talent for balancing cutting-edge innovation with ethical considerations, particularly in his pioneering work implementing responsible AI standards across a 5,000-person organization. Any organization would be fortunate to have Ken—he brings technical excellence, ethical leadership, and a proven ability to scale data science practices across large enterprises. His rare combination of deep technical knowledg",
       "link": "https://www.linkedin.com/in/paul-l-li?trk=public_profile_recommendations",
       "date": "",
-      "summary": "Colleague endorsement praising Ken's strategic vision, collaborative leadership, and pioneering work implementing responsible AI standards across large organizations.",
+      "summary": "",
       "image": null,
-      "author": "Ken Johnston",
-      "lang": "en",
-      "content_type": "personal"
+      "author": "Ken Johnston"
     }
   ]
 }
