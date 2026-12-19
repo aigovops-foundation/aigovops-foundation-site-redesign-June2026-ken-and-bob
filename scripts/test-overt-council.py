@@ -8,6 +8,7 @@ the checksum-verified RC1 companion to also check its legacy envelope verifier.
 import copy
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+import json
 import os
 from pathlib import Path
 import subprocess
@@ -68,6 +69,18 @@ const {chromium} = require(process.env.PLAYWRIGHT_MODULE || "playwright");
     assert.ok(await page.locator("#decision-Q0 summary").filter({hasText: "not reproduced by secretary"}).count());
     assert.ok(await page.locator("#decision-Q0 summary").filter({hasText: "no exit code"}).count());
     assert.equal(await page.locator("#evidence article").count(), 5);
+    const q0 = page.locator("#issue-282");
+    const q0Results = q0.getByRole("link", {name: "Expected and actual results"});
+    assert.equal(await q0Results.isVisible(), false);
+    await q0.getByText("Q0 follow-up: response to issue #282", {exact: true}).press("Enter");
+    assert.equal(await q0Results.isVisible(), true);
+    const q0Report = await page.evaluate(async href => (await fetch(href)).json(), await q0Results.getAttribute("href"));
+    const q0Text = await q0.innerText();
+    for (const value of ["Unknown", "Contradicted", q0Report.summary, "exit " + q0Report.exit_code, "Conformance: " + q0Report.conformance]) {
+      assert.ok(q0Text.includes(value));
+    }
+    assert.equal(await q0.getByRole("link", {name: "Discuss on GitHub issue #282"}).getAttribute("href"),
+      "https://github.com/aigovops-foundation/aigovops-foundation-site-redesign-June2026-ken-and-bob/issues/282");
     const report = await page.evaluate(async () => (await fetch("../../data/overt-council-must-fail.json")).json());
     const mustFail = page.locator("#must-fail");
     assert.equal(await mustFail.isVisible(), false);
@@ -118,7 +131,7 @@ const {chromium} = require(process.env.PLAYWRIGHT_MODULE || "playwright");
       }
     }
     assert.deepEqual(external, []);
-    const outside = await page.locator("[src], [href]:not(#review-comment):not(#decisions article > p > a)").evaluateAll(nodes =>
+    const outside = await page.locator("[src], [href]:not(#review-comment):not(#decisions article > p > a):not(#issue-282-discussion)").evaluateAll(nodes =>
       nodes.map(n => n.getAttribute("src") || n.getAttribute("href")).filter(value => /^(?:[a-z]+:|\/\/)/i.test(value)));
     assert.deepEqual(outside, []);
     assert.deepEqual(errors, []);
@@ -135,7 +148,7 @@ const {chromium} = require(process.env.PLAYWRIGHT_MODULE || "playwright");
       await page.locator("#decision-Q0").evaluate(node => node.scrollIntoView());
       await page.screenshot({path: process.env.OVERT_MOBILE_SCREENSHOT});
     }
-    console.log(content.length + " cards and 7 issue drafts verified; full details, evidence, receipts, keyboard interaction, mobile width and no external requests verified.");
+    console.log(content.length + " cards and 7 issue drafts verified; issue #282 results, full details, evidence, receipts, keyboard interaction, mobile width and no external requests verified.");
   } finally {
     await browser.close();
   }
@@ -149,6 +162,14 @@ class QuietHandler(SimpleHTTPRequestHandler):
 
 
 class CouncilTest(unittest.TestCase):
+    def test_q0_issue_282_results_match_synthetic_run(self):
+        captured = receipts.read_json(receipts.DATA / "overt-council-q0-issue-282.json")
+        run = subprocess.run([sys.executable, "scripts/test-overt-q0.py"], cwd=ROOT,
+                             check=True, capture_output=True, text=True)
+        self.assertEqual(captured, json.loads(run.stdout))
+        self.assertEqual(captured["conformance"], "unassessed")
+        self.assertEqual(captured["exit_code"], 0)
+
     def test_must_fail_results_distinguish_rc2_vectors_and_related_checks(self):
         self.assertEqual(MUST_FAIL["conformance"], "unassessed")
         rows = {row["id"]: row for row in MUST_FAIL["results"]}
