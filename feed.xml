@@ -5,13 +5,21 @@
     <link>https://www.aigovops-foundation.com</link>
     <description>The latest posts from Ken Johnston and Bob Rapp on AI governance, policy-as-code, and open-source compliance tooling.</description>
     <language>en-us</language>
-    <lastBuildDate>Thu, 17 Dec 2026 12:42:14 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 20 Dec 2026 03:47:18 +0000</lastBuildDate>
     <atom:link href="https://www.aigovops-foundation.com/feed.xml" rel="self" type="application/rss+xml"/>
     <image>
       <url>https://www.aigovops-foundation.com/images/logo.png</url>
       <title>AiGovOps Foundation</title>
       <link>https://www.aigovops-foundation.com</link>
     </image>
+    <item><!-- content -->
+      <title>The poster we checked — an AI holiday poster, and the 22 facts it got wrong or bent</title>
+      <link>https://www.aigovops-foundation.com/blog/the-poster-we-checked.html</link>
+      <guid isPermaLink="true">https://www.aigovops-foundation.com/blog/the-poster-we-checked.html</guid>
+      <pubDate>Sun, 20 Dec 2026 09:00:00 +0000</pubDate>
+      <dc:creator>Bob Rapp</dc:creator>
+      <description>An AI made a poster of twelve winter holidays and festivals from around the world. A second AI checked about 80 claims on it against published sources, and 9 were wrong while 13 were simplified or misleading. Here is the corrected poster, with every mistake left visible. Happy holidays and festivals from the AiGovOps Foundation.</description>
+    </item>
     <item><!-- content -->
       <title>The count nobody kept — Rite Aid&#x27;s facial recognition, and the shoppers it got wrong</title>
       <link>https://www.aigovops-foundation.com/blog/the-count-nobody-kept.html</link>

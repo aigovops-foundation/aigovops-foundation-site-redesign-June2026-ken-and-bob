@@ -178,6 +178,10 @@ The front door leads with the ten-minute Gate Check (no account), then the next 
   - H1: ISO 42001 as controls you can run, not a binder you file
   - H2: Start with the controls that already map to an action
   - H2: The test that tells you it is real
+- [The poster we checked — an AI holiday poster, and the 22 facts it got wrong or bent | AiGovOps Foundation](https://www.aigovops-foundation.com/blog/the-poster-we-checked.html): An AI made a poster of twelve winter holidays and festivals from around the world. A second AI checked about 80 claims on it against published sources, and 9 were wrong while 13 were simplified or misleading. Here is the corrected poster, with every mistake left visible. Happy holidays and festivals from the AiGovOps Foundation.
+  - H1: The poster we checked — an AI holiday poster, and the 22 facts it got wrong or bent
+  - H2: What the AI got wrong
+  - H2: The gate
 - [The count nobody kept — Rite Aid's facial recognition, and the shoppers it got wrong | AiGovOps Foundation](https://www.aigovops-foundation.com/blog/the-count-nobody-kept.html): The drugstore chain Rite Aid ran facial recognition in hundreds of stores with low-quality watchlist images and no accuracy testing, and employees followed, searched and ejected shoppers on false matches, disproportionately people of color. The gate is that no biometric surveillance ships without accuracy testing on the real population and harm monitoring once live. Level 300, the hold.
   - H1: The count nobody kept — Rite Aid's facial recognition, and the shoppers it got wrong
   - H2: What happened next
