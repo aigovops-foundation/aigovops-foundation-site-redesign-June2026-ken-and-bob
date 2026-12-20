@@ -11,6 +11,10 @@ Each check names the fault it keeps from coming back:
 - Ken's Person data matches his visible title; the Organization's sameAs names only the
   Organization (a personal LinkedIn is not the Foundation);
 - the glossary's DefinedTermSet matches the visible list;
+- project pages (One Receipt, Beacon, the How AI Works course, OVERT) carry one entity each with a stable
+  @id and a How to cite line; OVERT is not claimed as the Foundation's own work;
+- cite.html shows the Organization's own name, alternate names and description word for word; partners.html
+  lists only organizations another page already names, with an ItemList that matches what is shown;
 - the 100 case pages match the corpus in f-ai-friday.html, and hostile corpus text cannot break out;
 - the nav logo stays small, and the IndexNow key file and ping script stay consistent.
 """
@@ -176,6 +180,90 @@ term_set = next((n for n in nodes(ld_blocks(glossary)) if "DefinedTermSet" in ty
 structured = [(t["@id"].split("#")[1], t["name"], t["description"]) for t in term_set.get("hasDefinedTerm", [])]
 check("glossary DefinedTermSet matches the visible terms", visible_terms and structured == visible_terms,
       f"{len(structured)} structured vs {len(visible_terms)} visible")
+
+# ── project entities, Cite us, Partners (2026-12-20) ───────────────────────
+print("\n  [project entities, cite and partner pages]")
+ORG_ID = {"@id": f"{SITE}/#organization"}
+
+
+def by_id(rel, node_id):
+    return next((n for n in nodes(ld_blocks(read(rel))) if n.get("@id") == node_id), None)
+
+
+def hrefs(text):
+    return {html.unescape(h) for h in re.findall(r'<a\b[^>]*\bhref="([^"]+)"', text)}
+
+
+def visible_text(fragment):
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", fragment))).strip()
+
+
+projects = [("one-receipt.html", "software", "SoftwareSourceCode"), ("beacon.html", "software", "SoftwareSourceCode"),
+            ("academy.html", "how-ai-works", "Course")]
+for rel, frag, kind in projects:
+    node = by_id(rel, f"{SITE}/{rel}#{frag}")
+    check(f"{rel} carries a {kind} with a stable @id and the Foundation as publisher",
+          node is not None and kind in types(node) and node.get("publisher") == ORG_ID, str(node)[:200])
+    if node and node.get("codeRepository"):
+        check(f"{rel}: the code repository in its JSON-LD is linked on the page",
+              node["codeRepository"] in hrefs(read(rel)))
+overt = by_id("overt.html", f"{SITE}/overt.html#standard")
+check("overt.html names OVERT as a CreativeWork at overt.is, maintained by the organization its page names",
+      overt is not None and overt.get("url") == "https://overt.is/"
+      and overt.get("maintainer", {}).get("name", "") in visible_text(read("overt.html")))
+check("OVERT is not claimed as the Foundation's own work (it is Glacis's standard, co-stewarded)",
+      overt is not None and not {"publisher", "author", "creator"} & set(overt))
+for rel, about in (("one-receipt.html", "#software"), ("beacon.html", "#software"), ("overt.html", "#standard")):
+    text = read(rel)
+    page_node = by_id(rel, f"{SITE}/{rel}")
+    check(f"{rel}: its WebPage is about the project entity, and it has a How to cite line that links cite.html",
+          page_node is not None and page_node.get("about") == {"@id": f"{SITE}/{rel}{about}"}
+          and 'class="cite-box answer-cite"' in text and "cite.html" in hrefs(text))
+
+cite = read("cite.html")
+cite_page = by_id("cite.html", f"{SITE}/cite.html")
+check("cite.html is an AboutPage whose about and mainEntity are the Organization",
+      cite_page is not None and "AboutPage" in types(cite_page)
+      and cite_page.get("about") == ORG_ID and cite_page.get("mainEntity") == ORG_ID)
+shown_name = [visible_text(x) for x in re.findall(r'<span class="entity-name">(.*?)</span>', cite)]
+shown_alt = [visible_text(x) for x in re.findall(r'<span class="entity-alt">(.*?)</span>', cite)]
+shown_desc = [visible_text(x) for x in re.findall(r'<span class="entity-description">(.*?)</span>', cite)]
+check("cite.html shows the Organization's own name, alternate names and description, word for word",
+      shown_name == [org.get("name")] and shown_alt == org.get("alternateName") and shown_desc == [org.get("description")],
+      f"{shown_name} {shown_alt} {shown_desc}")
+check("cite.html links every sameAs profile of the Organization", set(org.get("sameAs", [])) <= hrefs(cite))
+logo_list = re.search(r'<ul class="answer-links logo-files">(.*?)</ul>', cite, re.S)
+logos = re.findall(r'href="([^"]+)"', logo_list.group(1)) if logo_list else []
+check("every logo file cite.html lists exists", logos and all(os.path.isfile(os.path.join(ROOT, p)) for p in logos),
+      ", ".join(logos))
+snippet_ok = True
+for rel in ("cite.html", "partners.html"):
+    code = re.findall(r'<code class="link-snippet">(.*?)</code>', read(rel), re.S)
+    snippet_ok &= (len(code) == 1 and "<" not in code[0]
+                   and html.unescape(code[0]).startswith(f'<a href="{SITE}/">{org.get("name")}</a>'))
+check("the link-to-us snippet is escaped and names the Foundation's canonical URL and name", snippet_ok)
+check("cite.html links each project page", {"one-receipt.html", "beacon.html", "overt.html", "academy.html"} <= hrefs(cite))
+
+partners = read("partners.html")
+plist = by_id("partners.html", f"{SITE}/partners.html#partners")
+structured_names = [e["item"]["name"] for e in (plist or {}).get("itemListElement", [])]
+shown_partners = [visible_text(x) for x in re.findall(r'<span class="partner-name">(.*?)</span>', partners)]
+check("partners.html ItemList matches the visible partner list", structured_names and structured_names == shown_partners,
+      f"{structured_names} vs {shown_partners}")
+elsewhere = " ".join(visible_text(read(os.path.relpath(p, ROOT))) for p in glob.glob(os.path.join(ROOT, "**", "*.html"), recursive=True)
+                     if os.path.basename(p) not in {"partners.html", "cite.html"} and "/.backups/" not in p and "/mockups/" not in p)
+unnamed = [n for n in structured_names if n.split(" (")[0] not in elsewhere]
+check("every partner listed is already named on another page of the site", not unnamed, ", ".join(unnamed))
+ld_urls = set(re.findall(r"https?://[^\"\s]+", json.dumps(plist or {})))
+check("partners.html JSON-LD carries no organization URL (none is published elsewhere on the site)",
+      not [u for u in ld_urls if not u.startswith(SITE)])
+sources = [h for h in hrefs(partners) if not h.startswith(("http", "mailto:", "#"))]
+check("every partner source link on partners.html resolves to a page in the repo",
+      all(os.path.exists(os.path.join(ROOT, h, "index.html") if h.endswith("/") else os.path.join(ROOT, h)) for h in sources),
+      ", ".join(sources))
+llms_text = read("llms.txt")
+check("one-receipt.html, cite.html and partners.html are in sitemap.xml and llms.txt",
+      all(f"{SITE}/{p}" in dict(locs) and f"{SITE}/{p}" in llms_text for p in ("one-receipt.html", "cite.html", "partners.html")))
 
 # ── case pages ──────────────────────────────────────────────────────────────
 print("\n  [case pages]")

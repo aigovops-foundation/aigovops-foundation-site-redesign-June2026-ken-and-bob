@@ -38,6 +38,8 @@
     .answer-next { background: var(--garden-deep-cream); text-align: left; }
     .answer-next p { max-width: 60ch; margin: 0 0 20px; text-align: left; }
     @media (max-width: 600px) { .support-hero { padding: 24px 0 40px; } }
+    .cite-box { background: var(--garden-cream); border: 1px solid var(--garden-card-line); border-radius: 12px; padding: 16px 20px; margin: 12px 0 0; }
+    .cite-box p { margin: 0 0 8px; }
   </style>
   <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -64,7 +66,10 @@
         "@id": "https://www.aigovops-foundation.com/overt.html"
       },
       "dateModified": "2026-10-09",
-      "inLanguage": "en"
+      "inLanguage": "en",
+      "about": {
+        "@id": "https://www.aigovops-foundation.com/overt.html#standard"
+      }
     },
     {
       "@type": "WebPage",
@@ -75,6 +80,26 @@
       "inLanguage": "en",
       "mainEntity": {
         "@id": "https://www.aigovops-foundation.com/overt.html#article"
+      },
+      "about": {
+        "@id": "https://www.aigovops-foundation.com/overt.html#standard"
+      }
+    },
+    {
+      "@type": "CreativeWork",
+      "@id": "https://www.aigovops-foundation.com/overt.html#standard",
+      "name": "OVERT",
+      "alternateName": "Observable Verification Evidence for Runtime Trust",
+      "description": "An open standard for independently verifiable runtime evidence that declared governance policies, security controls, and oversight actions actually executed in AI systems.",
+      "url": "https://overt.is/",
+      "version": "1.1",
+      "datePublished": "2026-06-11",
+      "maintainer": {
+        "@type": "Organization",
+        "name": "Glacis Technologies, Inc."
+      },
+      "subjectOf": {
+        "@id": "https://www.aigovops-foundation.com/overt.html"
       }
     }
   ]
@@ -188,6 +213,7 @@
         <li><a href="aigovops.html">What is AiGovOps?</a></li>
         <li><a href="nonprofit.html">Is the AiGovOps Foundation a nonprofit?</a></li>
         <li><a href="beacon.html">What is Beacon?</a></li>
+        <li><a href="one-receipt.html">What is One Receipt?</a></li>
         <li><a href="audit.html">How do I create an AI audit plan?</a></li>
         <li><a href="starter-kits.html">Which AI governance starter kits can I use?</a></li>
       </ul>
@@ -216,6 +242,16 @@
         <summary>What is the current OVERT version?</summary>
         <p>OVERT 1.1 was published 11 June 2026 and has a royalty-free covenant.</p>
       </details>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container answer-content">
+      <h2 class="section-title">How to cite</h2>
+      <div class="cite-box answer-cite">
+        <p>The standard: <cite>OVERT 1.1</cite> (Observable Verification Evidence for Runtime Trust), <a href="https://overt.is/" target="_blank" rel="noopener">https://overt.is/</a>. Glacis Technologies, Inc. maintains it; the AiGovOps Foundation co-stewards it with CHAI.</p>
+        <p>This page: AiGovOps Foundation, “What is OVERT?”, <a href="https://www.aigovops-foundation.com/overt.html">https://www.aigovops-foundation.com/overt.html</a>, updated 2026-10-09.</p>
+      </div>
+      <p class="answer-updated" style="margin-top:12px">Citing the Foundation itself? <a href="cite.html">How to cite the AiGovOps Foundation →</a></p>
     </div>
   </section>
   <section class="section" style="padding:8px 0 24px">

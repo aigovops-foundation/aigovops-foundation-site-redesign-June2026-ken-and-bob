@@ -54,6 +54,9 @@ The site is a static HTML/CSS/JS application deployed via GitHub Pages to a Host
 | `events.html` | Luma redirect |
 | `404.html` | Branded error page |
 | `cases.html` / `cases/vh-NNN.html` | The 100 source-cited AI-harm cases as crawlable pages, grouped by domain; generated from f-ai-friday.html by `scripts/build_cases.py` |
+| `one-receipt.html` | Answer page for One Receipt (draft specification in incubation), with SoftwareSourceCode JSON-LD and a How to cite line; facts from the project's README |
+| `cite.html` | How to cite the Foundation: canonical name, alternate spellings, description and profiles from the Organization JSON-LD, logo files, suggested citation, link-to-us snippet (AboutPage JSON-LD) |
+| `partners.html` | Partners and collaborators the site already names (OVERT co-steward and maintainer, meeting host, event co-hosts), each with its source page; ItemList JSON-LD; link-to-us box |
 
 ### Cross-cutting features
 - EN/ES language toggle with full string files

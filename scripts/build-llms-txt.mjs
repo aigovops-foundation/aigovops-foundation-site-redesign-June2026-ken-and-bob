@@ -121,9 +121,13 @@ const TOPICS_PATHS = [
   '/glossary.html',
   '/cases.html',
   '/beacon.html',
+  '/one-receipt.html',
   '/audit.html',
   '/starter-kits.html',
 ];
+// One entity, one name: the citation facts (name, alternate spellings, URL, logo files) and the
+// organizations the site already names as partners, for answer engines that cite the Foundation.
+const ABOUT_PATHS = ['/cite.html', '/partners.html'];
 const OPTIONAL_PATHS = ['/privacy.html', '/terms.html'];
 const WRITING_PAGES = [...sitemap.keys()]
   .filter(pathname => pathname.startsWith('/blog/') && pathname.endsWith('.html'))
@@ -135,6 +139,7 @@ const EXTERNAL_SECTIONS = [
     lines: [
       '- OVERT (external standard): https://overt.is/',
       '- Beacon: https://aigovops-foundation.github.io/aigovops-beacon/',
+      '- One Receipt (draft specification, incubation): https://github.com/aigovops-foundation/One-ai-Receipt-aigovops-foundation',
       '- Umbrella: https://aigovops-foundation.github.io/umbrella-govops/',
       '- Lantern: https://aigovops-foundation.github.io/aigovops-lantern/',
       '- Vendor RFI: https://github.com/aigovops-foundation/aigovops-vendor-rfi',
@@ -179,6 +184,9 @@ function build(full = false) {
     '',
     '## Topics',
     formatPages(TOPICS_PATHS.map(localPage), full),
+    '',
+    '## About and citation',
+    formatPages(ABOUT_PATHS.map(localPage), full),
     '',
   ];
 

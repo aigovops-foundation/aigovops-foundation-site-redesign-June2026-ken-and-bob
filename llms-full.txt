@@ -100,6 +100,7 @@ The front door leads with the ten-minute Gate Check (no account), then the next 
   - H2: Related resources
   - H2: Related topics
   - H2: Frequently asked questions
+  - H2: How to cite
   - H2: Take the next step
 - [Glossary | AiGovOps Foundation](https://www.aigovops-foundation.com/glossary.html): Plain-language definitions for AiGovOps Foundation tools, evidence, and practice.
   - H1: Glossary
@@ -124,6 +125,15 @@ The front door leads with the ten-minute Gate Check (no account), then the next 
   - H2: Related resources
   - H2: Related topics
   - H2: Frequently asked questions
+  - H2: How to cite
+  - H2: Take the next step
+- [What Is One Receipt? | AiGovOps Foundation](https://www.aigovops-foundation.com/one-receipt.html): One Receipt: one signed, content-free receipt per AI transaction that a stranger can verify offline. Draft spec in incubation; Apache-2.0 code.
+  - H1: What is One Receipt?
+  - H2: Key facts
+  - H2: Related resources
+  - H2: Related topics
+  - H2: Frequently asked questions
+  - H2: How to cite
   - H2: Take the next step
 - [How Do I Create an AI Audit Plan? | AiGovOps Foundation](https://www.aigovops-foundation.com/audit.html): Use the 10-minute Gate Check, Vendor RFI, and mapped Library cases to begin an AI audit plan.
   - H1: How do I create an AI audit plan?
@@ -141,9 +151,26 @@ The front door leads with the ten-minute Gate Check (no account), then the next 
   - H2: Frequently asked questions
   - H2: Take the next step
 
+## About and citation
+- [How to Cite the AiGovOps Foundation | AiGovOps Foundation](https://www.aigovops-foundation.com/cite.html): The AiGovOps Foundation’s canonical name, description, URL, logo files, a suggested citation and a link-to-us snippet.
+  - H1: How to cite the AiGovOps Foundation
+  - H2: The Foundation in one place
+  - H2: Official profiles
+  - H2: Suggested citation
+  - H2: Link to us
+  - H2: Logo files
+  - H2: Projects to cite by name
+  - H2: Take the next step
+- [Partners and Collaborators | AiGovOps Foundation](https://www.aigovops-foundation.com/partners.html): Organizations the AiGovOps Foundation works with: OVERT’s co-steward and maintainer, its meeting host, and event co-hosts.
+  - H1: Partners and collaborators
+  - H2: Who we work with
+  - H2: Link to us
+  - H2: Take the next step
+
 ## Standards and tools
 - OVERT (external standard): https://overt.is/
 - Beacon: https://aigovops-foundation.github.io/aigovops-beacon/
+- One Receipt (draft specification, incubation): https://github.com/aigovops-foundation/One-ai-Receipt-aigovops-foundation
 - Umbrella: https://aigovops-foundation.github.io/umbrella-govops/
 - Lantern: https://aigovops-foundation.github.io/aigovops-lantern/
 - Vendor RFI: https://github.com/aigovops-foundation/aigovops-vendor-rfi

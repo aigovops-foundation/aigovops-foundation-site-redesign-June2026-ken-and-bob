@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Contract checks for the seven static AEO answer pages."""
+"""Contract checks for the static AEO answer pages."""
 
 import html
 import json
@@ -18,7 +18,10 @@ PAGES = (
     "beacon.html",
     "audit.html",
     "starter-kits.html",
+    "one-receipt.html",
 )
+# The visible "Updated" line; the first seven pages were written together on 2026-10-09.
+UPDATED = {"one-receipt.html": "2026-12-20"}
 RELEVANT_LINKS = (
     "library.html",
     "community.aigovops-foundation.com/library/",
@@ -233,7 +236,7 @@ for filename in PAGES:
         and publisher == {"@id": f"{SITE}/#organization"},
     )
 
-    updated = "Updated 2026-10-09 · Ken Johnston & Bob Rapp"
+    updated = f"Updated {UPDATED.get(filename, '2026-10-09')} · Ken Johnston & Bob Rapp"
     check(f"{filename}: update line present", updated in plain_text(document))
 
     hrefs = [
@@ -263,6 +266,6 @@ for filename in PAGES:
     pending_near_overt = re.search(r"(?:OVERT.{0,120}pending|pending.{0,120}OVERT)", document, re.I | re.S)
     check(f"{filename}: no pending wording near OVERT", pending_near_overt is None)
 
-check("all seven titles are unique", len(titles) == len(PAGES) and len(set(titles)) == len(PAGES))
+check(f"all {len(PAGES)} titles are unique", len(titles) == len(PAGES) and len(set(titles)) == len(PAGES))
 print(f"\nAnswer page contract: {passed} passed, {failed} failed")
 sys.exit(1 if failed else 0)
