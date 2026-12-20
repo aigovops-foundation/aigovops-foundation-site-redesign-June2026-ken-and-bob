@@ -15,7 +15,7 @@ python3 scripts/overt_council_receipts.py verify
 
 Keep the private key outside the checkout. Only the demo public key and its RC1-format trust pin are tracked. For a separate verification, pass `--public-key` and `--trust` before `verify`; obtain the expected key from an independently authenticated channel before making identity claims.
 
-Generation and verification require the historical snapshot by default. For a standalone ledger, pass `--new-chain` before the subcommand and select separate key and trust files and an unused receipt ledger path for generation.
+Generation and verification require the historical snapshot by default. For standalone generation, pass `--new-chain` before the subcommand and supply unused paths for `--receipts`, `--public-key` and `--trust`, separate from the existing council files. The private signing key can already exist, but it cannot share a path with an output or snapshot.
 
 The envelope reuses the RC1 companion's restricted JCS and Ed25519 signature over the SHA-256 payload digest; the signed payload binds the item digest, previous envelope digest, author, timestamp, local profile/version, suite, role and key ID. Beacon's own receipt profile is different. RC1 `legacy-verify` additionally validates a detection-specific payload, which these change receipts do not claim to be. The tests can call RC1's underlying legacy envelope verifier directly. No notary, log inclusion, trusted time, independently sourced population, or OVERT assurance level is claimed. Replay, deletion or replacement of an entire snapshot with another valid snapshot requires a separately trusted checkpoint or publication history to detect.
 

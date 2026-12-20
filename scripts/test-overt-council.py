@@ -10,6 +10,7 @@ from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 import os
 from pathlib import Path
+from shutil import copyfile
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
@@ -236,6 +237,66 @@ class CouncilTest(unittest.TestCase):
             self.assertEqual(result.returncode, 1)
             self.assertIn("--new-chain requires an unused receipt ledger path", result.stderr)
             self.assertEqual(ledger.read_bytes(), original)
+
+    def test_new_chain_cannot_replace_historical_pins(self):
+        for use_alias in (False, True):
+            with self.subTest(use_alias=use_alias), TemporaryDirectory() as directory:
+                root = Path(directory)
+                checkout = root / "checkout"
+                script = checkout / "scripts" / "overt_council_receipts.py"
+                script.parent.mkdir(parents=True)
+                copyfile(receipts.__file__, script)
+                data = checkout / "data"
+                data.mkdir()
+                snapshot = data / "overt-council.json"
+                copyfile(receipts.DATA / snapshot.name, snapshot)
+                public = data / receipts.PUBLIC.name
+                trust = data / receipts.TRUST.name
+                copyfile(receipts.PUBLIC, public)
+                copyfile(receipts.TRUST, trust)
+                original = {path: path.read_bytes() for path in (snapshot, public, trust)}
+                private, ledger = root / "private.pem", root / "standalone.json"
+                public_alias = root / "public.pem"
+                os.link(public, public_alias)
+                flags = ["--public-key", str(public_alias), "--trust", str(root / "fresh-trust.json")] if use_alias else []
+                result = subprocess.run([
+                    sys.executable, str(script), "--new-chain", "--receipts", str(ledger),
+                    *flags, "generate", "--private-key", str(private), "--author", "Test signer",
+                ], text=True, capture_output=True, check=False)
+                self.assertEqual(result.returncode, 1)
+                self.assertIn("historical", result.stderr)
+                self.assertEqual({path: path.read_bytes() for path in original}, original)
+                self.assertFalse(private.exists())
+                self.assertFalse(ledger.exists())
+
+    def test_generation_refuses_output_aliases_before_writing(self):
+        for output, target, alias in (
+            ("receipts", "public-key", "direct"),
+            ("trust", "private-key", "symlink"),
+            ("public-key", "data", "hardlink"),
+            ("trust", "history-data", "direct"),
+        ):
+            with self.subTest(output=output, target=target, alias=alias), TemporaryDirectory() as directory:
+                root = Path(directory)
+                paths = {name: root / name for name in ("data", "history-data", "receipts", "public-key", "trust", "private-key")}
+                for name, source in (("data", receipts.DATA / "overt-council.json"), ("history-data", receipts.HISTORY)):
+                    copyfile(source, paths[name])
+                if alias == "direct":
+                    paths[output] = paths[target]
+                elif alias == "symlink":
+                    paths[output].symlink_to(paths[target].name)
+                else:
+                    os.link(paths[target], paths[output])
+                before = {path.name: path.read_bytes() if path.exists() else None for path in root.iterdir()}
+                result = subprocess.run([
+                    sys.executable, receipts.__file__, "--new-chain",
+                    *(part for name, path in paths.items() if name != "private-key" for part in ("--" + name, str(path))),
+                    "generate", "--private-key", str(paths["private-key"]), "--author", "Test signer",
+                ], text=True, capture_output=True, check=False)
+                self.assertEqual(result.returncode, 1)
+                self.assertIn(f"--{output}", result.stderr)
+                self.assertIn(f"--{target}", result.stderr)
+                self.assertEqual({path.name: path.read_bytes() if path.exists() else None for path in root.iterdir()}, before)
 
     def generate_in(self, root, private, public, history, *flags):
         return subprocess.run([
