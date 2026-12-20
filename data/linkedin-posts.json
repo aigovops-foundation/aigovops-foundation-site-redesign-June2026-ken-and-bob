@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-19T07:03:48Z",
+  "updated": "2026-12-20T07:04:22Z",
   "feed_health": {
     "bob": {
       "ok": true,
@@ -15,6 +15,38 @@
     }
   },
   "bob": [
+    {
+      "title": "Can we remedy harm today—or are we only promising to? / Czy dziś możemy naprawić szkodę — czy tylko obiecujemy? PROBLEM / PROBLEM...",
+      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7540174799587893248-zVIv",
+      "date": "Sat, 19 Dec 2026 22:02:42 GMT",
+      "summary": "Can we remedy harm today—or are we only promising to? / Czy dziś możemy naprawić szkodę — czy tylko obiecujemy? PROBLEM / PROBLEM Risk scores forecast exposure; they do not prove funded, staffed, jurisdiction-appropriate capacity to compensate, correct, notify, or restore affecte",
+      "image": null,
+      "author": "Bob Rapp"
+    },
+    {
+      "title": "A visa refused by a risk score still has to be refused by a person, on evidence that exists. Problem: decision-support tools flag...",
+      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-events-events-calendar-activity-7540144469027774466-CVI6",
+      "date": "Sat, 19 Dec 2026 20:02:11 GMT",
+      "summary": "A visa refused by a risk score still has to be refused by a person, on evidence that exists. Problem: decision-support tools flag applications on pattern matches across documents and travel history, and the refusal notice cites grounds the applicant cannot see. Solution: require",
+      "image": null,
+      "author": "Bob Rapp"
+    },
+    {
+      "title": "Trust is earned per exchange—not assumed. 不同组织的智能体，每次交互都必须验证。 PROBLEM / 问题: Forged manifests, replayed proofs, stale revocation, a...",
+      "link": "https://www.linkedin.com/posts/bobrapp_trust-is-earned-per-exchangenot-assumed-activity-7540069208269934593-e3od",
+      "date": "Sat, 19 Dec 2026 15:03:07 GMT",
+      "summary": "Trust is earned per exchange—not assumed. 不同组织的智能体，每次交互都必须验证。 PROBLEM / 问题: Forged manifests, replayed proofs, stale revocation, and uncapped spend create cross-org blast radius. SOLUTION / 方案: Require signed capability manifests, mutual attestation, scoped authority, per-counter",
+      "image": null,
+      "author": "Bob Rapp"
+    },
+    {
+      "title": "A boundary decided by a model is a boundary people will fight over. Problem: parcel sketch tools infer boundaries from imagery and...",
+      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-events-events-calendar-activity-7539963405319766016-JEgM",
+      "date": "Sat, 19 Dec 2026 08:02:42 GMT",
+      "summary": "A boundary decided by a model is a boundary people will fight over. Problem: parcel sketch tools infer boundaries from imagery and older claims, and the inference becomes a register entry that people treat as final. Solution: separate machine inference from adjudication; every pa",
+      "image": null,
+      "author": "Bob Rapp"
+    },
     {
       "title": "Problem: Generic risk scores miss systemic public-interest impact. Solution: PIIT-as-Code triggers at: essential-service reach≥10k...",
       "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7539812457050038274-FS7B",
@@ -60,38 +92,6 @@
       "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-events-events-calendar-activity-7539419586702544897-xNZE",
       "date": "Thu, 17 Dec 2026 20:01:45 GMT",
       "summary": "A model retired without notice leaves decisions stranded mid-air. Problem: providers deprecate model versions on their own schedule, and decisions relying on that version lose their ability to be reproduced or explained. Solution: require a retirement notice period, a reproducibl",
-      "image": null,
-      "author": "Bob Rapp"
-    },
-    {
-      "title": "legendary buy it today",
-      "link": "https://www.linkedin.com/posts/bobrapp_legendary-buy-it-today-activity-7539413823066128387-o6Rf",
-      "date": "Thu, 17 Dec 2026 19:38:51 GMT",
-      "summary": "legendary buy it today",
-      "image": null,
-      "author": "Bob Rapp"
-    },
-    {
-      "title": "A pump that fails silently is a public health event. Problem: failure prediction ranks water points for repair, and the ranking be...",
-      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-events-events-calendar-activity-7539238527717261312-jk-9",
-      "date": "Thu, 17 Dec 2026 08:02:17 GMT",
-      "summary": "A pump that fails silently is a public health event. Problem: failure prediction ranks water points for repair, and the ranking becomes a queue that leaves low-visibility points dry for months. Solution: publish the ranking inputs and a maximum acceptable days-without-service per",
-      "image": null,
-      "author": "Bob Rapp"
-    },
-    {
-      "title": "Level Up | Healthcare Meetups An untrusted clinical alert is a safety hazard. Problem: Low precision and alert volume fuel fatigue...",
-      "link": "https://www.linkedin.com/posts/bobrapp_level-up-healthcare-meetups-an-untrusted-activity-7539223128657408001-Ac7p",
-      "date": "Thu, 17 Dec 2026 07:01:06 GMT",
-      "summary": "Level Up | Healthcare Meetups An untrusted clinical alert is a safety hazard. Problem: Low precision and alert volume fuel fatigue; overrides are safety data. Solution/Summary: Clinicians scope alerts and approve/version thresholds. Review precision and overrides quarterly; measu",
-      "image": null,
-      "author": "Bob Rapp"
-    },
-    {
-      "title": "Two authoritative sources disagree. Beacon must not average legal/policy duties. Problem: missing source/time/jurisdiction/scope....",
-      "link": "https://www.linkedin.com/posts/bobrapp_two-authoritative-sources-disagree-beacon-activity-7539087575173742592-lb3G",
-      "date": "Wed, 16 Dec 2026 22:02:27 GMT",
-      "summary": "Two authoritative sources disagree. Beacon must not average legal/policy duties. Problem: missing source/time/jurisdiction/scope. Solution: tag claims; detect conflicts; show sources side-by-side; preserve immutable cryptographically auditable evidence; require named human adjudi",
       "image": null,
       "author": "Bob Rapp"
     }
