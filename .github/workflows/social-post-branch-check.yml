@@ -1,0 +1,18 @@
+name: social-post-branch-check
+# TEMPORARY (removed before this PR leaves draft): proves the new route against real Postiz from
+# this branch. Lists channels (read only) and makes ONE private Postiz draft with the picture.
+on:
+  push:
+    branches: [feature/social-post-dec-2026]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - env:
+          POSTIZ_API_KEY: ${{ secrets.POSTIZ_API_KEY }}
+        run: |
+          python3 scripts/social_post.py channels
+          python3 scripts/social_post.py draft --slug the-poster-we-checked --channels cmtz5s7qh1j49qk0yrvwikv1q
