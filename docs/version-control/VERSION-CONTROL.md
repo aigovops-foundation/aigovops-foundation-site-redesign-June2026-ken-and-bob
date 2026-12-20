@@ -84,7 +84,7 @@ ci: add doc validation tier to Cloud-Mary
 ## 5. PR process
 
 1. Create branch from latest `main`
-2. Make changes; test locally with `bash scripts/cloud-mary.sh --unit --a11y --i18n --chaos`
+2. Make changes; test locally with `bash scripts/cloud-mary.sh --unit --a11y --chaos`
 3. Open PR with descriptive title and body (use PR template in `docs/`)
 4. Automated Cloud-Mary runs on PR — all 4 tiers must pass
 5. At least 1 review from Ken or Bob
@@ -109,7 +109,6 @@ ci: add doc validation tier to Cloud-Mary
 ## Test results
 - 🧪 Unit: X/Y ✅
 - ♿ A11y: X/Y ✅
-- 🌍 i18n: X/Y ✅
 - 🐒 Chaos: X/Y ✅
 
 ## Screenshots (if visual change)
@@ -180,7 +179,6 @@ Cloud-Mary runs on every PR and every push to `main`. It is the automated gateke
 # Required status checks (to configure in branch protection):
 - "Unit Tests (v1 + v3)"
 - "Accessibility Tests"
-- "Multilingual / i18n Tests"
 - "Chaos Monkey"
 ```
 

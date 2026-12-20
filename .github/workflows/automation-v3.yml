@@ -84,6 +84,13 @@ jobs:
       # contract only fired when BOTH feeds died.
       - name: Feed health (per author, not just "both failed")
         run: python3 scripts/test-feed-health.py
+      # Search and AI-agent visibility: every sitemap page carries a canonical, social
+      # card, structured data and a lastmod; post data is the generator's own; the 100
+      # case pages match the f-ai-friday corpus and escape hostile strings.
+      - name: Structured data and case pages
+        run: python3 scripts/test-structured-data.py
+      - name: Every JSON-LD block parses
+        run: node scripts/test-jsonld-parse.mjs
 
   # ── Tier 1b: Message lint (promise · path · proof — plan 1.1/1.2) ───────
   message:

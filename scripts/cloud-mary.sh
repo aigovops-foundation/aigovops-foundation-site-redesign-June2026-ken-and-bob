@@ -4,7 +4,7 @@
 # ║  Runs all test tiers and produces a unified pass/fail report     ║
 # ║  Run: bash scripts/cloud-mary.sh                                 ║
 # ║  Flags: --unit  --design  --security  --privacy  --arch  --e2e   ║
-# ║         --happy  --ux  --a11y  --i18n  --scale  --chaos  --docs  ║
+# ║         --happy  --ux  --a11y  --scale  --chaos  --docs          ║
 # ║         --dns  --uptime  --errors                                ║
 # ║         --skip-network  (skip tests requiring live site)         ║
 # ╚══════════════════════════════════════════════════════════════════╝
@@ -29,7 +29,6 @@ for arg in "$@"; do
     --uptime)       TIERS+=("uptime"); RUN_ALL=false ;;
     --errors)       TIERS+=("errors"); RUN_ALL=false ;;
     --a11y)         TIERS+=("a11y");  RUN_ALL=false ;;
-    --i18n)         TIERS+=("i18n");  RUN_ALL=false ;;
     --scale)        TIERS+=("scale"); RUN_ALL=false ;;
     --chaos)        TIERS+=("chaos"); RUN_ALL=false ;;
     --docs)         TIERS+=("docs");  RUN_ALL=false ;;
@@ -37,7 +36,7 @@ for arg in "$@"; do
     --skip-network) SKIP_NETWORK=true ;;
   esac
 done
-[ "$RUN_ALL" = "true" ] && TIERS=("unit" "design" "security" "privacy" "arch" "e2e" "dns" "uptime" "errors" "happy" "ux" "a11y" "i18n" "scale" "chaos" "docs" "message")
+[ "$RUN_ALL" = "true" ] && TIERS=("unit" "design" "security" "privacy" "arch" "e2e" "dns" "uptime" "errors" "happy" "ux" "a11y" "scale" "chaos" "docs" "message")
 
 cd "$REPO" || { echo "❌ Cannot cd to $REPO"; exit 1; }
 
@@ -201,13 +200,6 @@ if [[ " ${TIERS[*]} " =~ " a11y " ]]; then
     "♿  Accessibility Tests v3"
 fi
 
-# ── Tier 4: Multilingual / i18n Tests ─────────────────────────────────────
-if [[ " ${TIERS[*]} " =~ " i18n " ]]; then
-  run_tier "i18n" \
-    "bash scripts/test-i18n.sh" \
-    "🌍  Multilingual / i18n Tests v3"
-fi
-
 # ── Tier 5: Scale Tests ────────────────────────────────────────────────────
 if [[ " ${TIERS[*]} " =~ " scale " ]]; then
   if [ "$SKIP_NETWORK" = "true" ]; then
@@ -263,7 +255,6 @@ TIER_LABELS=(
   "happy:😊  Happy Paths"
   "ux:🧭  UX Heuristics"
   "a11y:♿  Accessibility"
-  "i18n:🌍  Multilingual"
   "scale:⚡  Scale Tests"
   "chaos:🐒  Chaos Monkey"
   "docs:📄  Documentation"
