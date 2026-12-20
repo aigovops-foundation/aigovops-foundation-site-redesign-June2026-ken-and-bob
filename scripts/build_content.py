@@ -117,10 +117,21 @@ def month_year(d):
     return dt.date.fromisoformat(d).strftime("%B %Y")
 
 
-# The skeleton's closing box says "Read the full article" and links nothing. A story that names its
-# original source (`source:` in the front matter) gets that box with a true label and a real link.
-# A story without `source:` keeps the skeleton's box exactly as it is.
-FULL_ARTICLE_BOX = re.compile(r'(<p style="[^"]*">)Read the full article(</p>\s*<p style="[^"]*">)[^<]*(</p>)\s*(</div>)')
+# A post ends on a closing box only when the box has somewhere to send the reader. The skeleton has no
+# box: until November 2026 it carried one headed "Read the full article" that linked nothing, and every
+# rendered story inherited it (aigovops-foundation/aigovops#61). A story that names its original source
+# (`source:` in the front matter) gets a "Read the original source" box with a real link, placed between
+# the story and the skeleton's "Back to all posts" link (the anchor below; css/style.css hides that link
+# while the blog index stays dark, but it is always in the markup). A story without `source:` gets no box.
+BACK_TO_POSTS = re.compile(r'\n  <nav style="[^"]*">\s*<a href="\.\./blog\.html"[^>]*>&larr; Back to all posts</a>')
+SOURCE_BOX = (
+    '  <div style="margin-top:40px;padding:28px;background:var(--light);border:1px solid var(--border);border-radius:14px">\n'
+    '    <p style="font-size:.78rem;font-weight:700;font-family:\'Courier New\',monospace;text-transform:uppercase;'
+    'letter-spacing:.1em;color:var(--teal-accessible);margin-bottom:10px">Read the original source</p>\n'
+    '    <p style="margin-bottom:18px;color:var(--muted)">This is an editorial summary. The original source is linked below.</p>\n'
+    '    {link}\n'
+    '  </div>\n'
+)
 SOURCE_LINK_STYLE = "display:inline-block;padding:12px 0;color:var(--teal-accessible);font-weight:600;text-decoration:underline"
 
 
@@ -137,7 +148,7 @@ def _http_url(url):
 
 
 def source_box(t, meta):
-    """Turn the skeleton's closing box into a link to the story's original source."""
+    """Close the post on a box that links the story's original source, above "Back to all posts"."""
     where = meta.get("path") or meta["slug"]
     url = meta["source"]
     # Front matter is ours, but it lands in an href on a public page: one http(s) URL or the build stops.
@@ -145,14 +156,11 @@ def source_box(t, meta):
         raise SystemExit(f"{where}: 'source:' must be one http(s) URL, got {url!r}")
     label = html.escape(meta.get("source_title") or "Open the original source")
     link = f'<a href="{html.escape(url)}" style="{SOURCE_LINK_STYLE}">{label} &rarr;</a>'
-    t, n = FULL_ARTICLE_BOX.subn(
-        lambda m: (m.group(1) + "Read the original source" + m.group(2)
-                   + "This is an editorial summary. The original source is linked below." + m.group(3)
-                   + "\n    " + link + "\n  " + m.group(4)),
-        t, count=1)
+    box = SOURCE_BOX.format(link=link)
+    t, n = BACK_TO_POSTS.subn(lambda m: "\n" + box + m.group(0), t, count=1)
     if n != 1:
         raise SystemExit(f"{where}: 'source:' is set, but {os.path.relpath(TEMPLATE, ROOT)} has no "
-                         "\"Read the full article\" box to put the link in")
+                         "\"Back to all posts\" link to put the source box above")
     return t
 
 
@@ -230,7 +238,7 @@ def render_post(meta):
                rf'\g<1>{month_year(meta["date"])}\g<2>{meta["minutes"]} min read\g<3>', t, count=1)
     # hero image alt
     t = re.sub(r'(<img src=")[^"]+(" alt=")[^"]*(" loading="lazy" style="width:100%)', rf'\g<1>{html.escape(meta["image"])}\g<2>{title}\g<3>', t, count=1)
-    # closing box: before the body goes in, so nothing a story says can be mistaken for the skeleton's box
+    # closing box: before the body goes in, so nothing a story says can be mistaken for the skeleton's own markup
     if meta.get("source"):
         t = source_box(t, meta)
     # body: everything inside the post-body div
