@@ -74,10 +74,13 @@ def load(root):
     return bc
 
 
+# The fixture's author differs from the skeleton's (Ken Johnston) on purpose: a render step
+# that leaves the byline untouched still shows "Ken Johnston" in the page, so only a story
+# with a different name can catch it.
 STORY = """---
 title: A test story about gates
 date: 2026-09-15
-author: Ken Johnston
+author: Ada Example
 ---
 The first paragraph says what the story is about, in one plain sentence that a manager would read twice.
 
@@ -105,7 +108,18 @@ def main():
     check("post rendered from the filename slug", os.path.exists(post))
     html = open(post, encoding="utf-8").read()
     check("post carries the title", "A test story about gates" in html)
-    check("post carries the author", "Ken Johnston" in html)
+    check("post carries the author", "Ada Example" in html)
+    # Not "somewhere in the page": each of these fails if its render_post step is dropped
+    # while the rest still run (issue aigovops-foundation/aigovops#77).
+    check("<title> and <h1> carry the story's title, not the skeleton's",
+          "<title>A test story about gates | AiGovOps Foundation</title>" in html
+          and re.search(r"<h1[^>]*>([^<]+)</h1>", html).group(1) == "A test story about gates")
+    check("visible byline carries the story's author",
+          re.search(r'<span style="font-weight:600;color:var\(--text\)">([^<]+)</span>', html).group(1) == "Ada Example")
+    _body = re.search(r'<div class="post-body"[^>]*>(.*?)\n  </div>', html, re.S)
+    check("post-body carries the story's rendered body",
+          _body is not None and "The first paragraph says what the story is about" in _body.group(1)
+          and "<em>emphasis</em>" in _body.group(1))
     check("template story is ignored", not os.path.exists(os.path.join(tmp, "blog", "template.html")))
 
     idx = open(os.path.join(tmp, "blog.html"), encoding="utf-8").read()
@@ -147,7 +161,7 @@ def main():
     plain = bc.render_post(bc.parse_text(STORY, path="2026-09-a-test-story.md"))
     check("no source: the skeleton's closing box is left exactly as it is",
           plain == html and "Read the full article" in plain and "Read the original source" not in plain)
-    sourced_md = STORY.replace("author: Ken Johnston\n", "author: Ken Johnston\nsource: https://example.org/case?id=1&doc=54\n"
+    sourced_md = STORY.replace("author: Ada Example\n", "author: Ada Example\nsource: https://example.org/case?id=1&doc=54\n"
                                "source_title: Example v. Example: the court's order <2023>\n", 1)
     sourced = bc.render_post(bc.parse_text(sourced_md, path="2026-09-a-test-story.md"))
     box = re.search(box_re, sourced, re.S)

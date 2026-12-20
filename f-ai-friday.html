@@ -11,6 +11,10 @@
   <meta property="og:description" content="100 real AI failures with primary sources. One per day. Each carries the gate that would have caught it.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://www.aigovops-foundation.com/images/founders.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="#F-AI-Friday — 100 Verified AI-Harm Cases">
+  <meta name="twitter:description" content="100 real AI failures with primary sources. One per day. Each carries the gate that would have caught it.">
+  <meta name="twitter:image" content="https://www.aigovops-foundation.com/images/founders.jpg">
   <!-- M6b garden-warm skin (shared system) -->
   <link rel="stylesheet" href="/fonts/fonts.css?v=20261119a" />
   <link rel="stylesheet" href="css/garden.css?v=20261119a" />
@@ -89,6 +93,24 @@
     }
   </style>
 <script defer src="https://wajo.ai/widget/loader.js" data-wajo-widget="29bf697e-e4df-45fa-9b6f-1445de323fbf"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "@id": "https://www.aigovops-foundation.com/f-ai-friday.html",
+    "url": "https://www.aigovops-foundation.com/f-ai-friday.html",
+    "name": "#F-AI-Friday — 100 Verified AI-Harm Cases",
+    "description": "100 verified, source-cited AI-harm incidents. Each one carries the gate that would have caught it. From the AiGovOps Foundation.",
+    "inLanguage": "en",
+    "isPartOf": {
+      "@id": "https://www.aigovops-foundation.com/#website"
+    },
+    "publisher": {
+      "@id": "https://www.aigovops-foundation.com/#organization"
+    },
+    "relatedLink": "https://www.aigovops-foundation.com/cases.html"
+  }
+  </script>
   </head>
 <body>
   <a href="#main-content" class="skip-link" style="position:absolute;left:-9999px">Skip to main content</a>
@@ -102,7 +124,7 @@
   <header>
     <div class="tag">#F-AI-Friday</div>
     <h1>100 verified AI-harm cases.<br>Each one carries the gate that would have caught it.</h1>
-    <p>A daily rotation through real, source-cited AI failures from 1999 to 2025. Part of <a href="library.html" style="color:#1F5E3A">the Library</a>; the café's level-100 hour starts at VH-001.</p>
+    <p>A daily rotation through real, source-cited AI failures from 1999 to 2025. Part of <a href="library.html" style="color:#1F5E3A">the Library</a>; the café's level-100 hour starts at VH-001. Every case also has <a href="cases.html" style="color:#1F5E3A">its own page, sorted by domain</a>.</p>
     <div class="stats" id="stats"></div>
   </header>
   <main id="main-content">
@@ -127,7 +149,7 @@
         <option value="1">Yes, earned</option>
       </select>
     </div>
-    <div id="content"></div>
+    <div id="content"><noscript><p>This view needs JavaScript. All 100 cases are also <a href="cases.html">listed by domain, one page each</a>.</p></noscript></div>
   </main>
   <footer>
     <p>Ship safe AI — never unsafe AI: get to yes, stay at yes, recover to yes. Prove it in ten minutes.</p>
@@ -195,6 +217,7 @@
           <ul class="framework-list">${frameworks}</ul>
           <h3>Primary &amp; supporting sources</h3>
           <ol class="source-list">${sources}</ol>
+          <p><a href="cases/${String(c.id).toLowerCase()}.html">Open ${c.id} as its own page</a></p>
         </div>`;
     }
 

@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-28T07:04:37Z",
+  "updated": "2026-12-19T07:03:48Z",
   "feed_health": {
     "bob": {
       "ok": true,
@@ -16,82 +16,82 @@
   },
   "bob": [
     {
-      "title": "One unchecked compute transfer can turn an AI program into an export-control incident. ENGLISH Problem: Models/weights, chips, com...",
-      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7532202302665830401-uJwp",
-      "date": "Fri, 27 Nov 2026 22:02:51 GMT",
-      "summary": "One unchecked compute transfer can turn an AI program into an export-control incident. ENGLISH Problem: Models/weights, chips, compute, datasets, customers and end uses change. Name-only screening misses ownership, destination and purpose. Solution: Classify controlled items, inc",
+      "title": "Problem: Generic risk scores miss systemic public-interest impact. Solution: PIIT-as-Code triggers at: essential-service reach≥10k...",
+      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7539812457050038274-FS7B",
+      "date": "Fri, 18 Dec 2026 22:02:53 GMT",
+      "summary": "Problem: Generic risk scores miss systemic public-interest impact. Solution: PIIT-as-Code triggers at: essential-service reach≥10k/day|outage≥30m; vulnerable exposure≥1k|≥5% cohort; democratic participation impact≥1% local eligible participants; amplification≥3 systems; geography",
       "image": null,
       "author": "Bob Rapp"
     },
     {
-      "title": "GETTING TO YES: Risk should escalate with human impact, not only with technical confidence. PROBLEM A high-confidence output can s...",
-      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7531975630909997057-N129",
-      "date": "Fri, 27 Nov 2026 07:02:08 GMT",
-      "summary": "GETTING TO YES: Risk should escalate with human impact, not only with technical confidence. PROBLEM A high-confidence output can still create unacceptable consequences in housing, employment, healthcare, education, benefits, safety or liberty. SOLUTION Implement Agent Human-Impac",
+      "title": "A recall triggered by a model still has to name a human who decided it. Problem: anomaly detection on lab and complaint data surfa...",
+      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-events-events-calendar-activity-7539782396414607362-B-8u",
+      "date": "Fri, 18 Dec 2026 20:03:26 GMT",
+      "summary": "A recall triggered by a model still has to name a human who decided it. Problem: anomaly detection on lab and complaint data surfaces contamination signals, and the recall decision escalates faster than the evidence packet that supports it. Solution: require a verified sample cha",
       "image": null,
       "author": "Bob Rapp"
     },
     {
-      "title": "Who gets throttled, and why? When AI decides who is a bot, every decision needs provenance, limits, and a human stop. Problem / ال...",
-      "link": "https://www.linkedin.com/posts/bobrapp_who-gets-throttled-and-why-when-ai-decides-activity-7531839707463196673-STvE",
-      "date": "Thu, 26 Nov 2026 22:02:01 GMT",
-      "summary": "Who gets throttled, and why? When AI decides who is a bot, every decision needs provenance, limits, and a human stop. Problem / المشكلة: Bot-mitigation can misclassify real people. Solution / الحل: use signed reason codes, request-origin attestation, purpose-limited retention, ti",
+      "title": "A route optimiser that ignores a matatu stage has not seen the road. Problem: transit and dispatch models route people through cor...",
+      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-events-events-calendar-activity-7539600837069824000-XTMy",
+      "date": "Fri, 18 Dec 2026 08:01:59 GMT",
+      "summary": "A route optimiser that ignores a matatu stage has not seen the road. Problem: transit and dispatch models route people through corridors nobody surveyed for lighting, flooding or harassment, and safety reports never feed back. Solution: layer verified safety reports onto every ro",
       "image": null,
       "author": "Bob Rapp"
     },
     {
-      "title": "At healthcare AI meetups: override counts are not quality metrics. Problem: totals hide reason, subgroup, workflow and safety impa...",
-      "link": "https://www.linkedin.com/posts/bobrapp_at-healthcare-ai-meetups-override-counts-activity-7531613117177458688-SdIe",
-      "date": "Thu, 26 Nov 2026 07:01:38 GMT",
-      "summary": "At healthcare AI meetups: override counts are not quality metrics. Problem: totals hide reason, subgroup, workflow and safety impact. Solution: code reasons; compare subgroup/workflow patterns; close feedback; escalate clusters to safety review; name clinician/governance owners.",
+      "title": "🚀 Your agent remembers last month. Who governs that memory? 🇨🇳 智能体还记得上月对话。谁来治理？ Problem: Memory can retain personal details and sta...",
+      "link": "https://www.linkedin.com/posts/bobrapp_your-agent-remembers-last-month-who-governs-activity-7539585731963293697-NRTl",
+      "date": "Fri, 18 Dec 2026 07:01:57 GMT",
+      "summary": "🚀 Your agent remembers last month. Who governs that memory? 🇨🇳 智能体还记得上月对话。谁来治理？ Problem: Memory can retain personal details and stale instructions. Solution: Purpose-tag entries; set retention; show users memory; propagate deletion to sessions, summaries and caches. Summary: Gove",
       "image": null,
       "author": "Bob Rapp"
     },
     {
-      "title": "AI audits need independence. Problem/Solution/Summary: Separate delivery/audit; rotate lead ≤3y; no self-review; declare conflicts...",
-      "link": "https://www.linkedin.com/posts/bobrapp_ai-audits-need-independence-problemsolution-activity-7531477457145667584-cGEG",
-      "date": "Wed, 25 Nov 2026 22:02:34 GMT",
-      "summary": "AI audits need independence. Problem/Solution/Summary: Separate delivery/audit; rotate lead ≤3y; no self-review; declare conflicts/cooling-off; oversee firms/non-audit work. Attest each engagement; monitor continuously; retain crypto-auditable immutable evidence; test rollback/qu",
+      "title": "An AI message can sound perfect, and still be unauthorized. PROBLEM | Customer, regulator and incident messages need explainable,...",
+      "link": "https://www.linkedin.com/posts/bobrapp_an-ai-message-can-sound-perfect-and-still-activity-7539449935868633088-rLHB",
+      "date": "Thu, 17 Dec 2026 22:02:21 GMT",
+      "summary": "An AI message can sound perfect, and still be unauthorized. PROBLEM | Customer, regulator and incident messages need explainable, provenance-bound review and refusal receipts. SOLUTION | Bind claims to evidence; log model/version/reviewer/time; monitor continuously; preserve cryp",
       "image": null,
       "author": "Bob Rapp"
     },
     {
-      "title": "You cannot answer a deletion request with “we would have to retrain the model.” Problem: Agent data spans session memory, rolling...",
-      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7531250873889648641-30xL",
-      "date": "Wed, 25 Nov 2026 07:02:12 GMT",
-      "summary": "You cannot answer a deletion request with “we would have to retrain the model.” Problem: Agent data spans session memory, rolling summaries, embeddings, caches, fine-tuning corpora, evaluation fixtures and logs. Deleting the primary store ≠ fulfillment. Solution: Bind a resolvabl",
+      "title": "A model retired without notice leaves decisions stranded mid-air. Problem: providers deprecate model versions on their own schedul...",
+      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-events-events-calendar-activity-7539419586702544897-xNZE",
+      "date": "Thu, 17 Dec 2026 20:01:45 GMT",
+      "summary": "A model retired without notice leaves decisions stranded mid-air. Problem: providers deprecate model versions on their own schedule, and decisions relying on that version lose their ability to be reproduced or explained. Solution: require a retirement notice period, a reproducibl",
       "image": null,
       "author": "Bob Rapp"
     },
     {
-      "title": "At healthcare meetups, ask: did clinical AI change who waits, gets referred, or receives care? PROBLEM/SOLUTION",
-      "link": "https://www.linkedin.com/posts/bobrapp_at-healthcare-meetups-ask-did-clinical-activity-7531115165644419072-uC7d",
-      "date": "Tue, 24 Nov 2026 22:02:57 GMT",
-      "summary": "At healthcare meetups, ask: did clinical AI change who waits, gets referred, or receives care? PROBLEM/SOLUTION | PROBLÈME/SOLUTION Track group-level waits, referral completion, service availability, and missingness. Name a human owner; enable patient/clinician escalation; contin",
+      "title": "legendary buy it today",
+      "link": "https://www.linkedin.com/posts/bobrapp_legendary-buy-it-today-activity-7539413823066128387-o6Rf",
+      "date": "Thu, 17 Dec 2026 19:38:51 GMT",
+      "summary": "legendary buy it today",
       "image": null,
       "author": "Bob Rapp"
     },
     {
-      "title": "“Everyone owns AI governance” often means no one can stop the system. Problem: In healthcare, deployment, model change, exceptions...",
-      "link": "https://www.linkedin.com/posts/bobrapp_everyone-owns-ai-governance-often-means-activity-7530888471587094528-5XXq",
-      "date": "Tue, 24 Nov 2026 07:02:09 GMT",
-      "summary": "“Everyone owns AI governance” often means no one can stop the system. Problem: In healthcare, deployment, model change, exceptions and stop decisions can drift between model owners, platform teams, legal and clinical/business units. Solution: Name one accountable executive with a",
+      "title": "A pump that fails silently is a public health event. Problem: failure prediction ranks water points for repair, and the ranking be...",
+      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-events-events-calendar-activity-7539238527717261312-jk-9",
+      "date": "Thu, 17 Dec 2026 08:02:17 GMT",
+      "summary": "A pump that fails silently is a public health event. Problem: failure prediction ranks water points for repair, and the ranking becomes a queue that leaves low-visibility points dry for months. Solution: publish the ranking inputs and a maximum acceptable days-without-service per",
       "image": null,
       "author": "Bob Rapp"
     },
     {
-      "title": "Massimo Re Ferrè a legend and a gentleman don’t miss",
-      "link": "https://www.linkedin.com/posts/bobrapp_massimo-re-ferr%C3%A8-a-legend-and-a-gentleman-activity-7530815623635845122-pPQL",
-      "date": "Tue, 24 Nov 2026 02:12:40 GMT",
-      "summary": "Massimo Re Ferrè a legend and a gentleman don’t miss",
+      "title": "Level Up | Healthcare Meetups An untrusted clinical alert is a safety hazard. Problem: Low precision and alert volume fuel fatigue...",
+      "link": "https://www.linkedin.com/posts/bobrapp_level-up-healthcare-meetups-an-untrusted-activity-7539223128657408001-Ac7p",
+      "date": "Thu, 17 Dec 2026 07:01:06 GMT",
+      "summary": "Level Up | Healthcare Meetups An untrusted clinical alert is a safety hazard. Problem: Low precision and alert volume fuel fatigue; overrides are safety data. Solution/Summary: Clinicians scope alerts and approve/version thresholds. Review precision and overrides quarterly; measu",
       "image": null,
       "author": "Bob Rapp"
     },
     {
-      "title": "An AI incident needs a founder-level escalation ladder, not hope. Problem / Problème: Without severity thresholds, named human own...",
-      "link": "https://www.linkedin.com/posts/bobrapp_an-ai-incident-needs-a-founder-level-escalation-activity-7530752701232701440-dUF8",
-      "date": "Mon, 23 Nov 2026 22:02:39 GMT",
-      "summary": "An AI incident needs a founder-level escalation ladder, not hope. Problem / Problème: Without severity thresholds, named human owners, scoped authority, and response SLAs, harm compounds. Sans ces garde-fous, le risque augmente. Solution / Solution: Monitor continuously / surveil",
+      "title": "Two authoritative sources disagree. Beacon must not average legal/policy duties. Problem: missing source/time/jurisdiction/scope....",
+      "link": "https://www.linkedin.com/posts/bobrapp_two-authoritative-sources-disagree-beacon-activity-7539087575173742592-lb3G",
+      "date": "Wed, 16 Dec 2026 22:02:27 GMT",
+      "summary": "Two authoritative sources disagree. Beacon must not average legal/policy duties. Problem: missing source/time/jurisdiction/scope. Solution: tag claims; detect conflicts; show sources side-by-side; preserve immutable cryptographically auditable evidence; require named human adjudi",
       "image": null,
       "author": "Bob Rapp"
     }

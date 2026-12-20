@@ -1,0 +1,32 @@
+.council { margin: 0; line-height: 1.55; }
+.council-width { width: min(76rem, calc(100% - 2rem)); margin-inline: auto; }
+.council-hero { padding: 2.5rem 0 1.75rem; background: var(--garden-deep-cream); }
+.council h1, .council h2, .council h3 { color: var(--garden-charcoal); line-height: 1.15; }
+.council h1 { margin: .35rem 0; font-size: clamp(2.5rem, 6vw, 4rem); }
+.council h2 { font-size: 1.8rem; }
+.council h3 { font-size: 1.3rem; }
+.council .eyebrow, .council-status { font: 600 .8rem/1.4 var(--wc-mono); color: var(--garden-green-ink); }
+.council .eyebrow { text-transform: uppercase; letter-spacing: .12em; }
+.council section { padding: .4rem 0 1.5rem; }
+.council a { color: var(--garden-green-ink); text-decoration: underline; }
+.council :focus-visible { outline: 2px solid var(--garden-green-ink); outline-offset: 3px; }
+.council-skip { position: absolute; z-index: 1; top: .5rem; left: .5rem; padding: .5rem; background: var(--garden-cream); }
+.council-skip:not(:focus) { clip-path: inset(50%); }
+.council-intro { max-width: 62ch; }
+.council .verdict { display: inline-block; padding: .25rem .8rem; border-radius: var(--wc-r-pill); background: var(--garden-deep-cream); color: var(--garden-green-ink); font-size: 1.15rem; font-weight: 700; text-transform: capitalize; }
+.council [data-verdict="change"] { color: var(--garden-orange-ink); }
+.council-vote { margin-inline-start: .65rem; }
+.council-meta { font-size: .875rem; }
+.council article { margin-bottom: .85rem; padding: 1rem 1.2rem; border: 1px solid var(--garden-line); border-radius: var(--wc-r-card); background: #fff; }
+.council article h3 { margin: 0; }
+.council article p { max-width: 76ch; }
+.council article, .council #council-record, .council-annex { overflow-wrap: anywhere; }
+.council-annex { margin-bottom: 1rem; }
+.council-annex > summary, .council article > details > summary { font-weight: 700; }
+.council .clause-text { white-space: pre-line; }
+.council summary { cursor: pointer; }
+.council summary h3 { display: inline; }
+.council pre { white-space: pre-wrap; overflow-wrap: anywhere; padding: .75rem; background: var(--garden-cream); border-radius: .4rem; }
+.council code { overflow-wrap: anywhere; }
+.council .ledger-entry { padding-bottom: .7rem; border-bottom: 1px solid var(--garden-line); }
+.council footer { border-top: 1px solid var(--garden-line); padding-block: 1rem; }

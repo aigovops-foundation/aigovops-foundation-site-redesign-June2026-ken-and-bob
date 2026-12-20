@@ -9,8 +9,7 @@
 ## Test results
 - 🧪 Unit v1: 29/29
 - 🧪 Unit v3: X/118
-- ♿ Accessibility: 85/85
-- 🌍 i18n: X/Y   <!-- paste the suite's own tail; it prints the total, so do not hardcode it -->
+- ♿ Accessibility: X/Y   <!-- paste the suite's own tail; it prints the total, so do not hardcode it -->
 - 🐒 Chaos: 14/14
 - 📄 Docs: X/X
 
@@ -19,7 +18,7 @@
 ## Notes for reviewers
 
 ## Checklist
-- [ ] `bash scripts/cloud-mary.sh --unit --a11y --i18n --chaos --docs` passes locally
+- [ ] `bash scripts/cloud-mary.sh --unit --a11y --chaos --docs` passes locally
 - [ ] No secrets in code
 - [ ] WCAG touch targets ≥ 44px on new interactive elements
 - [ ] New pages added to `sitemap.xml`

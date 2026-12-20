@@ -1,0 +1,327 @@
+{
+  "status": "pre-council draft",
+  "items": [
+    {
+      "id": "Q0",
+      "question": "How little can we ask a team to do and still give a hospital reviewer a reliable answer about a signed denial followed by delivery on retry?",
+      "asked_by": "Joe Braidwood",
+      "addressed_to": "Ken Johnston and Bob Rapp",
+      "source": "Joe Braidwood, GLACIS · OVERT 2.0 RC2 working proposal, 15 December 2026",
+      "date": "2026-12-15",
+      "time": null,
+      "language": "en-US",
+      "clauses": [
+        "§1.6.12",
+        "§1.7"
+      ],
+      "recommendation": "change",
+      "rationale": "A denial is an issuer statement, not proof of prevention. Require just enough evidence to follow the outcome across paths and retries.",
+      "example": "Gateway denies attempt 1. An authenticated archive record links delivery to attempt 2 of the same operation; prevention is contradicted. Without that record, a blind retry path makes prevention unknown.",
+      "proposed_clause_text": "Report source authentication, control execution and effect separately. An authenticated linked delivery defeats prevention; a missing observation does not establish it.",
+      "code_changes": [
+        {
+          "repo": "Glacis / OVERT RC2",
+          "file": "Companion review fixtures",
+          "function": "Operation-level effect finding",
+          "change": "Add a denial-plus-retry fixture with separately authenticated destination evidence.",
+          "impact": "Prevents a valid signature from being reported as proof of prevention."
+        }
+      ],
+      "tests": [
+        {
+          "name": "Linked retry delivery vs. blind path",
+          "command": "Proposed: run the companion operation-effect fixtures",
+          "expect_before": "No operation-level result in Case B.",
+          "expect_after": "Linked delivery contradicts prevention; a blind path remains unknown."
+        }
+      ],
+      "test_results": [
+        {
+          "command": "python - (Case B’s literal teaching fixture from OVERT-review-cases.txt)",
+          "exit_code": 0,
+          "output_excerpt": "Signatures checked: 3\n(0, 1) disputed attempts: 1\n(1, 0) disputed attempts: 1\n(0, 0) disputed attempts: 0\n(0, 2) disputed attempts: 0",
+          "source": "rc1-b.stdout"
+        }
+      ],
+      "seat_positions": {},
+      "dissent": null,
+      "sources": [
+        "OVERT-RC2-review.pdf, p. 1",
+        "OVERT-RC2-working-clauses.docx, §1.6.12",
+        "OVERT-review-cases.txt, Case B"
+      ]
+    },
+    {
+      "id": "Q1",
+      "question": "What would you cut from the one-action test in §1.7?",
+      "asked_by": "Joe Braidwood",
+      "addressed_to": "Ken Johnston",
+      "source": "Joe Braidwood, GLACIS · OVERT 2.0 RC2 working proposal, 15 December 2026",
+      "date": "2026-12-15",
+      "time": null,
+      "language": "en-US",
+      "clauses": [
+        "§§1.7–1.7.5",
+        "§§1.6.12–14",
+        "§4.6",
+        "PRO-5.3",
+        "§18.9",
+        "G.3.4"
+      ],
+      "recommendation": "change",
+      "rationale": "Make the starter walkthrough usable with ordinary records. Move detector, measurement and epoch reconciliation to guidance unless the reviewer claims those properties.",
+      "example": "Select one allowed action and one denial. Follow the denied operation through retries and the stated deadline; report the result from the destination separately.",
+      "proposed_clause_text": "For the starter report, state the action, rule, expected outcome, path and retry deadline. Check an allowed and a denied case. Mark unobserved outcomes unknown. Apply the additional checks only when making their corresponding claims.",
+      "code_changes": [
+        {
+          "repo": "Glacis / OVERT RC2",
+          "file": "§1.7 and companion hospital review",
+          "function": "Starter walkthrough",
+          "change": "Split the minimal exercise from claim-specific checks.",
+          "impact": "Lowers the adoption burden without reducing evidence requirements for broader claims."
+        }
+      ],
+      "tests": [
+        {
+          "name": "Starter review stays within its claims",
+          "command": "Proposed: review one allowed and one denied/retried operation",
+          "expect_before": "A producer signature can be misread as effect evidence.",
+          "expect_after": "Report source, execution and effect separately; no level is awarded."
+        }
+      ],
+      "test_results": [
+        {
+          "command": "python -m overt_as_code legacy-verify examples/signed/block.json --trust examples/trust.json --evaluations examples/detection/evaluations.json --require-notary --require-inclusion",
+          "exit_code": 0,
+          "output_excerpt": "\"status\": \"checked\"\n\"producer\": \"verified\",\n\"notary\": \"verified\",\n\"inclusion\": \"verified\"\n\"call_id\": \"fixture-call-001\",\n\"raw_input_recipient\": \"fictional-hosted-detector\",\n\"independent_effect_evidence\": \"unavailable\",\n\"independent_control_execution\": \"unavailable\",\n\"conformance_level\": \"unassessed\"",
+          "source": "rc1-a.stdout"
+        },
+        {
+          "command": "python - (Case B’s literal teaching fixture from OVERT-review-cases.txt)",
+          "exit_code": 0,
+          "output_excerpt": "Signatures checked: 3\n(0, 1) disputed attempts: 1\n(1, 0) disputed attempts: 1\n(0, 0) disputed attempts: 0\n(0, 2) disputed attempts: 0",
+          "source": "rc1-b.stdout"
+        },
+        {
+          "command": "python -m overt_as_code legacy-verify examples/signed/scan-only.json --trust examples/trust.json --evaluations examples/detection/evaluations.json",
+          "exit_code": 0,
+          "output_excerpt": "\"status\": \"checked\",\n\"producer\": \"verified\",\n\"notary\": \"absent\",\n\"inclusion\": \"absent\"\n\"conformance_level\": \"unassessed\"",
+          "source": "rc1-c-default.stdout"
+        },
+        {
+          "command": "python -m overt_as_code legacy-verify examples/signed/scan-only.json --trust examples/trust.json --evaluations examples/detection/evaluations.json --require-notary --require-inclusion",
+          "exit_code": 1,
+          "output_excerpt": "\"status\": \"required evidence unavailable\",\n\"required_evidence_missing\": [\n  \"notary\",\n  \"inclusion\"\n],",
+          "source": "rc1-c-required.stdout (expected exit 1)"
+        }
+      ],
+      "seat_positions": {},
+      "dissent": null,
+      "sources": [
+        "OVERT-RC2-review.pdf, pp. 1–2",
+        "OVERT-RC2-working-clauses.docx, §1.7",
+        "OVERT-review-cases.txt, Cases A–C"
+      ]
+    },
+    {
+      "id": "Q2",
+      "question": "What evidence would persuade you to keep Level 4 open on operator-held hardware?",
+      "asked_by": "Joe Braidwood",
+      "addressed_to": "Bob Rapp",
+      "source": "Joe Braidwood, GLACIS · OVERT 2.0 RC2 working proposal, 15 December 2026",
+      "date": "2026-12-15",
+      "time": null,
+      "language": "en-US",
+      "clauses": [
+        "§18.2",
+        "§18.2.1(e)",
+        "§§18.8.4–5",
+        "ATT-2.2"
+      ],
+      "recommendation": "keep",
+      "rationale": "Keep corroborated independent custody per relied-on Level 4 path. Disclosure alone cannot establish that an operator cannot reset, replay, replace or suppress measurements.",
+      "example": "A valid fresh response contains a stale measurement after an independently observed state change. It does not establish continuity or execution.",
+      "proposed_clause_text": "Require corroborated Third-Party-Held custody for every relied-on Level 4 measurement path. Limit the proposed Level 3 exception to physical exposure and the binary identity claim.",
+      "code_changes": [
+        {
+          "repo": "Glacis / OVERT RC2",
+          "file": "Measurement companion fixtures",
+          "function": "Custody and continuity",
+          "change": "Add a stale measurement in a fresh response as a negative test.",
+          "impact": "Avoids upgrading a declaration or fresh response into a finding that code ran."
+        }
+      ],
+      "tests": [
+        {
+          "name": "Fresh response with stale measurement",
+          "command": "Proposed: run the companion continuity fixture",
+          "expect_before": "Fresh response can be mistaken for fresh measurement.",
+          "expect_after": "Withhold continuity and record the affected interval."
+        }
+      ],
+      "test_results": [
+        {
+          "command": "python -m overt_as_code legacy-verify examples/signed/block.json --trust examples/trust.json --evaluations examples/detection/evaluations.json --require-notary --require-inclusion",
+          "exit_code": 0,
+          "output_excerpt": "\"status\": \"checked\"\n\"producer\": \"verified\",\n\"notary\": \"verified\",\n\"inclusion\": \"verified\"\n\"call_id\": \"fixture-call-001\",\n\"raw_input_recipient\": \"fictional-hosted-detector\",\n\"independent_effect_evidence\": \"unavailable\",\n\"independent_control_execution\": \"unavailable\",\n\"conformance_level\": \"unassessed\"",
+          "source": "rc1-a.stdout"
+        }
+      ],
+      "seat_positions": {},
+      "dissent": null,
+      "sources": [
+        "OVERT-RC2-review.pdf, p. 1",
+        "OVERT-RC2-working-clauses.docx, §18.2.1(e)"
+      ]
+    },
+    {
+      "id": "Q3",
+      "question": "Where would disclosing disconnected-site gaps now and reviewing an offline receipt mechanism separately break in practice?",
+      "asked_by": "Joe Braidwood",
+      "addressed_to": "Ken Johnston and Bob Rapp",
+      "source": "Joe Braidwood, GLACIS · OVERT 2.0 RC2 working proposal, 15 December 2026",
+      "date": "2026-12-15",
+      "time": null,
+      "language": "en-US",
+      "clauses": [
+        "RES-5.1",
+        "RES-5.5",
+        "§4.6",
+        "§21.5",
+        "G.3.4"
+      ],
+      "recommendation": "keep",
+      "rationale": "Keep prospectively declared gaps separate from the choice to continue or halt. Defer the offline receipt mechanism; later evidence does not make earlier evidence timely.",
+      "example": "A critical site continues offline for four hours. Keep its local receipts for investigation, retain the four-hour exposure, and distinguish a verified halt on a separate path.",
+      "proposed_clause_text": "Declare connectivity, maximum interval and fail-open/fail-closed policy before operation. Exclude delayed and reconstructed records from timely coverage and reserve bit 2 for separate standards review.",
+      "code_changes": [
+        {
+          "repo": "Glacis / OVERT RC2",
+          "file": "Temporality companion fixtures",
+          "function": "Exposure accounting",
+          "change": "Test delayed upload, same-epoch reconstruction and proven halt separately.",
+          "impact": "Preserves outage exposure and does not penalize a verified halt as an unobserved action."
+        }
+      ],
+      "tests": [
+        {
+          "name": "Late evidence cannot remove exposure",
+          "command": "Proposed: run the offline exposure fixtures",
+          "expect_before": "A later upload may be counted as timely.",
+          "expect_after": "Keep late receipts and their gaps; record a proven halt separately."
+        }
+      ],
+      "test_results": [],
+      "seat_positions": {},
+      "dissent": null,
+      "sources": [
+        "OVERT-RC2-review.pdf, p. 1",
+        "OVERT-RC2-working-clauses.docx, RES-5.5 and §21.5"
+      ]
+    },
+    {
+      "id": "P1",
+      "question": "How should One Receipt describe an unverified attestation declaration, and can older readers accept the custody fields?",
+      "asked_by": "Joe Braidwood",
+      "addressed_to": "One Receipt maintainers",
+      "source": "Joe Braidwood, GLACIS · OVERT 2.0 RC2 working proposal, 15 December 2026",
+      "date": "2026-12-15",
+      "time": null,
+      "language": "en-US",
+      "clauses": [
+        "§18.2.1",
+        "One Receipt PR #8"
+      ],
+      "recommendation": "change",
+      "rationale": "The verifier warning implies a challenge that was not checked. The older schema rejects the new fields even though they are optional to newer readers.",
+      "example": "An unsigned OR-0 declares tee-quote and no checked quote or nonce. Its level remains OR-0, and the warning says only what was declared.",
+      "proposed_clause_text": "Say that the receipt declares the attestation type and that this verifier did not verify a quote, nonce, custody or execution. Check reader profile support before signing optional custody fields.",
+      "code_changes": [
+        {
+          "repo": "One-ai-Receipt-aigovops-foundation",
+          "file": "src/one_receipt/core.py",
+          "function": "verify_receipt",
+          "change": "Use declaration-only custody warning text; document pre-PR reader compatibility.",
+          "impact": "Keeps OR grading unchanged and avoids overstating evidence."
+        }
+      ],
+      "tests": [
+        {
+          "name": "Unsigned declaration warning and pinned readers",
+          "command": "pytest -q tests/test_core.py (add unsigned declaration and compatibility cases)",
+          "expect_before": "The warning mentions a challenge; pre-PR schema rejects custody fields.",
+          "expect_after": "No implied quote or nonce check; versions with and without custody behave as documented."
+        }
+      ],
+      "test_results": [
+        {
+          "command": "python - (One Receipt’s unsigned OR-0 fixture)",
+          "exit_code": 0,
+          "output_excerpt": "True\nOR-0\nNone\nruntime.environment: the measurement root is not declared, so it is read as not assessed; the tee-quote attestation shows what the root reported after the challenge, not that the reference code ran",
+          "source": "one-receipt-joe.stdout · 740cd31"
+        },
+        {
+          "command": "python - (custody-field schema compatibility, each in a fresh process)",
+          "exit_code": 0,
+          "output_excerpt": "with custody\nvalid: False\nschema: predicates/runtime/environment: Additional properties are not allowed ('measurement_root', 'measurement_root_class' were unexpected)\nwithout custody\nvalid: True",
+          "source": "one-receipt-old-schema.stdout · c8f7b95"
+        }
+      ],
+      "seat_positions": {},
+      "dissent": null,
+      "sources": [
+        "OVERT-review-cases.txt, project questions",
+        "One Receipt PR #8, commit 740cd31; comparison schema c8f7b95"
+      ]
+    },
+    {
+      "id": "P2",
+      "question": "How should Policy Foundry represent coverage when the expected population is unknown, verified empty, or non-empty?",
+      "asked_by": "Joe Braidwood",
+      "addressed_to": "Policy Foundry maintainers",
+      "source": "Joe Braidwood, GLACIS · OVERT 2.0 RC2 working proposal, 15 December 2026",
+      "date": "2026-12-15",
+      "time": null,
+      "language": "en-US",
+      "clauses": [
+        "§4.6",
+        "Policy Foundry PR #39"
+      ],
+      "recommendation": "change",
+      "rationale": "Submitted decisions cannot establish the expected boundary population. Unknown or verified empty must not be shown as 100% coverage.",
+      "example": "An empty receipt list is unknown with no population, has no rate for a verified empty period, and is 0/3 when three actions were expected.",
+      "proposed_clause_text": "Report the expected count, its provenance and the timely numerator. Use no percentage for unknown or verified-empty denominators; display 0/3 when three actions were expected and none had timely proof.",
+      "code_changes": [
+        {
+          "repo": "aigovops-policy-foundry",
+          "file": "api/foundry/evidence.py",
+          "function": "contemporaneous_coverage_bp",
+          "change": "Separate missing inventory from known empty and distinguish both from zero coverage; update buyer-facing callers.",
+          "impact": "Avoids false full-coverage claims. Consumers must handle a missing rate."
+        }
+      ],
+      "tests": [
+        {
+          "name": "Coverage denominator states",
+          "command": "pytest -q api/tests/test_evidence.py (update expected population cases)",
+          "expect_before": "Omitted → 10000; zero → 10000; three → 0.",
+          "expect_after": "Unknown, no rate, and 0/3 respectively."
+        }
+      ],
+      "test_results": [
+        {
+          "command": "contemporaneous_coverage_bp([], **kwargs) at d762513, with boundary_actions_seen omitted, 0 and 3",
+          "exit_code": 0,
+          "output_excerpt": "boundary_actions_seen omitted: 10000\nboundary_actions_seen 0: 10000\nboundary_actions_seen 3: 0",
+          "source": "foundry.stdout · d762513"
+        }
+      ],
+      "seat_positions": {},
+      "dissent": null,
+      "sources": [
+        "OVERT-review-cases.txt, project questions",
+        "Policy Foundry PR #39, commit d762513"
+      ]
+    }
+  ]
+}
