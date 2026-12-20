@@ -305,7 +305,7 @@ ok(/plausible\("Rotary check", \{ props:/.test(page), "a check is counted with a
 section("[9] All learning pages");
 [ROTARY, GUIDE, POLICY].forEach((p) => {
   const html = read(p);
-  const scripts = [...html.matchAll(/<script(?![^>]*\bsrc=)(?![^>]*type="application\/json")[^>]*>([\s\S]*?)<\/script>/g)].map((x) => x[1]);
+  const scripts = [...html.matchAll(/<script(?![^>]*\bsrc=)(?![^>]*type="application\/(?:ld\+)?json")[^>]*>([\s\S]*?)<\/script>/g)].map((x) => x[1]);
   let bad = "";
   scripts.forEach((code, i) => { try { new vm.Script(code); } catch (e) { bad = "script " + i + ": " + e.message; } });
   ok(!bad, p + ": every inline script parses" + (bad ? " (" + bad + ")" : ""));
@@ -600,7 +600,7 @@ section("[15] Resource guide");
   ok(/Created using AI tools/.test(rg) && /isn't an endorsement/.test(rg), "carries the AI disclosure and says a listing isn't an endorsement");
   ok(!/innerHTML/.test(rg) && /box\.textContent = /.test(rg), "the next meeting (third-party text) is shown with textContent, never innerHTML");
   ok(/\^https:\\\/\\\/\(luma\\\.com\|lu\\\.ma\)\\\//.test(rg), "the next-meeting link must be a Luma URL");
-  const scripts = [...rg.matchAll(/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/g)].map((x) => x[1]);
+  const scripts = [...rg.matchAll(/<script(?![^>]*\bsrc=)(?![^>]*type="application\/(?:ld\+)?json")[^>]*>([\s\S]*?)<\/script>/g)].map((x) => x[1]);
   let bad = ""; scripts.forEach((code) => { try { new vm.Script(code); } catch (e) { bad = e.message; } });
   ok(!bad, "every inline script parses" + (bad ? " (" + bad + ")" : ""));
   ok(!/<b>Next<\/b>/.test(rg) && !/>Register on Luma</.test(rg) && /data-upcoming="/.test(rg),
@@ -619,7 +619,7 @@ section("[16] University AI courses");
      "every program ends in a capstone, and the first one runs through Practice Level 100");
   ok(/not degrees/.test(uc) && /no degree/.test(uc), "says plainly, twice, that these programs are not degrees");
   ok(/class="uc-switch" id="uc-switch"[^>]*hidden/.test(uc), "the program switch starts hidden, so the page is whole without script");
-  const ucScripts = [...uc.matchAll(/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/g)].map((x) => x[1]);
+  const ucScripts = [...uc.matchAll(/<script(?![^>]*\bsrc=)(?![^>]*type="application\/(?:ld\+)?json")[^>]*>([\s\S]*?)<\/script>/g)].map((x) => x[1]);
   let ucBad = ""; ucScripts.forEach((code) => { try { new vm.Script(code); } catch (e) { ucBad = e.message; } });
   ok(!ucBad && !/innerHTML/.test(uc), "the inline script parses and never writes innerHTML" + (ucBad ? " (" + ucBad + ")" : ""));
   const ext = [...uc.matchAll(/<a\s[^>]*href="(https?:[^"]*)"[^>]*>/g)];

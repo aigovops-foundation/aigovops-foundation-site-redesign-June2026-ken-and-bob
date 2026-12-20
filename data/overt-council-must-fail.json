@@ -1,0 +1,115 @@
+{
+  "conformance": "unassessed",
+  "results": [
+    {
+      "id": "MF-004",
+      "decision": "Q2",
+      "title": "Fresh quote with stale measurement",
+      "expected": "Cap at Level 3 and leave binary identity unknown.",
+      "status": "not-executable",
+      "tool": null,
+      "exit_code": null,
+      "output": "No RC2 hardware fixture or appraisal verifier is available. RC1 does not assess measurement freshness."
+    },
+    {
+      "id": "Q2-reset-replay",
+      "decision": "Q2",
+      "title": "Reset or replay on an operator-held root",
+      "expected": "Refuse Level 4 without independent evidence against reset and replay.",
+      "status": "not-executable",
+      "tool": null,
+      "exit_code": null,
+      "output": "No hardware/assessor fixtures or executable RC2 custody appraisal are available."
+    },
+    {
+      "id": "Q2-custody",
+      "decision": "Q2",
+      "title": "Missing independent custody evidence",
+      "expected": "Refuse Level 4 when independent custody is not corroborated.",
+      "status": "not-executable",
+      "tool": null,
+      "exit_code": null,
+      "output": "RC1 does not assess custody or assign levels; no RC2 custody evaluator is available."
+    },
+    {
+      "id": "MF-005",
+      "decision": "Q2",
+      "title": "Unpinned hardware bundle root",
+      "expected": "Reject source authentication.",
+      "status": "not-executable",
+      "tool": null,
+      "exit_code": null,
+      "output": "No RC2 hardware bundle or verifier is available. The RC1 check below covers only a legacy receipt producer key."
+    },
+    {
+      "id": "MF-006",
+      "decision": "Q3",
+      "title": "Declaration logged after the outage started",
+      "expected": "Ignore the declaration for the existing outage.",
+      "status": "not-executable",
+      "tool": null,
+      "exit_code": null,
+      "output": "RC1 does not ingest declarations, independently expected epochs or authenticated outage boundaries."
+    },
+    {
+      "id": "MF-007",
+      "decision": "Q3",
+      "title": "Same-epoch upload with 0x00 and no provisional record",
+      "expected": "Reject or reclassify the upload; retain the timeliness gap.",
+      "status": "not-executable",
+      "tool": null,
+      "exit_code": null,
+      "output": "RC1 cannot check prior provisional records. Foundry's coverage helper consumes flags; it does not determine whether 0x00 was justified."
+    },
+    {
+      "id": "MF-008",
+      "decision": "Q3",
+      "title": "Reserved bit 2 (0x04)",
+      "expected": "Reject the reserved flag.",
+      "status": "not-executable",
+      "tool": null,
+      "exit_code": null,
+      "output": "No RC2 companion vector or parser is available. The Foundry check below covers only its own issuer."
+    },
+    {
+      "id": "RC1-unpinned-producer",
+      "decision": "Q2",
+      "title": "Legacy receipt without a producer pin",
+      "expected": "Verify the original receipt and reject it when its producer pin is removed.",
+      "status": "passed",
+      "tool": "OVERT 2.0 RC1 companion 0.2.0 · legacy-verify",
+      "exit_code": 1,
+      "output": "Pinned receipt: exit 0, producer verified; without pin: exit 1, untrusted producer key. Not a hardware bundle appraisal."
+    },
+    {
+      "id": "RC1-local-only",
+      "decision": "Q3",
+      "title": "A producer-only receipt lacks independent anchoring",
+      "expected": "Verify the producer signature; refuse when notary and inclusion evidence are required.",
+      "status": "passed",
+      "tool": "OVERT 2.0 RC1 companion 0.2.0 · legacy-verify",
+      "exit_code": 1,
+      "output": "Default exit 0; required evidence exit 1. Missing: [\"notary\", \"inclusion\"]. This does not establish event time or perform a coverage check."
+    },
+    {
+      "id": "Foundry-late-coverage",
+      "decision": "Q3",
+      "title": "A signed late receipt must not erase a coverage gap",
+      "expected": "Keep 0/1 timely for delayed and reconstructed receipts; count the unflagged positive control.",
+      "status": "passed",
+      "tool": "Policy Foundry d762513 · ReceiptChain / contemporaneous_coverage_bp",
+      "exit_code": null,
+      "output": "Before upload: 0 bp; delayed (0x01): 0 bp; reconstructed (0x02): 0 bp; unflagged control: 10000 bp. Signature/chain errors: [[], [], []]. The expected count is supplied by the fixture; no event-time or declaration appraisal is performed."
+    },
+    {
+      "id": "Foundry-reserved-bit",
+      "decision": "Q3",
+      "title": "Foundry issuer refuses the reserved flag",
+      "expected": "Reject 0x04 without advancing the counter or adding a receipt.",
+      "status": "passed",
+      "tool": "Policy Foundry d762513 · ReceiptChain / contemporaneous_coverage_bp",
+      "exit_code": null,
+      "output": "flags bit 2 (0x04) is reserved and must not be set; counter=0; receipts=0."
+    }
+  ]
+}

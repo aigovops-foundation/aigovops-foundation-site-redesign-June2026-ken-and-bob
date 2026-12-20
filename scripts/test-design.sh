@@ -70,7 +70,9 @@ for page in "${TOP_PAGES[@]}"; do
     check "garden.css: $page (standalone — token re-point, exempt from link)" "ok"
     continue;;
   esac
-  if grep -Eq 'href="css/garden\.css(\?v=[^"]+)?"' "$REPO/$page"; then
+  # A leading "/" is allowed: 404.html is served at any depth, so its links are
+  # root-absolute (#245).
+  if grep -Eq 'href="/?css/garden\.css(\?v=[^"]+)?"' "$REPO/$page"; then
     check "garden.css: $page" "ok"
   else
     check "garden.css: $page" "no <link> to css/garden.css"

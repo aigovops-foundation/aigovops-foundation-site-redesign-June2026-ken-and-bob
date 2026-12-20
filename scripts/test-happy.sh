@@ -115,7 +115,9 @@ echo ""
 echo "  [Journey 8 — membership wall holds for anonymous visitors]"
 VERIFY_URL="$COMMUNITY/api/auth/verify"
 hdrs=$(curl -s -o /dev/null -D - --max-time "$TIMEOUT" "$VERIFY_URL" 2>/dev/null)
-code=$(echo "$hdrs" | head -1 | grep -o '[0-9][0-9][0-9]' | head -1)
+# The last status line is the server's. Behind an HTTPS proxy, curl prints the
+# proxy's "HTTP/1.1 200 Connection Established" first, which read as an open wall.
+code=$(echo "$hdrs" | grep -E '^HTTP/' | grep -vi 'connection established' | tail -1 | grep -o ' [0-9][0-9][0-9]' | tr -d ' ')
 loc=$(echo "$hdrs" | grep -i '^location:' | tr -d '\r' | awk '{print $2}')
 if [ "$code" = "302" ]; then
   check "auth/verify → 302 (anonymous redirected)" "ok"
