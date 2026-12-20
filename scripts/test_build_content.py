@@ -201,12 +201,20 @@ def main():
     os.remove(story_path)
 
     print("[front matter] a value keeps its own quote marks; only one pair wrapped around all of it comes off")
+    def with_front(line, story=STORY):
+        """`story` with one front matter line set: the line replaces the fixture's own line for that key,
+        or goes in straight after the opening delimiter. It leans on no other line of the fixture. The
+        first version hung the new line on the fixture's author line, so when the author changed it
+        added nothing and these checks read a story that had never been altered."""
+        key = line.split(":", 1)[0]
+        head, body = story.split("\n---\n", 1)
+        head, replaced = re.subn(rf"(?m)^{re.escape(key)}:.*$", lambda m: line, head, count=1)
+        if not replaced:
+            head = head.replace("---\n", "---\n" + line + "\n", 1)
+        return head + "\n---\n" + body
     def front(line):
         """The value parse_text() reads from one front matter line."""
-        key = line.split(":", 1)[0]
-        story = (STORY.replace("title: A test story about gates", line, 1) if key == "title"
-                 else STORY.replace("author: Ken Johnston\n", "author: Ken Johnston\n" + line + "\n", 1))
-        return bc.parse_text(story, path="2026-09-a-test-story.md")[key]
+        return bc.parse_text(with_front(line), path="2026-09-a-test-story.md").get(line.split(":", 1)[0])
     for line, want in (
         # the four rows of aigovops-foundation/aigovops#67: a quote mark of the value's own, at either end
         ('title: "Maybe" is expensive', '"Maybe" is expensive'),
@@ -221,8 +229,8 @@ def main():
     ):
         got = front(line)
         check(f"front matter `{line}` is read as `{want}` (got `{got}`)", got == want)
-    kept = bc.render_post(bc.parse_text(STORY.replace("title: A test story about gates", 'title: "Maybe" is expensive', 1)
-                                        .replace("author: Ken Johnston\n", "author: Ken Johnston\nsource: https://example.org/wiki/I'm-just-sayin'\n", 1),
+    kept = bc.render_post(bc.parse_text(with_front("source: https://example.org/wiki/I'm-just-sayin'",
+                                                   with_front('title: "Maybe" is expensive')),
                                         path="2026-09-a-test-story.md"))
     check("the page title keeps both of the value's own quote marks, escaped", "<title>&quot;Maybe&quot; is expensive" in kept)
     check("the source link keeps the apostrophe its address ends on", '<a href="https://example.org/wiki/I&#x27;m-just-sayin&#x27;"' in kept)
