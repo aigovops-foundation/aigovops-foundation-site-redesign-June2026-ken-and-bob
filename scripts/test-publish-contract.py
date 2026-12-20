@@ -47,6 +47,17 @@ def check(label, ok, detail=""):
         print(f"  ❌  {label}" + (f"\n       → {detail}" if detail else "") + "  ← FAIL")
 
 
+# A post's closing box: the panel between the story and "Back to all posts", headed "Read the …".
+CLOSING_BOX = re.compile(r'<p style="[^"]*">(Read the (?:full article|original source))</p>(.*?)</div>', re.S)
+# …and a link a reader can follow out of it: an href that is neither empty, "#…" nor "javascript:".
+FOLLOWABLE_LINK = re.compile(r'<a\s[^>]*\bhref="(?!#|javascript:)[^"\s]+"', re.I)
+
+
+def linkless_closing_boxes(page_html):
+    """The heading of every closing box in a post that gives the reader nothing to follow."""
+    return [m.group(1) for m in CLOSING_BOX.finditer(page_html) if not FOLLOWABLE_LINK.search(m.group(2))]
+
+
 def main():
     print("\n\U0001f4e6  Publish output contract\n")
     wf = WORKFLOW.read_text(encoding="utf-8")
@@ -285,6 +296,37 @@ def main():
     check("the publish job sets PYTHONDONTWRITEBYTECODE",
           "PYTHONDONTWRITEBYTECODE" in wf,
           "gitignore does not apply to a tracked file, which is how the .pyc survived")
+
+    print("\n  [8] no post ends on a closing box that links nothing")
+    # Until November 2026 all but one page under blog/ ended on a box headed "Read the full article":
+    # "This is an editorial summary. The complete article is published on the AiGovOps Foundation
+    # blog." It linked nothing, the reader was already on that blog, and for a story rendered from
+    # content/stories/ the page WAS the complete article (aigovops-foundation/aigovops#61). The box
+    # lived in the post skeleton, so build_content.py copied it into every story. The skeleton has
+    # none now, and the generator adds a "Read the original source" box only to a story that names
+    # its `source:`. This holds that line for hand-made posts and rendered stories alike.
+    old_box = ('<div style="margin-top:40px"><p style="a">Read the full article</p>\n'
+               '    <p style="b">This is an editorial summary.</p>\n    \n  </div>')
+    check("the check bites: the old box, which linked nothing, is caught",
+          linkless_closing_boxes(old_box) == ["Read the full article"])
+    check("…so is a box whose only link goes nowhere",
+          linkless_closing_boxes(old_box.replace("\n    \n", '\n    <a href="#">Open</a>\n')) == ["Read the full article"])
+    check("…and a box that links its source passes",
+          linkless_closing_boxes(old_box.replace("full article", "original source").replace(
+              "\n    \n", '\n    <a href="https://example.org/case" style="c">Open</a>\n')) == [])
+    blog_pages = sorted((ROOT / "blog").rglob("*.html"))
+    linkless = {}
+    for page in blog_pages:
+        headings = linkless_closing_boxes(page.read_text(encoding="utf-8", errors="replace"))
+        if headings:
+            linkless[page.relative_to(ROOT).as_posix()] = headings
+    check(f"none of the {len(blog_pages)} pages under blog/ has a closing box without a link",
+          not linkless, f"{len(linkless)} page(s): {linkless}")
+    # The generator's own TEMPLATE constant, so this follows the skeleton if it ever moves.
+    skeleton_rel = to_path(consts.get("TEMPLATE", '"blog", "what-is-aigovops.html"'))
+    check(f"the skeleton every story is rendered from ({skeleton_rel}) has no closing box of its own",
+          CLOSING_BOX.search((ROOT / skeleton_rel).read_text(encoding="utf-8")) is None,
+          f"whatever {skeleton_rel} ends on, build_content.py copies into every story")
 
     print(f"\n  {PASS} passed, {FAIL} failed\n")
     return 0 if FAIL == 0 else 1
