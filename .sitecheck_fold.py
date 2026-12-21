@@ -253,7 +253,7 @@ ARTIFACTS = """
 <section class="section" style="background:var(--garden-cream);padding:40px 24px">
   <div class="container" style="max-width:900px">
     <p style="font-size:.72rem;font-weight:700;font-family:'Courier New',monospace;text-transform:uppercase;letter-spacing:.14em;color:var(--garden-green-ink);margin-bottom:10px">Also published</p>
-    <p style="margin:0;color:var(--garden-ink-soft);line-height:1.7"><b>Data Centers, AI &amp; Social Trade-offs</b> — an interactive, source-verified calculator that puts AI&rsquo;s energy, carbon and water costs beside phones, streaming, cars, heating, beef and steel. <a href="https://datacenter-ai-tradeoffs.pplx.app" target="_blank" rel="noopener noreferrer" onclick="if(window.plausible)plausible('Open source: Tradeoffs calculator')">Try the calculator →</a>
+    <p style="margin:0;color:var(--garden-ink-soft);line-height:1.7"><b>Data Centers, AI &amp; Social Trade-offs</b> — an interactive, source-verified calculator that puts AI&rsquo;s energy, carbon and water costs beside phones, streaming, cars, heating, beef and steel. <a href="https://bobrapp.github.io/public-sites/datacenter-ai-tradeoffs/" target="_blank" rel="noopener noreferrer" onclick="if(window.plausible)plausible('Open source: Tradeoffs calculator')">Try the calculator →</a>
     &nbsp;·&nbsp; <b><code>aigovops</code> v4</b> — the self-hostable stack from a clone; <code>up --tier 1</code> is just the gate. <a href="https://github.com/aigovops-foundation/aigovops" target="_blank" rel="noopener">GitHub →</a>
     &nbsp;·&nbsp; Want to help? <a href="community.html#ways-to-contribute">Give time →</a></p>
   </div>
