@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-20T07:04:22Z",
+  "updated": "2026-12-21T07:04:44Z",
   "feed_health": {
     "bob": {
       "ok": true,
@@ -15,6 +15,38 @@
     }
   },
   "bob": [
+    {
+      "title": "Robots near people need a physical-safety envelope—not software trust. / Les robots près des personnes exigent une enveloppe physi...",
+      "link": "https://www.linkedin.com/posts/bobrapp_robots-near-people-need-a-physical-safety-activity-7540536881890103296-7xb8",
+      "date": "Sun, 20 Dec 2026 22:01:29 GMT",
+      "summary": "Robots near people need a physical-safety envelope—not software trust. / Les robots près des personnes exigent une enveloppe physique, pas une confiance logicielle. Problem/Problème: presence errors, excess speed/force, zone intrusion. / erreurs de détection, vitesse/force excess",
+      "image": null,
+      "author": "Bob Rapp"
+    },
+    {
+      "title": "A predictive maintenance model cannot certify an aircraft as airworthy. Problem: health-monitoring tools forecast component failur...",
+      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-events-events-calendar-activity-7540507260549005312-w2FA",
+      "date": "Sun, 20 Dec 2026 20:03:47 GMT",
+      "summary": "A predictive maintenance model cannot certify an aircraft as airworthy. Problem: health-monitoring tools forecast component failure and generate work orders, and a cleared work order is treated as a release even when no licensed engineer inspected the part. Solution: cap the mode",
+      "image": null,
+      "author": "Bob Rapp"
+    },
+    {
+      "title": "An air quality reading is only as good as its last calibration. Problem: monitoring networks blend low-cost sensors with reference...",
+      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-events-events-calendar-activity-7540325654269968384-PO-f",
+      "date": "Sun, 20 Dec 2026 08:02:08 GMT",
+      "summary": "An air quality reading is only as good as its last calibration. Problem: monitoring networks blend low-cost sensors with reference stations, and an uncalibrated node can shift a public alert or hide one. Solution: attach calibration certificate, drift estimate and last service da",
+      "image": null,
+      "author": "Bob Rapp"
+    },
+    {
+      "title": "One model can pass in one place—and silently fail in another. Climate, geography, language and network conditions are part of its...",
+      "link": "https://ae.linkedin.com/posts/bobrapp_one-model-can-pass-in-one-placeand-silently-activity-7540310392288247808-dfmm",
+      "date": "Sun, 20 Dec 2026 07:01:30 GMT",
+      "summary": "One model can pass in one place—and silently fail in another. Climate, geography, language and network conditions are part of its operating envelope. PROBLEM: “Validated” is not portable. SOLUTION: Declare a model/site envelope. Continuously monitor environment and input-distribu",
+      "image": null,
+      "author": "Bob Rapp"
+    },
     {
       "title": "Can we remedy harm today—or are we only promising to? / Czy dziś możemy naprawić szkodę — czy tylko obiecujemy? PROBLEM / PROBLEM...",
       "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7540174799587893248-zVIv",
@@ -60,38 +92,6 @@
       "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-events-events-calendar-activity-7539782396414607362-B-8u",
       "date": "Fri, 18 Dec 2026 20:03:26 GMT",
       "summary": "A recall triggered by a model still has to name a human who decided it. Problem: anomaly detection on lab and complaint data surfaces contamination signals, and the recall decision escalates faster than the evidence packet that supports it. Solution: require a verified sample cha",
-      "image": null,
-      "author": "Bob Rapp"
-    },
-    {
-      "title": "A route optimiser that ignores a matatu stage has not seen the road. Problem: transit and dispatch models route people through cor...",
-      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-events-events-calendar-activity-7539600837069824000-XTMy",
-      "date": "Fri, 18 Dec 2026 08:01:59 GMT",
-      "summary": "A route optimiser that ignores a matatu stage has not seen the road. Problem: transit and dispatch models route people through corridors nobody surveyed for lighting, flooding or harassment, and safety reports never feed back. Solution: layer verified safety reports onto every ro",
-      "image": null,
-      "author": "Bob Rapp"
-    },
-    {
-      "title": "🚀 Your agent remembers last month. Who governs that memory? 🇨🇳 智能体还记得上月对话。谁来治理？ Problem: Memory can retain personal details and sta...",
-      "link": "https://www.linkedin.com/posts/bobrapp_your-agent-remembers-last-month-who-governs-activity-7539585731963293697-NRTl",
-      "date": "Fri, 18 Dec 2026 07:01:57 GMT",
-      "summary": "🚀 Your agent remembers last month. Who governs that memory? 🇨🇳 智能体还记得上月对话。谁来治理？ Problem: Memory can retain personal details and stale instructions. Solution: Purpose-tag entries; set retention; show users memory; propagate deletion to sessions, summaries and caches. Summary: Gove",
-      "image": null,
-      "author": "Bob Rapp"
-    },
-    {
-      "title": "An AI message can sound perfect, and still be unauthorized. PROBLEM | Customer, regulator and incident messages need explainable,...",
-      "link": "https://www.linkedin.com/posts/bobrapp_an-ai-message-can-sound-perfect-and-still-activity-7539449935868633088-rLHB",
-      "date": "Thu, 17 Dec 2026 22:02:21 GMT",
-      "summary": "An AI message can sound perfect, and still be unauthorized. PROBLEM | Customer, regulator and incident messages need explainable, provenance-bound review and refusal receipts. SOLUTION | Bind claims to evidence; log model/version/reviewer/time; monitor continuously; preserve cryp",
-      "image": null,
-      "author": "Bob Rapp"
-    },
-    {
-      "title": "A model retired without notice leaves decisions stranded mid-air. Problem: providers deprecate model versions on their own schedul...",
-      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-events-events-calendar-activity-7539419586702544897-xNZE",
-      "date": "Thu, 17 Dec 2026 20:01:45 GMT",
-      "summary": "A model retired without notice leaves decisions stranded mid-air. Problem: providers deprecate model versions on their own schedule, and decisions relying on that version lose their ability to be reproduced or explained. Solution: require a retirement notice period, a reproducibl",
       "image": null,
       "author": "Bob Rapp"
     }
