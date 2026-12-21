@@ -33,15 +33,22 @@ def main():
         return 2
     key = os.environ.get("POSTIZ_API_KEY")
     integ = os.environ.get("POSTIZ_INTEGRATION_ID")
-    if not key or not integ:
-        print("post_linkedin: POSTIZ_API_KEY / POSTIZ_INTEGRATION_ID not set")
+    if not key:
+        print("post_linkedin: POSTIZ_API_KEY not set")
         return 1
     # the channel's own identifier (linkedin or linkedin-page) sets __type; the old fixed
     # "linkedin-page" was wrong for a personal channel, and the old empty image list sent no picture
-    channels = [c for c in social_post.list_channels(key) if c["id"] == integ]
+    all_channels = social_post.list_channels(key)
+    channels = [c for c in all_channels if integ and c["id"] == integ]
     if not channels:
-        print(f"post_linkedin: Postiz has no channel {integ}")
-        return 1
+        # after a move to another Postiz the saved id is gone: use the one LinkedIn channel there
+        li = [c for c in all_channels if str(c.get("identifier", "")).startswith("linkedin")
+              and not c.get("disabled")]
+        if len(li) != 1:
+            print(f"post_linkedin: no channel {integ or '(none set)'} and {len(li)} LinkedIn channels"
+                  " in Postiz; set POSTIZ_INTEGRATION_ID")
+            return 1
+        channels = li
     posts, notes = social_post.plan(meta, channels)
     for n in notes:
         print("post_linkedin: note:", n)

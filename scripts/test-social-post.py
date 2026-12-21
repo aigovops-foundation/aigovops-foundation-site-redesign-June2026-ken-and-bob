@@ -82,6 +82,14 @@ try:
     post = json.loads(calls[-1][2])
     check("Tuesday script: picture attached", rc == 0 and post["posts"][0]["value"][0]["image"])
     check("Tuesday script: __type linkedin", post["posts"][0]["settings"]["__type"] == "linkedin")
+    calls.clear()
+    os.environ.update(POSTIZ_INTEGRATION_ID="gone-after-move")
+    sys.argv = ["post_linkedin.py", "--date", meta["date"], "--draft"]
+    with contextlib.redirect_stdout(io.StringIO()):
+        rc = pl.main()
+    check("Tuesday script: old channel id falls back to the one LinkedIn channel",
+          rc == 0 and json.loads(calls[-1][2])["posts"][0]["integration"]["id"] == "li1")
+    os.environ.update(POSTIZ_INTEGRATION_ID="li1")
     sys.argv = ["post_linkedin.py", "--date", "2026-12-19", "--draft"]
     with contextlib.redirect_stdout(io.StringIO()):
         check("Tuesday script: quiet day exits 2", pl.main() == 2)

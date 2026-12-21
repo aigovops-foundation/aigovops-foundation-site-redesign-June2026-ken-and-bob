@@ -21,10 +21,10 @@ on:
         description: "Postiz channel ids, comma separated (required for publish; draft defaults to all)"
         default: ""
       target:
-        description: "cloud (the paid Postiz plan) or self (the Foundation's own Postiz, for testing until cutover)"
+        description: "self (the Foundation's own Postiz, the default) or cloud (the old paid plan, until it ends)"
         type: choice
-        options: [cloud, self]
-        default: cloud
+        options: [self, cloud]
+        default: self
 
 concurrency:
   group: social-post
@@ -46,10 +46,10 @@ jobs:
           python3 scripts/build_content.py >/dev/null
       - name: Post through Postiz
         env:
-          # target "self" reads the self-hosted copy's own key and address, so the paid plan keeps
-          # posting until cutover. Pushes always use the default (cloud) route.
-          POSTIZ_API_KEY: ${{ inputs.target == 'self' && secrets.POSTIZ_SELF_API_KEY || secrets.POSTIZ_API_KEY }}
-          POSTIZ_API_URL: ${{ inputs.target == 'self' && (vars.POSTIZ_SELF_API_URL || 'https://social.aigovops-foundation.com/api') || vars.POSTIZ_API_URL }}
+          # The Foundation's own Postiz is the default, pushes included. target "cloud" reaches the
+          # old paid plan only while it lasts.
+          POSTIZ_API_KEY: ${{ inputs.target == 'cloud' && secrets.POSTIZ_API_KEY || secrets.POSTIZ_SELF_API_KEY }}
+          POSTIZ_API_URL: ${{ inputs.target == 'cloud' && vars.POSTIZ_API_URL || (vars.POSTIZ_SELF_API_URL || 'https://social.aigovops-foundation.com/api') }}
           MODE: ${{ inputs.mode }}
           SLUG: ${{ inputs.slug }}
           CHANNELS: ${{ inputs.channels }}

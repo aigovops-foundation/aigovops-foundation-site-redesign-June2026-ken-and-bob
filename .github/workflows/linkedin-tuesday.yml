@@ -1,5 +1,6 @@
 name: linkedin-tuesday
-# The Tuesday story's LinkedIn text goes out by itself through Postiz (channel: Bob Rapp).
+# The Tuesday story's LinkedIn text goes out by itself through the Foundation's own Postiz.
+# Channel: POSTIZ_INTEGRATION_ID if that channel exists there, else the one LinkedIn channel.
 # 14:00 UTC = 07:00 PDT / 06:00 PST. Nothing to post (no story dated today, or held) exits quietly.
 on:
   schedule:
@@ -28,7 +29,8 @@ jobs:
           python3 scripts/build_content.py >/dev/null
       - name: Post through Postiz
         env:
-          POSTIZ_API_KEY: ${{ secrets.POSTIZ_API_KEY }}
+          POSTIZ_API_KEY: ${{ secrets.POSTIZ_SELF_API_KEY }}
+          POSTIZ_API_URL: ${{ vars.POSTIZ_SELF_API_URL || 'https://social.aigovops-foundation.com/api' }}
           POSTIZ_INTEGRATION_ID: ${{ vars.POSTIZ_INTEGRATION_ID }}
         run: |
           ARGS=""
