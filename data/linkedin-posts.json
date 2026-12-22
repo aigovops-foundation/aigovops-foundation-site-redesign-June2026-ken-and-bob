@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-21T07:04:44Z",
+  "updated": "2026-12-22T07:04:29Z",
   "feed_health": {
     "bob": {
       "ok": true,
@@ -15,6 +15,46 @@
     }
   },
   "bob": [
+    {
+      "title": "Clock skew is a governance failure, not a timing bug. PROBLEM: Agents treat timestamps as truth. Skew or stale sources can trigger...",
+      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7540899672467501057-0FtJ",
+      "date": "Mon, 21 Dec 2026 22:03:05 GMT",
+      "summary": "Clock skew is a governance failure, not a timing bug. PROBLEM: Agents treat timestamps as truth. Skew or stale sources can trigger consequential action early, late, or out of sequence, with no trace. SOLUTION: Attest the source, measured skew, confidence, and monotonic sequence f",
+      "image": null,
+      "author": "Bob Rapp"
+    },
+    {
+      "title": "A model validated by the team that built it has not been validated. Problem: credit and provisioning models change monthly, and th...",
+      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-events-events-calendar-activity-7540869514914107392-DBf_",
+      "date": "Mon, 21 Dec 2026 20:03:15 GMT",
+      "summary": "A model validated by the team that built it has not been validated. Problem: credit and provisioning models change monthly, and the validation that signs them off reports to the same function that owns the commercial outcome. Solution: separate validation from model ownership wit",
+      "image": null,
+      "author": "Bob Rapp"
+    },
+    {
+      "title": "very thoughtful - and I agree",
+      "link": "https://www.linkedin.com/posts/bobrapp_very-thoughtful-and-i-agree-activity-7540810670062161921-NK4G",
+      "date": "Mon, 21 Dec 2026 16:09:25 GMT",
+      "summary": "very thoughtful - and I agree",
+      "image": null,
+      "author": "Bob Rapp"
+    },
+    {
+      "title": "A fridge that warmed for four hours is a decision, not a footnote. Problem: cold-chain monitors flag excursions, and a reconciliat...",
+      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-events-events-calendar-activity-7540688158741524480-ddXP",
+      "date": "Mon, 21 Dec 2026 08:02:36 GMT",
+      "summary": "A fridge that warmed for four hours is a decision, not a footnote. Problem: cold-chain monitors flag excursions, and a reconciliation model clears them in bulk to keep stock moving, discarding the temperature history that created the flag. Solution: block release of any lot with",
+      "image": null,
+      "author": "Bob Rapp"
+    },
+    {
+      "title": "An installed tool is not an authorized capability. Problem / Problème Admission ≠ runtime permission. Source, install, or fluent d...",
+      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7540672683206676481-jtVT",
+      "date": "Mon, 21 Dec 2026 07:01:07 GMT",
+      "summary": "An installed tool is not an authorized capability. Problem / Problème Admission ≠ runtime permission. Source, install, or fluent description proves nothing. Bind every call to an attested manifest: exact version, I/O, network/data boundaries, reviewed capability hash. Block undec",
+      "image": null,
+      "author": "Bob Rapp"
+    },
     {
       "title": "Robots near people need a physical-safety envelope—not software trust. / Les robots près des personnes exigent une enveloppe physi...",
       "link": "https://www.linkedin.com/posts/bobrapp_robots-near-people-need-a-physical-safety-activity-7540536881890103296-7xb8",
@@ -52,46 +92,6 @@
       "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7540174799587893248-zVIv",
       "date": "Sat, 19 Dec 2026 22:02:42 GMT",
       "summary": "Can we remedy harm today—or are we only promising to? / Czy dziś możemy naprawić szkodę — czy tylko obiecujemy? PROBLEM / PROBLEM Risk scores forecast exposure; they do not prove funded, staffed, jurisdiction-appropriate capacity to compensate, correct, notify, or restore affecte",
-      "image": null,
-      "author": "Bob Rapp"
-    },
-    {
-      "title": "A visa refused by a risk score still has to be refused by a person, on evidence that exists. Problem: decision-support tools flag...",
-      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-events-events-calendar-activity-7540144469027774466-CVI6",
-      "date": "Sat, 19 Dec 2026 20:02:11 GMT",
-      "summary": "A visa refused by a risk score still has to be refused by a person, on evidence that exists. Problem: decision-support tools flag applications on pattern matches across documents and travel history, and the refusal notice cites grounds the applicant cannot see. Solution: require",
-      "image": null,
-      "author": "Bob Rapp"
-    },
-    {
-      "title": "Trust is earned per exchange—not assumed. 不同组织的智能体，每次交互都必须验证。 PROBLEM / 问题: Forged manifests, replayed proofs, stale revocation, a...",
-      "link": "https://www.linkedin.com/posts/bobrapp_trust-is-earned-per-exchangenot-assumed-activity-7540069208269934593-e3od",
-      "date": "Sat, 19 Dec 2026 15:03:07 GMT",
-      "summary": "Trust is earned per exchange—not assumed. 不同组织的智能体，每次交互都必须验证。 PROBLEM / 问题: Forged manifests, replayed proofs, stale revocation, and uncapped spend create cross-org blast radius. SOLUTION / 方案: Require signed capability manifests, mutual attestation, scoped authority, per-counter",
-      "image": null,
-      "author": "Bob Rapp"
-    },
-    {
-      "title": "A boundary decided by a model is a boundary people will fight over. Problem: parcel sketch tools infer boundaries from imagery and...",
-      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-events-events-calendar-activity-7539963405319766016-JEgM",
-      "date": "Sat, 19 Dec 2026 08:02:42 GMT",
-      "summary": "A boundary decided by a model is a boundary people will fight over. Problem: parcel sketch tools infer boundaries from imagery and older claims, and the inference becomes a register entry that people treat as final. Solution: separate machine inference from adjudication; every pa",
-      "image": null,
-      "author": "Bob Rapp"
-    },
-    {
-      "title": "Problem: Generic risk scores miss systemic public-interest impact. Solution: PIIT-as-Code triggers at: essential-service reach≥10k...",
-      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7539812457050038274-FS7B",
-      "date": "Fri, 18 Dec 2026 22:02:53 GMT",
-      "summary": "Problem: Generic risk scores miss systemic public-interest impact. Solution: PIIT-as-Code triggers at: essential-service reach≥10k/day|outage≥30m; vulnerable exposure≥1k|≥5% cohort; democratic participation impact≥1% local eligible participants; amplification≥3 systems; geography",
-      "image": null,
-      "author": "Bob Rapp"
-    },
-    {
-      "title": "A recall triggered by a model still has to name a human who decided it. Problem: anomaly detection on lab and complaint data surfa...",
-      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-events-events-calendar-activity-7539782396414607362-B-8u",
-      "date": "Fri, 18 Dec 2026 20:03:26 GMT",
-      "summary": "A recall triggered by a model still has to name a human who decided it. Problem: anomaly detection on lab and complaint data surfaces contamination signals, and the recall decision escalates faster than the evidence packet that supports it. Solution: require a verified sample cha",
       "image": null,
       "author": "Bob Rapp"
     }
