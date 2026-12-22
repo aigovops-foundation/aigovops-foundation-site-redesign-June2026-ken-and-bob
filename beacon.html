@@ -38,6 +38,8 @@
     .answer-next { background: var(--garden-deep-cream); text-align: left; }
     .answer-next p { max-width: 60ch; margin: 0 0 20px; text-align: left; }
     @media (max-width: 600px) { .support-hero { padding: 24px 0 40px; } }
+    .cite-box { background: var(--garden-cream); border: 1px solid var(--garden-card-line); border-radius: 12px; padding: 16px 20px; margin: 12px 0 0; }
+    .cite-box p { margin: 0 0 8px; }
   </style>
   <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -64,7 +66,10 @@
         "@id": "https://www.aigovops-foundation.com/beacon.html"
       },
       "dateModified": "2026-10-09",
-      "inLanguage": "en"
+      "inLanguage": "en",
+      "about": {
+        "@id": "https://www.aigovops-foundation.com/beacon.html#software"
+      }
     },
     {
       "@type": "WebPage",
@@ -75,6 +80,24 @@
       "inLanguage": "en",
       "mainEntity": {
         "@id": "https://www.aigovops-foundation.com/beacon.html#article"
+      },
+      "about": {
+        "@id": "https://www.aigovops-foundation.com/beacon.html#software"
+      }
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "https://www.aigovops-foundation.com/beacon.html#software",
+      "name": "Beacon",
+      "description": "Beacon is a runtime that targets OVERT 1.1 conformance and produces signed, verifiable receipts of AI decisions.",
+      "url": "https://aigovops-foundation.github.io/aigovops-beacon/",
+      "codeRepository": "https://github.com/aigovops-foundation/aigovops-beacon",
+      "license": "https://www.apache.org/licenses/LICENSE-2.0",
+      "publisher": {
+        "@id": "https://www.aigovops-foundation.com/#organization"
+      },
+      "subjectOf": {
+        "@id": "https://www.aigovops-foundation.com/beacon.html"
       }
     }
   ]
@@ -188,6 +211,7 @@
         <li><a href="aigovops.html">What is AiGovOps?</a></li>
         <li><a href="nonprofit.html">Is the AiGovOps Foundation a nonprofit?</a></li>
         <li><a href="overt.html">What is OVERT?</a></li>
+        <li><a href="one-receipt.html">What is One Receipt?</a></li>
         <li><a href="audit.html">How do I create an AI audit plan?</a></li>
         <li><a href="starter-kits.html">Which AI governance starter kits can I use?</a></li>
       </ul>
@@ -216,6 +240,16 @@
         <summary>What license does Beacon use?</summary>
         <p>Beacon is Apache-2.0.</p>
       </details>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container answer-content">
+      <h2 class="section-title">How to cite</h2>
+      <div class="cite-box answer-cite">
+        <p>AiGovOps Foundation. <cite>Beacon</cite> (Apache-2.0). <a href="https://github.com/aigovops-foundation/aigovops-beacon" target="_blank" rel="noopener">https://github.com/aigovops-foundation/aigovops-beacon</a></p>
+        <p>This page: AiGovOps Foundation, “What is Beacon?”, <a href="https://www.aigovops-foundation.com/beacon.html">https://www.aigovops-foundation.com/beacon.html</a>, updated 2026-10-09.</p>
+      </div>
+      <p class="answer-updated" style="margin-top:12px">Citing the Foundation itself? <a href="cite.html">How to cite the AiGovOps Foundation →</a></p>
     </div>
   </section>
   <section class="section" style="padding:8px 0 24px">
