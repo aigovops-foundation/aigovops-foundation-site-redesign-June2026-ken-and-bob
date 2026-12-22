@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https:; script-src 'self' 'unsafe-inline' https://plausible.io https://www.aigovops-foundation.com https://community.aigovops-foundation.com https://wajo.ai; style-src 'self' 'unsafe-inline' https://wajo.ai; font-src 'self' https://wajo.ai; img-src 'self' data: https:; frame-src https://aigovops-foundation.github.io https://buy.stripe.com https://wajo.ai; connect-src 'self' https://plausible.io https://community.aigovops-foundation.com https://raw.githubusercontent.com https://wajo.ai; object-src 'none'; base-uri 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The model nobody saw — England&#x27;s 2020 exam algorithm, and the grades it lowered | AiGovOps Foundation</title>
+  <meta name="description" content="With exams cancelled in 2020, England&#x27;s exam regulator Ofqual graded A-level students with a model that adjusted teachers&#x27; grades using each school&#x27;s past results, and about 39% came out lower. The model was not published until results day, and the government dropped it four days later. The gate is that a decision system affecting life outcomes is equity-tested across cohorts and published for scrutiny before results ship. Level 100, the beginning." />
+  <link rel="canonical" href="https://www.aigovops-foundation.com/blog/the-model-nobody-saw.html" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../images/favicon-32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../images/apple-touch-icon.png" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="The model nobody saw — England&#x27;s 2020 exam algorithm, and the grades it lowered" />
+  <meta property="og:description" content="With exams cancelled in 2020, England&#x27;s exam regulator Ofqual graded A-level students with a model that adjusted teachers&#x27; grades using each school&#x27;s past results, and about 39% came out lower. The model was not published until results day, and the government dropped it four days later. The gate is that a decision system affecting life outcomes is equity-tested across cohorts and published for scrutiny before results ship. Level 100, the beginning." />
+  <meta property="og:image" content="https://www.aigovops-foundation.com/images/story-default.png" />
+  <meta property="og:url" content="https://www.aigovops-foundation.com/blog/the-model-nobody-saw.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="author" content="Bob Rapp" />
+  <link rel="stylesheet" href="../css/style.css?v=20261119a" />
+  <!-- M6b garden-warm skin (shared system) -->
+  <link rel="stylesheet" href="/fonts/fonts.css?v=20261119a" />
+  <link rel="stylesheet" href="../css/garden.css?v=20261119a" />
+  <link rel="stylesheet" href="../css/wren-cafe.css?v=20261119a" />
+  <script defer data-domain="aigovops-foundation.com" src="https://plausible.io/js/script.js"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "The model nobody saw — England's 2020 exam algorithm, and the grades it lowered",
+    "description": "With exams cancelled in 2020, England's exam regulator Ofqual graded A-level students with a model that adjusted teachers' grades using each school's past results, and about 39% came out lower. The model was not published until results day, and the government dropped it four days later. The gate is that a decision system affecting life outcomes is equity-tested across cohorts and published for scrutiny before results ship. Level 100, the beginning.",
+    "datePublished": "2026-12-22",
+    "dateModified": "2026-12-22",
+    "author": {
+      "@type": "Person",
+      "name": "Bob Rapp",
+      "@id": "https://www.aigovops-foundation.com/founders.html#bob-rapp",
+      "url": "https://www.aigovops-foundation.com/founders.html#bob"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "@id": "https://www.aigovops-foundation.com/#organization",
+      "name": "AiGovOps Foundation",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://www.aigovops-foundation.com/images/logo.png"
+      }
+    },
+    "image": "https://www.aigovops-foundation.com/images/story-default.png",
+    "mainEntityOfPage": "https://www.aigovops-foundation.com/blog/the-model-nobody-saw.html",
+    "url": "https://www.aigovops-foundation.com/blog/the-model-nobody-saw.html",
+    "inLanguage": "en",
+    "isPartOf": {
+      "@type": "Blog",
+      "@id": "https://www.aigovops-foundation.com/blog.html#blog",
+      "name": "AiGovOps Foundation blog"
+    }
+  }
+  </script>
+  <style>
+    /* ── Blog post — garden-warm skin (M6b) ── */
+    /* re-point the vars the inline article styles consume */
+    :root {
+      --teal-accessible: #1F5E3A;         /* eyebrow + back-links go garden green-ink */
+      --text: var(--garden-charcoal);     /* long-form body copy: charcoal on cream */
+      --muted: var(--garden-ink-soft);
+      --light: var(--garden-deep-cream);  /* "read the full article" panel ground */
+      --border: var(--garden-line);
+    }
+    /* footer-brand's mission paragraph is not the motto — keep it readable */
+    .footer-brand p:nth-of-type(2) { font-size: .85rem; font-weight: 400; letter-spacing: normal; text-transform: none; color: var(--garden-on-dark-dim); }
+  </style>
+<script defer src="https://wajo.ai/widget/loader.js" data-wajo-widget="29bf697e-e4df-45fa-9b6f-1445de323fbf"></script>
+  </head>
+<body>
+
+<header class="site-header">
+  <div class="container nav-inner">
+    <a href="../index.html" class="logo-link">
+      <span class="logo-text">AiGovOps Foundation</span>
+    </a>
+    <nav class="main-nav">
+      <a href="../index.html">Home</a>
+      <a href="../library.html">Library</a>
+      <a href="../open-source.html">Open source</a>
+      <a href="../blog.html" class="active">Blog</a>
+      <a href="https://community.aigovops-foundation.com/signin.html" class="nav-join">Become a member</a>
+    </nav>
+    <button class="nav-toggle" aria-label="Toggle menu">&#9776;</button>
+  </div>
+</header>
+
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
+<main id="main-content">
+<article class="post-article" style="max-width:760px;margin:0 auto;padding:0 24px 64px">
+
+  <nav style="padding:24px 0 8px"><a href="../blog.html" style="color:var(--teal-accessible);font-size:.85rem;text-decoration:none">&larr; All posts</a></nav>
+
+  <header style="padding:16px 0 8px">
+    <p style="font-size:.72rem;font-weight:700;font-family:'Courier New',monospace;text-transform:uppercase;letter-spacing:.12em;color:var(--teal-accessible);margin-bottom:14px">AiGovOps Foundation &middot; Blog</p>
+    <h1 style="font-size:clamp(1.6rem,4vw,2.5rem);line-height:1.15;margin-bottom:18px">The model nobody saw — England&#x27;s 2020 exam algorithm, and the grades it lowered</h1>
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:.9rem">
+      <span style="font-weight:600;color:var(--text)">Bob Rapp</span>
+      <span>&middot;</span><span>December 2026</span>
+      <span>&middot;</span><span>3 min read</span>
+    </div>
+  </header>
+
+  <img src="https://www.aigovops-foundation.com/images/story-default.png" alt="The model nobody saw — England&#x27;s 2020 exam algorithm, and the grades it lowered" loading="lazy" style="width:100%;border-radius:14px;margin:24px 0 32px;aspect-ratio:16/9;object-fit:cover" />
+
+  <div class="post-body" style="font-size:1.05rem;line-height:1.75;color:var(--text)">
+<p style="margin-bottom:20px">In spring 2020 England cancelled its exams. Students still needed A-level grades to get into
+university, so the exam regulator, Ofqual, built a model to award them. Teachers sent in a grade and
+a ranking for every student. The model then adjusted those grades using each school&rsquo;s results from
+earlier years.</p>
+<p style="margin-bottom:20px">The corpus records what that did: about 39% of A-level grades came out lower than the teachers had
+given, and the adjustment fell hardest on high achievers at schools with weaker histories, often
+poorer ones. A student&rsquo;s grade depended partly on how other students at the same school had done
+before. This is VH-014 in the Foundation&rsquo;s hundred verified AI harms.</p>
+<h2>What happened next</h2>
+<p style="margin-bottom:20px">Results came out on 13 August, with Ofqual&rsquo;s technical report published the same day. Ofqual later
+told MPs: &ldquo;We chose not to publish the full model ahead of A level results day.&rdquo; Most people first
+saw how the grades were made on the morning they received them.</p>
+<p style="margin-bottom:20px">Four days of protest and legal threats followed. On 17 August the government and Ofqual announced
+that the adjustment was dropped. Students would get their teacher&rsquo;s grade, or the calculated one if it
+was higher. Ofqual&rsquo;s chair put it plainly: &ldquo;we are extremely sorry.&rdquo;</p>
+<p style="margin-bottom:20px">Ofqual has never accepted that the model was biased. It told the committee it ran the analyses to
+check, and its later research found that results varied far more between schools than between groups
+of students. Hold both accounts at once, because the gate does not depend on settling them. Nobody
+outside Ofqual could run those checks before the grades were final.</p>
+<h2>The gate that would have caught it</h2>
+<p style="margin-bottom:20px">The corpus writes it: <em>a decision system affecting life outcomes is equity-tested across cohorts and
+published for scrutiny before results ship.</em></p>
+<p style="margin-bottom:20px">Two phrases carry it. <strong>Across cohorts</strong>: the model treated groups differently on purpose. Ofqual&rsquo;s
+own account says classes under 15 leaned progressively more on the teacher&rsquo;s grade, and classes of
+five or fewer kept it outright. A line like that is a design choice, and a cohort test shows who
+lands on each side of it before anyone is graded by it. <strong>Before results ship</strong>: a method published
+weeks ahead can be argued with by teachers, statisticians and parents. A method published on results
+day can only be protested, and by then university places were already at risk.</p>
+<h2>Level 100 is where you start if you have not started</h2>
+<p style="margin-bottom:20px">Level 100 is for the person about to put a model into a decision about people. Ofqual had weeks, a
+cancelled exam season and no earlier version to learn from. The system did not exist yet, and every
+check was still cheap. That is the Level 100 position exactly. It asks one small thing of one
+workflow: <em>what is the decision, who does it affect, and what would we check before we let the tool
+influence it?</em></p>
+<h2>The hour</h2>
+<p style="margin-bottom:20px">This is the first door in the café: <em>we are about to start using AI and want to do it properly.</em>
+Sixty minutes on paper. Pick one decision about people that a tool is about to help you make: who
+gets a place, a grade, a callback, a discount. Write down the groups the people fall into, and the
+one at the edge that your data knows least about. Write the test you would run to see whether that
+group comes out worse. Then write who outside your team sees the method before the first result goes
+out, and on what date. If the answer is &ldquo;nobody, and on the day&rdquo;, that is your finding.</p>
+<p style="margin-bottom:20px">Bring it to the next Thursday, where a host marks it.</p>
+<p style="margin-bottom:20px">The grades were a surprise because the model was. Sit down. What brought you in?</p>
+<p style="margin-bottom:20px">— <a href="https://www.aigovops-foundation.com/academy.html?src=letter#problem">The café</a> · <a href="https://practice.aigovops-foundation.com/levels/100-begin/WORKSHEET.html">Level 100 worksheet</a> · <a href="https://www.aigovops-foundation.com/f-ai-friday.html?id=VH-014">VH-014 in the cases</a></p>
+  </div>
+
+  <div style="margin-top:40px;padding:28px;background:var(--light);border:1px solid var(--border);border-radius:14px">
+    <p style="font-size:.78rem;font-weight:700;font-family:'Courier New',monospace;text-transform:uppercase;letter-spacing:.1em;color:var(--teal-accessible);margin-bottom:10px">Read the original source</p>
+    <p style="margin-bottom:18px;color:var(--muted)">This is an editorial summary. The original source is linked below.</p>
+    <a href="https://committees.parliament.uk/publications/2700/documents/26711/default/" style="display:inline-block;padding:12px 0;color:var(--teal-accessible);font-weight:600;text-decoration:underline">House of Commons Education Committee, the Government&#x27;s and Ofqual&#x27;s responses on 2020 calculated grades (September 2020) &rarr;</a>
+  </div>
+
+  <nav style="margin-top:40px;padding-top:24px;border-top:1px solid var(--border)">
+    <a href="../blog.html" style="color:var(--teal-accessible);text-decoration:none">&larr; Back to all posts</a>
+  </nav>
+
+</article>
+</main>
+
+<footer class="site-footer site-footer--line">
+  <div class="footer-bottom">
+    <div class="container">
+      <p>© 2026 AiGovOps Foundation. All rights reserved. · <a href="../privacy.html">Privacy</a> · <a href="../terms.html">Terms</a> · <a href="mailto:bob.rapp@aigovops.community">Contact</a></p>
+    </div>
+  </div>
+</footer>
+
+<script src="../js/main.js?v=20261119a"></script>
+</body>
+</html>
