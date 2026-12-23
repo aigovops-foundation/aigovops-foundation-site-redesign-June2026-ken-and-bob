@@ -43,6 +43,10 @@ needs a new approval. Scheduling only adds: it refuses a time that is taken and 
 If the same text is already there it adds nothing and stops with an error, because the calendar can't show
 whether that copy has the approved picture. The story has to be on `main`, dated no later than the post.
 
+**If a story is held or moved after its posts are scheduled, remove those posts in Postiz in the same step.**
+Postiz publishes on its own clock and does not see `hold: true`. `schedule` prints the id of each post it adds
+and never removes one, so this is a person's step.
+
 The Tuesday LinkedIn post follows the same steps. Start from the story's generated
 `content/drafts/<slug>.linkedin.md`, save it under its own name with `story:` and the footer, and review it.
 No timer posts it.

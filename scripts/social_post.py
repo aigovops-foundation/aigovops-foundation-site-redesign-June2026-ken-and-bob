@@ -379,7 +379,8 @@ def schedule(key, all_channels, slug, channel_id, at, approved, now=None):
     if len(seen) != 1:
         print(f"social_post: sent, but the calendar shows it {len(seen)} times. Look in Postiz before running this again")
         return 1
-    print(f"social_post: scheduled and read back from the calendar: {seen[0].get('id')}")
+    print(f"social_post: scheduled and read back from the calendar: {seen[0].get('id')}\n"
+          f"  if story {post['story']} is held or moved before then, remove this post in Postiz: a hold doesn't reach it")
     return 0
 
 
