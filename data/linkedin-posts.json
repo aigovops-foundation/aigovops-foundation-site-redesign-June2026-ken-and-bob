@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-22T07:04:29Z",
+  "updated": "2026-12-23T07:04:22Z",
   "feed_health": {
     "bob": {
       "ok": true,
@@ -15,6 +15,46 @@
     }
   },
   "bob": [
+    {
+      "title": "An AI made us a lovely holiday poster. A second AI checked it against published sources: 9 facts were wrong and 13 were simplified...",
+      "link": "https://www.linkedin.com/posts/bobrapp_aigovernance-aigovops-responsibleai-activity-7541329909227606016-NZAf",
+      "date": "Wed, 23 Dec 2026 02:32:41 GMT",
+      "summary": "An AI made us a lovely holiday poster. A second AI checked it against published sources: 9 facts were wrong and 13 were simplified. So we kept the poster and showed the mistakes. December 8 is only Japan's date for Bodhi Day. Yalda fell on the night of December 21 to 22 this year",
+      "image": null,
+      "author": "Bob Rapp"
+    },
+    {
+      "title": "ENGLISH Hidden AI creates a consent and remedy gap. Problem: Customers may not know they are facing automation—or synthetic conten...",
+      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7541262209235066880-cFXZ",
+      "date": "Tue, 22 Dec 2026 22:03:41 GMT",
+      "summary": "ENGLISH Hidden AI creates a consent and remedy gap. Problem: Customers may not know they are facing automation—or synthetic content. Solution: Disclose AI at first contact. Use a consistent, clearly non-human identity. Label generated content. Offer immediate human escalation. Pr",
+      "image": null,
+      "author": "Bob Rapp"
+    },
+    {
+      "title": "An emissions figure produced by a model nobody can re-run is a guess with a logo on it. Problem: reported emissions are estimated...",
+      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-events-events-calendar-activity-7541231673863086081-oTY8",
+      "date": "Tue, 22 Dec 2026 20:02:20 GMT",
+      "summary": "An emissions figure produced by a model nobody can re-run is a guess with a logo on it. Problem: reported emissions are estimated by models whose factors and method versions change between periods, and a revision can move a number without anyone being told why. Solution: require",
+      "image": null,
+      "author": "Bob Rapp"
+    },
+    {
+      "title": "A blocked remittance is a family missing school fees. Problem: screening models match names and geographies loosely, and a false p...",
+      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-events-events-calendar-activity-7541050141026295809-HsO-",
+      "date": "Tue, 22 Dec 2026 08:01:00 GMT",
+      "summary": "A blocked remittance is a family missing school fees. Problem: screening models match names and geographies loosely, and a false positive freezes a transfer with no explanation and no release clock. Solution: publish the match basis and a release clock per block; require a second",
+      "image": null,
+      "author": "Bob Rapp"
+    },
+    {
+      "title": "Do-not-train is not a promise. It is an enforcement gate. PROBLEM / SOLUTION / SUMMARY Problem: reservation signals, contracted ex...",
+      "link": "https://www.linkedin.com/posts/bobrapp_do-not-train-is-not-a-promise-it-is-an-enforcement-activity-7541035369530580993-vOxm",
+      "date": "Tue, 22 Dec 2026 07:02:18 GMT",
+      "summary": "Do-not-train is not a promise. It is an enforcement gate. PROBLEM / SOLUTION / SUMMARY Problem: reservation signals, contracted exclusions, and provenance disappear at ingestion. Solution: parse machine-readable reservations; filter before ingestion; attest training-set provenanc",
+      "image": null,
+      "author": "Bob Rapp"
+    },
     {
       "title": "Clock skew is a governance failure, not a timing bug. PROBLEM: Agents treat timestamps as truth. Skew or stale sources can trigger...",
       "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7540899672467501057-0FtJ",
@@ -52,46 +92,6 @@
       "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7540672683206676481-jtVT",
       "date": "Mon, 21 Dec 2026 07:01:07 GMT",
       "summary": "An installed tool is not an authorized capability. Problem / Problème Admission ≠ runtime permission. Source, install, or fluent description proves nothing. Bind every call to an attested manifest: exact version, I/O, network/data boundaries, reviewed capability hash. Block undec",
-      "image": null,
-      "author": "Bob Rapp"
-    },
-    {
-      "title": "Robots near people need a physical-safety envelope—not software trust. / Les robots près des personnes exigent une enveloppe physi...",
-      "link": "https://www.linkedin.com/posts/bobrapp_robots-near-people-need-a-physical-safety-activity-7540536881890103296-7xb8",
-      "date": "Sun, 20 Dec 2026 22:01:29 GMT",
-      "summary": "Robots near people need a physical-safety envelope—not software trust. / Les robots près des personnes exigent une enveloppe physique, pas une confiance logicielle. Problem/Problème: presence errors, excess speed/force, zone intrusion. / erreurs de détection, vitesse/force excess",
-      "image": null,
-      "author": "Bob Rapp"
-    },
-    {
-      "title": "A predictive maintenance model cannot certify an aircraft as airworthy. Problem: health-monitoring tools forecast component failur...",
-      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-events-events-calendar-activity-7540507260549005312-w2FA",
-      "date": "Sun, 20 Dec 2026 20:03:47 GMT",
-      "summary": "A predictive maintenance model cannot certify an aircraft as airworthy. Problem: health-monitoring tools forecast component failure and generate work orders, and a cleared work order is treated as a release even when no licensed engineer inspected the part. Solution: cap the mode",
-      "image": null,
-      "author": "Bob Rapp"
-    },
-    {
-      "title": "An air quality reading is only as good as its last calibration. Problem: monitoring networks blend low-cost sensors with reference...",
-      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-events-events-calendar-activity-7540325654269968384-PO-f",
-      "date": "Sun, 20 Dec 2026 08:02:08 GMT",
-      "summary": "An air quality reading is only as good as its last calibration. Problem: monitoring networks blend low-cost sensors with reference stations, and an uncalibrated node can shift a public alert or hide one. Solution: attach calibration certificate, drift estimate and last service da",
-      "image": null,
-      "author": "Bob Rapp"
-    },
-    {
-      "title": "One model can pass in one place—and silently fail in another. Climate, geography, language and network conditions are part of its...",
-      "link": "https://ae.linkedin.com/posts/bobrapp_one-model-can-pass-in-one-placeand-silently-activity-7540310392288247808-dfmm",
-      "date": "Sun, 20 Dec 2026 07:01:30 GMT",
-      "summary": "One model can pass in one place—and silently fail in another. Climate, geography, language and network conditions are part of its operating envelope. PROBLEM: “Validated” is not portable. SOLUTION: Declare a model/site envelope. Continuously monitor environment and input-distribu",
-      "image": null,
-      "author": "Bob Rapp"
-    },
-    {
-      "title": "Can we remedy harm today—or are we only promising to? / Czy dziś możemy naprawić szkodę — czy tylko obiecujemy? PROBLEM / PROBLEM...",
-      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7540174799587893248-zVIv",
-      "date": "Sat, 19 Dec 2026 22:02:42 GMT",
-      "summary": "Can we remedy harm today—or are we only promising to? / Czy dziś możemy naprawić szkodę — czy tylko obiecujemy? PROBLEM / PROBLEM Risk scores forecast exposure; they do not prove funded, staffed, jurisdiction-appropriate capacity to compensate, correct, notify, or restore affecte",
       "image": null,
       "author": "Bob Rapp"
     }
