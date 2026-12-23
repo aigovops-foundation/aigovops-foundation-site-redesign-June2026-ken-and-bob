@@ -1,16 +1,11 @@
 name: linkedin-tuesday
-# The Tuesday story's LinkedIn text goes out by itself through the Foundation's own Postiz.
-# Channel: POSTIZ_INTEGRATION_ID if that channel exists there, else the one LinkedIn channel.
-# 14:00 UTC = 07:00 PDT / 06:00 PST. Nothing to post (no story dated today, or held) exits quietly.
+# HELD FOR APPROVAL (Bob, 22 Dec 2026). This used to publish the Tuesday story to LinkedIn by itself.
+# It no longer runs on a timer and can only make a private Postiz draft. The Tuesday LinkedIn post goes
+# through the weekly review like every other post: scripts/social_post.py review, then the social-post
+# workflow in mode "schedule" with the approval code. See content/social/README.md.
 on:
-  schedule:
-    - cron: "0 14 * * 2"
   workflow_dispatch:
     inputs:
-      draft:
-        description: "Create a Postiz draft instead of publishing (safe test)"
-        type: boolean
-        default: true
       date:
         description: "Story date YYYY-MM-DD (default: today, Pacific)"
         default: ""
@@ -32,12 +27,10 @@ jobs:
           POSTIZ_API_KEY: ${{ secrets.POSTIZ_SELF_API_KEY }}
           POSTIZ_API_URL: ${{ vars.POSTIZ_SELF_API_URL || 'https://social.aigovops-foundation.com/api' }}
           POSTIZ_INTEGRATION_ID: ${{ vars.POSTIZ_INTEGRATION_ID }}
+          DATE: ${{ inputs.date }}
         run: |
-          ARGS=""
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-            [ "${{ inputs.draft }}" = "true" ] && ARGS="$ARGS --draft"
-            [ -n "${{ inputs.date }}" ] && ARGS="$ARGS --date ${{ inputs.date }}"
-          fi
-          python3 scripts/post_linkedin.py $ARGS; rc=$?
+          ARGS=(--draft)
+          [ -n "$DATE" ] && ARGS+=(--date "$DATE")
+          python3 scripts/post_linkedin.py "${ARGS[@]}" && rc=0 || rc=$?
           [ $rc -eq 2 ] && exit 0
           exit $rc

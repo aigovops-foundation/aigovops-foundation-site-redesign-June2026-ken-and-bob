@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
-"""Post the Tuesday story's LinkedIn text through Postiz — the keeper's LinkedIn step, as a cron.
+"""Post the Tuesday story's LinkedIn text through Postiz. Run by hand: no timer calls this any more.
 
-    python3 scripts/post_linkedin.py            # posts today's story (type "now") — Tuesdays 07:00 Pacific
+Since 22 Dec 2026 the Tuesday LinkedIn post waits for Bob's approval and is scheduled with
+scripts/social_post.py. The linkedin-tuesday workflow only makes a private draft.
+
+    python3 scripts/post_linkedin.py            # PUBLISHES today's story now; needs Bob's yes
     python3 scripts/post_linkedin.py --draft    # creates a Postiz DRAFT instead (nothing reaches LinkedIn)
     python3 scripts/post_linkedin.py --date 2026-09-22 --draft
 
