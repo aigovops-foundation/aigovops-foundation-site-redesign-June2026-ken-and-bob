@@ -333,6 +333,8 @@ def update_sitemap(metas):
 def _plain(md_text):
     """Markdown → plain sentences for a social/email draft (no headings, links become their text)."""
     t = re.sub(r"^#+\s.*$", "", md_text, flags=re.M)
+    t = re.sub(r"^\[\^[^\]]+\]:.*(?:\n[ \t]+.*)*$", "", t, flags=re.M)   # footnotes live on the page, not in a post
+    t = re.sub(r"\[\^[^\]]+\]", "", t)                                  # ...and neither do their [^1] markers
     t = re.sub(r"!\[[^\]]*\]\([^)]*\)", "", t)
     t = re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", t)
     t = re.sub(r"[*_`>]", "", t)

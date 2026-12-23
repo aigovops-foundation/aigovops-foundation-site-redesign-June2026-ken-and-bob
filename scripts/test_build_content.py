@@ -137,6 +137,14 @@ def main():
     check("linkedin draft trims on a word, not mid-word", "…" in li and "…" not in li.split("\n\n")[1][:-1].split(" ")[-1][:-1])
     check("linkedin links the story tagged src=linkedin", "/blog/a-test-story.html?src=linkedin" in li)
     check("linkedin ends on the Gate Check tagged src=linkedin", "gate-check.html?src=linkedin" in li)
+    noted = ("One claim.[^1] A second claim.[^2]\n\n[^1]: First: [source one](https://example.com/one).\n"
+             "[^2]: Second: [source two](https://example.com/two).\n")
+    page = bc.render_md(noted)
+    check("footnotes render as numbered markers that jump to linked sources",
+          re.search(r'<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup>', page) is not None
+          and re.search(r'<li id="fn:2">\s*<p[^>]*>Second: <a href="https://example.com/two">source two</a>', page) is not None
+          and "[^" not in page)
+    check("footnotes and their markers stay out of the drafts", bc._plain(noted) == ["One claim. A second claim."])
     check("markdown syntax does not leak into drafts", not re.search(r"[*`]|\]\(", li + nl.replace("Subject:", "")))
     check("headings are dropped from drafts", "A heading that should be dropped" not in li and "A heading that should be dropped" not in nl)
     check("exactly three hashtags at the end", li.rstrip().endswith(bc.HASHTAGS) and li.count("#") == 3)
