@@ -16,7 +16,8 @@ review   prints one post's full text, picture and approval code for each network
 schedule puts ONE post on ONE channel at ONE time, on the Foundation's own Postiz only. Without
          --approved it shows the plan and sends nothing. The code comes from `review` and covers the
          text, picture, network and time, so a post edited after Bob's yes needs a new yes. It adds
-         a post and never changes or deletes one; run twice, the second run finds the first and stops.
+         a post and never changes or deletes one. Run twice, the second run finds the first, adds
+         nothing and exits 1: Postiz can't show whether the queued copy is the approved version.
 
 Text, per channel, first one found:
     content/social/<slug>.<identifier>.md   (e.g. .x.md, .bluesky.md — hand-written)
@@ -32,7 +33,7 @@ LinkedIn posts went out without pictures.
 
 Needs POSTIZ_API_KEY (repo secret). Exit 2 = nothing to do.
 """
-import argparse, datetime as dt, hashlib, html, json, mimetypes, os, re, sys
+import argparse, datetime as dt, hashlib, html, json, mimetypes, os, re, subprocess, sys
 import urllib.error, urllib.parse, urllib.request, uuid
 from zoneinfo import ZoneInfo
 
@@ -70,8 +71,8 @@ def split_front_matter(raw):
     return meta, raw[m.end():]
 
 
-def story_meta(path):
-    meta, _ = split_front_matter(open(path, encoding="utf-8").read())
+def story_meta(path, raw=None):
+    meta, _ = split_front_matter(open(path, encoding="utf-8").read() if raw is None else raw)
     base = os.path.splitext(os.path.basename(path))[0]
     meta.setdefault("slug", re.sub(r"[^a-z0-9]+", "-",
                                    re.sub(r"^\d{4}-\d{2}(-\d{2})?-", "", base).lower()).strip("-"))
@@ -227,7 +228,24 @@ def load_post(slug, network):
             "story": meta.get("story", ""), "image": meta.get("image", ""), "picture": repo_file(meta.get("image"))}
 
 
-def problems(post, at):
+def main_story(slug):
+    """The story as it stands on origin/main, which is what the site publishes from. A story that is
+    only on the branch being run has no page to link to, whatever its date says."""
+    def git(*args):
+        return subprocess.run(["git", "-C", ROOT, *args], capture_output=True, text=True, encoding="utf-8")
+    names = git("ls-tree", "--name-only", "origin/main", "content/stories/")
+    if names.returncode:
+        raise SystemExit("social_post: can't read origin/main, so the story can't be checked; nothing was scheduled")
+    for name in names.stdout.splitlines():
+        base = os.path.basename(name)
+        if base.endswith(".md") and not base.startswith("_") and base != "README.md":
+            meta = story_meta(name, git("show", f"origin/main:{name}").stdout)
+            if meta["slug"] == slug:
+                return meta
+    return None
+
+
+def problems(post, at, find_story=story_by_slug):
     """Everything that stops this post from being scheduled for this time."""
     out = []
     limit = LIMITS.get(post["network"], 3000)
@@ -241,9 +259,11 @@ def problems(post, at):
         out.append("the footer is missing (AI disclosure, aigovops-foundation.com, luma.com/aigovops)")
     if post["image"] and not post["picture"]:
         out.append(f"picture {post['image']} is not in this repo")
-    story = story_by_slug(post["story"]) if post["story"] else None
-    if not story:
+    story = find_story(post["story"]) if post["story"] else None
+    if not post["story"]:
         out.append("front matter needs `story:` with the slug of the story it comes from")
+    elif not story:
+        out.append(f"story {post['story']} was not found" + (" on main" if find_story is main_story else ""))
     elif story.get("hold", "").lower() == "true" or \
             story.get("date", "9999") > at.astimezone(ZoneInfo("America/Los_Angeles")).date().isoformat():
         out.append(f"the story is held or dated {story.get('date')}, so its page would not be live yet")
@@ -293,6 +313,8 @@ def review(slug, at):
         bad += bool(stops)
         print(f"=== {post['network']} at {at.isoformat()} ({len(post['text'])} characters)\n"
               f"picture: {post['image'] or 'none'}\npicture description: {post['alt'] or 'none'}\n\n{post['text']}\n")
+        if post["alt"] and post["network"].startswith("linkedin"):
+            print("note: Postiz's documentation doesn't list LinkedIn among the networks it sends picture descriptions to")
         for s in stops:
             print("NOT READY:", s)
         if not stops:
@@ -317,7 +339,7 @@ def schedule(key, all_channels, slug, channel_id, at, approved, now=None):
         print("social_post: --at has to be at least ten minutes from now")
         return 1
     post = load_post(slug, ch["identifier"])
-    stops = problems(post, at)
+    stops = problems(post, at, main_story)
     for s in stops:
         print("social_post: not ready:", s)
     if stops:
@@ -334,8 +356,12 @@ def schedule(key, all_channels, slug, channel_id, at, approved, now=None):
     near = on_channel(calendar(key, now - dt.timedelta(days=60), max(at, now) + dt.timedelta(days=60)), ch)
     same = [p for p in near if plain(p.get("content")) == plain(post["text"]) and p.get("state") != "DRAFT"]
     if same:
-        print(f"social_post: already there ({same[0].get('state')} for {same[0].get('publishDate')}); nothing added")
-        return 0 if same[0].get("state") in ("QUEUE", "PUBLISHED") and post_time(same[0]) == at else 1
+        # Only the text can be compared. A picture or description changed since then would not show,
+        # so this is never reported as the approved version being scheduled.
+        print(f"social_post: already there: post {same[0].get('id')} has this text ({same[0].get('state')} for "
+              f"{same[0].get('publishDate')}). Nothing added. If the picture or its description changed since, "
+              "that copy is the OLD version: remove it in Postiz first")
+        return 1
     if [p for p in near if p.get("state") == "QUEUE" and post_time(p) == at]:
         print("social_post: this channel already has another post at that time; nothing added")
         return 1
@@ -345,9 +371,10 @@ def schedule(key, all_channels, slug, channel_id, at, approved, now=None):
         image = {**upload(key, post["picture"]), **({"alt": post["alt"]} if post["alt"] else {})}
     body = {"type": "schedule", "date": at.strftime("%Y-%m-%dT%H:%M:%S.000Z"), "shortLink": False, "tags": [],
             "posts": [build_post(ch, post["text"], image)]}
-    _call("POST", "/posts", key, data=json.dumps(body).encode(), headers={"Content-Type": "application/json"})
+    made = _call("POST", "/posts", key, data=json.dumps(body).encode(), headers={"Content-Type": "application/json"})
+    ids = [m.get("postId") for m in made if isinstance(m, dict)] if isinstance(made, list) else []
     window = calendar(key, at - dt.timedelta(minutes=2), at + dt.timedelta(minutes=2))
-    seen = [p for p in on_channel(window, ch) if plain(p.get("content")) == plain(post["text"])
+    seen = [p for p in on_channel(window, ch) if p.get("id") in ids and plain(p.get("content")) == plain(post["text"])
             and p.get("state") == "QUEUE" and post_time(p) == at]
     if len(seen) != 1:
         print(f"social_post: sent, but the calendar shows it {len(seen)} times. Look in Postiz before running this again")

@@ -1,6 +1,6 @@
 # content/social — hand-written social posts
 
-One file per story and network, read by `scripts/social_post.py` (and the Tuesday
+One file per story and network, read by `scripts/social_post.py` (and
 `scripts/post_linkedin.py`). Nothing here is generated, so nothing here is pruned.
 
     content/social/<slug>.linkedin.md   used for LinkedIn, and for any other channel it fits
@@ -39,8 +39,13 @@ A post that is one angle of a story has its own name, one file per network, and 
    id, the same time, and the code. Without the code it shows the plan and sends nothing.
 
 The code covers the text, picture, picture description, network and time. Change any of them and the post
-needs a new approval. Scheduling only adds: it refuses a time that is taken, finds its own earlier post
-instead of adding a second one, and reads the calendar back.
+needs a new approval. Scheduling only adds: it refuses a time that is taken and reads the calendar back.
+If the same text is already there it adds nothing and stops with an error, because the calendar can't show
+whether that copy has the approved picture. The story has to be on `main`, dated no later than the post.
+
+The Tuesday LinkedIn post follows the same steps. Start from the story's generated
+`content/drafts/<slug>.linkedin.md`, save it under its own name with `story:` and the footer, and review it.
+No timer posts it.
 
 Every post ends with the footer Bob set on 22 December 2026: made with the help of AI,
 aigovops-foundation.com and luma.com/aigovops. `schedule` refuses a post without it.

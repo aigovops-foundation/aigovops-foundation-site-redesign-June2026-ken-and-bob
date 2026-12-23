@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Offline tests for scripts/social_post.py and scripts/post_linkedin.py. No network: Postiz is faked."""
-import datetime as dt, io, json, os, sys, tempfile, contextlib, urllib.request
+import datetime as dt, io, json, os, subprocess, sys, tempfile, contextlib, urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -132,7 +132,9 @@ def refused(name, says, **kw):
     rc, out = run(**kw)
     check(name, rc == 1 and says in out and len(writes) == n)
 
-real_social, real_api = sp.SOCIAL, sp.API
+real_social, real_api, real_main = sp.SOCIAL, sp.API, sp.main_story
+on_main = {SLUG: meta}
+sp.main_story = lambda slug: on_main.get(slug)
 urllib.request.urlopen = fake_postiz
 with tempfile.TemporaryDirectory() as tmp:
     sp.SOCIAL, sp.API = tmp, "https://social.aigovops-foundation.com/api/public/v1"
@@ -157,6 +159,11 @@ with tempfile.TemporaryDirectory() as tmp:
         put("Too early." + FOOT, story="no-such-story")
         refused("an unknown story is refused", "story", approved="x")
         put("A quiet alarm & a test." + FOOT)
+        on_main.clear()
+        refused("a story that is only on this branch is refused", "was not found", approved=code)
+        on_main[SLUG] = {**meta, "hold": "true"}
+        refused("a story held on main is refused, whatever the branch says", "would not be live", approved=code)
+        on_main[SLUG] = meta
         early = sp.problems(sp.load_post("w1-case", "linkedin"), sp.parse_at("2026-12-01T08:00-08:00"))
         check("a story dated later than the post is a problem", any("would not be live" in e for e in early))
         refused("a time without an offset is refused", "offset", approved=code, at="2027-01-04T08:00")
@@ -189,13 +196,41 @@ with tempfile.TemporaryDirectory() as tmp:
         check("nothing already on the calendar changed", json.dumps(calendar[:2]) == before
               and all(w[0] == "POST" for w in writes))
         n = len(writes)
-        rc, out = run(approved=code)
-        check("running it twice adds nothing", rc == 0 and "already there" in out and len(writes) == n and len(calendar) == 3)
+        refused("running it twice adds nothing", "already there", approved=code)
+        put("A quiet alarm & a test." + FOOT, image="/images/blog/holiday-poster-2026-card.jpg")
+        code2 = sp.approval_code(sp.load_post("w1-case", "linkedin"), sp.parse_at(AT))
+        refused("a new picture with the same words is not reported as scheduled", "OLD version", approved=code2)
+        check("the second picture has its own approval code, and the calendar still holds one copy",
+              code2 != code and len(writes) == n and len(calendar) == 3)
+        put("A quiet alarm & a test." + FOOT)
         calendar[2]["state"] = "ERROR"
         refused("a failed copy is reported, not sent again", "already there", approved=code)
     finally:
-        sp.SOCIAL, sp.API = real_social, real_api
+        sp.SOCIAL, sp.API, sp.main_story = real_social, real_api, real_main
         urllib.request.urlopen = real
+
+# ---- main_story reads origin/main, not the branch: a real little git repo ----
+with tempfile.TemporaryDirectory() as tmp:
+    def git(*a):
+        subprocess.run(["git", "-C", tmp, "-c", "user.name=t", "-c", "user.email=t@example.org", *a], check=True, capture_output=True)
+    def story(name):
+        with open(os.path.join(tmp, "content", "stories", f"2026-12-01-{name}.md"), "w") as f:
+            f.write("---\ndate: 2026-12-01\n---\ntext")
+        git("add", "-A"); git("commit", "-qm", name)
+    os.makedirs(os.path.join(tmp, "content", "stories"))
+    git("init", "-q"); story("on-main"); git("update-ref", "refs/remotes/origin/main", "HEAD"); story("branch-only")
+    real_root, sp.ROOT = sp.ROOT, tmp
+    try:
+        check("main_story finds a story on main", (sp.main_story("on-main") or {}).get("date") == "2026-12-01")
+        check("main_story ignores a story that is only on the branch", sp.main_story("branch-only") is None)
+    finally:
+        sp.ROOT = real_root
+
+# ---- the Tuesday story waits for approval ----
+with open(os.path.join(sp.ROOT, ".github", "workflows", "linkedin-tuesday.yml"), encoding="utf-8") as f:
+    tuesday = f.read()
+check("Tuesday job: no timer, and drafts only", "cron" not in tuesday and "schedule:" not in tuesday
+      and "ARGS=(--draft)" in tuesday)
 
 print(f"\n{'ALL PASS' if not fails else f'{fails} FAILED'}")
 sys.exit(1 if fails else 0)

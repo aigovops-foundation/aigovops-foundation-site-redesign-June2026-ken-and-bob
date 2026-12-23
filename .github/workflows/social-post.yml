@@ -75,6 +75,8 @@ jobs:
             for s in $slugs; do python3 scripts/social_post.py draft --slug "$s" || { r=$?; [ $r -eq 2 ] || rc=$r; }; done
             exit $rc
           fi
+          # a story counts as live only from main, whatever branch this runs on
+          [ "$MODE" = "schedule" ] && git fetch -q --depth 1 origin +main:refs/remotes/origin/main
           ARGS=("$MODE")
           [ -n "$SLUG" ] && ARGS+=(--slug "$SLUG")
           [ -n "$CHANNELS" ] && ARGS+=(--channels "$CHANNELS")
