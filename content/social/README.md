@@ -18,3 +18,29 @@ Optional front matter picks the picture (a file in this repo, by its site path):
 Without it, the story's own `image:` goes with the post. A file here never publishes anything by
 itself: a new story makes Postiz drafts, and a post goes public only when someone runs the
 `social-post` workflow with mode `publish` and the exact channel ids.
+
+## Posts that wait for approval, one at a time
+
+A post that is one angle of a story has its own name, one file per network, and names its story:
+
+    content/social/2027w01-case.linkedin.md
+    ---
+    story: the-test-that-came-back-clean
+    image: /images/social/2027w01-case.jpg
+    alt: Hands on laptops around a shared table.
+    ---
+    The post text, with its footer…
+
+1. `python3 scripts/social_post.py review --slug 2027w01-case --at 2027-01-04T08:00-08:00` prints the full
+   text, the picture, anything that stops it, and an approval code for each network. It calls nothing and
+   reads uncommitted files. **This repo is public, so commit a post only after Bob has approved it.**
+2. Bob approves that one post, for that network and time.
+3. Run the `social-post` workflow on the branch that holds the file: mode `schedule`, the slug, one channel
+   id, the same time, and the code. Without the code it shows the plan and sends nothing.
+
+The code covers the text, picture, picture description, network and time. Change any of them and the post
+needs a new approval. Scheduling only adds: it refuses a time that is taken, finds its own earlier post
+instead of adding a second one, and reads the calendar back.
+
+Every post ends with the footer Bob set on 22 December 2026: made with the help of AI,
+aigovops-foundation.com and luma.com/aigovops. `schedule` refuses a post without it.

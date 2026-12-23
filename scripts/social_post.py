@@ -5,10 +5,18 @@
     python3 scripts/social_post.py draft   --slug the-poster-we-checked
     python3 scripts/social_post.py publish --slug the-poster-we-checked --channels <id>[,<id>]
     python3 scripts/social_post.py draft   --slug ... --dry-run   # print the payload, call nothing
+    python3 scripts/social_post.py review   --slug <post> --at 2027-01-04T08:00-08:00   # offline
+    python3 scripts/social_post.py schedule --slug <post> --channels <one id> --at ... --approved <code>
 
 draft    makes a Postiz DRAFT on each channel. Nothing reaches the public; it waits in Postiz.
 publish  posts now. It needs --channels spelled out (no "all"), because a public post must go
          exactly where Bob said yes to.
+review   prints one post's full text, picture and approval code for each network. It calls nothing,
+         so a post can be reviewed from an uncommitted file before anything about it is public.
+schedule puts ONE post on ONE channel at ONE time, on the Foundation's own Postiz only. Without
+         --approved it shows the plan and sends nothing. The code comes from `review` and covers the
+         text, picture, network and time, so a post edited after Bob's yes needs a new yes. It adds
+         a post and never changes or deletes one; run twice, the second run finds the first and stops.
 
 Text, per channel, first one found:
     content/social/<slug>.<identifier>.md   (e.g. .x.md, .bluesky.md — hand-written)
@@ -24,7 +32,9 @@ LinkedIn posts went out without pictures.
 
 Needs POSTIZ_API_KEY (repo secret). Exit 2 = nothing to do.
 """
-import argparse, datetime as dt, json, mimetypes, os, re, sys, urllib.error, urllib.request, uuid
+import argparse, datetime as dt, hashlib, html, json, mimetypes, os, re, sys
+import urllib.error, urllib.parse, urllib.request, uuid
+from zoneinfo import ZoneInfo
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STORIES = os.path.join(ROOT, "content", "stories")
@@ -42,6 +52,10 @@ SETTINGS = {"linkedin": {"post_as_images_carousel": False},
             "x": {"who_can_reply_post": "everyone"},
             "instagram": {"post_type": "post"},
             "instagram-standalone": {"post_type": "post"}}
+
+# Bob, 22 Dec 2026: every post carries the footer. Both addresses and the AI disclosure must be there.
+FOOTER_NEEDS = ("aigovops-foundation.com", "luma.com/aigovops")
+FOOTER_AI = re.compile(r"\b(?:help of AI|AI help)\b")
 
 
 def split_front_matter(raw):
@@ -190,14 +204,176 @@ def show_channel(c):
            ("  [needs reconnect]" if c.get("refreshNeeded") or c.get("inBetweenSteps") else "")
 
 
+# ---- one approved post, one channel, one time ----------------------------------------------------
+
+def parse_at(value):
+    """An ISO time WITH its offset, as UTC. A bare local time is refused: it is ambiguous."""
+    try:
+        at = dt.datetime.fromisoformat((value or "").replace("Z", "+00:00"))
+    except ValueError:
+        at = None
+    if at is None or at.tzinfo is None:
+        raise SystemExit("social_post: --at needs a date, a time and an offset, e.g. 2027-01-04T08:00-08:00")
+    return at.astimezone(dt.timezone.utc).replace(second=0, microsecond=0)
+
+
+def load_post(slug, network):
+    """The text written for exactly this network. No fallback: what Bob read is what goes out."""
+    path = os.path.join(SOCIAL, f"{slug}.{network}.md")
+    if not os.path.exists(path):
+        raise SystemExit(f"social_post: no {os.path.relpath(path, ROOT)}")
+    meta, body = split_front_matter(open(path, encoding="utf-8").read())
+    return {"slug": slug, "network": network, "text": body.strip(), "alt": meta.get("alt", ""),
+            "story": meta.get("story", ""), "image": meta.get("image", ""), "picture": repo_file(meta.get("image"))}
+
+
+def problems(post, at):
+    """Everything that stops this post from being scheduled for this time."""
+    out = []
+    limit = LIMITS.get(post["network"], 3000)
+    if not post["text"]:
+        out.append("the text is empty")
+    if len(post["text"]) > limit:
+        out.append(f"the text is {len(post['text'])} characters and {post['network']} takes {limit}")
+    if re.search(r"\[link|\bTODO\b", post["text"], re.I):
+        out.append("a placeholder is still in the text")
+    if not (all(n in post["text"] for n in FOOTER_NEEDS) and FOOTER_AI.search(post["text"])):
+        out.append("the footer is missing (AI disclosure, aigovops-foundation.com, luma.com/aigovops)")
+    if post["image"] and not post["picture"]:
+        out.append(f"picture {post['image']} is not in this repo")
+    story = story_by_slug(post["story"]) if post["story"] else None
+    if not story:
+        out.append("front matter needs `story:` with the slug of the story it comes from")
+    elif story.get("hold", "").lower() == "true" or \
+            story.get("date", "9999") > at.astimezone(ZoneInfo("America/Los_Angeles")).date().isoformat():
+        out.append(f"the story is held or dated {story.get('date')}, so its page would not be live yet")
+    return out
+
+
+def approval_code(post, at):
+    h = hashlib.sha256()
+    for part in (post["slug"], post["network"], at.isoformat(), post["text"], post["alt"]):
+        h.update(part.encode() + b"\0")
+    if post["picture"]:
+        h.update(open(post["picture"], "rb").read())
+    return h.hexdigest()[:12]
+
+
+def plain(text):
+    """Text as compared between the repo and Postiz, which may store it as HTML."""
+    return re.sub(r"\s+", "", html.unescape(re.sub(r"</?[a-zA-Z][^>]*>", "", text or "")))
+
+
+def calendar(key, start, end):
+    fmt = lambda t: t.strftime("%Y-%m-%dT%H:%M:%S.000Z")
+    out = _call("GET", "/posts?" + urllib.parse.urlencode({"startDate": fmt(start), "endDate": fmt(end)}), key)
+    if not isinstance(out, dict) or not isinstance(out.get("posts"), list):
+        raise SystemExit("social_post: could not read the Postiz calendar, so nothing was scheduled")
+    return out["posts"]
+
+
+def post_time(p):
+    t = dt.datetime.fromisoformat(p["publishDate"].replace("Z", "+00:00"))
+    return (t if t.tzinfo else t.replace(tzinfo=dt.timezone.utc)).astimezone(dt.timezone.utc).replace(second=0, microsecond=0)
+
+
+def on_channel(posts, channel):
+    return [p for p in posts if (p.get("integration") or {}).get("id") == channel["id"]]
+
+
+def review(slug, at):
+    names = sorted(n for n in os.listdir(SOCIAL) if re.fullmatch(re.escape(slug) + r"\.[a-z-]+\.md", n))
+    if not names:
+        print(f"social_post: no content/social/{slug}.<network>.md")
+        return 2
+    bad = 0
+    for n in names:
+        post = load_post(slug, n[len(slug) + 1:-3])
+        stops = problems(post, at)
+        bad += bool(stops)
+        print(f"=== {post['network']} at {at.isoformat()} ({len(post['text'])} characters)\n"
+              f"picture: {post['image'] or 'none'}\npicture description: {post['alt'] or 'none'}\n\n{post['text']}\n")
+        for s in stops:
+            print("NOT READY:", s)
+        if not stops:
+            print("approval code:", approval_code(post, at))
+    return 1 if bad else 0
+
+
+def schedule(key, all_channels, slug, channel_id, at, approved, now=None):
+    now = now or dt.datetime.now(dt.timezone.utc)
+    host = urllib.parse.urlparse(API).hostname or ""
+    if host == "postiz.com" or host.endswith(".postiz.com"):
+        print("social_post: schedule only uses the Foundation's own Postiz, not the old paid plan")
+        return 1
+    if not channel_id or "," in channel_id:
+        print("social_post: schedule needs --channels with exactly one channel id")
+        return 1
+    ch = pick_channels(all_channels, channel_id)[0]
+    if ch.get("disabled") or ch.get("refreshNeeded") or ch.get("inBetweenSteps"):
+        print(f"social_post: this channel can't post until it is reconnected: {show_channel(ch)}")
+        return 1
+    if at < now + dt.timedelta(minutes=10):
+        print("social_post: --at has to be at least ten minutes from now")
+        return 1
+    post = load_post(slug, ch["identifier"])
+    stops = problems(post, at)
+    for s in stops:
+        print("social_post: not ready:", s)
+    if stops:
+        return 1
+    code = approval_code(post, at)
+    print(f"social_post: {slug} -> {show_channel(ch)} at {at.isoformat()}, picture {post['image'] or 'none'}")
+    if not approved:
+        print(f"social_post: nothing sent. This version's approval code is {code}")
+        return 0
+    if approved != code:
+        print("social_post: refused: the text, picture, network or time is not the one that was approved")
+        return 1
+
+    near = on_channel(calendar(key, now - dt.timedelta(days=60), max(at, now) + dt.timedelta(days=60)), ch)
+    same = [p for p in near if plain(p.get("content")) == plain(post["text"]) and p.get("state") != "DRAFT"]
+    if same:
+        print(f"social_post: already there ({same[0].get('state')} for {same[0].get('publishDate')}); nothing added")
+        return 0 if same[0].get("state") in ("QUEUE", "PUBLISHED") and post_time(same[0]) == at else 1
+    if [p for p in near if p.get("state") == "QUEUE" and post_time(p) == at]:
+        print("social_post: this channel already has another post at that time; nothing added")
+        return 1
+
+    image = None
+    if post["picture"]:
+        image = {**upload(key, post["picture"]), **({"alt": post["alt"]} if post["alt"] else {})}
+    body = {"type": "schedule", "date": at.strftime("%Y-%m-%dT%H:%M:%S.000Z"), "shortLink": False, "tags": [],
+            "posts": [build_post(ch, post["text"], image)]}
+    _call("POST", "/posts", key, data=json.dumps(body).encode(), headers={"Content-Type": "application/json"})
+    window = calendar(key, at - dt.timedelta(minutes=2), at + dt.timedelta(minutes=2))
+    seen = [p for p in on_channel(window, ch) if plain(p.get("content")) == plain(post["text"])
+            and p.get("state") == "QUEUE" and post_time(p) == at]
+    if len(seen) != 1:
+        print(f"social_post: sent, but the calendar shows it {len(seen)} times. Look in Postiz before running this again")
+        return 1
+    print(f"social_post: scheduled and read back from the calendar: {seen[0].get('id')}")
+    return 0
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument("mode", choices=["channels", "draft", "publish"])
+    ap.add_argument("mode", choices=["channels", "draft", "publish", "review", "schedule"])
     ap.add_argument("--slug", help="story slug (default: the newest story)")
     ap.add_argument("--channels", default="", help="Postiz channel ids, comma separated")
+    ap.add_argument("--at", help="review/schedule: date and time with its offset, 2027-01-04T08:00-08:00")
+    ap.add_argument("--approved", default="", help="schedule: the code `review` printed for the version Bob approved")
     ap.add_argument("--dry-run", action="store_true", help="print what would be sent; call nothing")
     ap.add_argument("--channels-json", help=argparse.SUPPRESS)  # tests: a file standing in for Postiz
     a = ap.parse_args(argv)
+
+    if a.mode in ("review", "schedule"):
+        if not re.fullmatch(r"[a-z0-9-]+", a.slug or ""):
+            print(f"social_post: {a.mode} needs --slug, in lower-case letters, digits and hyphens")
+            return 1
+        at = parse_at(a.at)
+        if a.mode == "review":
+            return review(a.slug, at)
 
     key = os.environ.get("POSTIZ_API_KEY", "")
     if a.channels_json:
@@ -212,6 +388,13 @@ def main(argv=None):
         for c in all_channels:
             print(show_channel(c))
         return 0
+
+    if a.mode == "schedule":
+        try:
+            return schedule(key, all_channels, a.slug, a.channels.strip(), at, "" if a.dry_run else a.approved.strip())
+        except urllib.error.HTTPError as e:
+            print("social_post: Postiz refused:", e.code, e.read().decode()[:500])
+            return 1
 
     if a.mode == "publish" and not a.channels:
         print("social_post: publish needs --channels (the exact channels Bob said yes to)")

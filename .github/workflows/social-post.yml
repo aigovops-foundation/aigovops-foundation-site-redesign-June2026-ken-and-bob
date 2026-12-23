@@ -1,7 +1,8 @@
 name: social-post
 # A new blog story becomes a Postiz DRAFT on every connected channel, with its picture.
 # Nothing goes public from a push. A post goes public only when someone runs this workflow with
-# mode "publish", the story's slug and the exact channel ids, after Bob's yes.
+# mode "publish", the story's slug and the exact channel ids, after Bob's yes. Mode "schedule" puts one
+# approved post on one channel at one time; without the approval code it only shows the plan.
 # Code and text rules: scripts/social_post.py and content/social/README.md.
 on:
   push:
@@ -10,15 +11,21 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "channels (list, read only) · draft (Postiz draft, private) · publish (public now)"
+        description: "channels (list, read only) · draft (Postiz draft, private) · publish (public now) · schedule (one approved post, one channel, one time)"
         type: choice
-        options: [channels, draft, publish]
+        options: [channels, draft, publish, schedule]
         default: channels
       slug:
         description: "Story slug, e.g. the-poster-we-checked (draft/publish)"
         default: ""
       channels:
         description: "Postiz channel ids, comma separated (required for publish; draft defaults to all)"
+        default: ""
+      at:
+        description: "schedule: date and time with offset, e.g. 2027-01-04T08:00-08:00"
+        default: ""
+      approved:
+        description: "schedule: the approval code from `social_post.py review` (empty = show the plan, send nothing)"
         default: ""
       target:
         description: "self (the Foundation's own Postiz, the default) or cloud (the old paid plan, until it ends)"
@@ -53,21 +60,26 @@ jobs:
           MODE: ${{ inputs.mode }}
           SLUG: ${{ inputs.slug }}
           CHANNELS: ${{ inputs.channels }}
+          AT: ${{ inputs.at }}
+          APPROVED: ${{ inputs.approved }}
         run: |
           [ -z "$POSTIZ_API_URL" ] && unset POSTIZ_API_URL
           if [ "${{ github.event_name }}" = "push" ]; then
             # stories and social texts ADDED by this push get drafts; edits make no new drafts
+            # (posts with `story:` in their front matter are scheduled one by one after approval, so no draft)
             slugs=$(git diff --diff-filter=A --name-only HEAD~1 HEAD -- content/stories content/social \
-              | grep -v README.md | xargs -r -n1 basename | sed -E 's/\.md$//; s/^[0-9]{4}-[0-9]{2}(-[0-9]{2})?-//; s/\.[a-z-]+$//' \
+              | grep -v README.md | while read -r f; do grep -q '^story:' "$f" || echo "$f"; done | xargs -r -n1 basename | sed -E 's/\.md$//; s/^[0-9]{4}-[0-9]{2}(-[0-9]{2})?-//; s/\.[a-z-]+$//' \
               | sort -u)
             [ -z "$slugs" ] && { echo "social-post: no new story"; exit 0; }
             rc=0
             for s in $slugs; do python3 scripts/social_post.py draft --slug "$s" || { r=$?; [ $r -eq 2 ] || rc=$r; }; done
             exit $rc
           fi
-          ARGS="$MODE"
-          [ -n "$SLUG" ] && ARGS="$ARGS --slug $SLUG"
-          [ -n "$CHANNELS" ] && ARGS="$ARGS --channels $CHANNELS"
-          python3 scripts/social_post.py $ARGS; rc=$?
+          ARGS=("$MODE")
+          [ -n "$SLUG" ] && ARGS+=(--slug "$SLUG")
+          [ -n "$CHANNELS" ] && ARGS+=(--channels "$CHANNELS")
+          [ -n "$AT" ] && ARGS+=(--at "$AT")
+          [ -n "$APPROVED" ] && ARGS+=(--approved "$APPROVED")
+          python3 scripts/social_post.py "${ARGS[@]}" && rc=0 || rc=$?
           [ $rc -eq 2 ] && exit 0
           exit $rc
