@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23T07:04:22Z",
+  "updated": "2026-12-24T07:04:36Z",
   "feed_health": {
     "bob": {
       "ok": true,
@@ -15,6 +15,38 @@
     }
   },
   "bob": [
+    {
+      "title": "UNSCHEDULED DRAFT, awaiting Bob Rapp’s explicit approval. Shared AI is not shared trust. Problem/Solution/Summary EN: Shared infer...",
+      "link": "https://www.linkedin.com/posts/bobrapp_unscheduled-draft-awaiting-bob-rapps-explicit-activity-7541624115749781504-YRCc",
+      "date": "Wed, 23 Dec 2026 22:01:46 GMT",
+      "summary": "UNSCHEDULED DRAFT, awaiting Bob Rapp’s explicit approval. Shared AI is not shared trust. Problem/Solution/Summary EN: Shared inference, caches, vector stores and fine-tuning can leak tenants. Prove per-tenant namespaces and separated keys, partitioned caches and retrieval-boundar",
+      "image": null,
+      "author": "Bob Rapp"
+    },
+    {
+      "title": "A screening programme that never logs its false positives cannot improve them. Problem: population screening models produce recall...",
+      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-events-events-calendar-activity-7541594280021106688-QGUy",
+      "date": "Wed, 23 Dec 2026 20:03:12 GMT",
+      "summary": "A screening programme that never logs its false positives cannot improve them. Problem: population screening models produce recalls and missed cases, and the errors are absorbed by clinicians with no register, no rate and no learning loop. Solution: maintain an incident register",
+      "image": null,
+      "author": "Bob Rapp"
+    },
+    {
+      "title": "No credit score should be built on how often someone's phone runs out of battery. Problem: alternative scoring rewards repayment b...",
+      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-events-events-calendar-activity-7541413076844228608-dtuW",
+      "date": "Wed, 23 Dec 2026 08:03:10 GMT",
+      "summary": "No credit score should be built on how often someone's phone runs out of battery. Problem: alternative scoring rewards repayment but learns it from top-ups, handset model and social graph, so a thin-file borrower is priced for someone else's history. Solution: ban charging, hands",
+      "image": null,
+      "author": "Bob Rapp"
+    },
+    {
+      "title": "An RoPA that cannot explain an agent’s live action is paperwork, not governance. ENGLISH PROBLEM: Purpose, lawful basis, data cate...",
+      "link": "https://www.linkedin.com/posts/bobrapp_an-ropa-that-cannot-explain-an-agents-live-activity-7541397278943670272-vr7a",
+      "date": "Wed, 23 Dec 2026 07:00:24 GMT",
+      "summary": "An RoPA that cannot explain an agent’s live action is paperwork, not governance. ENGLISH PROBLEM: Purpose, lawful basis, data categories, retention and recipients may diverge from live action. SOLUTION/SUMMARY: Bind each record to telemetry, action ID, scoped authority and named",
+      "image": null,
+      "author": "Bob Rapp"
+    },
     {
       "title": "An AI made us a lovely holiday poster. A second AI checked it against published sources: 9 facts were wrong and 13 were simplified...",
       "link": "https://www.linkedin.com/posts/bobrapp_aigovernance-aigovops-responsibleai-activity-7541329909227606016-NZAf",
@@ -60,38 +92,6 @@
       "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7540899672467501057-0FtJ",
       "date": "Mon, 21 Dec 2026 22:03:05 GMT",
       "summary": "Clock skew is a governance failure, not a timing bug. PROBLEM: Agents treat timestamps as truth. Skew or stale sources can trigger consequential action early, late, or out of sequence, with no trace. SOLUTION: Attest the source, measured skew, confidence, and monotonic sequence f",
-      "image": null,
-      "author": "Bob Rapp"
-    },
-    {
-      "title": "A model validated by the team that built it has not been validated. Problem: credit and provisioning models change monthly, and th...",
-      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-events-events-calendar-activity-7540869514914107392-DBf_",
-      "date": "Mon, 21 Dec 2026 20:03:15 GMT",
-      "summary": "A model validated by the team that built it has not been validated. Problem: credit and provisioning models change monthly, and the validation that signs them off reports to the same function that owns the commercial outcome. Solution: separate validation from model ownership wit",
-      "image": null,
-      "author": "Bob Rapp"
-    },
-    {
-      "title": "very thoughtful - and I agree",
-      "link": "https://www.linkedin.com/posts/bobrapp_very-thoughtful-and-i-agree-activity-7540810670062161921-NK4G",
-      "date": "Mon, 21 Dec 2026 16:09:25 GMT",
-      "summary": "very thoughtful - and I agree",
-      "image": null,
-      "author": "Bob Rapp"
-    },
-    {
-      "title": "A fridge that warmed for four hours is a decision, not a footnote. Problem: cold-chain monitors flag excursions, and a reconciliat...",
-      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-events-events-calendar-activity-7540688158741524480-ddXP",
-      "date": "Mon, 21 Dec 2026 08:02:36 GMT",
-      "summary": "A fridge that warmed for four hours is a decision, not a footnote. Problem: cold-chain monitors flag excursions, and a reconciliation model clears them in bulk to keep stock moving, discarding the temperature history that created the flag. Solution: block release of any lot with",
-      "image": null,
-      "author": "Bob Rapp"
-    },
-    {
-      "title": "An installed tool is not an authorized capability. Problem / Problème Admission ≠ runtime permission. Source, install, or fluent d...",
-      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7540672683206676481-jtVT",
-      "date": "Mon, 21 Dec 2026 07:01:07 GMT",
-      "summary": "An installed tool is not an authorized capability. Problem / Problème Admission ≠ runtime permission. Source, install, or fluent description proves nothing. Bind every call to an attested manifest: exact version, I/O, network/data boundaries, reviewed capability hash. Block undec",
       "image": null,
       "author": "Bob Rapp"
     }
