@@ -153,7 +153,9 @@ def links_of(p):
         if t.endswith(".html") and os.path.exists(t):
             out.add(t)
     return out
-seeds = {"index.html"} | {e for e in listed if os.path.exists(e)}
+# a sitemap entry may be a directory (learning/…/): GitHub Pages serves its index.html, so seed that
+as_file = lambda e: os.path.join(e, "index.html") if os.path.isdir(e) else e
+seeds = {"index.html"} | {as_file(e) for e in listed if os.path.exists(as_file(e))}
 reach, frontier = set(seeds), set(seeds)
 for _ in range(2):
     nxt = set()
@@ -192,6 +194,9 @@ for p in sorted(STUBS):
     emit(f"stub contract: {p}", "ok" if not probs else ", ".join(probs))
 PY
 )
+# Café Walk run 17: a crash in the pass above dropped every later check, and the tier still said
+# "all passed". A pass that did not finish is a failure.
+[ $? -eq 0 ] && check "the structural pass ran to the end" "ok" || check "the structural pass ran to the end" "python stopped early — checks after it did not run"
 
 while IFS='|' read -r label result; do
   [ -z "$label" ] && continue
@@ -227,6 +232,15 @@ if grep -q 'community.aigovops-foundation.com/events.html' community.html; then
   check "community.html: Thursday join fallback is not the dead events.html" "no"
 else
   check "community.html: Thursday join fallback is not the dead events.html" "ok"
+fi
+
+# Café Walk run 17: css/style.css hides every link to blog.html (founder call, 2026-07-17), so a
+# sentence that leans on one shows a hole: the academy read "land on the and the Substack".
+# While that rule is there, the academy may link the blog from its nav only.
+if grep -q 'a\[href="blog.html"\].*display: none' css/style.css && sed '1,/<\/nav>/d' academy.html | grep -q 'href="blog.html"'; then
+  check "academy.html: no body text leans on the hidden blog link" "no"
+else
+  check "academy.html: no body text leans on the hidden blog link" "ok"
 fi
 
 echo ""
