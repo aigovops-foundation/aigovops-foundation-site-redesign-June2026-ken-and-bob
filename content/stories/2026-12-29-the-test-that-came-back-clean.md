@@ -1,6 +1,6 @@
 ---
 title: The test that came back clean — Twitter's photo cropper, and the second look that found the bias
-date: 2026-12-29
+date: 2026-12-25
 author: Bob Rapp
 source: https://blog.x.com/en/engineering/sharing-learnings-about-our-image-cropping-algorithm
 source_title: Twitter Engineering, Sharing learnings about our image cropping algorithm (19 May 2021)
@@ -62,7 +62,7 @@ group that test left out. Then write how an outsider who spots a problem would r
 reads that message. Last, ask whether the tool needs to make this choice at all. If the only test on
 file says "no issues found" and nobody can say how it was run, that is your finding.
 
-The café is closed this Thursday for the holiday. Bring it on Thursday 7 January, where a host marks it.
+The café is closed for the holidays. Bring it to the next open Thursday, where a host marks it.
 
 The first test came back clean. The second one was worth more. Sit down. What brought you in?
 
