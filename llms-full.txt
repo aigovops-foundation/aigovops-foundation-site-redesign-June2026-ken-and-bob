@@ -178,6 +178,12 @@ The front door leads with the ten-minute Gate Check (no account), then the next 
   - H1: ISO 42001 as controls you can run, not a binder you file
   - H2: Start with the controls that already map to an action
   - H2: The test that tells you it is real
+- [The test that came back clean — Twitter's photo cropper, and the second look that found the bias | AiGovOps Foundation](https://www.aigovops-foundation.com/blog/the-test-that-came-back-clean.html): From 2018 Twitter used a model to decide which part of a photo people saw in their timeline. In 2020 users noticed it seemed to prefer lighter-skinned faces. Twitter's first analysis had found no bias, a second one did, and the company published the numbers and stopped cropping standard-shaped photos in its phone apps. The gate is that representation is measured up front and outsiders have an easy way to report what you missed. Level 200, the retrofit.
+  - H1: The test that came back clean — Twitter's photo cropper, and the second look that found the bias
+  - H2: What happened next
+  - H2: The gate that would have caught it
+  - H2: Level 200 is where you start if it is already running
+  - H2: The hour
 - [The model nobody saw — England's 2020 exam algorithm, and the grades it lowered | AiGovOps Foundation](https://www.aigovops-foundation.com/blog/the-model-nobody-saw.html): With exams cancelled in 2020, England's exam regulator Ofqual graded A-level students with a model that adjusted teachers' grades using each school's past results, and about 39% came out lower. The model was not published until results day, and the government dropped it four days later. The gate is that a decision system affecting life outcomes is equity-tested across cohorts and published for scrutiny before results ship. Level 100, the beginning.
   - H1: The model nobody saw — England's 2020 exam algorithm, and the grades it lowered
   - H2: What happened next
