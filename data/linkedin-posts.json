@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24T07:04:36Z",
+  "updated": "2026-12-25T07:04:24Z",
   "feed_health": {
     "bob": {
       "ok": true,
@@ -15,6 +15,38 @@
     }
   },
   "bob": [
+    {
+      "title": "Life-sustaining utilities are not a collections lever. Problem: bad arrears data can cut essentials. Solution: AI may segment, pri...",
+      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7541986357754126336-u-kw",
+      "date": "Thu, 24 Dec 2026 22:01:11 GMT",
+      "summary": "Life-sustaining utilities are not a collections lever. Problem: bad arrears data can cut essentials. Solution: AI may segment, prioritize outreach and propose, not deny, plans. Before disconnection intent, verify authoritative records: medical/life-support; disability/age or vuln",
+      "image": null,
+      "author": "Bob Rapp"
+    },
+    {
+      "title": "An AI system that can identify a whistleblower is a suppression tool. Problem: text and metadata analytics used to find leaks can...",
+      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-events-events-calendar-activity-7541956284644818944-O8ZB",
+      "date": "Thu, 24 Dec 2026 20:01:41 GMT",
+      "summary": "An AI system that can identify a whistleblower is a suppression tool. Problem: text and metadata analytics used to find leaks can identify the person who raised a concern, and the same tools sit inside the agency the concern was about. Solution: prohibit using AI to identify a di",
+      "image": null,
+      "author": "Bob Rapp"
+    },
+    {
+      "title": "A mirrored model is not a sovereign model. Problem: local hosting is claimed as data sovereignty, yet weights, telemetry and suppo...",
+      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-events-events-calendar-activity-7541775198048395266-E5m_",
+      "date": "Thu, 24 Dec 2026 08:02:07 GMT",
+      "summary": "A mirrored model is not a sovereign model. Problem: local hosting is claimed as data sovereignty, yet weights, telemetry and support paths still leave the country and updates arrive unsigned. Solution: attest what runs locally (weights location, telemetry destination, support acc",
+      "image": null,
+      "author": "Bob Rapp"
+    },
+    {
+      "title": "Models disagree. Don’t average the risk away. Problem: Independent AI systems can materially conflict. Averaging hides that confli...",
+      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7541759960834101249-q-_d",
+      "date": "Thu, 24 Dec 2026 07:01:34 GMT",
+      "summary": "Models disagree. Don’t average the risk away. Problem: Independent AI systems can materially conflict. Averaging hides that conflict. This mechanism is distinct from unknown-state semantics, human oversight, ensemble accuracy, intervention budgets, and generic monitoring. Solutio",
+      "image": null,
+      "author": "Bob Rapp"
+    },
     {
       "title": "UNSCHEDULED DRAFT, awaiting Bob Rapp’s explicit approval. Shared AI is not shared trust. Problem/Solution/Summary EN: Shared infer...",
       "link": "https://www.linkedin.com/posts/bobrapp_unscheduled-draft-awaiting-bob-rapps-explicit-activity-7541624115749781504-YRCc",
@@ -60,38 +92,6 @@
       "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7541262209235066880-cFXZ",
       "date": "Tue, 22 Dec 2026 22:03:41 GMT",
       "summary": "ENGLISH Hidden AI creates a consent and remedy gap. Problem: Customers may not know they are facing automation—or synthetic content. Solution: Disclose AI at first contact. Use a consistent, clearly non-human identity. Label generated content. Offer immediate human escalation. Pr",
-      "image": null,
-      "author": "Bob Rapp"
-    },
-    {
-      "title": "An emissions figure produced by a model nobody can re-run is a guess with a logo on it. Problem: reported emissions are estimated...",
-      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-events-events-calendar-activity-7541231673863086081-oTY8",
-      "date": "Tue, 22 Dec 2026 20:02:20 GMT",
-      "summary": "An emissions figure produced by a model nobody can re-run is a guess with a logo on it. Problem: reported emissions are estimated by models whose factors and method versions change between periods, and a revision can move a number without anyone being told why. Solution: require",
-      "image": null,
-      "author": "Bob Rapp"
-    },
-    {
-      "title": "A blocked remittance is a family missing school fees. Problem: screening models match names and geographies loosely, and a false p...",
-      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-events-events-calendar-activity-7541050141026295809-HsO-",
-      "date": "Tue, 22 Dec 2026 08:01:00 GMT",
-      "summary": "A blocked remittance is a family missing school fees. Problem: screening models match names and geographies loosely, and a false positive freezes a transfer with no explanation and no release clock. Solution: publish the match basis and a release clock per block; require a second",
-      "image": null,
-      "author": "Bob Rapp"
-    },
-    {
-      "title": "Do-not-train is not a promise. It is an enforcement gate. PROBLEM / SOLUTION / SUMMARY Problem: reservation signals, contracted ex...",
-      "link": "https://www.linkedin.com/posts/bobrapp_do-not-train-is-not-a-promise-it-is-an-enforcement-activity-7541035369530580993-vOxm",
-      "date": "Tue, 22 Dec 2026 07:02:18 GMT",
-      "summary": "Do-not-train is not a promise. It is an enforcement gate. PROBLEM / SOLUTION / SUMMARY Problem: reservation signals, contracted exclusions, and provenance disappear at ingestion. Solution: parse machine-readable reservations; filter before ingestion; attest training-set provenanc",
-      "image": null,
-      "author": "Bob Rapp"
-    },
-    {
-      "title": "Clock skew is a governance failure, not a timing bug. PROBLEM: Agents treat timestamps as truth. Skew or stale sources can trigger...",
-      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7540899672467501057-0FtJ",
-      "date": "Mon, 21 Dec 2026 22:03:05 GMT",
-      "summary": "Clock skew is a governance failure, not a timing bug. PROBLEM: Agents treat timestamps as truth. Skew or stale sources can trigger consequential action early, late, or out of sequence, with no trace. SOLUTION: Attest the source, measured skew, confidence, and monotonic sequence f",
       "image": null,
       "author": "Bob Rapp"
     }
