@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-25T07:04:24Z",
+  "updated": "2026-12-26T07:04:43Z",
   "feed_health": {
     "bob": {
       "ok": true,
@@ -15,6 +15,38 @@
     }
   },
   "bob": [
+    {
+      "title": "Risk thresholds should not chatter. Problem / Probleem: Near a boundary, AI may flip allow→review→deny→allow. Flapping ≠ control....",
+      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7542349148407136256-hhA3",
+      "date": "Fri, 25 Dec 2026 22:02:47 GMT",
+      "summary": "Risk thresholds should not chatter. Problem / Probleem: Near a boundary, AI may flip allow→review→deny→allow. Flapping ≠ control. Solution / Oplossing (YAML/Rego): risk:{enter:.70,exit:.55,dwell:30m,evidence:2,fail:escalate,rollback:true,quarantine:true,reentry:manual,stop:indepe",
+      "image": null,
+      "author": "Bob Rapp"
+    },
+    {
+      "title": "A grant refused by a ranking score is a decision about a community that a spreadsheet made. Problem: assessment tools rank applica...",
+      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-events-events-calendar-activity-7542318878819971072-AnMJ",
+      "date": "Fri, 25 Dec 2026 20:02:30 GMT",
+      "summary": "A grant refused by a ranking score is a decision about a community that a spreadsheet made. Problem: assessment tools rank applications on eligibility and merit proxies, and a rank cut-off excludes applicants who never got a human read. Solution: require a human assessor to read",
+      "image": null,
+      "author": "Bob Rapp"
+    },
+    {
+      "title": "A productivity target that ignores heat is an instruction to collapse. Problem: scheduling models optimise output per hectare, and...",
+      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-events-events-calendar-activity-7542137686036238336-kNfz",
+      "date": "Fri, 25 Dec 2026 08:02:30 GMT",
+      "summary": "A productivity target that ignores heat is an instruction to collapse. Problem: scheduling models optimise output per hectare, and a heatwave turns an efficient roster into a pace no body can hold. Solution: hard-cap work rate when a verified heat index crosses a threshold; stop",
+      "image": null,
+      "author": "Bob Rapp"
+    },
+    {
+      "title": "DRAFT, FOR BOB RAPP REVIEW ONLY. DO NOT PUBLISH. AI agents can look identical in your logs. Identity, not the user-agent string, i...",
+      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7542122552496787456-EB_s",
+      "date": "Fri, 25 Dec 2026 07:02:22 GMT",
+      "summary": "DRAFT, FOR BOB RAPP REVIEW ONLY. DO NOT PUBLISH. AI agents can look identical in your logs. Identity, not the user-agent string, is the new perimeter. PROBLEM / SOLUTION / SUMMARY Spoofed vendor agents can bypass bot defenses. Reported 2025 trends: agentic bot traffic +~450% and",
+      "image": null,
+      "author": "Bob Rapp"
+    },
     {
       "title": "Life-sustaining utilities are not a collections lever. Problem: bad arrears data can cut essentials. Solution: AI may segment, pri...",
       "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7541986357754126336-u-kw",
@@ -60,38 +92,6 @@
       "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-events-events-calendar-activity-7541594280021106688-QGUy",
       "date": "Wed, 23 Dec 2026 20:03:12 GMT",
       "summary": "A screening programme that never logs its false positives cannot improve them. Problem: population screening models produce recalls and missed cases, and the errors are absorbed by clinicians with no register, no rate and no learning loop. Solution: maintain an incident register",
-      "image": null,
-      "author": "Bob Rapp"
-    },
-    {
-      "title": "No credit score should be built on how often someone's phone runs out of battery. Problem: alternative scoring rewards repayment b...",
-      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-events-events-calendar-activity-7541413076844228608-dtuW",
-      "date": "Wed, 23 Dec 2026 08:03:10 GMT",
-      "summary": "No credit score should be built on how often someone's phone runs out of battery. Problem: alternative scoring rewards repayment but learns it from top-ups, handset model and social graph, so a thin-file borrower is priced for someone else's history. Solution: ban charging, hands",
-      "image": null,
-      "author": "Bob Rapp"
-    },
-    {
-      "title": "An RoPA that cannot explain an agent’s live action is paperwork, not governance. ENGLISH PROBLEM: Purpose, lawful basis, data cate...",
-      "link": "https://www.linkedin.com/posts/bobrapp_an-ropa-that-cannot-explain-an-agents-live-activity-7541397278943670272-vr7a",
-      "date": "Wed, 23 Dec 2026 07:00:24 GMT",
-      "summary": "An RoPA that cannot explain an agent’s live action is paperwork, not governance. ENGLISH PROBLEM: Purpose, lawful basis, data categories, retention and recipients may diverge from live action. SOLUTION/SUMMARY: Bind each record to telemetry, action ID, scoped authority and named",
-      "image": null,
-      "author": "Bob Rapp"
-    },
-    {
-      "title": "An AI made us a lovely holiday poster. A second AI checked it against published sources: 9 facts were wrong and 13 were simplified...",
-      "link": "https://www.linkedin.com/posts/bobrapp_aigovernance-aigovops-responsibleai-activity-7541329909227606016-NZAf",
-      "date": "Wed, 23 Dec 2026 02:32:41 GMT",
-      "summary": "An AI made us a lovely holiday poster. A second AI checked it against published sources: 9 facts were wrong and 13 were simplified. So we kept the poster and showed the mistakes. December 8 is only Japan's date for Bodhi Day. Yalda fell on the night of December 21 to 22 this year",
-      "image": null,
-      "author": "Bob Rapp"
-    },
-    {
-      "title": "ENGLISH Hidden AI creates a consent and remedy gap. Problem: Customers may not know they are facing automation—or synthetic conten...",
-      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7541262209235066880-cFXZ",
-      "date": "Tue, 22 Dec 2026 22:03:41 GMT",
-      "summary": "ENGLISH Hidden AI creates a consent and remedy gap. Problem: Customers may not know they are facing automation—or synthetic content. Solution: Disclose AI at first contact. Use a consistent, clearly non-human identity. Label generated content. Offer immediate human escalation. Pr",
       "image": null,
       "author": "Bob Rapp"
     }
