@@ -38,6 +38,11 @@ The front door leads with the ten-minute Gate Check (no account), then the next 
   - H2: An example meeting
   - H2: Help us test Next Gig AI before January 13
   - H2: Want to do more?
+- [Next Gig AI: free help to find your next job | AiGovOps Foundation](https://www.aigovops-foundation.com/next-gig.html): Lost your job? Next Gig AI is a free, open-source app for your job hunt. Plan your day, track roles and prepare for interviews. No account needed.
+  - H1: Lost your job? Get free help finding the next one.
+  - H2: What you can do with it
+  - H2: Good to know before you start
+  - H2: Start with one small step
 - [AI governance for startup founders | AiGovOps Foundation](https://www.aigovops-foundation.com/for-founders.html): A practical starting path for startup founders exploring AI risk, the AiGovOps practice, and a 10-minute Gate Check.
   - H1: AI governance for startup founders
   - H2: Two steps to get started

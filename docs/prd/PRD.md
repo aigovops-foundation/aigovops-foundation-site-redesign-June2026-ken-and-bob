@@ -46,6 +46,7 @@ The site is a static HTML/CSS/JS application deployed via GitHub Pages to a Host
 |------|---------|
 | `index.html` | Hero, action cards, pillars, founders, posts feed, toolkit, newsletter form, chatbot |
 | `what-we-do.html` | The introduction for newcomers: a real case, how it works, what to use, the founders, where to start |
+| `next-gig.html` | Next Gig AI, the free job hunt app: what it does, where entries are kept, what only works inside Claude; opens the public web version |
 | `frameworks.html` | 40 filterable framework cards with shareable URLs |
 | `support.html` | 3 donation tiers with pledge mailtos, direct Stripe giving (interim: $500 checkout + pledge email) |
 | `community.html` | Org stats, repos, contribution guide, support tiers |

@@ -106,6 +106,7 @@ const START_PATHS = [
   '/support.html',
   '/founders.html',
   '/community.html',
+  '/next-gig.html',
   '/for-founders.html',
   '/for-enterprise.html',
   '/for-students.html',
