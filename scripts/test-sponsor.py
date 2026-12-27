@@ -67,7 +67,7 @@ class SponsorPage(unittest.TestCase):
         self.assertIn('href="mailto:bob.rapp@aigovops.community?subject=Foundation%20sponsorship"', PAGE)
         self.assertIn("Sponsor: Contact", PAGE)
         for asset in ["css/style.css", "css/garden.css", "css/wren-cafe.css", "/fonts/fonts.css", "js/main.js"]:
-            self.assertIn(asset + "?v=20261119a", PAGE)
+            self.assertIn(asset + "?v=20261227a", PAGE)
         self.assertEqual(PAGE.count('<main id="main-content">'), 1)
         self.assertEqual(len(re.findall(r"<h1[ >]", PAGE)), 1)
         self.assertIn('href="#main-content" class="skip-link"', PAGE)

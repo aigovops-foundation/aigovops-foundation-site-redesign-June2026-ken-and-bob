@@ -36,6 +36,7 @@ The front door leads with the ten-minute Gate Check (no account), then the next 
   - H1: Come to a meeting.
   - H2: Your first meeting
   - H2: An example meeting
+  - H2: Help us test Next Gig AI before January 13
   - H2: Want to do more?
 - [AI governance for startup founders | AiGovOps Foundation](https://www.aigovops-foundation.com/for-founders.html): A practical starting path for startup founders exploring AI risk, the AiGovOps practice, and a 10-minute Gate Check.
   - H1: AI governance for startup founders
