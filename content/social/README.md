@@ -1,7 +1,6 @@
 # content/social — hand-written social posts
 
-One file per story and network, read by `scripts/social_post.py` (and
-`scripts/post_linkedin.py`). Nothing here is generated, so nothing here is pruned.
+One file per story and network, read by `scripts/social_post.py`. Nothing here is generated, so nothing here is pruned.
 
     content/social/<slug>.linkedin.md   used for LinkedIn, and for any other channel it fits
     content/social/<slug>.x.md          a short version for X (280 characters), .bluesky.md (300) …
@@ -82,7 +81,7 @@ and never removes one, so this is a person's step.
 
 The Tuesday LinkedIn post follows the same steps. Start from the story's generated
 `content/drafts/<slug>.linkedin.md`, save it under its own name with `story:` and the footer, and review it.
-No timer posts it.
+No timer posts it: the old `linkedin-tuesday` workflow and its script are gone.
 
 Every post ends with the footer Bob set on 22 December 2026: made with the help of AI,
 aigovops-foundation.com and luma.com/aigovops. `schedule` refuses a post without it.
