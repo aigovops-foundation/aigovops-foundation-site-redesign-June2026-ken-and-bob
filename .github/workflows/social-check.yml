@@ -13,7 +13,7 @@ jobs:
   check:
     runs-on: ubuntu-latest
     env:
-      FIRST_DAY: "2027-01-04"   # daily posting starts here; before it an empty day is not a problem
+      FIRST_DAY: "2026-12-28"   # daily posting starts here; before it an empty day is not a problem
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - name: Check today's and tomorrow's posts
