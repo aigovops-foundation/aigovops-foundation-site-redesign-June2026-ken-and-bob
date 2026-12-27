@@ -58,6 +58,7 @@ DOMAINS = {
     "education": "Education",
     "justice": "Justice",
     "safety-physical": "Physical safety",
+    "non-ai": "Not AI, included for the lesson",
 }
 # A short noun for each domain, for page titles ("Air Canada (2022): chatbot failure").
 DOMAIN_NOUNS = {
@@ -74,6 +75,7 @@ DOMAIN_NOUNS = {
     "education": "education algorithm",
     "justice": "justice algorithm",
     "safety-physical": "physical AI safety",
+    "non-ai": "non-AI system",
 }
 # Same labels as f-ai-friday.html's VERDICT_LABEL.
 VERDICTS = {0: "No, stop", 1: "Yes, earned", "?": "Maybe, needs an owner and a date"}
