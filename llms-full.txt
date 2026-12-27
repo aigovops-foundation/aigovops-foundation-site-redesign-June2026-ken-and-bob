@@ -42,7 +42,7 @@ The front door leads with the ten-minute Gate Check (no account), then the next 
   - H1: Lost your job? Get free help finding the next one.
   - H2: What you can do with it
   - H2: Good to know before you start
-  - H2: Ask a question about the app
+  - H2: Have a question?
   - H2: Start with one small step
 - [AI governance for startup founders | AiGovOps Foundation](https://www.aigovops-foundation.com/for-founders.html): A practical starting path for startup founders exploring AI risk, the AiGovOps practice, and a 10-minute Gate Check.
   - H1: AI governance for startup founders
