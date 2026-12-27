@@ -43,6 +43,39 @@ needs a new approval. Scheduling only adds: it refuses a time that is taken and 
 If the same text is already there it adds nothing and stops with an error, because the calendar can't show
 whether that copy has the approved picture. The story has to be on `main`, dated no later than the post.
 
+## A whole week under one approval
+
+List the week in `content/social/<week>.week.json`. `networks` names the files to send:
+
+    {"posts": [{"slug": "2027w01-mon", "at": "2027-01-04T08:00-08:00", "networks": ["linkedin", "bluesky"]}]}
+
+1. `python3 scripts/social_post.py review-week --week 2027w01` prints every post in full, what stops any of
+   them, and one approval code for the whole week. It calls nothing and reads uncommitted files.
+2. Bob approves the week, or names the posts to change or drop. Any change makes a new code.
+3. Commit the approved files to a branch and run the `social-post` workflow there: mode `schedule-week`, the
+   week and the code. Every post is checked before the first is sent, so one problem stops the whole week.
+   If Postiz fails part way, run it again: posts already there are not added twice.
+
+A weekly post needs more in its front matter:
+
+    ---
+    source: /cases/vh-001.html      a page of this site; or `story:` with a story's slug
+    lang: hi                        the second language: hi, ja, zh, ar or fr
+    checked: 2027-01-03             when its facts were last checked, at most 7 days before it goes out
+    facts: none                     only for a post that states no facts and so lists no sources
+    ---
+
+It also needs a line for every numbered source (`[1] Name, date: https://…`), each one cited in the text, and
+the closing tag: an invitation to join our events, https://luma.com/aigovops,
+https://www.aigovops-foundation.com/library.html and the AI line. The code can show that a second language and
+a source are there. It can't show that either is right: that is the fact check and the reader's job.
+
+On Bluesky, Mastodon, Threads and X, a line holding only `<!-- next -->` splits a post into a thread. Each part
+has to fit the network's limit. The calendar shows only a thread's first part, so open the thread to see the rest.
+
+`social-check` runs every morning and fails if the day's LinkedIn post did not go out, if a post failed, or if
+nothing is scheduled for tomorrow. It only reads.
+
 **If a story is held or moved after its posts are scheduled, remove those posts in Postiz in the same step.**
 Postiz publishes on its own clock and does not see `hold: true`. `schedule` prints the id of each post it adds
 and never removes one, so this is a person's step.

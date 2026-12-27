@@ -7,6 +7,9 @@
     python3 scripts/social_post.py draft   --slug ... --dry-run   # print the payload, call nothing
     python3 scripts/social_post.py review   --slug <post> --at 2027-01-04T08:00-08:00   # offline
     python3 scripts/social_post.py schedule --slug <post> --channels <one id> --at ... --approved <code>
+    python3 scripts/social_post.py review-week   --week 2027w01                    # offline
+    python3 scripts/social_post.py schedule-week --week 2027w01 --approved <code>
+    python3 scripts/social_post.py check                          # did today's post go out? (read only)
 
 draft    makes a Postiz DRAFT on each channel. Nothing reaches the public; it waits in Postiz.
 publish  posts now. It needs --channels spelled out (no "all"), because a public post must go
@@ -18,6 +21,9 @@ schedule puts ONE post on ONE channel at ONE time, on the Foundation's own Posti
          text, picture, network and time, so a post edited after Bob's yes needs a new yes. It adds
          a post and never changes or deletes one. Run twice, the second run finds the first, adds
          nothing and exits 1: Postiz can't show whether the queued copy is the approved version.
+review-week and schedule-week do the same for every post listed in content/social/<week>.week.json,
+         under one code. Every post is checked before the first is sent, so one problem stops the week.
+check    reads the calendar and exits 1 if today's LinkedIn post is missing or anything failed.
 
 Text, per channel, first one found:
     content/social/<slug>.<identifier>.md   (e.g. .x.md, .bluesky.md — hand-written)
@@ -57,6 +63,22 @@ SETTINGS = {"linkedin": {"post_as_images_carousel": False},
 # Bob, 22 Dec 2026: every post carries the footer. Both addresses and the AI disclosure must be there.
 FOOTER_NEEDS = ("aigovops-foundation.com", "luma.com/aigovops")
 FOOTER_AI = re.compile(r"\b(?:help of AI|AI help)\b")
+
+# Weekly posts (Bob, 26 Dec 2026): English plus one of these, with every source listed and checked.
+# Each test only shows that the second language is there. A person still has to read it.
+LANGUAGES = {"hi": ("Hindi", re.compile(r"[\u0900-\u097f]")),
+             "ja": ("Japanese", re.compile(r"[\u3040-\u30ff]")),
+             "zh": ("Chinese", re.compile(r"[\u4e00-\u9fff]")),
+             "ar": ("Arabic", re.compile(r"[\u0600-\u06ff]")),
+             "fr": ("French", re.compile(r"\b(?:le|la|les|des|une?|est|et|vous|votre|pour|qui|dans|sur)\b", re.I))}
+LANGUAGE_MIN = {"fr": 5}  # words; the others count letters
+WEEK_FOOTER = ("https://www.aigovops-foundation.com/library.html", "https://luma.com/aigovops")
+INVITE = re.compile(r"\bjoin (?:our|us)\b", re.I)
+FRESH_DAYS = 7
+# A line holding only this splits a post into a thread. LinkedIn posts stay whole.
+NEXT_PART = re.compile(r"\n[ \t]*<!-- next -->[ \t]*\n")
+THREADS = ("bluesky", "mastodon", "threads", "x")
+PACIFIC = ZoneInfo("America/Los_Angeles")
 
 
 def split_front_matter(raw):
@@ -143,10 +165,15 @@ def upload(key, path):
     return {"id": out.get("id") or uuid.uuid4().hex[:8], "path": out["path"]}
 
 
+def parts(text):
+    return [p.strip() for p in NEXT_PART.split(text)]
+
+
 def build_post(channel, text, image):
+    """One post, or a thread when the text has <!-- next --> lines. The picture goes with the first part."""
     ident = channel["identifier"]
     return {"integration": {"id": channel["id"]},
-            "value": [{"content": text, "image": [image] if image else []}],
+            "value": [{"content": t, "image": [image] if image and not i else []} for i, t in enumerate(parts(text))],
             "settings": {"__type": ident, **SETTINGS.get(ident, {})}}
 
 
@@ -225,7 +252,8 @@ def load_post(slug, network):
         raise SystemExit(f"social_post: no {os.path.relpath(path, ROOT)}")
     meta, body = split_front_matter(open(path, encoding="utf-8").read())
     return {"slug": slug, "network": network, "text": body.strip(), "alt": meta.get("alt", ""),
-            "story": meta.get("story", ""), "image": meta.get("image", ""), "picture": repo_file(meta.get("image"))}
+            "story": meta.get("story", ""), "source": meta.get("source", ""), "lang": meta.get("lang", ""),
+            "checked": meta.get("checked", ""), "facts": meta.get("facts", ""), "image": meta.get("image", ""), "picture": repo_file(meta.get("image"))}
 
 
 def main_story(slug):
@@ -245,29 +273,102 @@ def main_story(slug):
     return None
 
 
+def local_page(path):
+    """A page of this site, by its path from the root, as it stands in this checkout."""
+    return repo_file(path) is not None
+
+
+def main_page(path):
+    """The same, on origin/main: a page that is only on a branch is not live."""
+    return subprocess.run(["git", "-C", ROOT, "cat-file", "-e", "origin/main:" + path.lstrip("/")],
+                          capture_output=True).returncode == 0
+
+
 def problems(post, at, find_story=story_by_slug):
     """Everything that stops this post from being scheduled for this time."""
     out = []
     limit = LIMITS.get(post["network"], 3000)
     if not post["text"]:
         out.append("the text is empty")
-    if len(post["text"]) > limit:
-        out.append(f"the text is {len(post['text'])} characters and {post['network']} takes {limit}")
+    pieces = parts(post["text"])
+    if len(pieces) > 1 and post["network"] not in THREADS:
+        out.append(f"{post['network']} posts can't be split into parts")
+    for i, piece in enumerate(pieces, 1):
+        if len(pieces) > 1 and not piece:
+            out.append(f"part {i} is empty")
+        if len(piece) > limit:
+            out.append(f"{f'part {i}' if len(pieces) > 1 else 'the text'} is {len(piece)} characters "
+                       f"and {post['network']} takes {limit}")
     if re.search(r"\[link|\bTODO\b", post["text"], re.I):
         out.append("a placeholder is still in the text")
     if not (all(n in post["text"] for n in FOOTER_NEEDS) and FOOTER_AI.search(post["text"])):
         out.append("the footer is missing (AI disclosure, aigovops-foundation.com, luma.com/aigovops)")
     if post["image"] and not post["picture"]:
         out.append(f"picture {post['image']} is not in this repo")
+    if post["source"] and not post["story"]:
+        on_main = find_story is main_story
+        if not re.fullmatch(r"/(?:[a-z0-9-]+/)*[a-z0-9-]+\.html", post["source"]):
+            out.append("`source:` has to be a page of this site, e.g. /cases/vh-001.html")
+        elif not (main_page if on_main else local_page)(post["source"]):
+            out.append(f"page {post['source']} was not found" + (" on main" if on_main else ""))
+        return out
     story = find_story(post["story"]) if post["story"] else None
     if not post["story"]:
-        out.append("front matter needs `story:` with the slug of the story it comes from")
+        out.append("front matter needs `story:` (a story's slug) or `source:` (a page, e.g. /cases/vh-001.html)")
     elif not story:
         out.append(f"story {post['story']} was not found" + (" on main" if find_story is main_story else ""))
     elif story.get("hold", "").lower() == "true" or \
             story.get("date", "9999") > at.astimezone(ZoneInfo("America/Los_Angeles")).date().isoformat():
         out.append(f"the story is held or dated {story.get('date')}, so its page would not be live yet")
     return out
+
+
+def week_problems(post):
+    """The extra rules for weekly posts: second language, sources, closing tag, picture description."""
+    out, text = [], post["text"]
+    if post["lang"] not in LANGUAGES:
+        out.append(f"front matter needs `lang:`, one of {', '.join(LANGUAGES)}")
+    else:
+        name, pattern = LANGUAGES[post["lang"]]
+        if len(pattern.findall(text)) < LANGUAGE_MIN.get(post["lang"], 10):
+            out.append(f"no {name} text was found")
+        elif post["lang"] == "zh" and LANGUAGES["ja"][1].search(text):
+            out.append("the Chinese text contains Japanese letters")
+    listed = re.findall(r"^\[(\d+)\][^\n]*https?://\S+", text, re.M)
+    used = set(re.findall(r"\[(\d+)\]", re.sub(r"^\[\d+\].*$", "", text, flags=re.M)))
+    if len(listed) != len(set(listed)):
+        out.append("two sources have the same number")
+    if used - set(listed):
+        out.append(f"no source line with a link for [{'], ['.join(sorted(used - set(listed)))}]")
+    if set(listed) - used:
+        out.append(f"source [{'], ['.join(sorted(set(listed) - used))}] is listed but never cited")
+    if not used and post["facts"] != "none":
+        out.append("no numbered source; if the post states no facts, say `facts: none` in the front matter")
+    missing = [n for n in WEEK_FOOTER if n not in text]
+    if missing or not INVITE.search(text):
+        out.append("the closing tag needs the invitation to join our events" + "".join(", " + m for m in missing))
+    if post["image"] and not post["alt"]:
+        out.append("the picture has no description (`alt:`)")
+    return out
+
+
+def stale(post, at):
+    """Why the fact check is too old for this post time, or None."""
+    try:
+        age = (at.astimezone(PACIFIC).date() - dt.date.fromisoformat(post["checked"])).days
+    except ValueError:
+        return "front matter needs `checked:` with the date the facts were last checked, YYYY-MM-DD"
+    return None if 0 <= age <= FRESH_DAYS else \
+        f"the facts were checked {post['checked']}; that has to be within {FRESH_DAYS} days before the post"
+
+
+def next_event():
+    """The start of the next event on Luma, as the site's daily job last saw it, or None."""
+    try:
+        with open(os.path.join(ROOT, "data", "next-meeting.json"), encoding="utf-8") as f:
+            return dt.datetime.fromisoformat(json.load(f)["start"].replace("Z", "+00:00"))
+    except (OSError, ValueError, KeyError, TypeError, AttributeError):
+        return None
 
 
 def approval_code(post, at):
@@ -297,8 +398,169 @@ def post_time(p):
     return (t if t.tzinfo else t.replace(tzinfo=dt.timezone.utc)).astimezone(dt.timezone.utc).replace(second=0, microsecond=0)
 
 
+def same_text(p, post):
+    """Postiz lists a thread by its first part."""
+    return plain(p.get("content")) == plain(parts(post["text"])[0])
+
+
 def on_channel(posts, channel):
     return [p for p in posts if (p.get("integration") or {}).get("id") == channel["id"]]
+
+
+def load_week(week):
+    """[(post, time)] from content/social/<week>.week.json:
+    {"posts": [{"slug": "2027w01-mon", "at": "2027-01-04T08:00-08:00", "networks": ["linkedin"]}]}"""
+    path = os.path.join(SOCIAL, f"{week}.week.json")
+    try:
+        with open(path, encoding="utf-8") as f:
+            rows = json.load(f)["posts"]
+        out = [(load_post(r["slug"], n), parse_at(r["at"])) for r in rows for n in r["networks"]
+               if re.fullmatch(r"[a-z0-9-]+", r["slug"]) and re.fullmatch(r"[a-z-]+", n)]
+        asked = sum(len(r["networks"]) for r in rows)
+    except (OSError, ValueError, KeyError, TypeError) as e:
+        raise SystemExit(f"social_post: can't read {week}.week.json: {type(e).__name__} {e}")
+    if not out or len(out) != asked:
+        raise SystemExit(f"social_post: {week}.week.json is empty or has a bad slug or network name")
+    return sorted(out, key=lambda x: (x[1], x[0]["network"]))
+
+
+def week_code(items):
+    return hashlib.sha256("\n".join(sorted(approval_code(p, at) for p, at in items)).encode()).hexdigest()[:12]
+
+
+def week_stops(items, now, find_story=story_by_slug, sending=False):
+    """(stops, notes) for the whole week. `sending` also insists on a fresh fact check."""
+    stops, notes, slots = [], [], set()
+    for post, at in items:
+        name = f"{post['slug']} on {post['network']}"
+        for s in problems(post, at, find_story) + week_problems(post):
+            stops.append(f"{name}: {s}")
+        old = stale(post, at)
+        if old:
+            (stops if sending else notes).append(f"{name}: {old}")
+        if (post["network"], at) in slots:
+            stops.append(f"{name}: another post in this week has the same network and time")
+        slots.add((post["network"], at))
+    days = sorted({at.astimezone(PACIFIC).date() for post, at in items if post["network"] == "linkedin"})
+    gaps = [str(days[0] + dt.timedelta(d)) for d in range((days[-1] - days[0]).days + 1)
+            if days[0] + dt.timedelta(d) not in days] if days else []
+    if gaps or not days:
+        notes.append(f"no LinkedIn post on {', '.join(gaps) or 'any day'}")
+    event = next_event()
+    if not event or event < now:
+        stops.append("no upcoming event is known (data/next-meeting.json), and every post invites people to one")
+    elif event < items[-1][1]:
+        notes.append(f"the next known event is {event.date()}, before the last post. Check that Luma shows a later one")
+    return stops, notes
+
+
+def review_week(week, now=None):
+    items = load_week(week)
+    stops, notes = week_stops(items, now or dt.datetime.now(dt.timezone.utc))
+    for post, at in items:
+        print(f"=== {at.astimezone(PACIFIC):%a %d %b %Y, %H:%M} Pacific, {post['network']}, {post['slug']}\n"
+              f"picture: {post['image'] or 'none'}\npicture description: {post['alt'] or 'none'}\n"
+              f"facts last checked: {post['checked'] or 'never'}\n\n{post['text']}\n")
+    for n in notes:
+        print("note:", n)
+    for s in stops:
+        print("NOT READY:", s)
+    if stops:
+        return 1
+    print(f"approval code for these {len(items)} posts: {week_code(items)}")
+    return 0
+
+
+def own_postiz():
+    host = urllib.parse.urlparse(API).hostname or ""
+    return not (host == "postiz.com" or host.endswith(".postiz.com"))
+
+
+def cannot_post(ch):
+    return ch.get("disabled") or ch.get("refreshNeeded") or ch.get("inBetweenSteps")
+
+
+def schedule_week(key, all_channels, week, approved, now=None):
+    """Check every post first, then schedule each through the same path as a single one."""
+    now = now or dt.datetime.now(dt.timezone.utc)
+    if not own_postiz():
+        print("social_post: schedule-week only uses the Foundation's own Postiz, not the old paid plan")
+        return 1
+    items = load_week(week)
+    stops, notes = week_stops(items, now, main_story, sending=True)
+    channel = {}
+    for net in sorted({p["network"] for p, _ in items}):
+        found = [c for c in all_channels if c.get("identifier") == net and not c.get("disabled")]
+        if len(found) != 1:
+            stops.append(f"{net}: Postiz has {len(found)} active channels, and this needs exactly one")
+        elif cannot_post(found[0]):
+            stops.append(f"{net}: this channel can't post until it is reconnected: {show_channel(found[0])}")
+        else:
+            channel[net] = found[0]
+    stops += [f"{p['slug']} on {p['network']}: its time is less than ten minutes away or has passed"
+              for p, at in items if at < now + dt.timedelta(minutes=10)]
+    code = week_code(items)
+    if approved and approved != code:
+        stops.append("the texts, pictures, networks or times are not the ones that were approved")
+    todo, there = [], 0
+    if not stops:
+        booked = calendar(key, now - dt.timedelta(days=60), max(at for _, at in items) + dt.timedelta(days=60))
+        for post, at in items:
+            near = on_channel(booked, channel[post["network"]])
+            if [p for p in near if same_text(p, post) and p.get("state") != "DRAFT"]:
+                there += 1
+                print(f"social_post: already in Postiz, not added again: {post['slug']} on {post['network']}. "
+                      "Only its text was compared, so look at its time and picture there")
+            elif [p for p in near if p.get("state") == "QUEUE" and post_time(p) == at]:
+                stops.append(f"{post['slug']} on {post['network']}: another post already has that time")
+            else:
+                todo.append((post, at))
+    for n in notes:
+        print("social_post: note:", n)
+    for s in stops:
+        print("social_post: not ready:", s)
+    if stops:
+        print("social_post: nothing was scheduled")
+        return 1
+    for post, at in todo:
+        print(f"social_post: {post['slug']} -> {show_channel(channel[post['network']])} at {at.isoformat()}")
+    if not approved:
+        print(f"social_post: nothing sent. The approval code for this week is {code}")
+        return 0
+    for n, (post, at) in enumerate(todo):
+        if schedule(key, all_channels, post["slug"], channel[post["network"]]["id"], at, approval_code(post, at), now):
+            print(f"social_post: stopped after {n} of {len(todo)}. Fix that one, then run this again: "
+                  "posts already in Postiz are not added twice")
+            return 1
+    print(f"social_post: {week}: {len(todo)} scheduled, {there} already there")
+    return 1 if there else 0
+
+
+def check(key, all_channels, now=None, network="linkedin"):
+    """Read only. 1 if today's post is missing, anything failed since yesterday, or tomorrow is empty."""
+    now = now or dt.datetime.now(dt.timezone.utc)
+    midnight = now.astimezone(PACIFIC).replace(hour=0, minute=0, second=0, microsecond=0)
+    day = lambda n: (midnight + dt.timedelta(days=n)).astimezone(dt.timezone.utc)
+    posts = calendar(key, day(-1), day(2))
+    ids = {c["id"] for c in all_channels if c.get("identifier") == network}
+    mine = [p for p in posts if (p.get("integration") or {}).get("id") in ids]
+    today = [p for p in mine if day(0) <= post_time(p) < day(1)]
+    bad = [f"failed: post {p.get('id')}, due {p.get('publishDate')}" for p in posts if p.get("state") == "ERROR"]
+    bad += [f"overdue: post {p.get('id')}, due {p.get('publishDate')}" for p in posts
+            if p.get("state") == "QUEUE" and post_time(p) < now - dt.timedelta(minutes=30)]
+    if not [p for p in today if p.get("state") == "PUBLISHED"]:
+        waiting = [p for p in today if p.get("state") == "QUEUE" and post_time(p) >= now - dt.timedelta(minutes=30)]
+        if waiting:
+            print(f"social_post: today's {network} post is still to come, at {waiting[0].get('publishDate')}")
+        else:
+            bad.append(f"no {network} post went out today")
+    if not [p for p in mine if day(1) <= post_time(p) < day(2) and p.get("state") == "QUEUE"]:
+        bad.append(f"nothing is scheduled on {network} for tomorrow")
+    for b in bad:
+        print("social_post: PROBLEM:", b)
+    if not bad:
+        print("social_post: today and tomorrow are covered")
+    return 1 if bad else 0
 
 
 def review(slug, at):
@@ -324,15 +586,14 @@ def review(slug, at):
 
 def schedule(key, all_channels, slug, channel_id, at, approved, now=None):
     now = now or dt.datetime.now(dt.timezone.utc)
-    host = urllib.parse.urlparse(API).hostname or ""
-    if host == "postiz.com" or host.endswith(".postiz.com"):
+    if not own_postiz():
         print("social_post: schedule only uses the Foundation's own Postiz, not the old paid plan")
         return 1
     if not channel_id or "," in channel_id:
         print("social_post: schedule needs --channels with exactly one channel id")
         return 1
     ch = pick_channels(all_channels, channel_id)[0]
-    if ch.get("disabled") or ch.get("refreshNeeded") or ch.get("inBetweenSteps"):
+    if cannot_post(ch):
         print(f"social_post: this channel can't post until it is reconnected: {show_channel(ch)}")
         return 1
     if at < now + dt.timedelta(minutes=10):
@@ -354,7 +615,7 @@ def schedule(key, all_channels, slug, channel_id, at, approved, now=None):
         return 1
 
     near = on_channel(calendar(key, now - dt.timedelta(days=60), max(at, now) + dt.timedelta(days=60)), ch)
-    same = [p for p in near if plain(p.get("content")) == plain(post["text"]) and p.get("state") != "DRAFT"]
+    same = [p for p in near if same_text(p, post) and p.get("state") != "DRAFT"]
     if same:
         # Only the text can be compared. A picture or description changed since then would not show,
         # so this is never reported as the approved version being scheduled.
@@ -374,22 +635,25 @@ def schedule(key, all_channels, slug, channel_id, at, approved, now=None):
     made = _call("POST", "/posts", key, data=json.dumps(body).encode(), headers={"Content-Type": "application/json"})
     ids = [m.get("postId") for m in made if isinstance(m, dict)] if isinstance(made, list) else []
     window = calendar(key, at - dt.timedelta(minutes=2), at + dt.timedelta(minutes=2))
-    seen = [p for p in on_channel(window, ch) if p.get("id") in ids and plain(p.get("content")) == plain(post["text"])
+    seen = [p for p in on_channel(window, ch) if p.get("id") in ids and same_text(p, post)
             and p.get("state") == "QUEUE" and post_time(p) == at]
     if len(seen) != 1:
         print(f"social_post: sent, but the calendar shows it {len(seen)} times. Look in Postiz before running this again")
         return 1
-    print(f"social_post: scheduled and read back from the calendar: {seen[0].get('id')}\n"
-          f"  if story {post['story']} is held or moved before then, remove this post in Postiz: a hold doesn't reach it")
+    print(f"social_post: scheduled and read back from the calendar: {seen[0].get('id')}")
+    if post["story"]:
+        print(f"  if story {post['story']} is held or moved before then, remove this post in Postiz: a hold doesn't reach it")
     return 0
 
 
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument("mode", choices=["channels", "draft", "publish", "review", "schedule"])
+    ap.add_argument("mode", choices=["channels", "draft", "publish", "review", "schedule",
+                                     "review-week", "schedule-week", "check"])
     ap.add_argument("--slug", help="story slug (default: the newest story)")
     ap.add_argument("--channels", default="", help="Postiz channel ids, comma separated")
     ap.add_argument("--at", help="review/schedule: date and time with its offset, 2027-01-04T08:00-08:00")
+    ap.add_argument("--week", default="", help="review-week/schedule-week: e.g. 2027w01")
     ap.add_argument("--approved", default="", help="schedule: the code `review` printed for the version Bob approved")
     ap.add_argument("--dry-run", action="store_true", help="print what would be sent; call nothing")
     ap.add_argument("--channels-json", help=argparse.SUPPRESS)  # tests: a file standing in for Postiz
@@ -402,6 +666,13 @@ def main(argv=None):
         at = parse_at(a.at)
         if a.mode == "review":
             return review(a.slug, at)
+
+    if a.mode in ("review-week", "schedule-week"):
+        if not re.fullmatch(r"[a-z0-9-]+", a.week):
+            print(f"social_post: {a.mode} needs --week, in lower-case letters, digits and hyphens")
+            return 1
+        if a.mode == "review-week":
+            return review_week(a.week)
 
     key = os.environ.get("POSTIZ_API_KEY", "")
     if a.channels_json:
@@ -417,8 +688,12 @@ def main(argv=None):
             print(show_channel(c))
         return 0
 
-    if a.mode == "schedule":
+    if a.mode in ("schedule", "schedule-week", "check"):
         try:
+            if a.mode == "check":
+                return check(key, all_channels)
+            if a.mode == "schedule-week":
+                return schedule_week(key, all_channels, a.week, "" if a.dry_run else a.approved.strip())
             return schedule(key, all_channels, a.slug, a.channels.strip(), at, "" if a.dry_run else a.approved.strip())
         except urllib.error.HTTPError as e:
             print("social_post: Postiz refused:", e.code, e.read().decode()[:500])

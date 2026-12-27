@@ -3,6 +3,7 @@ name: social-post
 # Nothing goes public from a push. A post goes public only when someone runs this workflow with
 # mode "publish", the story's slug and the exact channel ids, after Bob's yes. Mode "schedule" puts one
 # approved post on one channel at one time; without the approval code it only shows the plan.
+# Mode "schedule-week" does the same for every post in content/social/<week>.week.json under one code.
 # Code and text rules: scripts/social_post.py and content/social/README.md.
 on:
   push:
@@ -11,9 +12,9 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "channels (list, read only) · draft (Postiz draft, private) · publish (public now) · schedule (one approved post, one channel, one time)"
+        description: "channels (list, read only) · draft (Postiz draft, private) · publish (public now) · schedule (one approved post, one channel, one time) · schedule-week (one approved week)"
         type: choice
-        options: [channels, draft, publish, schedule]
+        options: [channels, draft, publish, schedule, schedule-week]
         default: channels
       slug:
         description: "Story slug, e.g. the-poster-we-checked (draft/publish)"
@@ -24,8 +25,11 @@ on:
       at:
         description: "schedule: date and time with offset, e.g. 2027-01-04T08:00-08:00"
         default: ""
+      week:
+        description: "schedule-week: the week's name, e.g. 2027w01"
+        default: ""
       approved:
-        description: "schedule: the approval code from `social_post.py review` (empty = show the plan, send nothing)"
+        description: "schedule/schedule-week: the approval code from `social_post.py review` or `review-week` (empty = show the plan, send nothing)"
         default: ""
       target:
         description: "self (the Foundation's own Postiz, the default) or cloud (the old paid plan, until it ends)"
@@ -61,14 +65,15 @@ jobs:
           SLUG: ${{ inputs.slug }}
           CHANNELS: ${{ inputs.channels }}
           AT: ${{ inputs.at }}
+          WEEK: ${{ inputs.week }}
           APPROVED: ${{ inputs.approved }}
         run: |
           [ -z "$POSTIZ_API_URL" ] && unset POSTIZ_API_URL
           if [ "${{ github.event_name }}" = "push" ]; then
             # stories and social texts ADDED by this push get drafts; edits make no new drafts
-            # (posts with `story:` in their front matter are scheduled one by one after approval, so no draft)
+            # (posts with `story:` or `source:` in their front matter are scheduled one by one after approval, so no draft)
             slugs=$(git diff --diff-filter=A --name-only HEAD~1 HEAD -- content/stories content/social \
-              | grep -v README.md | while read -r f; do grep -q '^story:' "$f" || echo "$f"; done | xargs -r -n1 basename | sed -E 's/\.md$//; s/^[0-9]{4}-[0-9]{2}(-[0-9]{2})?-//; s/\.[a-z-]+$//' \
+              | grep '\.md$' | grep -v README.md | while read -r f; do grep -qE '^(story|source):' "$f" || echo "$f"; done | xargs -r -n1 basename | sed -E 's/\.md$//; s/^[0-9]{4}-[0-9]{2}(-[0-9]{2})?-//; s/\.[a-z-]+$//' \
               | sort -u)
             [ -z "$slugs" ] && { echo "social-post: no new story"; exit 0; }
             rc=0
@@ -76,10 +81,11 @@ jobs:
             exit $rc
           fi
           # a story counts as live only from main, whatever branch this runs on
-          [ "$MODE" = "schedule" ] && git fetch -q --depth 1 origin +main:refs/remotes/origin/main
+          case "$MODE" in schedule|schedule-week) git fetch -q --depth 1 origin +main:refs/remotes/origin/main ;; esac
           ARGS=("$MODE")
           [ -n "$SLUG" ] && ARGS+=(--slug "$SLUG")
           [ -n "$CHANNELS" ] && ARGS+=(--channels "$CHANNELS")
+          [ -n "$WEEK" ] && ARGS+=(--week "$WEEK")
           [ -n "$AT" ] && ARGS+=(--at "$AT")
           [ -n "$APPROVED" ] && ARGS+=(--approved "$APPROVED")
           python3 scripts/social_post.py "${ARGS[@]}" && rc=0 || rc=$?

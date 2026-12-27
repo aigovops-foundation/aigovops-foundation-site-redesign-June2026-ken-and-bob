@@ -209,6 +209,136 @@ with tempfile.TemporaryDirectory() as tmp:
         sp.SOCIAL, sp.API, sp.main_story = real_social, real_api, real_main
         urllib.request.urlopen = real
 
+# ---- a whole week under one code. Same faked Postiz calendar. ----
+TAG = ("\n\nPlease join our events each month, in person or remote: https://luma.com/aigovops\n"
+       "Library: https://www.aigovops-foundation.com/library.html\nMade with the help of AI and checked by a person.")
+SAMPLE = {"hi": "एआई को किसने जाँचा और क्या मिला", "ja": "だれがたしかめましたか、なにがわかりましたか", "zh": "谁检查了这个系统，他们发现了什么问题",
+          "ar": "من فحص هذا النظام وماذا وجد فيه", "fr": "Demandez qui a mesuré votre outil et ce qui est dans les résultats pour vous"}
+CASE = "/cases/vh-001.html"
+
+def weekly(slug, lang="hi", body=None, network="linkedin", source=CASE, checked="2027-01-03", extra="", tag=TAG):
+    text = body or f"A case for {slug}. [1]\n\n{SAMPLE[lang]}\n\n[1] The ruling, 2024: https://example.org/ruling"
+    with open(os.path.join(sp.SOCIAL, f"{slug}.{network}.md"), "w", encoding="utf-8") as f:
+        f.write(f"---\nsource: {source}\nlang: {lang}\nchecked: {checked}\n{extra}---\n{text}{tag}")
+
+def week_file(*rows):
+    with open(os.path.join(sp.SOCIAL, "w9.week.json"), "w") as f:
+        json.dump({"posts": [{"slug": s, "at": at, "networks": nets} for s, at, nets in rows]}, f)
+
+def week(approved=""):
+    with contextlib.redirect_stdout(io.StringIO()) as out:
+        try:
+            rc = sp.schedule_week("k", WCH, "w9", approved, now=NOW)
+        except SystemExit as e:
+            print(e); rc = 1
+    return rc, out.getvalue()
+
+def stopped(name, says, approved=""):
+    n = len(writes)
+    rc, out = week(approved)
+    check(name, rc == 1 and says in out and "nothing was scheduled" in out and len(writes) == n)
+
+WCH = [CH[0], {"id": "bs1", "identifier": "bluesky", "name": "Bluesky"}]
+MON, TUE = ("mon", AT, ["linkedin", "bluesky"]), ("tue", "2027-01-05T08:00-08:00", ["linkedin"])
+THREAD = f"Short. [1]\n<!-- next -->\n{SAMPLE['hi']}\n<!-- next -->\n[1] The ruling: https://example.org/r"
+real_page, real_event = sp.main_page, sp.next_event
+pages = {CASE}
+sp.main_page = lambda p: p in pages
+sp.main_story = lambda slug: None
+sp.next_event = lambda: dt.datetime(2027, 1, 13, tzinfo=dt.timezone.utc)
+urllib.request.urlopen = fake_postiz
+calendar.clear(); writes.clear()
+with tempfile.TemporaryDirectory() as tmp:
+    sp.SOCIAL, sp.API = tmp, "https://social.aigovops-foundation.com/api/public/v1"
+    try:
+        def good():
+            weekly("mon"); weekly("mon", network="bluesky", body=THREAD, tag="\n<!-- next -->" + TAG); weekly("tue", "fr")
+            week_file(MON, TUE)
+        good()
+        with contextlib.redirect_stdout(io.StringIO()) as out:
+            rc = sp.review_week("w9", now=NOW)
+        code = sp.week_code(sp.load_week("w9"))
+        check("review-week shows every post and one code, and calls nothing",
+              rc == 0 and code in out.getvalue() and out.getvalue().count("===") == 3 and not writes)
+        for lang in SAMPLE:
+            weekly("tue", lang)
+            check(f"second language is recognised: {lang}", not sp.week_problems(sp.load_post("tue", "linkedin")))
+        weekly("tue", "ja", body=f"Only English here. [1]\n\n[1] Source: https://example.org/a")
+        stopped("a post without its second language stops the week", "no Japanese text")
+        weekly("tue", "zh", body=f"Mixed. [1]\n{SAMPLE['zh']}{SAMPLE['ja']}\n[1] Source: https://example.org/a")
+        stopped("Japanese marked as Chinese is refused", "Japanese letters")
+        weekly("tue", body=f"A claim. [2]\n{SAMPLE['hi']}\n[1] Source: https://example.org/a")
+        rc, out = week()
+        check("a missing source and an uncited one are both named", "link for [2]" in out and "[1] is listed but never" in out)
+        weekly("tue", body=f"A claim with nothing behind it.\n{SAMPLE['hi']}")
+        stopped("a post with no source is refused", "no numbered source")
+        weekly("tue", body=f"What would you ask?\n{SAMPLE['hi']}", extra="facts: none\n")
+        check("a post marked as stating no facts needs no source", week()[0] == 0)
+        weekly("tue", tag=FOOT)
+        stopped("the closing tag needs the invitation and the library", "library.html")
+        weekly("tue", checked="2026-12-28")
+        stopped("a fact check older than seven days is refused", "within 7 days")
+        weekly("tue", checked="soon")
+        stopped("a fact check without a date is refused", "YYYY-MM-DD")
+        weekly("tue", source="/cases/../secret.html")
+        stopped("a source outside the site's pages is refused", "has to be a page")
+        weekly("tue", source="/cases/vh-002.html")
+        stopped("a page that is not on main is refused", "not found on main")
+        weekly("tue", body=THREAD)
+        stopped("a LinkedIn post can't be a thread", "can't be split")
+        good()
+        weekly("mon", network="bluesky", body=THREAD + "x" * 300)
+        stopped("a thread part over the limit is refused", "part 3 is")
+        good()
+        week_file(MON, ("tue", AT, ["linkedin"]))
+        stopped("two posts for one time are refused", "same network and time")
+        week_file(MON, ("tue", "2027-01-06T08:00-08:00", ["linkedin"]))
+        check("a day with no LinkedIn post is pointed out", "no LinkedIn post on 2027-01-05" in week()[1])
+        good()
+        sp.next_event = lambda: None
+        stopped("no upcoming event stops the week", "no upcoming event")
+        sp.next_event = lambda: dt.datetime(2027, 1, 13, tzinfo=dt.timezone.utc)
+        rc, out = week()
+        check("a week without approval sends nothing and shows the code", rc == 0 and code in out and not writes)
+        stopped("a wrong week code is refused", "not the ones that were approved", approved="0" * 12)
+        calendar.append({"id": "old", "state": "QUEUE", "publishDate": "2027-01-05T16:00:00.000Z",
+                         "content": "Something else", "integration": {"id": "li1"}})
+        stopped("a taken time stops the whole week before anything is sent", "already has that time", approved=code)
+        calendar.clear()
+        rc, out = week(code)
+        sent = [json.loads(w[2]) for w in writes]
+        check("an approved week is scheduled, each post once at its own time",
+              rc == 0 and sorted((b["posts"][0]["integration"]["id"], b["date"]) for b in sent) ==
+              [("bs1", "2027-01-04T16:00:00.000Z"), ("li1", "2027-01-04T16:00:00.000Z"), ("li1", "2027-01-05T16:00:00.000Z")])
+        thread = next(b for b in sent if b["posts"][0]["integration"]["id"] == "bs1")["posts"][0]["value"]
+        check("a thread goes out as separate parts without the marker",
+              len(thread) == 4 and thread[0]["content"] == "Short. [1]" and "next" not in json.dumps(thread))
+        n = len(writes)
+        calendar[:] = [p for p in calendar if p["publishDate"].startswith("2027-01-04")]
+        rc, out = week(code)
+        check("after a partial run, only the missing post is added", len(writes) == n + 1 and "1 scheduled, 2 already" in out)
+
+        def daily(*rows, at="2027-01-05T18:07:00+00:00"):
+            calendar[:] = [{"id": str(i), "state": st, "publishDate": d, "content": "", "integration": {"id": ch}}
+                           for i, (st, d, ch) in enumerate(rows)]
+            with contextlib.redirect_stdout(io.StringIO()) as out:
+                rc = sp.check("k", WCH, now=dt.datetime.fromisoformat(at))
+            return rc, out.getvalue()
+        T1, T2 = "2027-01-05T16:00:00.000Z", "2027-01-06T16:00:00.000Z"
+        n = len(writes)
+        check("daily check passes when today is out and tomorrow is queued",
+              daily(("PUBLISHED", T1, "li1"), ("QUEUE", T2, "li1"))[0] == 0)
+        check("daily check: another network's post doesn't count for LinkedIn",
+              "no linkedin post went out" in daily(("PUBLISHED", T1, "bs1"), ("QUEUE", T2, "li1"))[1])
+        check("daily check: a failed post is a problem", daily(("ERROR", T1, "li1"), ("QUEUE", T2, "li1"))[0] == 1)
+        check("daily check: an overdue post is a problem", "overdue" in daily(("QUEUE", T1, "li1"), ("QUEUE", T2, "li1"))[1])
+        check("daily check: an empty tomorrow is a problem", "for tomorrow" in daily(("PUBLISHED", T1, "li1"))[1])
+        check("daily check never writes", len(writes) == n)
+    finally:
+        sp.SOCIAL, sp.API, sp.main_story = real_social, real_api, real_main
+        sp.main_page, sp.next_event = real_page, real_event
+        urllib.request.urlopen = real
+
 # ---- main_story reads origin/main, not the branch: a real little git repo ----
 with tempfile.TemporaryDirectory() as tmp:
     def git(*a):
