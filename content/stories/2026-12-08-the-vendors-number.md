@@ -15,9 +15,10 @@ verified AI harms.
 
 ## What happened next
 
-The corpus records that multiple peer-reviewed external validations contradicted the vendor's claims,
-and that Epic later overhauled the model. It also records the harm in one flat sentence: septic patients
-missed, and clinicians flooded with false alerts, across hundreds of hospitals, for years.
+The study was peer-reviewed and published in JAMA Internal Medicine. It found the model performed
+substantially worse than its developer had reported. The corpus records the harm in one flat sentence:
+septic patients missed and clinicians burdened with false alerts at the hospital studied, while the
+same model was in use at hundreds of US hospitals.
 
 Read that twice, because both halves matter. A model that misses most of the cases it exists to catch
 is one failure. A model that also cries wolf all day is a second one, because it teaches the people on

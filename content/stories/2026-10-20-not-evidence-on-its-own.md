@@ -2,20 +2,20 @@
 title: Not evidence on its own — Horizon, and the receipt a stranger can check
 date: 2026-10-20
 author: Bob Rapp
-summary: For twenty-five years the UK Post Office prosecuted more than 700 subpostmasters on the say-so of its Horizon accounting system. Not AI — included for the lesson. The gate is that a system's output accusing a person is independently verifiable, and is not legal evidence by itself. Level 400, the audit gate.
+summary: The UK Post Office prosecuted more than 700 subpostmasters on the say-so of its Horizon accounting system. Not AI — included for the lesson. The gate is that a system's output accusing a person is independently verifiable, and is not legal evidence by itself. Level 400, the audit gate.
 ---
-Between 1999 and 2024 the UK Post Office used an accounting system called Horizon, built by
-Fujitsu. When Horizon's figures showed a shortfall, the Post Office treated the figures as proof
-and prosecuted the subpostmaster. More than 700 people were accused of theft or false accounting on
-the basis of system errors. There were prison sentences, bankruptcies and suicides across two
-decades.
+From 1999 the UK Post Office rolled out an accounting system called Horizon, built by Fujitsu. When
+Horizon's figures showed a shortfall, the Post Office treated the figures as proof and prosecuted the
+subpostmaster. More than 700 people were prosecuted for crimes such as theft and false accounting on
+the basis of system errors. Hundreds were sent to prison and many more were bankrupted. The public
+inquiry found that at least 13 people may have taken their own lives.
 
 The reckoning came slowly and then all at once: a 2024 television drama, an Act of Parliament that
-quashed the convictions en masse, and a statutory inquiry that was still hearing evidence in 2025.
-This is VH-088 in the Foundation's hundred verified AI harms — and the corpus is careful to say
-that Horizon was not AI. It is included for the lesson, as the ancestor of Robodebt, MiDAS and the
-Dutch toeslagenaffaire: a system's output was treated as the truth about a person, and nobody could
-check it.
+quashed the convictions en masse, and a statutory inquiry that published the first volume of its
+report in July 2025, with the rest still to come. This is VH-088 in the Foundation's hundred verified
+AI harms — and the corpus is careful to say that Horizon was not AI. It is included for the lesson, as
+the ancestor of Robodebt, MiDAS and the Dutch toeslagenaffaire: a system's output was treated as the
+truth about a person, and nobody could check it.
 
 ## The gate that would have caught it
 

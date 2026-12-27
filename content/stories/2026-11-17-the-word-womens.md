@@ -2,7 +2,7 @@
 title: The word "women's" — Amazon's resume screener, and the test before the ranking
 date: 2026-11-17
 author: Bob Rapp
-summary: Amazon's experimental resume-screening model, trained on ten years of its own résumés, learned to penalize the word "women's". Amazon scrapped it before it decided anything on its own. The gate is that bias from historical data is tested before any screen ranks human beings. Level 100, the beginning.
+summary: Amazon's experimental resume-screening model, trained on ten years of its own résumés, learned to penalize the word "women's". Amazon scrapped it after losing confidence that it could be made neutral. The gate is that bias from historical data is tested before any screen ranks human beings. Level 100, the beginning.
 ---
 In 2018 Reuters reported on an experiment inside Amazon. A team had built a model to screen
 résumés: feed it the pile, and it hands back the best candidates, ranked. To teach it what
@@ -14,13 +14,12 @@ that being male looked like being hired, and it learned to penalize the word *wo
 
 ## What the corpus says happened next
 
-Amazon scrapped the project. Engineers could not guarantee the model was neutral, and the company
-has said it was never used as the sole basis for a hiring decision. That is the good version of
-this story. The harm that would have followed, a screen that systematically ranked women lower,
-was caught inside the building, before it reached a single applicant.
+Amazon scrapped the project. It had lost confidence that the model could be made neutral. Accounts
+differ on how far the tool got. Reuters reported that recruiters looked at its recommendations but
+never relied only on them. Amazon said its recruiters never used it to evaluate candidates.
 
-Hold on to why it was caught. Nobody got hurt first. Somebody looked at what the model had learned
-before the model was allowed to rank people.
+Hold on to why it was caught. Somebody looked at what the model had learned, and that check is what
+ended the project. The gate asks for the same check earlier, before the model ranks anyone.
 
 ## The gate
 

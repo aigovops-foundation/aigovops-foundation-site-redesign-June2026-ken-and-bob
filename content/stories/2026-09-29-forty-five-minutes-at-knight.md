@@ -2,13 +2,14 @@
 title: Forty-five minutes at Knight Capital — the deploy is the decision
 date: 2026-09-29
 author: Bob Rapp
-summary: In 2012 a faulty deploy sent $7 billion of unintended orders in 45 minutes and cost Knight Capital $440 million and the firm. No LLM anywhere. The gate it needed is the one your agent needs today: the deploy is a consequential action, and it gets a rule, a kill switch and a rehearsed way back.
+summary: In 2012 a faulty deploy sent more than 4 million orders into the market in about 45 minutes. It cost Knight Capital more than $460 million and its independence. No LLM anywhere. The gate it needed is the one your agent needs today: the deploy is a consequential action, and it gets a rule, a kill switch and a rehearsed way back.
 ---
-On the morning of 1 August 2012, Knight Capital deployed new trading software. Something in the
-deploy was wrong. For forty-five minutes the firm's systems sent roughly $7 billion of orders
-nobody intended, and by the time they were stopped Knight had lost $440 million (Knight's own
-estimate; the SEC later put it at more than $460 million) — more than it could absorb. The SEC settled for $12 million; the firm was forced into a merger and effectively
-ceased to exist. This is VH-056 in the Foundation's hundred verified AI harms.
+On 1 August 2012, new trading software at Knight Capital went live with a fault in the deploy. In
+about forty-five minutes the firm's systems sent more than 4 million orders into the market while
+trying to fill 212 customer orders. Knight was left with several billion dollars of positions it did
+not want, and lost more than $460 million. In December 2012 it agreed to be acquired by Getco, and in
+2013 it paid $12 million to settle SEC charges without admitting or denying the findings. This is
+VH-056 in the Foundation's hundred verified AI harms.
 
 There is no large language model in this story. It is in the corpus anyway, because the lesson
 predates the technology and outlives it: *the deploy is the decision.* Everything that happened in

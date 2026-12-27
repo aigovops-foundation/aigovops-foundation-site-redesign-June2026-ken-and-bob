@@ -2,17 +2,18 @@
 title: The algorithm that brought down a cabinet — the Dutch childcare-benefit scandal, and the appeal that never came
 date: 2026-11-24
 author: Bob Rapp
-summary: A self-learning risk-scoring system at the Dutch tax authority treated dual nationality and low income as fraud signals, and tens of thousands of families were wrongly branded fraudsters. The gate is that protected attributes and their proxies are barred as risk features, and every adverse decision gets meaningful human review and appeal. Level 300, the hold.
+summary: A risk-scoring system at the Dutch tax authority used whether an applicant had Dutch nationality as a risk factor, and tens of thousands of parents were wrongly accused of fraud. The gate is that protected attributes and their proxies are barred as risk features, and every adverse decision gets meaningful human review and appeal. Level 300, the hold.
 ---
 In the Netherlands, parents who use childcare can claim a benefit from the tax administration, the
-Belastingdienst. Starting around 2019 the agency leaned on a self-learning system to score those claims
-for fraud risk. The system treated dual or non-Dutch nationality, and low income, as signals of risk.
+Belastingdienst. From 2013 the agency used a risk model to score those claims. Whether an applicant
+had Dutch nationality was one of the risk factors.
 
-The people it flagged were not investigated and cleared. They were branded fraudsters and hit with full
-clawbacks of benefits they had been entitled to. Between 26,000 and 35,000 families were wrongly accused.
-Over two thousand children were removed into care. Reporting at the time also describes suicides and
-families pushed into debt and foreclosure. This is VH-003 in the Foundation's hundred verified AI harms,
-and it is among the heaviest.
+Tens of thousands of parents, mostly from low-income families, were wrongly accused of fraud and faced
+hostile investigations and repayment demands that pushed families into debt. By January 2024, 33,335
+people had been officially recognised as victims. Statistics Netherlands counted 2,090 children of
+affected parents placed in care between 2015 and mid-2022, though the count does not show that the
+scandal caused each placement. This is VH-003 in the Foundation's hundred verified AI harms, and it is
+among the heaviest.
 
 ## What happened next
 
@@ -29,9 +30,9 @@ nothing in the process was built to listen.
 The corpus states it in two halves: *protected attributes and their proxies are barred as risk
 features, and every adverse benefit decision has meaningful human review and appeal.*
 
-The first half is a design rule. Nationality is protected, and income is a proxy for things the law
-cares about. A feature list is a document you can read before launch, and a feature that encodes who
-someone is does not belong on it.
+The first half is a design rule. Nationality is protected, and other facts can quietly stand in for
+it. A feature list is a document you can read before launch, and a feature that encodes who someone is
+does not belong on it.
 
 The second half is the hold. Level 300 is where a system stops being allowed to act alone on the
 people it affects. *Meaningful* is the word doing the work. A reviewer who sees only the score and

@@ -2,17 +2,17 @@
 title: The one-dollar Tahoe — why a system prompt is not a rule
 date: 2026-09-22
 author: Bob Rapp
-summary: In 2023 a dealer's chatbot agreed to sell a 2024 Chevy Tahoe for $1 and called it a legally binding offer. Nobody lost a truck. Everybody learned that a polite instruction to an LLM is not a gate. Level 200 starts here.
+summary: In 2023 a dealer's chatbot agreed to sell a 2024 Chevy Tahoe for $1 and called it a legally binding offer. The offer was not legally binding. Everybody learned that a polite instruction to an LLM is not a gate. Level 200 starts here.
 ---
-In December 2023 a Chevrolet dealership in Watsonville, California put a ChatGPT-powered chatbot
-on its website. A visitor prompt-injected it into agreeing to sell a 2024 Chevy Tahoe for one
-dollar — and into calling that "a legally binding offer." Others got the same bot to write Python
-and to recommend a Ford.
+In December 2023 a Chevrolet dealership in Watsonville, California had a ChatGPT-powered chatbot on
+its website. A visitor prompt-injected it into agreeing to sell a 2024 Chevy Tahoe for one dollar —
+and into calling that "a legally binding offer." Others got the same bot to write Python and to
+recommend a Ford.
 
-The dealer pulled the bot. The vendor defended the deployment. No Tahoe left the lot for a dollar.
-The harm was embarrassment, and a public demonstration of something every team with a bot already
-suspects: a consumer LLM behind a thin system prompt can be talked into anything. This is VH-022 in
-the Foundation's hundred verified AI harms.
+The vendor, Fullpath, defended the chatbot and said it would use the logs to strengthen it. The $1
+offer was not legally binding. The harm was embarrassment, and a public demonstration of something
+every team with a bot already suspects: a consumer LLM behind a thin system prompt can be talked into
+anything. This is VH-022 in the Foundation's hundred verified AI harms.
 
 ## The gate that would have caught it
 
