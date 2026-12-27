@@ -1,5 +1,5 @@
 name: social-check
-# Did today's LinkedIn post really go out, and is tomorrow covered? Read only: it changes nothing in Postiz.
+# Did today's posts really go out on LinkedIn, Bluesky and Mastodon, and is tomorrow covered? Read only: it changes nothing in Postiz.
 # A failed run is the alarm. Rules: `check` in scripts/social_post.py.
 on:
   schedule:

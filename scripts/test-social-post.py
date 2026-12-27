@@ -219,6 +219,7 @@ def stopped(name, says, approved="", now=NOW):
 WCH = [CH[0], {"id": "bs1", "identifier": "bluesky", "name": "Bluesky"}]
 MON, TUE = ("mon", AT, ["linkedin", "bluesky"]), ("tue", "2027-01-05T08:00-08:00", ["linkedin"])
 THREAD = f"Short. [1]\n<!-- next -->\n{SAMPLE['hi']}\n<!-- next -->\n[1] The ruling: https://example.org/r"
+WHOLE = THREAD.replace("\n<!-- next -->\n", "\n\n")
 real_page, real_event = sp.main_page, sp.next_event
 pages = {CASE}
 sp.main_page = lambda p: p in pages
@@ -230,7 +231,7 @@ with tempfile.TemporaryDirectory() as tmp:
     sp.SOCIAL, sp.API = tmp, "https://social.aigovops-foundation.com/api/public/v1"
     try:
         def good():
-            weekly("mon"); weekly("mon", network="bluesky", body=THREAD, tag="\n<!-- next -->" + TAG); weekly("tue", "fr")
+            weekly("mon", body=WHOLE); weekly("mon", network="bluesky", body=THREAD, tag="\n<!-- next -->" + TAG); weekly("tue", "fr")
             week_file(MON, TUE)
         good()
         with contextlib.redirect_stdout(io.StringIO()) as out:
@@ -267,6 +268,21 @@ with tempfile.TemporaryDirectory() as tmp:
         good()
         weekly("mon", network="bluesky", body=THREAD + "x" * 300)
         stopped("a thread part over the limit is refused", "part 3 is")
+        good()
+        weekly("mon", network="bluesky", body=THREAD.replace("Short", "Brief"), tag="\n<!-- next -->" + TAG)
+        stopped("a Bluesky copy with other words than LinkedIn is refused", "not the same post as on LinkedIn")
+        long = "First point here. " * 30 + "It ends. [1]"
+        weekly("tue", "zh", body=f"{long}\n\n中文\n{'这是一个很长的句子，用来检查。' * 30}\n\n[1] Source: https://example.org/a")
+        with contextlib.redirect_stdout(io.StringIO()):
+            sp.split("tue")
+        for net in sp.COPIES:
+            post = sp.load_post("tue", net)
+            pieces = sp.parts(post["text"])
+            check(f"split keeps every word and fits {net}", not sp.week_problems(post) and len(pieces) > 3
+                  and all(0 < len(p) <= sp.LIMITS[net] for p in pieces))
+            check(f"split starts the second language and the closing tag on new parts: {net}",
+                  any(p.startswith("中文") for p in pieces) and any(sp.INVITE.search(p.split("\n")[0]) for p in pieces))
+            check(f"split keeps a source number with its sentence: {net}", not any(p.startswith("[1]\n") or p == "[1]" for p in pieces))
         good()
         week_file(MON, ("tue", AT, ["linkedin"]))
         stopped("two posts for one time are refused", "same network and time")
@@ -323,17 +339,22 @@ with tempfile.TemporaryDirectory() as tmp:
             calendar[:] = [{"id": str(i), "state": st, "publishDate": d, "content": "", "integration": {"id": ch}}
                            for i, (st, d, ch) in enumerate(rows)]
             with contextlib.redirect_stdout(io.StringIO()) as out:
-                rc = sp.check("k", WCH, now=dt.datetime.fromisoformat(at))
+                rc = sp.check("k", [*WCH, {"id": "ma1", "identifier": "mastodon"}], now=dt.datetime.fromisoformat(at))
             return rc, out.getvalue()
         T1, T2 = "2027-01-05T16:00:00.000Z", "2027-01-06T16:00:00.000Z"
         n = len(writes)
-        check("daily check passes when today is out and tomorrow is queued",
-              daily(("PUBLISHED", T1, "li1"), ("QUEUE", T2, "li1"))[0] == 0)
+        OTHERS = [(st, d, ch) for ch in ("bs1", "ma1") for st, d in (("PUBLISHED", T1), ("QUEUE", T2))]
+        check("daily check passes when today is out and tomorrow is queued on all three networks",
+              daily(("PUBLISHED", T1, "li1"), ("QUEUE", T2, "li1"), *OTHERS)[0] == 0)
         check("daily check: another network's post doesn't count for LinkedIn",
-              "no linkedin post went out" in daily(("PUBLISHED", T1, "bs1"), ("QUEUE", T2, "li1"))[1])
-        check("daily check: a failed post is a problem", daily(("ERROR", T1, "li1"), ("QUEUE", T2, "li1"))[0] == 1)
-        check("daily check: an overdue post is a problem", "overdue" in daily(("QUEUE", T1, "li1"), ("QUEUE", T2, "li1"))[1])
-        check("daily check: an empty tomorrow is a problem", "for tomorrow" in daily(("PUBLISHED", T1, "li1"))[1])
+              "no linkedin post went out" in daily(("QUEUE", T2, "li1"), *OTHERS)[1])
+        check("daily check: a missing Mastodon post is a problem",
+              "no mastodon post went out" in daily(("PUBLISHED", T1, "li1"), ("QUEUE", T2, "li1"), *OTHERS[:2])[1])
+        rc, out = daily(("PUBLISHED", T1, "li1"), ("QUEUE", T2, "li1"), ("ERROR", T1, "li1"), *OTHERS)
+        check("daily check: a failed post is a problem", rc == 1 and out.count("failed") == 1)
+        check("daily check: an overdue post is a problem", "overdue" in daily(("QUEUE", T1, "li1"), ("QUEUE", T2, "li1"), *OTHERS)[1])
+        check("daily check: an empty tomorrow is a problem",
+              "nothing is scheduled on linkedin for tomorrow" in daily(("PUBLISHED", T1, "li1"), *OTHERS)[1])
         check("daily check never writes", len(writes) == n)
     finally:
         sp.SOCIAL, sp.API, sp.main_story = real_social, real_api, real_main
