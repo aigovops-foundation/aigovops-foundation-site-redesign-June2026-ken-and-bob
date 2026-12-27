@@ -53,7 +53,7 @@ async function run() {
         // The way in for a newcomer (Dec 2026): the hero links the intro page.
         record(await page.locator('.home-hero a[href="what-we-do.html"]').count() === 1, `${lang} ${w}: home links the What we do page`);
         const menu = (await page.locator('.main-nav a').allTextContents()).map((t) => t.trim());
-        record(menu.length === 7 && menu[0] === 'What we do' && menu.includes('Courses'), `${lang} ${w}: the front menu keeps its seven items, Courses among them (${menu.join(' | ')})`);
+        record(menu.length === 8 && menu[0] === 'What we do' && menu.includes('Courses') && menu.includes('Blog'), `${lang} ${w}: the front menu keeps its eight items, Courses and Blog among them (${menu.join(' | ')})`);
         // Writing with us moved from its own card into the Substack card when the course took the slot.
         record(await page.locator('.home-hero a[href="write.html"]').count() === 1, `${lang} ${w}: home still links the Write page`);
         // The Gate Check leads the door (22 Oct estate review): the first link in the hero, src-tagged.
