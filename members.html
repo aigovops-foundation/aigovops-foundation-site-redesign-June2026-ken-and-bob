@@ -5,17 +5,17 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self' https:; script-src 'self' 'unsafe-inline' https://plausible.io https://www.aigovops-foundation.com https://community.aigovops-foundation.com https://wajo.ai; style-src 'self' 'unsafe-inline' https://wajo.ai; font-src 'self' https://wajo.ai; img-src 'self' data: https:; frame-src https://aigovops-foundation.github.io https://buy.stripe.com https://wajo.ai; connect-src 'self' https://plausible.io https://community.aigovops-foundation.com https://raw.githubusercontent.com https://wajo.ai; object-src 'none'; base-uri 'self'">
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Become a member | AiGovOps Foundation</title>
-  <meta name="description" content="Membership in the AiGovOps Foundation is free. Members get recordings of the monthly meeting, early Substack drafts, the case-study library and a member badge. Yearly support is optional." />
+  <meta name="description" content="Membership in the AiGovOps Foundation is free. Members get recordings of the monthly meeting, early Substack drafts, the case-study library and a member badge. Gifts are optional." />
   <link rel="canonical" href="https://www.aigovops-foundation.com/members.html" />
   <meta name="robots" content="index, follow" />
   <meta property="og:type" content="article" />
   <meta property="og:title" content="Become a member | AiGovOps Foundation" />
-  <meta property="og:description" content="Membership in the AiGovOps Foundation is free. Members get recordings of the monthly meeting, early Substack drafts, the case-study library and a member badge. Yearly support is optional." />
+  <meta property="og:description" content="Membership in the AiGovOps Foundation is free. Members get recordings of the monthly meeting, early Substack drafts, the case-study library and a member badge. Gifts are optional." />
   <meta property="og:url" content="https://www.aigovops-foundation.com/members.html" />
   <meta property="og:image" content="https://www.aigovops-foundation.com/images/wren/cafe-og.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Become a member | AiGovOps Foundation" />
-  <meta name="twitter:description" content="Membership in the AiGovOps Foundation is free. Members get recordings of the monthly meeting, early Substack drafts, the case-study library and a member badge. Yearly support is optional." />
+  <meta name="twitter:description" content="Membership in the AiGovOps Foundation is free. Members get recordings of the monthly meeting, early Substack drafts, the case-study library and a member badge. Gifts are optional." />
   <meta name="twitter:image" content="https://www.aigovops-foundation.com/images/wren/cafe-og.jpg" />
   <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png" />
@@ -31,7 +31,8 @@
     .tier-card { background: #fff; border: 1px solid rgba(43,43,40,.12); border-radius: 16px; padding: 22px 22px 20px; display: flex; flex-direction: column; gap: 8px; }
     .tier-card h3 { font-family: var(--garden-serif, Fraunces, Georgia, serif); font-size: 1.3rem; margin: 0; color: var(--garden-charcoal, #2b2b28); }
     .tier-price { font-family: var(--garden-serif, Fraunces, Georgia, serif); font-size: 2.2rem; font-weight: 700; color: var(--garden-green-deep, #1F5E3A); line-height: 1; }
-    .tier-price small { font-size: .95rem; font-weight: 500; color: var(--garden-ink-soft, #55524a); margin-left: 4px; }
+    .tier-card:last-child .tier-price { font-size: 1.6rem; line-height: 2.2rem; }
+    .tier-price small { display: block; margin-top: 6px; font-size: .95rem; line-height: 1.3; font-weight: 500; color: var(--garden-ink-soft, #55524a); }
     .tier-card p { margin: 0; color: var(--garden-ink-soft, #55524a); line-height: 1.5; }
     .tier-card .btn { align-self: flex-start; margin-top: auto; border-color: var(--garden-green); color: var(--garden-green-ink); }
     .tier-card .btn:hover { background: var(--garden-green); color: #fff; }
@@ -51,7 +52,7 @@
     "@id": "https://www.aigovops-foundation.com/members.html",
     "url": "https://www.aigovops-foundation.com/members.html",
     "name": "Become a member",
-    "description": "Membership in the AiGovOps Foundation is free. Members get recordings of the monthly meeting, early Substack drafts, the case-study library and a member badge. Yearly support is optional.",
+    "description": "Membership in the AiGovOps Foundation is free. Members get recordings of the monthly meeting, early Substack drafts, the case-study library and a member badge. Gifts are optional.",
     "inLanguage": "en",
     "isPartOf": {
       "@id": "https://www.aigovops-foundation.com/#website"
@@ -101,30 +102,35 @@
           <li>A member badge</li>
         </ul>
       </div>
-      <h2 id="support-yearly">Optional: support us every year</h2>
-      <p class="fine" style="margin:6px 0 18px">Giving is a choice. It does not change what you get as a member.</p>
+      <h2 id="give">Optional: make a gift</h2>
+      <p class="fine" style="margin:6px 0 18px">Giving is a choice. It does not change what you get as a member. Each button is a one-time gift, so you are charged once.</p>
       <div class="tier-grid">
-        <!-- Stripe Payment Links (Ken's account) replace these mailto hrefs (data-stripe-pending) once they exist. -->
         <div class="tier-card">
-          <h3>Anyone</h3>
-          <div class="tier-price"><span>$12</span><small>/ year</small></div>
+          <h3>A small gift</h3>
+          <div class="tier-price"><span>$25</span> <small>one time</small></div>
           <p>A simple way to support the Foundation.</p>
-          <a class="btn btn-outline" data-stripe-pending="anyone" href="mailto:bob.rapp@aigovops.community?cc=ken.johnston@aigovops.community&amp;subject=Yearly%20support%3A%20Anyone%20(%2412%2Fyear)" onclick="if(window.plausible)plausible('Members: anyone')">Give $12 a year</a>
+          <a class="btn btn-outline" href="https://buy.stripe.com/3cI14mdqaeVC3at9ZD5J605" target="_blank" rel="noopener" onclick="if(window.plausible)plausible('Members: give 25')">Give $25</a>
         </div>
         <div class="tier-card">
-          <h3>Founder or creator</h3>
-          <div class="tier-price"><span>$120</span><small>/ year</small></div>
-          <p>For founders and creators who want to help more.</p>
-          <a class="btn btn-outline" data-stripe-pending="founder" href="mailto:bob.rapp@aigovops.community?cc=ken.johnston@aigovops.community&amp;subject=Yearly%20support%3A%20Founder%20or%20creator%20(%24120%2Fyear)" onclick="if(window.plausible)plausible('Members: founder')">Give $120 a year</a>
+          <h3>A bigger gift</h3>
+          <div class="tier-price"><span>$50</span> <small>one time</small></div>
+          <p>For people who want to help a little more.</p>
+          <a class="btn btn-outline" href="https://buy.stripe.com/8x2aEW4TE8xe8uN1t75J604" target="_blank" rel="noopener" onclick="if(window.plausible)plausible('Members: give 50')">Give $50</a>
         </div>
         <div class="tier-card">
-          <h3>Company</h3>
-          <div class="tier-price"><span>$1,200</span><small>/ year</small></div>
-          <p>For companies that rely on open AI governance.</p>
-          <a class="btn btn-outline" data-stripe-pending="company" href="mailto:bob.rapp@aigovops.community?cc=ken.johnston@aigovops.community&amp;subject=Yearly%20support%3A%20Company%20(%241%2C200%2Fyear)" onclick="if(window.plausible)plausible('Members: company')">Give $1,200 a year</a>
+          <h3>A large gift</h3>
+          <div class="tier-price"><span>$500</span> <small>one time</small></div>
+          <p>For founders and companies that rely on open AI governance.</p>
+          <a class="btn btn-outline" href="https://buy.stripe.com/bJe7sKbi214M7qJ1t75J603" target="_blank" rel="noopener" onclick="if(window.plausible)plausible('Members: give 500')">Give $500</a>
+        </div>
+        <div class="tier-card">
+          <h3>Your choice</h3>
+          <div class="tier-price"><span>Any amount</span> <small>one time</small></div>
+          <p>You choose the amount on the next page.</p>
+          <a class="btn btn-outline" href="https://buy.stripe.com/bJedR8adY8xe12lgo15J606" target="_blank" rel="noopener" onclick="if(window.plausible)plausible('Members: give any')">Choose an amount</a>
         </div>
       </div>
-      <p class="fine">These buttons open an email to Bob and Ken until the payment links are live. Yearly support has no refunds. It pays for hosting, tools and meetings. The AiGovOps Foundation is a 501(c)(3) nonprofit.</p>
+      <p class="fine">Stripe handles the payment. Gifts pay for hosting, tools and meetings. The AiGovOps Foundation is a 501(c)(3) nonprofit, so gifts are tax-deductible in the United States to the extent the law allows.</p>
     </div>
   </section>
 </main>
