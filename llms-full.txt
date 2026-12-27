@@ -47,7 +47,7 @@ The front door leads with the ten-minute Gate Check (no account), then the next 
   - H2: Frequently asked questions
   - H2: Related answer pages
   - H2: One next step
-- [AI governance for students | AiGovOps Foundation](https://www.aigovops-foundation.com/for-students.html): Start learning AI governance with the Foundation’s guide, Practice Level 100, and the Thursday community meeting.
+- [AI governance for students | AiGovOps Foundation](https://www.aigovops-foundation.com/for-students.html): Start learning AI governance with the Foundation’s guide, Practice Level 100, and the monthly community meeting.
   - H1: AI governance for students
   - H2: Two steps to get started
   - H2: Frequently asked questions
@@ -65,7 +65,7 @@ The front door leads with the ten-minute Gate Check (no account), then the next 
   - H2: Frequently asked questions
   - H2: Related answer pages
   - H2: One next step
-- [AI governance for open-source contributors | AiGovOps Foundation](https://www.aigovops-foundation.com/for-contributors.html): Find contribution guides for Beacon, Umbrella, and Vendor RFI, then join the Foundation’s Thursday community meeting.
+- [AI governance for open-source contributors | AiGovOps Foundation](https://www.aigovops-foundation.com/for-contributors.html): Find contribution guides for Beacon, Umbrella, and Vendor RFI, then join the Foundation’s monthly community meeting.
   - H1: AI governance for open-source contributors
   - H2: Three steps to get started
   - H2: Frequently asked questions
