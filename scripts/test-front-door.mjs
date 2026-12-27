@@ -39,7 +39,7 @@ async function run() {
   const browser = await chromium.launch({ headless: true });
   const api = await request.newContext({ timeout: 15_000, ignoreHTTPSErrors: true, extraHTTPHeaders: { 'user-agent': 'Mozilla/5.0 aigovops-front-door-test' } });
   try {
-    // 1. Home: the Gate Check, four tasks and the Academy bar fit. English only since 2026-10-19 (no language toggle).
+    // 1. Home: the Gate Check, the next meeting, four tasks and the Academy bar fit. English only since 2026-10-19 (no language toggle).
     for (const lang of ['en']) {
       for (const [w, h] of [[1280, 800], [390, 844]]) {
         const { ctx, page } = await withLang(browser, lang, { width: w, height: h });
@@ -49,15 +49,19 @@ async function run() {
         await page.waitForFunction((l) => document.documentElement.lang === l, lang, { timeout: 10_000 });
         await page.evaluate(() => document.fonts.ready);
         const cards = await page.locator('.task-card').count();
-        record(cards === 5, `${lang} ${w}: home has the Gate Check plus four task cards (${cards})`);
-        // The Gate Check leads the door (22 Oct estate review): the first card, src-tagged.
-        const gateHref = await page.locator('.task-card').first().locator('a').first().getAttribute('href');
-        record(/^https:\/\/community\.aigovops-foundation\.com\/gate-check\.html\?src=home/.test(gateHref || ''), `${lang} ${w}: first home card runs the Gate Check (${gateHref})`);
+        record(cards === 5, `${lang} ${w}: home has the next meeting plus four task cards (${cards})`);
+        // The way in for a newcomer (Dec 2026): the hero links the intro page.
+        record(await page.locator('.home-hero a[href="what-we-do.html"]').count() === 1, `${lang} ${w}: home links the What we do page`);
+        const menu = (await page.locator('.main-nav a').allTextContents()).map((t) => t.trim());
+        record(menu.length === 6 && menu[0] === 'What we do', `${lang} ${w}: the front menu keeps its six items (${menu.join(' | ')})`);
+        // The Gate Check leads the door (22 Oct estate review): the first link in the hero, src-tagged.
+        const gateHref = await page.locator('.home-hero a').first().getAttribute('href');
+        record(/^https:\/\/community\.aigovops-foundation\.com\/gate-check\.html\?src=home/.test(gateHref || ''), `${lang} ${w}: first home action runs the Gate Check (${gateHref})`);
         const h1 = (await page.locator('h1').innerText()).trim();
         record(h1.length > 0 && !h1.includes('[object'), `${lang} ${w}: h1 renders (${h1})`);
         if (w === 1280) {
           const bar = await page.locator('a.academy-bar').evaluate((b) => b.getBoundingClientRect().bottom);
-          record(bar <= 800, `${lang} 1280×800: the Gate Check, four tasks and the Academy bar fit above the fold (${Math.round(bar)}px)`);
+          record(bar <= 800, `${lang} 1280×800: the next meeting, four tasks and the Academy bar fit above the fold (${Math.round(bar)}px)`);
         } else {
           const first = await page.locator('.task-card').first().evaluate((c) => c.getBoundingClientRect().bottom);
           record(first <= 844, `${lang} 390×844: first task card fits (${Math.round(first)}px)`);
@@ -112,20 +116,22 @@ async function run() {
       await ctx.close();
     }
 
-    // 4. Members: four tiers (three paid + free), yearly / no refunds, buttons go somewhere real.
+    // 4. Members: free (Bob, 2026-12-26), with three optional yearly amounts; buttons go somewhere real.
     {
       const { ctx, page } = await withLang(browser, 'en', { width: 1280, height: 800 });
       await page.goto(new URL('members.html', BASE).href, { waitUntil: 'networkidle', timeout: 20_000 });
       const prices = await page.locator('.tier-price').allInnerTexts();
-      record(prices.length === 4 && /\$12\b/.test(prices[0]) && /\$120\b/.test(prices[1]) && /\$1,200\b/.test(prices[2]) && /\$0\b/.test(prices[3]), `members: four tiers priced $12 / $120 / $1,200 / $0 (${prices.map((p) => p.replace(/\s+/g, ' ')).join(' | ')})`);
+      record(prices.length === 3 && /\$12\b/.test(prices[0]) && /\$120\b/.test(prices[1]) && /\$1,200\b/.test(prices[2]), `members: three optional amounts $12 / $120 / $1,200 (${prices.map((p) => p.replace(/\s+/g, ' ')).join(' | ')})`);
       const body = await page.locator('main').innerText();
-      record(/no questions asked|sin preguntas/i.test(body), 'members: the free tier says no questions asked');
+      record(/membership is free/i.test(body), 'members: says membership is free');
+      record(/optional/i.test(body) && /does not change what you get/i.test(body), 'members: yearly support is optional and buys no extra access');
       record(/no refunds/i.test(body) && /yearly/i.test(body), 'members: says yearly and no refunds');
       const hrefs = await page.locator('.tier-card a.btn').evaluateAll((as) => as.map((a) => [a.getAttribute('href'), a.dataset.stripePending || '']));
-      const free = await page.locator('.tier-card a.btn[data-form-pending="free"], .tier-card a.btn[data-free]').evaluateAll((as) => as.map((a) => a.getAttribute('href')));
+      const free = await page.locator('a.btn[data-free]').evaluateAll((as) => as.map((a) => a.getAttribute('href')));
+      record(free[0] === 'https://community.aigovops-foundation.com/signin.html', `members: Join free opens the free sign-in (${free[0]})`);
       record(free.length === 1 && !/buy\.stripe\.com|checkout\.stripe\.com/.test(free[0]) && (/^mailto:bob\.rapp@aigovops\.community\?/.test(free[0]) || /^https:\/\//.test(free[0])), `members: the free button is a request, never a payment link (${free[0]})`);
-      record(/free if \$12 is a barrier/i.test(await page.locator('meta[name="description"]').getAttribute('content') || ''), 'members: the search/social description mentions the free tier');
-      record(hrefs.length === 4 && hrefs.every(([h]) => /^https:\/\/buy\.stripe\.com\//.test(h) || /^mailto:bob\.rapp@aigovops\.community\?/.test(h)), 'members: each button is a Stripe Payment Link or the interim mailto');
+      record(/membership in the aigovops foundation is free/i.test(await page.locator('meta[name="description"]').getAttribute('content') || ''), 'members: the search/social description says membership is free');
+      record(hrefs.length === 3 && hrefs.every(([h]) => /^https:\/\/buy\.stripe\.com\//.test(h) || /^mailto:bob\.rapp@aigovops\.community\?/.test(h)), 'members: each button is a Stripe Payment Link or the interim mailto');
       for (const [h, pending] of hrefs) if (h.startsWith('https://')) { const s = await status(h, api); record(s !== null && s < 400, `members: Stripe link ${h} → ${s}`); if (pending) record(false, `members: ${h} still carries data-stripe-pending`); }
       record(!/teams/i.test(body), 'members: no mention of the private Teams call');
       await page.screenshot({ path: path.join(OUT, 'members-1280-en.png'), fullPage: true });
@@ -142,6 +148,22 @@ async function run() {
       record(/^https:\/\/(forms\.gle|docs\.google\.com)\//.test(href || '') || /^mailto:bob\.rapp@aigovops\.community\?/.test(href || ''), `write: Send a draft goes to the form or the interim mailto (${href})`);
       if ((href || '').startsWith('https://')) { const s = await status(href, api); record(s !== null && s < 400, `write: form link → ${s}`); }
       await page.screenshot({ path: path.join(OUT, 'write-1280-en.png'), fullPage: true });
+      await ctx.close();
+    }
+
+    // 5b. What we do: the intro page fits both widths and ends on the Gate Check.
+    for (const w of [1280, 390]) {
+      const { ctx, page } = await withLang(browser, 'en', { width: w, height: 844 });
+      const errors = [];
+      page.on('pageerror', (e) => errors.push(e.message));
+      await page.goto(new URL('what-we-do.html', BASE).href, { waitUntil: 'networkidle', timeout: 20_000 });
+      record(await page.locator('h1').count() === 1, `what-we-do ${w}: one h1`);
+      const over = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+      record(over <= 0, `what-we-do ${w}: no sideways scroll (${over}px)`);
+      const last = await page.locator('main a.btn').last().getAttribute('href');
+      record(/gate-check\.html\?src=what-we-do/.test(last || ''), `what-we-do ${w}: ends on the Gate Check (${last})`);
+      record(errors.length === 0, `what-we-do ${w}: no page errors${errors.length ? ` (${errors.join('; ')})` : ''}`);
+      await page.screenshot({ path: path.join(OUT, `what-we-do-${w}.png`), fullPage: true });
       await ctx.close();
     }
 
@@ -164,7 +186,7 @@ async function run() {
     {
       const r = await api.get(new URL('sitemap.xml', BASE).href);
       const xml = r.status() === 200 ? await r.text() : '';
-      for (const p of ['academy.html', 'members.html', 'write.html']) record(xml.includes(`/${p}</loc>`), `sitemap lists ${p}`);
+      for (const p of ['what-we-do.html', 'academy.html', 'members.html', 'write.html']) record(xml.includes(`/${p}</loc>`), `sitemap lists ${p}`);
     }
   } finally {
     await api.dispose();

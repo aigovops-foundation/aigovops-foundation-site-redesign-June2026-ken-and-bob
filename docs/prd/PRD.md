@@ -45,6 +45,7 @@ The site is a static HTML/CSS/JS application deployed via GitHub Pages to a Host
 | Page | Purpose |
 |------|---------|
 | `index.html` | Hero, action cards, pillars, founders, posts feed, toolkit, newsletter form, chatbot |
+| `what-we-do.html` | The introduction for newcomers: a real case, how it works, what to use, the founders, where to start |
 | `frameworks.html` | 40 filterable framework cards with shareable URLs |
 | `support.html` | 3 donation tiers with pledge mailtos, direct Stripe giving (interim: $500 checkout + pledge email) |
 | `community.html` | Org stats, repos, contribution guide, support tiers |

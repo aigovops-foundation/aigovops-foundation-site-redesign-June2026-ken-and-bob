@@ -75,15 +75,15 @@ HOMEPAGE=$(body "$SITE/")
 # Every "No …" check below passes on an EMPTY body, so an empty or truncated fetch must fail loudly.
 [ "${#HOMEPAGE}" -gt 2000 ] && check "Home page body fetched (${#HOMEPAGE} bytes)" "ok" || check "Home page body fetched" "only ${#HOMEPAGE} bytes"
 # Element-level slices: grepping the whole page matched CSS selectors and JS strings, not markup.
-TASKS=$(printf '%s\n' "$HOMEPAGE" | sed -n '/<ul class="task-grid"/,/<\/ul>/p')
+HERO=$(printf '%s\n' "$HOMEPAGE" | sed -n '/<section class="hero home-hero"/,/<\/section>/p')
 
 echo "$HOMEPAGE" | grep -q "AiGovOps"          && check "Brand name present"              "ok" || check "Brand name present"              "not found"
 echo "$HOMEPAGE" | grep -q "chatBubble\|chat.js" && check "No assistant widget at the door"  "chatbot still on the home page" || check "No assistant widget at the door"  "ok"
 # These two used to grep "cafe-doors" and "cafe-title" — retired with the Wren Café porch, and only still
 # "passing" because the words survive in a CSS rule and a redirect regex. They now assert the markup.
-TASK_COUNT=$(printf '%s\n' "$TASKS" | grep -c '<li class="task-card')
-[ "$TASK_COUNT" -ge 5 ] && check "Home task grid: Gate Check + four tasks ($TASK_COUNT cards)" "ok" || check "Home task grid: Gate Check + four tasks" "$TASK_COUNT task cards"
-FIRST_HREF=$(printf '%s\n' "$TASKS" | grep -o 'href="[^"]*"' | head -1)
+TASK_COUNT=$(printf '%s\n' "$HERO" | grep -cE '<(li|div) class="task-card')
+[ "$TASK_COUNT" -ge 5 ] && check "Home: next meeting + four tasks ($TASK_COUNT cards)" "ok" || check "Home: next meeting + four tasks" "$TASK_COUNT task cards"
+FIRST_HREF=$(printf '%s\n' "$HERO" | grep -o 'href="[^"]*"' | head -1)
 echo "$FIRST_HREF" | grep -q 'community.aigovops-foundation.com/gate-check.html?src=' \
                                             && check "First home action is the Gate Check"  "ok" || check "First home action is the Gate Check"  "first link is ${FIRST_HREF:-missing}"
 echo "$HOMEPAGE" | grep -q "schedule.js"       && check "schedule.js not loaded"           "still loaded" || check "schedule.js not loaded"           "ok"
