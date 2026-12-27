@@ -19,6 +19,7 @@
   <link rel="stylesheet" href="/fonts/fonts.css?v=20261119a" />
   <link rel="stylesheet" href="css/garden.css?v=20261119a" />
   <link rel="stylesheet" href="css/wren-cafe.css?v=20261119a" />
+  <link rel="stylesheet" href="css/page-filter.css?v=20261119a" />
   <script defer data-domain="aigovops-foundation.com" src="https://plausible.io/js/script.js"></script>
   <link rel="alternate" type="application/rss+xml" title="AiGovOps Foundation Feed" href="/feed.xml" />
   <style>
@@ -77,6 +78,7 @@
     <nav class="main-nav">
       <a href="index.html">Home</a>
       <a href="library.html">Library</a>
+      <a href="academy.html#learn">Courses</a>
       <a href="open-source.html">Open source</a>
       <a href="blog.html" class="active">Blog</a>
       <a href="https://community.aigovops-foundation.com/signin.html" class="nav-join">Become a member</a>
@@ -94,6 +96,13 @@
 </section>
 
 <div class="container">
+  <form class="page-filter blog-filter" data-filter=".blog-grid" data-filter-item=".blog-card" data-filter-noun="posts" role="search" hidden>
+    <div class="page-filter-field">
+      <label for="blogSearch">Search the posts</label>
+      <input type="search" id="blogSearch" placeholder="Chatbot, health care, EU AI Act" autocomplete="off" />
+    </div>
+    <p role="status"></p>
+  </form>
   <div class="blog-grid">
 <!-- content:start -->
     <article class="blog-card" data-content-slug="the-test-that-came-back-clean">
@@ -400,6 +409,7 @@
 </footer>
 
 <script src="js/main.js?v=20261119a"></script>
+<script src="js/page-filter.js?v=20261119a"></script>
 <script>
 // Mobile nav — inject secondary links when menu opens on small screens (M13: Press / Founders / Support)
 (function() {

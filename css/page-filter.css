@@ -1,0 +1,13 @@
+/* Search and topic filter on the long list pages (js/page-filter.js). */
+.page-filter { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-end; }
+.page-filter[hidden], .blog-card[hidden], [data-filter-group][hidden], [data-filter-hide][hidden] { display: none; }
+.page-filter-field { display: flex; flex-direction: column; gap: 6px; flex: 1 1 240px; min-width: 0; }
+.page-filter label { font-weight: 600; font-size: 1rem; color: var(--garden-charcoal); }
+.page-filter input, .page-filter select {
+  font: inherit; font-size: 1rem; width: 100%; min-height: 48px; padding: 10px 14px;
+  color: var(--garden-charcoal); background: #fff; border: 1px solid var(--garden-ink-soft); border-radius: 10px;
+}
+.page-filter select:focus-visible { outline: 3px solid var(--garden-orange); outline-offset: 2px; }
+.page-filter [role="status"] { flex: 1 0 100%; margin: 0; min-height: 1.5em; color: var(--garden-ink-soft); }
+.blog-filter { padding-top: 40px; max-width: 560px; }
+.blog-filter + .blog-grid { padding-top: 20px; }

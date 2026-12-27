@@ -6,28 +6,28 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Community meetings | AiGovOps Foundation</title>
 <link rel="canonical" href="https://www.aigovops-foundation.com/community.html" />
-  <meta name="description" content="The meetings on Luma are where receipts are shown and marks are made. Join free, come to a meeting, give an hour. Ship safe AI — never unsafe AI." />
+  <meta name="description" content="Monthly meetings on AI governance, at AI House in Seattle and online. Free and open to everyone. See what happens, how to join and when the next one is." />
   <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png" />
   <meta property="og:title" content="Community meetings | AiGovOps Foundation" />
   <meta property="og:url" content="https://www.aigovops-foundation.com/community.html" />
-  <meta property="og:description" content="Join the AiGovOps community — free registration, a personal welcome from the founders, and the whole Library opens. Ship safe AI, never unsafe AI." />
+  <meta property="og:description" content="Monthly meetings on AI governance, at AI House in Seattle and online. Free and open to everyone. See what happens, how to join and when the next one is." />
   <meta property="og:image" content="https://www.aigovops-foundation.com/images/founders.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Community meetings | AiGovOps Foundation" />
-  <meta name="twitter:description" content="Join the AiGovOps community — free registration, a personal welcome from the founders, and the whole Library opens. Ship safe AI, never unsafe AI." />
+  <meta name="twitter:description" content="Monthly meetings on AI governance, at AI House in Seattle and online. Free and open to everyone. See what happens, how to join and when the next one is." />
   <meta name="twitter:image" content="https://www.aigovops-foundation.com/images/founders.jpg" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "Event",
     "name": "AiGovOps community meeting",
-    "description": "The meetings on Luma are where receipts are shown and marks are made. Join free, come to a meeting, give an hour. Ship safe AI — never unsafe AI.",
+    "description": "Monthly meetings on AI governance, at AI House in Seattle and online. Free and open to everyone. See what happens, how to join and when the next one is.",
     "url": "https://luma.com/aigovops",
-    "eventAttendanceMode": "https://schema.org/OnlineEventAttendanceMode",
-    "location": {
-      "@type": "VirtualLocation",
-      "url": "https://practice.aigovops-foundation.com/docs/THURSDAY.html"
-    },
+    "eventAttendanceMode": "https://schema.org/MixedEventAttendanceMode",
+    "location": [
+      {"@type": "Place", "name": "AI House", "address": {"@type": "PostalAddress", "addressLocality": "Seattle", "addressRegion": "WA", "addressCountry": "US"}},
+      {"@type": "VirtualLocation", "url": "https://luma.com/aigovops"}
+    ],
     "organizer": {"@id": "https://www.aigovops-foundation.com/#organization"},
     "isAccessibleForFree": true
   }
@@ -50,6 +50,16 @@
     .comm-hero .hero-eyebrow { color: var(--garden-green-ink); font-family: 'Courier New', monospace; font-size: .72rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; margin-bottom: 12px; }
     .comm-hero h1 { font-size: clamp(1.6rem, 3.5vw, 2.6rem); font-weight: 600; margin-bottom: 12px; }
     .comm-hero p { color: var(--garden-ink-soft); font-size: .95rem; max-width: 500px; margin: 0 auto; }
+    .comm-hero p { max-width: 620px; font-size: 1.1rem; line-height: 1.6; }
+    .comm-hero .meet-when { color: var(--garden-green-ink); font-weight: 600; margin: 18px auto; }
+    .section .section-title { margin-bottom: 20px; }
+    .meet-example { max-width: 820px; }
+    .meet-example p { font-size: 1.05rem; line-height: 1.65; margin: 0 0 18px; }
+    .meet-example p a { color: var(--garden-green-ink); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+    .meet-times { margin: 0 0 20px; border-top: 1px solid var(--garden-line); }
+    .meet-times div { display: grid; grid-template-columns: 6rem 1fr; gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--garden-line); line-height: 1.5; }
+    .meet-times dt { font-weight: 700; color: var(--garden-green-ink); }
+    .meet-times dd { margin: 0; color: var(--garden-charcoal); }
     .section { padding: 52px 0; }
     .section + .section { border-top: 1px solid var(--garden-line); }
     .section h2 { margin-bottom: 8px; }
@@ -95,6 +105,7 @@
     <nav class="main-nav">
       <a href="index.html">Home</a>
       <a href="library.html">Library</a>
+      <a href="academy.html#learn">Courses</a>
       <a href="open-source.html">Open source</a>
       <a href="blog.html">Blog</a>
       <a href="https://community.aigovops-foundation.com/signin.html" class="nav-join">Become a member</a>
@@ -106,41 +117,54 @@
 <main id="main-content">
   <section class="comm-hero">
     <div class="container">
-      <p class="hero-eyebrow"><span data-next-meeting>Next meetings on Luma</span> · Ken hosts</p>
-      <h1>Community meetings.</h1>
-      <p>The first five minutes are for receipts — show yours to one person and say the rule you wrote; a host marks your level. Then the case of the week.</p>
+      <h1>Come to a meeting.</h1>
+      <p>Once a month, people who build, buy and oversee AI meet to talk about keeping it safe and accountable. Join us at AI House in Seattle or online. It’s free and open to everyone, and you don’t need to be a member.</p>
+      <p class="meet-when" data-next-meeting>See the next date on Luma</p>
+      <a class="btn btn-primary" data-meeting-link href="https://luma.com/aigovops" target="_blank" rel="noopener" onclick="if(window.plausible)plausible('Community: register top')">Register on Luma</a>
     </div>
   </section>
 
-  <section class="section wc-path-section" id="path" style="background:var(--garden-cream)">
+  <section class="section wc-path-section" id="path">
     <div class="container">
-      <h2 class="section-title" style="text-align:center">One path, three steps</h2>
-      <p class="section-sub" style="text-align:center;max-width:62ch;margin:0 auto 28px">Join, come to a meeting, give an hour. That is the whole of it.</p>
+      <h2 class="section-title">Your first meeting</h2>
       <div class="wc-path">
       <div class="wc-step">
-        <span class="wc-step-n">1</span>
-        <span class="wc-eyebrow">Join</span>
-        <h3>Sign in with your email</h3>
-        <p>No password, no card — a sign-in link does it. A founder welcomes the week’s cohort; the Library opens.</p>
-        <a class="btn btn-primary" href="https://community.aigovops-foundation.com/signin.html" target="_blank" rel="noopener" onclick="if(window.plausible)plausible('Community: step 1')">Join free →</a>
+        <span class="wc-step-n" aria-hidden="true">1</span>
+        <h3>Register on Luma</h3>
+        <p>Every meeting has its own page on Luma, with the topic, the speakers and the time. A host approves each request, and the exact address is shown once you’re registered.</p>
       </div>
       <div class="wc-step">
-        <span class="wc-step-n">2</span>
-        <span class="wc-eyebrow">Return</span>
-        <h3>The next meeting</h3>
-        <p><b data-thursday="line">The next meeting · date and time on <a href="https://luma.com/aigovops" target="_blank" rel="noopener">luma.com/aigovops</a> · Ken hosts</b> · <a data-thursday="join" href="https://practice.aigovops-foundation.com/docs/THURSDAY.html" target="_blank" rel="noopener">the join link is on the meeting page</a>.</p>
-        <p>Bring a receipt from the café’s worksheet, or come to watch one. The first five minutes are for receipts; a host marks levels.</p>
-        <a class="btn btn-outline" href="https://practice.aigovops-foundation.com/docs/THURSDAY.html" onclick="if(window.plausible)plausible('Community: step 2')">The run-of-show →</a>
+        <span class="wc-step-n" aria-hidden="true">2</span>
+        <h3>Come in, or watch online</h3>
+        <p>In Seattle, doors open before the talks so people can meet. If you’re joining online, look for the live stream link on the meeting’s Luma page.</p>
       </div>
       <div class="wc-step">
-        <span class="wc-step-n">3</span>
-        <span class="wc-eyebrow">Give</span>
-        <h3>One hour, one open issue</h3>
-        <p>Pick an issue on Beacon, Umbrella, Lantern or the practice. First-time contributors welcome; every merged change leaves a receipt.</p>
-        <a class="btn btn-outline" href="https://github.com/aigovops-foundation" target="_blank" rel="noopener" onclick="if(window.plausible)plausible('Community: step 3')">Pick an issue →</a>
+        <span class="wc-step-n" aria-hidden="true">3</span>
+        <h3>Listen, then ask</h3>
+        <p>Ken Johnston, Bob Rapp and guests share real stories. Then it’s your turn: bring a question or a story of your own.</p>
       </div>
       </div>
-      <p class="wc-more"><span>Everything else is one page further:</span> the other ways to help, giving money, the newsletter, the practice. <a href="resources.html#community">Resources →</a></p>
+    </div>
+  </section>
+
+  <section class="section" id="example">
+    <div class="container meet-example">
+      <h2 class="section-title">An example meeting</h2>
+      <p>Here is the plan for January 13, 2027. The topic is people who lost a job to AI, and people who used AI to find the next one. It’s for anyone job hunting, hiring, or deciding which work goes to AI. All times are Pacific.</p>
+      <dl class="meet-times">
+        <div><dt>2:00 PM</dt><dd>Doors open and people meet</dd></div>
+        <div><dt>3:00 PM</dt><dd>Talks and questions, streamed live on Substack and YouTube</dd></div>
+        <div><dt>4:30 PM</dt><dd>The stream ends, and people stay to talk until 5:00 PM</dd></div>
+      </dl>
+      <p>Can’t make it? Members get the recordings, and <a href="members.html">membership is free</a>.</p>
+    </div>
+  </section>
+
+  <section class="section" id="more">
+    <div class="container meet-example">
+      <h2 class="section-title">Want to do more?</h2>
+      <p>If you’re working through the four practice levels, the <a href="https://practice.aigovops-foundation.com/docs/THURSDAY.html">practice session guide</a> explains how to show your work and have your level marked. If you write code, <a href="https://github.com/aigovops-foundation" target="_blank" rel="noopener">pick an open issue on GitHub</a>. First-time contributors are welcome. For other ways to help, see <a href="resources.html#community">Resources</a>.</p>
+      <a class="btn btn-primary" data-meeting-link href="https://luma.com/aigovops" target="_blank" rel="noopener" onclick="if(window.plausible)plausible('Community: register end')">Register for the next meeting</a>
     </div>
   </section>
 </main>
@@ -184,7 +208,6 @@ if (t && n) t.addEventListener('click', () => { const o = n.classList.toggle('op
 })();
 
 </script>
-<script src="https://practice.aigovops-foundation.com/assets/thursday.js" defer></script>
 <script src="js/next-meeting.js?v=20261119a"></script>
 <script>
 // Next meeting: data/next-meeting.json is written daily from the public Luma calendar (luma.com/aigovops).
@@ -199,6 +222,8 @@ if (t && n) t.addEventListener('click', () => { const o = n.classList.toggle('op
     var la = new Intl.DateTimeFormat('en-US', Object.assign({ timeZone: 'America/Los_Angeles' }, o)).format(t);
     if (window.AiGovOpsNextMeeting && !local) la = window.AiGovOpsNextMeeting.when(t);
     els.forEach(function (el) { el.textContent = 'Next meeting: ' + la; });
+    if (typeof d.url === 'string' && /^https:\/\/(luma\.com|lu\.ma)\//.test(d.url))
+      document.querySelectorAll('[data-meeting-link]').forEach(function (a) { a.href = d.url; });
     if (local && Intl.DateTimeFormat().resolvedOptions().timeZone !== 'America/Los_Angeles')
       local.textContent = ' (' + t.toLocaleString(undefined, o) + ' where you are)';
   }).catch(function () {});

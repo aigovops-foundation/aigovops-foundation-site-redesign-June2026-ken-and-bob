@@ -210,7 +210,7 @@ function loadPosts(data) {
 (function () {
   var nav = document.querySelector('.main-nav');
   if (!nav) return;
-  // The front-door menu (home, What we do, Sponsor) stays at six items; What we do links the founders.
+  // The front-door menu (home, What we do, Sponsor) keeps its own items; What we do links the founders.
   if (nav.dataset.menu === 'front') return;
   if (nav.querySelector('a[href$="meet.html"]')) return;
   var link = document.createElement('a');
