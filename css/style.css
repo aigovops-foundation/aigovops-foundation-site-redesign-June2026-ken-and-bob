@@ -469,3 +469,20 @@ address a:hover { color: var(--white); }
 
 /* story language switch (plan 3.3) */
 .lang-switch { font-size: .9rem; margin: 0 0 14px; }
+
+/* Phones: the chat launcher (wajo.ai/widget/loader.js) pins a 56px face to the bottom-right corner with
+   inline styles, over the text people are reading. Seat it in the sticky header beside the menu button
+   instead. !important because the loader sets everything inline. */
+@media (max-width: 800px) {
+  body:has(.site-header) > button[aria-controls="wajo-widget-frame"] {
+    top: 10px !important; bottom: auto !important; right: 72px !important;
+    width: 40px !important; height: 40px !important;
+  }
+  body:has(.site-header) > #wajo-widget-frame {
+    bottom: 12px !important; height: min(560px, calc(100dvh - 84px)) !important;
+  }
+}
+@media (max-width: 400px) {
+  .logo-link:has(.logo-name) { gap: 6px; }
+  .site-header .logo-name { font-size: 1rem; }
+}

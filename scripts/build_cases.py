@@ -228,7 +228,7 @@ def page_foot(depth, scripts=""):
     return f"""<footer class="site-footer site-footer--line">
   <div class="footer-bottom">
     <div class="container">
-      <p>© 2026 AiGovOps Foundation. All rights reserved. · <a href="{prefix}privacy.html">Privacy</a> · <a href="{prefix}terms.html">Terms</a> · <a href="{prefix}glossary.html">Glossary</a> · <a href="mailto:bob.rapp@aigovops.community">Contact</a></p>
+      <p>© 2026 AiGovOps Foundation. All rights reserved. · <a href="{prefix}privacy.html">Privacy</a> · <a href="{prefix}terms.html">Terms</a> · <a href="{prefix}glossary.html">Glossary</a> · <a href="{prefix}contact.html">Contact</a></p>
     </div>
   </div>
 </footer>
