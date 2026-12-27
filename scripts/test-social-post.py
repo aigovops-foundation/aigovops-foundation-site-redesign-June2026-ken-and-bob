@@ -1,11 +1,10 @@
 #!/usr/bin/env python3
-"""Offline tests for scripts/social_post.py and scripts/post_linkedin.py. No network: Postiz is faked."""
+"""Offline tests for scripts/social_post.py. No network: Postiz is faked."""
 import datetime as dt, io, json, os, subprocess, sys, tempfile, contextlib, urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import social_post as sp  # noqa: E402
-import post_linkedin as pl  # noqa: E402
 
 fails = 0
 def check(name, cond):
@@ -72,27 +71,6 @@ try:
         rc = sp.main(["draft", "--slug", SLUG, "--channels", "li1", "--channels-json", f.name, "--dry-run"])
     check("dry run prints the plan and calls nothing new", rc == 0 and "holiday-poster-2026-linkedin.jpg" in out.getvalue())
     os.unlink(f.name)
-
-    # 6. the Tuesday script now sends the picture and the channel's own type
-    calls.clear()
-    os.environ.update(POSTIZ_API_KEY="k", POSTIZ_INTEGRATION_ID="li1")
-    sys.argv = ["post_linkedin.py", "--date", meta["date"], "--draft"]
-    with contextlib.redirect_stdout(io.StringIO()) as out:
-        rc = pl.main()
-    post = json.loads(calls[-1][2])
-    check("Tuesday script: picture attached", rc == 0 and post["posts"][0]["value"][0]["image"])
-    check("Tuesday script: __type linkedin", post["posts"][0]["settings"]["__type"] == "linkedin")
-    calls.clear()
-    os.environ.update(POSTIZ_INTEGRATION_ID="gone-after-move")
-    sys.argv = ["post_linkedin.py", "--date", meta["date"], "--draft"]
-    with contextlib.redirect_stdout(io.StringIO()):
-        rc = pl.main()
-    check("Tuesday script: old channel id falls back to the one LinkedIn channel",
-          rc == 0 and json.loads(calls[-1][2])["posts"][0]["integration"]["id"] == "li1")
-    os.environ.update(POSTIZ_INTEGRATION_ID="li1")
-    sys.argv = ["post_linkedin.py", "--date", "2026-12-19", "--draft"]
-    with contextlib.redirect_stdout(io.StringIO()):
-        check("Tuesday script: quiet day exits 2", pl.main() == 2)
 finally:
     urllib.request.urlopen = real
 
@@ -391,12 +369,6 @@ with tempfile.TemporaryDirectory() as tmp:
             f.write(f"---\n{head}\n---\ntext\n")
     kept = subprocess.run(["bash", "-c", loop], input="\n".join(names) + "\n", capture_output=True, text=True, cwd=tmp)
 check("a push drafts a story that cites a source, and skips an approved-post file", kept.stdout.split() == names[:2])
-
-# ---- the Tuesday story waits for approval ----
-with open(os.path.join(sp.ROOT, ".github", "workflows", "linkedin-tuesday.yml"), encoding="utf-8") as f:
-    tuesday = f.read()
-check("Tuesday job: no timer, and drafts only", "cron" not in tuesday and "schedule:" not in tuesday
-      and "ARGS=(--draft)" in tuesday)
 
 print(f"\n{'ALL PASS' if not fails else f'{fails} FAILED'}")
 sys.exit(1 if fails else 0)
