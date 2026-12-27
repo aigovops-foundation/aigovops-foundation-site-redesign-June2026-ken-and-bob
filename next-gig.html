@@ -31,7 +31,8 @@
     .ng h2 { font-weight: 700; font-size: clamp(1.6rem, 2.6vw, 2rem); line-height: 1.2; margin: 0; text-wrap: balance; }
     .ng h3 { font-weight: 700; font-size: 1.25rem; line-height: 1.3; margin: 0; }
     .ng ul { list-style: none; margin: 0; padding: 0; }
-    .ng .btn { min-height: 48px; }
+    .ng .btn { min-height: 48px; font-family: inherit; }
+    .ng .btn[hidden] { display: none; }
     .ng .btn-primary { background: var(--garden-green); color: #fff; }
     .ng .btn-primary:hover { background: var(--garden-green-deep); }
     .ng .btn-outline { border-color: var(--garden-green); color: var(--garden-green-ink); }
@@ -116,7 +117,7 @@
   <section class="ng-band">
     <div class="container ng-stack">
       <h2>What you can do with it</h2>
-      <ul class="ng-use">
+      <ul class="ng-use" role="list">
         <li><h3>Set up your profile</h3><p>Add your resume or your LinkedIn PDF. The app reads it on your device, and you check every line before it’s kept.</p></li>
         <li><h3>Plan each day</h3><p>See which follow-ups are due, who to thank and what to do next. There’s a 90-day plan if you want more structure.</p></li>
         <li><h3>Track every role</h3><p>Keep each job in one place, from the day you save it to the day you get an offer.</p></li>
@@ -139,7 +140,17 @@
       <p>For the details, read the <a class="ng-inline" href="https://github.com/aigovops-foundation/next-gig-ai/blob/main/PRIVACY.md" target="_blank" rel="noopener" onclick="if(window.plausible)plausible('Next Gig: privacy')">app’s privacy notes</a>. You can also <a class="ng-inline" href="community.html" onclick="if(window.plausible)plausible('Next Gig: meetings')">come to a monthly meeting</a> and tell us how your search is going.</p>
     </div>
   </section>
-  <section class="ng-band">
+  <section class="ng-band" id="ask">
+    <div class="container ng-stack">
+      <h2>Ask a question about the app</h2>
+      <p>Fo is the AI assistant in this site’s chat, run by Wajo. Ask it how the app works, where your entries are saved or how to get started.</p>
+      <p>Fo can’t see what you’ve entered in the app, read your resume or run a practice interview. For those, paste the app’s prompts into your own AI assistant.</p>
+      <p><strong>Please keep private details out of the chat.</strong> Don’t paste your resume, contact details, or health or bank information. What you type goes to Wajo, as our <a class="ng-inline" href="privacy.html">privacy page</a> explains.</p>
+      <div class="ng-row"><button type="button" class="btn btn-primary" id="ngAsk" hidden>Ask Fo a question</button></div>
+      <p class="ng-note">If Fo doesn’t know the answer or the chat won’t open, <a class="ng-inline" href="contact.html">contact us</a>.</p>
+    </div>
+  </section>
+  <section>
     <div class="container ng-next">
       <div><h2>Start with one small step</h2><p>Open the app and add one job you’d like to apply for.</p></div>
       <a class="btn btn-primary" href="https://aigovops-foundation.github.io/next-gig-ai/" target="_blank" rel="noopener" onclick="if(window.plausible)plausible('Next Gig: open end')">Open Next Gig AI</a>
@@ -154,5 +165,20 @@
   </div>
 </footer>
 <script src="js/main.js?v=20261227a"></script>
+<script>
+// "Ask Fo" opens the Wajo chat that loader.js adds to the page. The button stays hidden if the chat didn't load.
+window.addEventListener('load', function () {
+  var ask = document.getElementById('ngAsk');
+  function chat() { return document.querySelector('button[aria-controls="wajo-widget-frame"]'); }
+  if (!ask || !chat()) return;
+  ask.hidden = false;
+  ask.addEventListener('click', function () {
+    var c = chat();
+    if (!c) { ask.hidden = true; return; }
+    if (c.getAttribute('aria-expanded') !== 'true') c.click();
+    if (window.plausible) plausible('Next Gig: ask Fo');
+  });
+});
+</script>
 </body>
 </html>
