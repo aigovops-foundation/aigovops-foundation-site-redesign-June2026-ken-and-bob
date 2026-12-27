@@ -15,10 +15,10 @@ The front door leads with the ten-minute Gate Check (no account), then the next 
 - [Community meetings | AiGovOps Foundation](https://www.aigovops-foundation.com/community.html): The meetings on Luma are where receipts are shown and marks are made. Join free, come to a meeting, give an hour. Ship safe AI — never unsafe AI.
 - [AI governance for startup founders | AiGovOps Foundation](https://www.aigovops-foundation.com/for-founders.html): A practical starting path for startup founders exploring AI risk, the AiGovOps practice, and a 10-minute Gate Check.
 - [AI governance for enterprise governance leads | AiGovOps Foundation](https://www.aigovops-foundation.com/for-enterprise.html): Map AI governance standards, explore the Vendor RFI, and book a conversation with the AiGovOps Foundation founders.
-- [AI governance for students | AiGovOps Foundation](https://www.aigovops-foundation.com/for-students.html): Start learning AI governance with the Foundation’s guide, Practice Level 100, and the Thursday community meeting.
+- [AI governance for students | AiGovOps Foundation](https://www.aigovops-foundation.com/for-students.html): Start learning AI governance with the Foundation’s guide, Practice Level 100, and the monthly community meeting.
 - [AI governance for researchers | AiGovOps Foundation](https://www.aigovops-foundation.com/for-researchers.html): Explore OVERT, Beacon source, and the Library’s 100 verified AI-harm cases, with clear routes to the underlying materials.
 - [AI governance for regulators and policy staff | AiGovOps Foundation](https://www.aigovops-foundation.com/for-regulators.html): Explore OVERT runtime evidence, verify a Beacon receipt in the browser demo, and talk with the Foundation’s founders.
-- [AI governance for open-source contributors | AiGovOps Foundation](https://www.aigovops-foundation.com/for-contributors.html): Find contribution guides for Beacon, Umbrella, and Vendor RFI, then join the Foundation’s Thursday community meeting.
+- [AI governance for open-source contributors | AiGovOps Foundation](https://www.aigovops-foundation.com/for-contributors.html): Find contribution guides for Beacon, Umbrella, and Vendor RFI, then join the Foundation’s monthly community meeting.
 
 ## Topics
 - [What Is AI Governance? | AiGovOps Foundation](https://www.aigovops-foundation.com/ai-governance.html): See how AI governance becomes operational through policy as code, evidence that ships, and receipts an auditor can verify.
