@@ -126,6 +126,8 @@ def load_cases(path=CORPUS_PAGE):
             raise SystemExit(f"build_cases: {case['id']} has verdict {case['verdict']!r}")
         if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(case["last_verified"])):
             raise SystemExit(f"build_cases: {case['id']} last_verified is not a date")
+        if "modified" in case and not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(case["modified"])):
+            raise SystemExit(f"build_cases: {case['id']} modified is not a date")
     return cases
 
 
@@ -248,6 +250,11 @@ def case_title(case):
     return f"{case['org']} ({case['year']}): {DOMAIN_NOUNS[case['domain']]} failure, AI-harm case {case['id']}"
 
 
+def modified(case):
+    """When the page text last changed: the optional `modified`, or the evidence check if later."""
+    return max(str(case.get("modified", "")), str(case["last_verified"]))
+
+
 def render_case(case, previous, following):
     url = case_url(case)
     domain = DOMAINS[case["domain"]]
@@ -267,7 +274,7 @@ def render_case(case, previous, following):
         "url": url,
         "mainEntityOfPage": url,
         "inLanguage": "en",
-        "dateModified": case["last_verified"],
+        "dateModified": modified(case),
         "image": SOCIAL_IMAGE,
         "author": {"@id": ORG_ID, "@type": "Organization", "name": "AiGovOps Foundation"},
         "publisher": {"@id": ORG_ID, "@type": "Organization", "name": "AiGovOps Foundation",
@@ -365,7 +372,7 @@ def render_hub(cases):
         "isPartOf": {"@id": f"{SITE}/#website"},
         "publisher": {"@id": ORG_ID},
         "about": ["AI incidents", "AI governance", "AI risk management"],
-        "dateModified": max(c["last_verified"] for c in cases),
+        "dateModified": max(modified(c) for c in cases),
         "mainEntity": {
             "@type": "ItemList",
             "numberOfItems": count,
@@ -426,9 +433,9 @@ def sitemap_text(cases, current):
     """
     first = CASE_ENTRY.search(current)
     text = CASE_ENTRY.sub("", current)
-    entries = [f'\n  <url><!-- case --><loc>{SITE}/{HUB}</loc><lastmod>{max(c["last_verified"] for c in cases)}</lastmod>'
+    entries = [f'\n  <url><!-- case --><loc>{SITE}/{HUB}</loc><lastmod>{max(modified(c) for c in cases)}</lastmod>'
                f'<changefreq>monthly</changefreq><priority>0.8</priority></url>']
-    entries += [f'\n  <url><!-- case --><loc>{case_url(c)}</loc><lastmod>{c["last_verified"]}</lastmod>'
+    entries += [f'\n  <url><!-- case --><loc>{case_url(c)}</loc><lastmod>{modified(c)}</lastmod>'
                 f'<changefreq>yearly</changefreq><priority>0.6</priority></url>' for c in cases]
     block = "".join(entries)
     if first:
