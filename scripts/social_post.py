@@ -7,9 +7,10 @@
     python3 scripts/social_post.py draft   --slug ... --dry-run   # print the payload, call nothing
     python3 scripts/social_post.py review   --slug <post> --at 2027-01-04T08:00-08:00   # offline
     python3 scripts/social_post.py schedule --slug <post> --channels <one id> --at ... --approved <code>
+    python3 scripts/social_post.py split    --slug <post>          # Bluesky and Mastodon copies, offline
     python3 scripts/social_post.py review-week   --week 2027w01                    # offline
     python3 scripts/social_post.py schedule-week --week 2027w01 --approved <code>
-    python3 scripts/social_post.py check                          # did today's post go out? (read only)
+    python3 scripts/social_post.py check                          # did today's posts go out? (read only)
 
 draft    makes a Postiz DRAFT on each channel. Nothing reaches the public; it waits in Postiz.
 publish  posts now. It needs --channels spelled out (no "all"), because a public post must go
@@ -23,7 +24,10 @@ schedule puts ONE post on ONE channel at ONE time, on the Foundation's own Posti
          nothing and exits 1: Postiz can't show whether the queued copy is the approved version.
 review-week and schedule-week do the same for every post listed in content/social/<week>.week.json,
          under one code. Every post is checked before the first is sent, so one problem stops the week.
-check    reads the calendar and exits 1 if today's LinkedIn post is missing or anything failed.
+split    writes <slug>.bluesky.md and <slug>.mastodon.md from the LinkedIn text: the same words, cut
+         into a thread between paragraphs, lines or sentences. A week whose copies differ is refused.
+check    reads the calendar and exits 1 if today's post is missing on LinkedIn, Bluesky or Mastodon,
+         or anything failed.
 
 Text, per channel, first one found:
     content/social/<slug>.<identifier>.md   (e.g. .x.md, .bluesky.md — hand-written)
@@ -74,10 +78,14 @@ LANGUAGES = {"hi": ("Hindi", re.compile(r"[\u0900-\u097f]")),
 LANGUAGE_MIN = {"fr": 5}  # words; the others count letters
 WEEK_FOOTER = ("https://www.aigovops-foundation.com/library.html", "https://luma.com/aigovops")
 INVITE = re.compile(r"\bjoin (?:our|us)\b", re.I)
+LANGUAGE_HEADS = ("हिन्दी", "日本語", "中文", "العربية", "Français")
 FRESH_DAYS = 7
 # A line holding only this splits a post into a thread. LinkedIn posts stay whole.
 NEXT_PART = re.compile(r"\n[ \t]*<!-- next -->[ \t]*\n")
 THREADS = ("bluesky", "mastodon", "threads", "x")
+# Bob, 26 Dec 2026: Bluesky and Mastodon carry the same posts as LinkedIn.
+COPIES = ("bluesky", "mastodon")
+DAILY = ("linkedin", *COPIES)
 PACIFIC = ZoneInfo("America/Los_Angeles")
 
 
@@ -167,6 +175,58 @@ def upload(key, path):
 
 def parts(text):
     return [p.strip() for p in NEXT_PART.split(text)]
+
+
+def split_text(text, limit):
+    """The same words as a thread. Cuts between paragraphs, else lines, else sentences, never inside one.
+    The second language and the closing tag each start a new part."""
+    def pack(chunks, joiner):
+        out = []
+        for c in chunks:
+            if out and len(out[-1] + joiner + c) <= limit:
+                out[-1] += joiner + c
+            else:
+                out.append(c)
+        return out
+
+    def fit(block):
+        if len(block) <= limit:
+            return [block]
+        if "\n" in block:
+            return pack([x for line in block.split("\n") for x in fit(line)], "\n")
+        # a sentence end, with any closing quote and source number kept on it
+        ends = re.sub(r"""([.!?؟।]["”»]?(?:\s\[\d+\])*)\s+(?!\[\d)|([。！？][」』”]?(?:\s?\[\d+\])*)(?=[^\s」』”\[])""",
+                      lambda m: (m.group(1) or m.group(2)) + "\0", block)
+        bits = ends.split("\0")
+        if len(bits) == 1:
+            raise SystemExit(f"social_post: one sentence is longer than {limit} characters: {block[:60]}…")
+        return pack([x for b in bits for x in fit(b)], "" if re.search("[。！？]", block) else " ")
+
+    groups = [[]]
+    for para in re.split(r"\n\s*\n", text.strip()):
+        first = para.split("\n")[0].strip()
+        if groups[-1] and (first in LANGUAGE_HEADS or INVITE.search(first)):
+            groups.append([])
+        groups[-1].append(para)
+    return "\n<!-- next -->\n".join(p for g in groups for p in pack([x for para in g for x in fit(para)], "\n\n"))
+
+
+def same_words(a, b):
+    return plain(NEXT_PART.sub("\n", a)) == plain(NEXT_PART.sub("\n", b))
+
+
+def split(slug):
+    with open(os.path.join(SOCIAL, f"{slug}.linkedin.md"), encoding="utf-8") as f:
+        raw = f.read()
+    body = split_front_matter(raw)[1]
+    for net in COPIES:
+        out = split_text(body, LIMITS[net])
+        if not same_words(out, body):
+            raise SystemExit(f"social_post: splitting {slug} for {net} would change its words; nothing was written")
+        with open(os.path.join(SOCIAL, f"{slug}.{net}.md"), "w", encoding="utf-8") as f:
+            f.write(raw[:len(raw) - len(body)] + out + "\n")
+        print(f"social_post: {slug}.{net}.md, {len(parts(out))} parts")
+    return 0
 
 
 def build_post(channel, text, image):
@@ -349,6 +409,11 @@ def week_problems(post):
         out.append("the closing tag needs the invitation to join our events" + "".join(", " + m for m in missing))
     if post["image"] and not post["alt"]:
         out.append("the picture has no description (`alt:`)")
+    if post["network"] in COPIES and os.path.exists(os.path.join(SOCIAL, f"{post['slug']}.linkedin.md")):
+        main_post = load_post(post["slug"], "linkedin")
+        if not same_words(text, main_post["text"]) or \
+                (post["image"], post["alt"]) != (main_post["image"], main_post["alt"]):
+            out.append("it is not the same post as on LinkedIn (run `split` again)")
     return out
 
 
@@ -550,30 +615,31 @@ def schedule_week(key, all_channels, week, approved, now=None):
     return 1 if there else 0
 
 
-def check(key, all_channels, now=None, network="linkedin"):
-    """Read only. 1 if today's post is missing, anything failed since yesterday, or tomorrow is empty."""
+def check(key, all_channels, now=None, networks=DAILY):
+    """Read only. 1 if today's post is missing on a network, anything failed since yesterday, or tomorrow is empty."""
     now = now or dt.datetime.now(dt.timezone.utc)
     midnight = now.astimezone(PACIFIC).replace(hour=0, minute=0, second=0, microsecond=0)
     day = lambda n: (midnight + dt.timedelta(days=n)).astimezone(dt.timezone.utc)
     posts = calendar(key, day(-1), day(2))
-    ids = {c["id"] for c in all_channels if c.get("identifier") == network}
-    mine = [p for p in posts if (p.get("integration") or {}).get("id") in ids]
-    today = [p for p in mine if day(0) <= post_time(p) < day(1)]
     bad = [f"failed: post {p.get('id')}, due {p.get('publishDate')}" for p in posts if p.get("state") == "ERROR"]
     bad += [f"overdue: post {p.get('id')}, due {p.get('publishDate')}" for p in posts
             if p.get("state") == "QUEUE" and post_time(p) < now - dt.timedelta(minutes=30)]
-    if not [p for p in today if p.get("state") == "PUBLISHED"]:
-        waiting = [p for p in today if p.get("state") == "QUEUE" and post_time(p) >= now - dt.timedelta(minutes=30)]
-        if waiting:
-            print(f"social_post: today's {network} post is still to come, at {waiting[0].get('publishDate')}")
-        else:
-            bad.append(f"no {network} post went out today")
-    if not [p for p in mine if day(1) <= post_time(p) < day(2) and p.get("state") == "QUEUE"]:
-        bad.append(f"nothing is scheduled on {network} for tomorrow")
+    for network in networks:
+        ids = {c["id"] for c in all_channels if c.get("identifier") == network}
+        mine = [p for p in posts if (p.get("integration") or {}).get("id") in ids]
+        today = [p for p in mine if day(0) <= post_time(p) < day(1)]
+        if not [p for p in today if p.get("state") == "PUBLISHED"]:
+            waiting = [p for p in today if p.get("state") == "QUEUE" and post_time(p) >= now - dt.timedelta(minutes=30)]
+            if waiting:
+                print(f"social_post: today's {network} post is still to come, at {waiting[0].get('publishDate')}")
+            else:
+                bad.append(f"no {network} post went out today")
+        if not [p for p in mine if day(1) <= post_time(p) < day(2) and p.get("state") == "QUEUE"]:
+            bad.append(f"nothing is scheduled on {network} for tomorrow")
     for b in bad:
         print("social_post: PROBLEM:", b)
     if not bad:
-        print("social_post: today and tomorrow are covered")
+        print(f"social_post: today and tomorrow are covered on {', '.join(networks)}")
     return 1 if bad else 0
 
 
@@ -663,7 +729,7 @@ def schedule(key, all_channels, slug, channel_id, at, approved, now=None):
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("mode", choices=["channels", "draft", "publish", "review", "schedule",
-                                     "review-week", "schedule-week", "check"])
+                                     "split", "review-week", "schedule-week", "check"])
     ap.add_argument("--slug", help="story slug (default: the newest story)")
     ap.add_argument("--channels", default="", help="Postiz channel ids, comma separated")
     ap.add_argument("--at", help="review/schedule: date and time with its offset, 2027-01-04T08:00-08:00")
@@ -680,6 +746,12 @@ def main(argv=None):
         at = parse_at(a.at)
         if a.mode == "review":
             return review(a.slug, at)
+
+    if a.mode == "split":
+        if not re.fullmatch(r"[a-z0-9-]+", a.slug or ""):
+            print("social_post: split needs --slug, in lower-case letters, digits and hyphens")
+            return 1
+        return split(a.slug)
 
     if a.mode in ("review-week", "schedule-week"):
         if not re.fullmatch(r"[a-z0-9-]+", a.week):

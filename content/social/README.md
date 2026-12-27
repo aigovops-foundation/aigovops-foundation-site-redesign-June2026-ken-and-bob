@@ -72,8 +72,12 @@ a source are there. It can't show that either is right: that is the fact check a
 On Bluesky, Mastodon, Threads and X, a line holding only `<!-- next -->` splits a post into a thread. Each part
 has to fit the network's limit. The calendar shows only a thread's first part, so open the thread to see the rest.
 
-`social-check` runs every morning and fails if the day's LinkedIn post did not go out, if a post failed, or if
-nothing is scheduled for tomorrow. It only reads.
+**Bluesky and Mastodon carry the same post as LinkedIn.** Don't write separate versions. After the LinkedIn text is
+final, `python3 scripts/social_post.py split --slug 2027w01-mon` writes both copies as threads with the same words,
+and the week file lists all three networks. A week is refused if a copy's words or picture differ from LinkedIn's.
+
+`social-check` runs every morning and fails if the day's post did not go out on LinkedIn, Bluesky or Mastodon,
+if a post failed, or if nothing is scheduled on one of them for tomorrow. It only reads.
 
 **If a story is held or moved after its posts are scheduled, remove those posts in Postiz in the same step.**
 Postiz publishes on its own clock and does not see `hold: true`. `schedule` prints the id of each post it adds
