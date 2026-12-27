@@ -53,7 +53,9 @@ async function run() {
         // The way in for a newcomer (Dec 2026): the hero links the intro page.
         record(await page.locator('.home-hero a[href="what-we-do.html"]').count() === 1, `${lang} ${w}: home links the What we do page`);
         const menu = (await page.locator('.main-nav a').allTextContents()).map((t) => t.trim());
-        record(menu.length === 6 && menu[0] === 'What we do', `${lang} ${w}: the front menu keeps its six items (${menu.join(' | ')})`);
+        record(menu.length === 8 && menu[0] === 'What we do' && menu.includes('Courses') && menu.includes('Blog'), `${lang} ${w}: the front menu keeps its eight items, Courses and Blog among them (${menu.join(' | ')})`);
+        // Writing with us moved from its own card into the Substack card when the course took the slot.
+        record(await page.locator('.home-hero a[href="write.html"]').count() === 1, `${lang} ${w}: home still links the Write page`);
         // The Gate Check leads the door (22 Oct estate review): the first link in the hero, src-tagged.
         const gateHref = await page.locator('.home-hero a').first().getAttribute('href');
         record(/^https:\/\/community\.aigovops-foundation\.com\/gate-check\.html\?src=home/.test(gateHref || ''), `${lang} ${w}: first home action runs the Gate Check (${gateHref})`);
@@ -164,6 +166,21 @@ async function run() {
       record(/gate-check\.html\?src=what-we-do/.test(last || ''), `what-we-do ${w}: ends on the Gate Check (${last})`);
       record(errors.length === 0, `what-we-do ${w}: no page errors${errors.length ? ` (${errors.join('; ')})` : ''}`);
       await page.screenshot({ path: path.join(OUT, `what-we-do-${w}.png`), fullPage: true });
+      await ctx.close();
+    }
+
+    // 5c. The long lists can be searched: typing narrows them, clearing brings everything back.
+    for (const [file, input, item, word] of [['cases.html', '#caseSearch', 'li[data-topic]', 'air canada'], ['blog.html', '#blogSearch', '.blog-card', 'air canada']]) {
+      const { ctx, page } = await withLang(browser, 'en', { width: 390, height: 844 });
+      await page.goto(new URL(file, BASE).href, { waitUntil: 'networkidle', timeout: 20_000 });
+      const all = await page.locator(`${item}:visible`).count();
+      await page.fill(input, word);
+      const some = await page.locator(`${item}:visible`).count();
+      record(some > 0 && some < all, `${file}: searching "${word}" shows ${some} of ${all}`);
+      await page.fill(input, 'zzzzqq');
+      record(/nothing matches/i.test(await page.locator('.page-filter [role="status"]').innerText()), `${file}: says so when nothing matches`);
+      await page.fill(input, '');
+      record(await page.locator(`${item}:visible`).count() === all, `${file}: clearing the search shows all ${all} again`);
       await ctx.close();
     }
 

@@ -29,7 +29,7 @@
     /* ── front door (Dec 2026): intro + next meeting, four tasks, then the Academy. Fits 1280×800. ── */
     .logo-link { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; text-decoration: none; }
     .logo-name { font-family: var(--garden-serif); font-weight: 700; font-size: 1.1rem; color: var(--garden-charcoal); white-space: nowrap; }
-    @media (min-width: 601px) and (max-width: 900px) { .main-nav { gap: 14px; } .logo-name { display: none; } }
+    @media (min-width: 801px) and (max-width: 1040px) { .main-nav { gap: 14px; } .logo-name { display: none; } }
     .home-hero { padding: 24px 0 28px; text-align: left; }
     .home-top { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 36px; align-items: center; margin-bottom: 18px; }
     .home-hero h1 { font-size: clamp(2rem, 4.2vw, 2.9rem); margin: 0 0 8px; line-height: 1.08; max-width: none; }
@@ -53,6 +53,8 @@
     .task-card--meeting .task-when small { display: block; font-size: .88rem; font-weight: 400; color: var(--garden-on-dark); }
     .task-card--meeting .task-btn { background: var(--garden-gold); color: var(--garden-charcoal); }
     .task-card--meeting .task-btn:hover { background: #F2C968; }
+    .task-link { color: var(--garden-green-ink); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+    .task-card--meeting .task-link { color: #fff; }
     .task-form { display: flex; gap: 8px; flex-wrap: wrap; margin-top: auto; }
     .task-form input { flex: 1 1 180px; min-width: 0; min-height: 44px; padding: 8px 16px; border: 1.5px solid #77736A; border-radius: 999px; font: inherit; font-size: 1rem; background: #fff; }
     .task-form .task-btn { margin-top: 0; font-family: inherit; }
@@ -203,8 +205,10 @@
     </a>
     <nav class="main-nav" data-menu="front">
       <a href="what-we-do.html">What we do</a>
+      <a href="academy.html#learn">Courses</a>
       <a href="library.html">Library</a>
-      <a href="https://luma.com/aigovops" target="_blank" rel="noopener">Meetings</a>
+      <a href="community.html">Meetings</a>
+      <a href="blog.html">Blog</a>
       <a href="https://aigovops.substack.com" target="_blank" rel="noopener">Newsletter</a>
       <a href="support.html">Give</a>
       <a href="https://community.aigovops-foundation.com/signin.html" class="nav-join">Become a member</a>
@@ -229,7 +233,7 @@
       <div class="task-card task-card--meeting" id="meeting">
         <h2>Next meeting</h2>
         <p class="task-when" id="nextMeeting">See the next date on Luma</p>
-        <p>At AI House in Seattle, and online.</p>
+        <p>At AI House in Seattle, and online. <a class="task-link" href="community.html" onclick="if(window.plausible)plausible('Home: first meeting')">What to expect</a></p>
         <a class="btn task-btn" id="nextMeetingLink" href="https://luma.com/aigovops" target="_blank" rel="noopener" onclick="if(window.plausible)plausible('Home: meeting')">Register on Luma</a>
       </div>
     </div>
@@ -239,9 +243,14 @@
         <p>100 verified cases of AI harm, each with the check that would have caught it.</p>
         <a class="btn btn-outline task-btn" href="library.html" onclick="if(window.plausible)plausible('Home: library')">Open the Library</a>
       </li>
+      <li class="task-card" id="course">
+        <h2>Take the free course</h2>
+        <p>How AI Works: 55 lessons, from complete beginner to research level.</p>
+        <a class="btn btn-outline task-btn" href="https://aigovops-foundation.github.io/how-ai-works/" target="_blank" rel="noopener" onclick="if(window.plausible)plausible('Home: course')">Start the course</a>
+      </li>
       <li class="task-card" id="subscribe">
         <h2>Subscribe on Substack</h2>
-        <p>Stories from the practice, from Bob, Ken and volunteers. No spam, and you can unsubscribe any time.</p>
+        <p>Stories from the practice, from Bob, Ken and volunteers. No spam, and you can unsubscribe any time. <a class="task-link" id="write" href="write.html" onclick="if(window.plausible)plausible('Home: write')">Write one with us</a> or <a class="task-link" href="blog.html" onclick="if(window.plausible)plausible('Home: blog')">read the blog</a></p>
         <form id="newsletterForm" class="task-form" onsubmit="handleNewsletterSubmit(event)">
           <label for="newsletterEmail" class="sr-only">Email address</label>
           <input type="email" id="newsletterEmail" placeholder="you@example.com" required autocomplete="email" />
@@ -253,11 +262,6 @@
         <h2>Become a member, free</h2>
         <p>Meeting recordings, early Substack drafts, the case-study library and a member badge.</p>
         <a class="btn btn-outline task-btn" href="members.html" onclick="if(window.plausible)plausible('Home: member')">See what members get</a>
-      </li>
-      <li class="task-card" id="write">
-        <h2>Write with us</h2>
-        <p>Pick a topic, send a draft, and publish with Bob and Ken.</p>
-        <a class="btn btn-outline task-btn" href="write.html" onclick="if(window.plausible)plausible('Home: write')">See open topics</a>
       </li>
     </ul>
     <a class="academy-bar" href="academy.html" onclick="if(window.plausible)plausible('Home: academy')">

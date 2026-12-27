@@ -304,6 +304,22 @@ const communityHtml = fs.readFileSync(path.join(__dirname,'../community.html'), 
 const supportHtml   = fs.readFileSync(path.join(__dirname,'../support.html'),   'utf8');
 const pressHtml     = fs.readFileSync(path.join(__dirname,'../press.html'),     'utf8');
 
+// ── Search on the long lists (js/page-filter.js) ─────────────────────────
+const { norm: filterNorm, matches: filterMatches } = require('../js/page-filter.js');
+checkTrue('Filter: every word must match, in any order',   filterMatches(filterNorm('Air Canada (2022). A chatbot'), 'chatbot  CANADA'));
+checkFalse('Filter: one missing word is no match',         filterMatches(filterNorm('Air Canada (2022)'), 'canada hiring'));
+checkTrue('Filter: accents and curly quotes fold',         filterMatches(filterNorm('Québec’s regulator'), "quebec's"));
+checkTrue('Filter: an empty search shows everything',      filterMatches(filterNorm('anything'), '  '));
+for (const page of ['cases.html', 'blog.html']) {
+  const listHtml = fs.readFileSync(path.join(__dirname, '..', page), 'utf8');
+  checkTrue(page + ' loads the filter and ships its form hidden', listHtml.includes('js/page-filter.js') && /<form class="page-filter[^>]* hidden>/.test(listHtml));
+}
+
+// "hiring" is the search box's own example: it must find every case filed under Hiring.
+const hiringItems = fs.readFileSync(path.join(__dirname, '../cases.html'), 'utf8').match(/<li data-topic="hiring" data-search="[^"]*">/g) || [];
+checkTrue('cases.html: searching "hiring" reaches every Hiring case', hiringItems.length > 0 && hiringItems.every(li => filterMatches(filterNorm(li.split('data-search=')[1]), 'hiring')));
+checkTrue('admin.html has the menu button the small-screen menu needs', fs.readFileSync(path.join(__dirname, '../admin.html'), 'utf8').includes('nav-toggle'));
+
 // ── PR #8: Open items closed ──────────────────────────────────────────────
 checkTrue('OVERT 1.0 links to overt.is (verified)',        fwHtml.includes('overt.is'));
 checkFalse('Old OVERT umbrella URL gone from frameworks',  fwHtml.includes("url: 'https://aigovops-foundation.github.io/umbrella-govops/'"));

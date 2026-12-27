@@ -151,7 +151,7 @@ def first_sentence(text, limit=158):
     return cut + "…"
 
 
-def page_head(*, title, description, url, og_type, depth, ld_blocks, extra_style=""):
+def page_head(*, title, description, url, og_type, depth, ld_blocks, extra_style="", extra_head=""):
     prefix = "../" * depth
     blocks = "\n".join(f'  <script type="application/ld+json">\n{block}\n  </script>' for block in ld_blocks)
     return f"""<!DOCTYPE html>
@@ -180,7 +180,7 @@ def page_head(*, title, description, url, og_type, depth, ld_blocks, extra_style
   <link rel="stylesheet" href="{prefix}css/style.css?v={ASSET_VERSION}" />
   <link rel="stylesheet" href="/fonts/fonts.css?v={ASSET_VERSION}" />
   <link rel="stylesheet" href="{prefix}css/garden.css?v={ASSET_VERSION}" />
-  <link rel="stylesheet" href="{prefix}css/wren-cafe.css?v={ASSET_VERSION}" />
+  <link rel="stylesheet" href="{prefix}css/wren-cafe.css?v={ASSET_VERSION}" />{extra_head}
   <script defer data-domain="aigovops-foundation.com" src="https://plausible.io/js/script.js"></script>
 {blocks}
   <style>
@@ -212,6 +212,7 @@ def page_head(*, title, description, url, og_type, depth, ld_blocks, extra_style
     <nav class="main-nav">
       <a href="{prefix}index.html">Home</a>
       <a href="{prefix}library.html">Library</a>
+      <a href="{prefix}academy.html#learn">Courses</a>
       <a href="{prefix}open-source.html">Open source</a>
       <a href="{prefix}blog.html">Blog</a>
       <a href="https://community.aigovops-foundation.com/signin.html" class="nav-join">Become a member</a>
@@ -222,7 +223,7 @@ def page_head(*, title, description, url, og_type, depth, ld_blocks, extra_style
 """
 
 
-def page_foot(depth):
+def page_foot(depth, scripts=""):
     prefix = "../" * depth
     return f"""<footer class="site-footer site-footer--line">
   <div class="footer-bottom">
@@ -232,7 +233,7 @@ def page_foot(depth):
   </div>
 </footer>
 <script src="{prefix}js/main.js?v={ASSET_VERSION}"></script>
-</body>
+{scripts}</body>
 </html>
 """
 
@@ -349,6 +350,11 @@ def render_case(case, previous, following):
             + body + page_foot(1))
 
 
+def search_words(case):
+    """What a reader may type that the one-line summary leaves out: the topic, the place, the frameworks and the gate."""
+    return " ".join([DOMAINS[case["domain"]], str(case["country"]), *(str(f) for f in case["frameworks"]), str(case["gate"])])
+
+
 def render_hub(cases):
     url = f"{SITE}/{HUB}"
     count = len(cases)
@@ -389,14 +395,15 @@ def render_hub(cases):
     sections = []
     for domain in order:
         items = "\n".join(
-            f'        <li><a href="{CASE_DIR}/{slug(c)}.html">{esc(c["id"])}: {esc(c["org"])} ({esc(c["year"])})</a>. '
+            f'        <li data-topic="{esc(domain)}" data-search="{esc(search_words(c))}"><a href="{CASE_DIR}/{slug(c)}.html">{esc(c["id"])}: {esc(c["org"])} ({esc(c["year"])})</a>. '
             f'{esc(first_sentence(c["incident"], 200))}</li>'
             for c in by_domain[domain])
         anchor = esc(domain)
-        sections.append(f'      <h2 id="{anchor}">{esc(DOMAINS[domain])} ({len(by_domain[domain])})</h2>\n'
-                        f'      <ul>\n{items}\n      </ul>')
+        sections.append(f'      <h2 id="{anchor}" data-filter-group="{anchor}">{esc(DOMAINS[domain])} ({len(by_domain[domain])})</h2>\n'
+                        f'      <ul data-filter-group="{anchor}">\n{items}\n      </ul>')
     jump = " · ".join(f'<a href="#{esc(d)}">{esc(DOMAINS[d])}</a>' for d in order)
     sections_html = "\n".join(sections)
+    options = "\n".join(f'            <option value="{esc(d)}">{esc(DOMAINS[d])} ({len(by_domain[d])})</option>' for d in order)
 
     body = f"""<main id="main-content">
   <section class="support-hero">
@@ -410,7 +417,21 @@ def render_hub(cases):
   </section>
   <section class="section">
     <div class="container answer-content case-index">
-      <p>Jump to: {jump}</p>
+      <form class="page-filter" data-filter=".case-index" data-filter-item="li[data-topic]" data-filter-noun="cases" role="search" hidden>
+        <div class="page-filter-field">
+          <label for="caseSearch">Search the cases</label>
+          <input type="search" id="caseSearch" placeholder="Air Canada, hiring, EU AI Act" autocomplete="off" />
+        </div>
+        <div class="page-filter-field">
+          <label for="caseTopic">Topic</label>
+          <select id="caseTopic">
+            <option value="">All topics</option>
+{options}
+          </select>
+        </div>
+        <p role="status"></p>
+      </form>
+      <p data-filter-hide>Jump to: {jump}</p>
 {sections_html}
       <p style="margin-top:2rem">Want to check your own system against these gates? <a href="https://community.aigovops-foundation.com/gate-check.html?src=cases-index">Run the ten-minute Gate Check</a>, no account needed.</p>
     </div>
@@ -418,8 +439,9 @@ def render_hub(cases):
 </main>
 """
     return (page_head(title=title, description=description, url=url, og_type="website", depth=0,
-                      ld_blocks=[jsonld(collection), jsonld(crumbs)])
-            + body + page_foot(0))
+                      ld_blocks=[jsonld(collection), jsonld(crumbs)],
+                      extra_head=f'\n  <link rel="stylesheet" href="css/page-filter.css?v={ASSET_VERSION}" />')
+            + body + page_foot(0, scripts=f'<script src="js/page-filter.js?v={ASSET_VERSION}"></script>\n'))
 
 
 CASE_ENTRY = re.compile(r"(\s*)<url><!-- case -->(?:(?!</url>).)*?</url>", re.S)

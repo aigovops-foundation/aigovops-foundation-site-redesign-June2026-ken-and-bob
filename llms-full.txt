@@ -9,9 +9,9 @@ The front door leads with the ten-minute Gate Check (no account), then the next 
   - H1: Grow AI governance together.
   - H2: Next meeting
   - H2: Read the cases
+  - H2: Take the free course
   - H2: Subscribe on Substack
   - H2: Become a member, free
-  - H2: Write with us
 - [What Is AiGovOps? And Why We Built the AiGovOps Foundation to Advance It | AiGovOps Foundation](https://www.aigovops-foundation.com/blog/what-is-aigovops.html): Every AI system deployed without automated governance creates technical debt that compounds. Every compliance framework that exists only as a PDF is a...
   - H1: What Is AiGovOps? And Why We Built the AiGovOps Foundation to Advance It
 - [AI Governance Frameworks Explorer | AiGovOps Foundation](https://www.aigovops-foundation.com/frameworks.html): Find which AI governance frameworks apply to your organization — EU AI Act, NIST AI RMF, ISO/IEC 42001, GDPR, HIPAA, and 35+ more. Filter by region, industry, and risk level.
@@ -32,9 +32,11 @@ The front door leads with the ten-minute Gate Check (no account), then the next 
   - H2: Ken Johnston
   - H2: Bob Rapp
   - H2: In their words
-- [Community meetings | AiGovOps Foundation](https://www.aigovops-foundation.com/community.html): The meetings on Luma are where receipts are shown and marks are made. Join free, come to a meeting, give an hour. Ship safe AI — never unsafe AI.
-  - H1: Community meetings.
-  - H2: One path, three steps
+- [Community meetings | AiGovOps Foundation](https://www.aigovops-foundation.com/community.html): Monthly meetings on AI governance, at AI House in Seattle and online. Free and open to everyone. See what happens, how to join and when the next one is.
+  - H1: Come to a meeting.
+  - H2: Your first meeting
+  - H2: An example meeting
+  - H2: Want to do more?
 - [AI governance for startup founders | AiGovOps Foundation](https://www.aigovops-foundation.com/for-founders.html): A practical starting path for startup founders exploring AI risk, the AiGovOps practice, and a 10-minute Gate Check.
   - H1: AI governance for startup founders
   - H2: Two steps to get started

@@ -74,9 +74,6 @@ a { color: inherit; text-decoration: none; }
 .main-nav a:hover, .main-nav a.active { color: var(--purple); border-bottom-color: var(--purple); }
 .nav-toggle { display: none; background: none; border: none; font-size: 1.4rem; cursor: pointer; color: var(--text); min-width: 44px; min-height: 44px; }
 /* Language toggle */
-/* Blog stays dark for now (Bob, 2026-07-17 — reverses the M11 un-hide; blog pages
-   remain reachable by URL). Delete this rule to put Blog back in the nav. */
-a[href="blog.html"], a[href="/blog.html"], a[href="../blog.html"] { display: none !important; }
 
 .lang-toggle { display: flex; gap: 2px; align-items: center; }
 .lang-btn { background: #fff; border: 1px solid #1a1a2e; border-radius: 4px; padding: 3px 8px; font-size: 0.72rem; font-weight: 700; cursor: pointer; color: #1a1a2e; transition: border-color 0.15s; font-family: 'Courier New', monospace; letter-spacing: 0.05em; min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
@@ -350,11 +347,14 @@ address a:hover { color: var(--white); }
   .footer-inner { grid-template-columns: 1fr; gap: 28px; }
   .blog-grid { grid-template-columns: repeat(2, 1fr); }
 }
-@media (max-width: 600px) {
+/* The menu folds into the button before its items start to wrap. */
+@media (max-width: 800px) {
   .main-nav { display: none; }
-  .main-nav.open { display: flex; flex-direction: column; position: absolute; top: 60px; left: 0; right: 0; background: var(--white); padding: 20px 24px; border-bottom: 1px solid var(--border); gap: 14px; z-index: 99; }
+  .main-nav.open { display: flex; flex-direction: column; position: absolute; top: 60px; left: 0; right: 0; background: var(--white); padding: 20px 24px; border-bottom: 1px solid var(--border); gap: 14px; z-index: 99; max-height: calc(100vh - 60px); max-height: calc(100dvh - 60px); overflow-y: auto; }
   .nav-toggle { display: block; }
   .nav-inner { position: relative; }
+}
+@media (max-width: 600px) {
   .lang-toggle { margin-left: auto; }
   .hero { padding: 52px 0 44px; }
   .action-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
