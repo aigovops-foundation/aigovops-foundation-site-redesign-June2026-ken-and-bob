@@ -350,7 +350,7 @@ address a:hover { color: var(--white); }
 /* The menu folds into the button before its items start to wrap. */
 @media (max-width: 800px) {
   .main-nav { display: none; }
-  .main-nav.open { display: flex; flex-direction: column; position: absolute; top: 60px; left: 0; right: 0; background: var(--white); padding: 20px 24px; border-bottom: 1px solid var(--border); gap: 14px; z-index: 99; }
+  .main-nav.open { display: flex; flex-direction: column; position: absolute; top: 60px; left: 0; right: 0; background: var(--white); padding: 20px 24px; border-bottom: 1px solid var(--border); gap: 14px; z-index: 99; max-height: calc(100vh - 60px); max-height: calc(100dvh - 60px); overflow-y: auto; }
   .nav-toggle { display: block; }
   .nav-inner { position: relative; }
 }

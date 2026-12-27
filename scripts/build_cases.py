@@ -351,8 +351,8 @@ def render_case(case, previous, following):
 
 
 def search_words(case):
-    """What a reader may type that the one-line summary leaves out: the place, the frameworks and the gate."""
-    return " ".join([str(case["country"]), *(str(f) for f in case["frameworks"]), str(case["gate"])])
+    """What a reader may type that the one-line summary leaves out: the topic, the place, the frameworks and the gate."""
+    return " ".join([DOMAINS[case["domain"]], str(case["country"]), *(str(f) for f in case["frameworks"]), str(case["gate"])])
 
 
 def render_hub(cases):

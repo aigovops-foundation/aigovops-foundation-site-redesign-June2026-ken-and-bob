@@ -18,7 +18,10 @@ if (toggle && nav) {
     }
   });
   document.addEventListener('click', (e) => {
-    if (!toggle.contains(e.target) && !nav.contains(e.target)) {
+    // A menu link to a spot on this same page loads nothing new, so close the menu that would cover it.
+    const link = e.target.closest && e.target.closest('.main-nav a[href*="#"]');
+    const samePage = link && link.origin === location.origin && link.pathname === location.pathname;
+    if (samePage || (!toggle.contains(e.target) && !nav.contains(e.target))) {
       nav.classList.remove('open');
       toggle.setAttribute('aria-expanded', 'false');
     }

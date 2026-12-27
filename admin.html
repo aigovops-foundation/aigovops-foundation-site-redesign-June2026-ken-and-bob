@@ -66,6 +66,7 @@
       <a href="blog.html">Blog</a>
       <a href="https://community.aigovops-foundation.com/signin.html" class="nav-join">Become a member</a>
     </nav>
+    <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">&#9776;</button>
   </div>
 </header>
 
@@ -195,6 +196,12 @@
     </div>
   </div>
 </footer>
+  <script>
+  (function () {
+    var t = document.querySelector('.nav-toggle'), n = document.querySelector('.main-nav');
+    t.addEventListener('click', function () { t.setAttribute('aria-expanded', n.classList.toggle('open')); });
+  })();
+  </script>
   <script src="/jeeves-widget.js?v=20261119a" data-jeeves-site="foundation" defer></script>
 </body>
 </html>
