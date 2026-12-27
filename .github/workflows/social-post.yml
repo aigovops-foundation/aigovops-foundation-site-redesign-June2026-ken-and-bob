@@ -71,9 +71,10 @@ jobs:
           [ -z "$POSTIZ_API_URL" ] && unset POSTIZ_API_URL
           if [ "${{ github.event_name }}" = "push" ]; then
             # stories and social texts ADDED by this push get drafts; edits make no new drafts
-            # (posts with `story:` or `source:` in their front matter are scheduled one by one after approval, so no draft)
+            # (social posts with `story:` or `source:` are scheduled after approval, so no draft. In a story,
+            # `source:` is a citation, so stories are never skipped)
             slugs=$(git diff --diff-filter=A --name-only HEAD~1 HEAD -- content/stories content/social \
-              | grep '\.md$' | grep -v README.md | while read -r f; do grep -qE '^(story|source):' "$f" || echo "$f"; done | xargs -r -n1 basename | sed -E 's/\.md$//; s/^[0-9]{4}-[0-9]{2}(-[0-9]{2})?-//; s/\.[a-z-]+$//' \
+              | grep '\.md$' | grep -v README.md | while read -r f; do [[ "$f" == content/social/* ]] && grep -qE '^(story|source):' "$f" || echo "$f"; done | xargs -r -n1 basename | sed -E 's/\.md$//; s/^[0-9]{4}-[0-9]{2}(-[0-9]{2})?-//; s/\.[a-z-]+$//' \
               | sort -u)
             [ -z "$slugs" ] && { echo "social-post: no new story"; exit 0; }
             rc=0
