@@ -5,7 +5,7 @@
     <link>https://www.aigovops-foundation.com</link>
     <description>The latest posts from Ken Johnston and Bob Rapp on AI governance, policy-as-code, and open-source compliance tooling.</description>
     <language>en-us</language>
-    <lastBuildDate>Sun, 27 Dec 2026 01:26:43 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 27 Dec 2026 03:43:54 +0000</lastBuildDate>
     <atom:link href="https://www.aigovops-foundation.com/feed.xml" rel="self" type="application/rss+xml"/>
     <image>
       <url>https://www.aigovops-foundation.com/images/logo.png</url>
@@ -42,7 +42,7 @@
       <guid isPermaLink="true">https://www.aigovops-foundation.com/blog/the-count-nobody-kept.html</guid>
       <pubDate>Tue, 15 Dec 2026 09:00:00 +0000</pubDate>
       <dc:creator>Bob Rapp</dc:creator>
-      <description>The drugstore chain Rite Aid ran facial recognition in hundreds of stores with low-quality watchlist images and no accuracy testing, and employees followed, searched and ejected shoppers on false matches, disproportionately people of color. The gate is that no biometric surveillance ships without accuracy testing on the real population and harm monitoring once live. Level 300, the hold.</description>
+      <description>The FTC said the drugstore chain Rite Aid ran facial recognition in hundreds of stores with low-quality watchlist images and no accuracy testing, and employees followed, searched and ejected shoppers on false matches, disproportionately people of color. The gate is that no biometric surveillance ships without accuracy testing on the real population and harm monitoring once live. Level 300, the hold.</description>
     </item>
     <item><!-- content -->
       <title>The vendor&#x27;s number — Epic&#x27;s sepsis model, and the patients nobody checked it against</title>
@@ -66,7 +66,7 @@
       <guid isPermaLink="true">https://www.aigovops-foundation.com/blog/the-algorithm-that-took-a-cabinet.html</guid>
       <pubDate>Tue, 24 Nov 2026 09:00:00 +0000</pubDate>
       <dc:creator>Bob Rapp</dc:creator>
-      <description>A self-learning risk-scoring system at the Dutch tax authority treated dual nationality and low income as fraud signals, and tens of thousands of families were wrongly branded fraudsters. The gate is that protected attributes and their proxies are barred as risk features, and every adverse decision gets meaningful human review and appeal. Level 300, the hold.</description>
+      <description>A risk-scoring system at the Dutch tax authority used whether an applicant had Dutch nationality as a risk factor, and tens of thousands of parents were wrongly accused of fraud. The gate is that protected attributes and their proxies are barred as risk features, and every adverse decision gets meaningful human review and appeal. Level 300, the hold.</description>
     </item>
     <item><!-- content -->
       <title>How AI Works, Levels 100 to 500 are live: the whole free course</title>
@@ -90,7 +90,7 @@
       <guid isPermaLink="true">https://www.aigovops-foundation.com/blog/the-word-womens.html</guid>
       <pubDate>Tue, 17 Nov 2026 09:00:00 +0000</pubDate>
       <dc:creator>Bob Rapp</dc:creator>
-      <description>Amazon&#x27;s experimental resume-screening model, trained on ten years of its own résumés, learned to penalize the word &quot;women&#x27;s&quot;. Amazon scrapped it before it decided anything on its own. The gate is that bias from historical data is tested before any screen ranks human beings. Level 100, the beginning.</description>
+      <description>Amazon&#x27;s experimental resume-screening model, trained on ten years of its own résumés, learned to penalize the word &quot;women&#x27;s&quot;. Amazon scrapped it after losing confidence that it could be made neutral. The gate is that bias from historical data is tested before any screen ranks human beings. Level 100, the beginning.</description>
     </item>
     <item><!-- content -->
       <title>Asking the bot to check the bot — Mata v. Avianca, and the citations nobody opened</title>
@@ -122,7 +122,7 @@
       <guid isPermaLink="true">https://www.aigovops-foundation.com/blog/not-evidence-on-its-own.html</guid>
       <pubDate>Tue, 20 Oct 2026 09:00:00 +0000</pubDate>
       <dc:creator>Bob Rapp</dc:creator>
-      <description>For twenty-five years the UK Post Office prosecuted more than 700 subpostmasters on the say-so of its Horizon accounting system. Not AI — included for the lesson. The gate is that a system&#x27;s output accusing a person is independently verifiable, and is not legal evidence by itself. Level 400, the audit gate.</description>
+      <description>The UK Post Office prosecuted more than 700 subpostmasters on the say-so of its Horizon accounting system. Not AI — included for the lesson. The gate is that a system&#x27;s output accusing a person is independently verifiable, and is not legal evidence by itself. Level 400, the audit gate.</description>
     </item>
     <item><!-- content -->
       <title>The premise — Robodebt and the gate before the first notice</title>
@@ -130,7 +130,7 @@
       <guid isPermaLink="true">https://www.aigovops-foundation.com/blog/the-premise.html</guid>
       <pubDate>Tue, 13 Oct 2026 09:00:00 +0000</pubDate>
       <dc:creator>Bob Rapp</dc:creator>
-      <description>Australia&#x27;s automated debt scheme averaged annual income into fortnights, fabricated debts for anyone with irregular earnings, and reversed the burden of proof onto about 440,000 people. The gate is not on the notice. It is on the arithmetic, before a single notice goes out. Level 400.</description>
+      <description>Australia&#x27;s automated debt scheme averaged annual income into fortnights, fabricated debts for anyone with irregular earnings, and reversed the burden of proof onto an estimated 450,000 people. The gate is not on the notice. It is on the arithmetic, before a single notice goes out. Level 400.</description>
     </item>
     <item><!-- content -->
       <title>Seconds each — the hold that Cigna&#x27;s PXDX never had</title>
@@ -146,7 +146,7 @@
       <guid isPermaLink="true">https://www.aigovops-foundation.com/blog/forty-five-minutes-at-knight.html</guid>
       <pubDate>Tue, 29 Sep 2026 09:00:00 +0000</pubDate>
       <dc:creator>Bob Rapp</dc:creator>
-      <description>In 2012 a faulty deploy sent $7 billion of unintended orders in 45 minutes and cost Knight Capital $440 million and the firm. No LLM anywhere. The gate it needed is the one your agent needs today: the deploy is a consequential action, and it gets a rule, a kill switch and a rehearsed way back.</description>
+      <description>In 2012 a faulty deploy sent more than 4 million orders into the market in about 45 minutes. It cost Knight Capital more than $460 million and its independence. No LLM anywhere. The gate it needed is the one your agent needs today: the deploy is a consequential action, and it gets a rule, a kill switch and a rehearsed way back.</description>
     </item>
     <item><!-- content -->
       <title>The one-dollar Tahoe — why a system prompt is not a rule</title>
@@ -154,7 +154,7 @@
       <guid isPermaLink="true">https://www.aigovops-foundation.com/blog/the-one-dollar-tahoe.html</guid>
       <pubDate>Tue, 22 Sep 2026 09:00:00 +0000</pubDate>
       <dc:creator>Bob Rapp</dc:creator>
-      <description>In 2023 a dealer&#x27;s chatbot agreed to sell a 2024 Chevy Tahoe for $1 and called it a legally binding offer. Nobody lost a truck. Everybody learned that a polite instruction to an LLM is not a gate. Level 200 starts here.</description>
+      <description>In 2023 a dealer&#x27;s chatbot agreed to sell a 2024 Chevy Tahoe for $1 and called it a legally binding offer. The offer was not legally binding. Everybody learned that a polite instruction to an LLM is not a gate. Level 200 starts here.</description>
     </item>
     <item><!-- content -->
       <title>The café is open — say what brought you in, leave with a receipt</title>

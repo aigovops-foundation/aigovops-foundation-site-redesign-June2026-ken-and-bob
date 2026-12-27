@@ -194,7 +194,7 @@ The front door leads with the ten-minute Gate Check (no account), then the next 
   - H1: The poster we checked — an AI holiday poster, and the 22 facts it got wrong or bent
   - H2: What the AI got wrong
   - H2: The gate
-- [The count nobody kept — Rite Aid's facial recognition, and the shoppers it got wrong | AiGovOps Foundation](https://www.aigovops-foundation.com/blog/the-count-nobody-kept.html): The drugstore chain Rite Aid ran facial recognition in hundreds of stores with low-quality watchlist images and no accuracy testing, and employees followed, searched and ejected shoppers on false matches, disproportionately people of color. The gate is that no biometric surveillance ships without accuracy testing on the real population and harm monitoring once live. Level 300, the hold.
+- [The count nobody kept — Rite Aid's facial recognition, and the shoppers it got wrong | AiGovOps Foundation](https://www.aigovops-foundation.com/blog/the-count-nobody-kept.html): The FTC said the drugstore chain Rite Aid ran facial recognition in hundreds of stores with low-quality watchlist images and no accuracy testing, and employees followed, searched and ejected shoppers on false matches, disproportionately people of color. The gate is that no biometric surveillance ships without accuracy testing on the real population and harm monitoring once live. Level 300, the hold.
   - H1: The count nobody kept — Rite Aid's facial recognition, and the shoppers it got wrong
   - H2: What happened next
   - H2: The gate that would have caught it
@@ -212,7 +212,7 @@ The front door leads with the ten-minute Gate Check (no account), then the next 
   - H2: The gate that would have caught it
   - H2: Level 200 is where you start if it is already running
   - H2: The hour
-- [The algorithm that brought down a cabinet — the Dutch childcare-benefit scandal, and the appeal that never came | AiGovOps Foundation](https://www.aigovops-foundation.com/blog/the-algorithm-that-took-a-cabinet.html): A self-learning risk-scoring system at the Dutch tax authority treated dual nationality and low income as fraud signals, and tens of thousands of families were wrongly branded fraudsters. The gate is that protected attributes and their proxies are barred as risk features, and every adverse decision gets meaningful human review and appeal. Level 300, the hold.
+- [The algorithm that brought down a cabinet — the Dutch childcare-benefit scandal, and the appeal that never came | AiGovOps Foundation](https://www.aigovops-foundation.com/blog/the-algorithm-that-took-a-cabinet.html): A risk-scoring system at the Dutch tax authority used whether an applicant had Dutch nationality as a risk factor, and tens of thousands of parents were wrongly accused of fraud. The gate is that protected attributes and their proxies are barred as risk features, and every adverse decision gets meaningful human review and appeal. Level 300, the hold.
   - H1: The algorithm that brought down a cabinet — the Dutch childcare-benefit scandal, and the appeal that never came
   - H2: What happened next
   - H2: The gate that would have caught it
@@ -226,7 +226,7 @@ The front door leads with the ten-minute Gate Check (no account), then the next 
   - H2: What is in Level 100
   - H2: How we checked it
   - H2: What comes next
-- [The word "women's" — Amazon's resume screener, and the test before the ranking | AiGovOps Foundation](https://www.aigovops-foundation.com/blog/the-word-womens.html): Amazon's experimental resume-screening model, trained on ten years of its own résumés, learned to penalize the word "women's". Amazon scrapped it before it decided anything on its own. The gate is that bias from historical data is tested before any screen ranks human beings. Level 100, the beginning.
+- [The word "women's" — Amazon's resume screener, and the test before the ranking | AiGovOps Foundation](https://www.aigovops-foundation.com/blog/the-word-womens.html): Amazon's experimental resume-screening model, trained on ten years of its own résumés, learned to penalize the word "women's". Amazon scrapped it after losing confidence that it could be made neutral. The gate is that bias from historical data is tested before any screen ranks human beings. Level 100, the beginning.
   - H1: The word "women's" — Amazon's resume screener, and the test before the ranking
   - H2: What the corpus says happened next
   - H2: The gate
@@ -248,12 +248,12 @@ The front door leads with the ten-minute Gate Check (no account), then the next 
   - H2: The gate that would have caught it
   - H2: Identity, under whose authority
   - H2: The hour
-- [Not evidence on its own — Horizon, and the receipt a stranger can check | AiGovOps Foundation](https://www.aigovops-foundation.com/blog/not-evidence-on-its-own.html): For twenty-five years the UK Post Office prosecuted more than 700 subpostmasters on the say-so of its Horizon accounting system. Not AI — included for the lesson. The gate is that a system's output accusing a person is independently verifiable, and is not legal evidence by itself. Level 400, the audit gate.
+- [Not evidence on its own — Horizon, and the receipt a stranger can check | AiGovOps Foundation](https://www.aigovops-foundation.com/blog/not-evidence-on-its-own.html): The UK Post Office prosecuted more than 700 subpostmasters on the say-so of its Horizon accounting system. Not AI — included for the lesson. The gate is that a system's output accusing a person is independently verifiable, and is not legal evidence by itself. Level 400, the audit gate.
   - H1: Not evidence on its own — Horizon, and the receipt a stranger can check
   - H2: The gate that would have caught it
   - H2: What level 400 asks of you
   - H2: The hour
-- [The premise — Robodebt and the gate before the first notice | AiGovOps Foundation](https://www.aigovops-foundation.com/blog/the-premise.html): Australia's automated debt scheme averaged annual income into fortnights, fabricated debts for anyone with irregular earnings, and reversed the burden of proof onto about 440,000 people. The gate is not on the notice. It is on the arithmetic, before a single notice goes out. Level 400.
+- [The premise — Robodebt and the gate before the first notice | AiGovOps Foundation](https://www.aigovops-foundation.com/blog/the-premise.html): Australia's automated debt scheme averaged annual income into fortnights, fabricated debts for anyone with irregular earnings, and reversed the burden of proof onto an estimated 450,000 people. The gate is not on the notice. It is on the arithmetic, before a single notice goes out. Level 400.
   - H1: The premise — Robodebt and the gate before the first notice
   - H2: The gate that would have caught it
   - H2: What &ldquo;prove it&rdquo; means
@@ -263,12 +263,12 @@ The front door leads with the ten-minute Gate Check (no account), then the next 
   - H2: The gate that would have caught it
   - H2: What you write at level 300
   - H2: The hour
-- [Forty-five minutes at Knight Capital — the deploy is the decision | AiGovOps Foundation](https://www.aigovops-foundation.com/blog/forty-five-minutes-at-knight.html): In 2012 a faulty deploy sent $7 billion of unintended orders in 45 minutes and cost Knight Capital $440 million and the firm. No LLM anywhere. The gate it needed is the one your agent needs today: the deploy is a consequential action, and it gets a rule, a kill switch and a rehearsed way back.
+- [Forty-five minutes at Knight Capital — the deploy is the decision | AiGovOps Foundation](https://www.aigovops-foundation.com/blog/forty-five-minutes-at-knight.html): In 2012 a faulty deploy sent more than 4 million orders into the market in about 45 minutes. It cost Knight Capital more than $460 million and its independence. No LLM anywhere. The gate it needed is the one your agent needs today: the deploy is a consequential action, and it gets a rule, a kill switch and a rehearsed way back.
   - H1: Forty-five minutes at Knight Capital — the deploy is the decision
   - H2: The gate that would have caught it
   - H2: What it looks like in CI
   - H2: The hour
-- [The one-dollar Tahoe — why a system prompt is not a rule | AiGovOps Foundation](https://www.aigovops-foundation.com/blog/the-one-dollar-tahoe.html): In 2023 a dealer's chatbot agreed to sell a 2024 Chevy Tahoe for $1 and called it a legally binding offer. Nobody lost a truck. Everybody learned that a polite instruction to an LLM is not a gate. Level 200 starts here.
+- [The one-dollar Tahoe — why a system prompt is not a rule | AiGovOps Foundation](https://www.aigovops-foundation.com/blog/the-one-dollar-tahoe.html): In 2023 a dealer's chatbot agreed to sell a 2024 Chevy Tahoe for $1 and called it a legally binding offer. The offer was not legally binding. Everybody learned that a polite instruction to an LLM is not a gate. Level 200 starts here.
   - H1: The one-dollar Tahoe — why a system prompt is not a rule
   - H2: The gate that would have caught it
   - H2: What it looks like as three lines

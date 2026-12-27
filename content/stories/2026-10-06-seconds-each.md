@@ -4,11 +4,12 @@ date: 2026-10-06
 author: Bob Rapp
 summary: ProPublica reported that Cigna's PXDX process let medical directors deny large batches of claims in seconds each, often without opening the patient's file. The gate is a human who actually reviews before a denial — and the arithmetic of what "actually" means when the batch is a thousand deep. Level 300.
 ---
-In 2023 ProPublica reported that Cigna used an automated review process called PXDX that let
-medical directors deny large batches of claims in seconds each, often without opening the patient
-file. Class actions followed in California. Cigna denies that the algorithm decided anything. And
-California passed SB 1120, which restricts utilization-management denials made by an algorithm
-alone. This is VH-035 in the Foundation's hundred verified AI harms.
+In 2023 ProPublica reported that Cigna used an automated review process called PXDX that let medical
+directors deny large batches of claims in seconds each, often without opening the patient file. In
+March 2025 a federal judge in California let part of a class action over PXDX go ahead. Cigna denies
+that an algorithm makes the denials. And California passed SB 1120, signed in September 2024, which
+requires a qualified clinician, not AI alone, to make medical-necessity decisions. This is VH-035 in
+the Foundation's hundred verified AI harms.
 
 Notice what the law had to say out loud: *a person must actually review.* Not "a person is in the
 loop." A signature on a batch is a person in the loop. The question level 300 asks is the one the

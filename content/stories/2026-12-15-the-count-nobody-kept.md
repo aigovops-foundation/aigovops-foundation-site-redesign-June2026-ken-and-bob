@@ -4,11 +4,11 @@ date: 2026-12-15
 author: Bob Rapp
 source: https://www.ftc.gov/news-events/news/press-releases/2023/12/rite-aid-banned-using-ai-facial-recognition-after-ftc-says-retailer-deployed-technology-without
 source_title: FTC press release on Rite Aid's facial recognition (19 December 2023)
-summary: The drugstore chain Rite Aid ran facial recognition in hundreds of stores with low-quality watchlist images and no accuracy testing, and employees followed, searched and ejected shoppers on false matches, disproportionately people of color. The gate is that no biometric surveillance ships without accuracy testing on the real population and harm monitoring once live. Level 300, the hold.
+summary: The FTC said the drugstore chain Rite Aid ran facial recognition in hundreds of stores with low-quality watchlist images and no accuracy testing, and employees followed, searched and ejected shoppers on false matches, disproportionately people of color. The gate is that no biometric surveillance ships without accuracy testing on the real population and harm monitoring once live. Level 300, the hold.
 ---
-Rite Aid, the American drugstore chain, ran facial recognition in its stores. The corpus is exact
-about how: hundreds of stores, a watchlist built from low-quality images, and no accuracy testing.
-When a camera matched a shopper to that list, staff acted on the match.
+Rite Aid, the American drugstore chain, ran facial recognition in its stores. The corpus records what
+the FTC said about how: hundreds of stores, a watchlist built from low-quality images, and no accuracy
+testing. When a camera matched a shopper to that list, staff acted on the match.
 
 The FTC says the system produced thousands of false matches. Acting on them, employees followed
 shoppers around the store, searched them and ordered them out, and the corpus records who bore it:
@@ -22,8 +22,8 @@ the police called, or with a shopper accused in front of other customers. And th
 did not test the system's accuracy before it went in, and did not regularly monitor or test it once it
 was running.
 
-In December 2023 the FTC announced an order Rite Aid agreed to: a five-year ban on using facial
-recognition for surveillance, deletion of the images it had collected, and a safeguards program.
+In December 2023 the FTC announced a proposed order: a five-year ban on using facial recognition for
+surveillance, deletion of the images it had collected, and a safeguards program.
 
 Note the shape of it. Every false match was a person walked out of a store, and nothing in the process
 counted them. A system nobody is measuring does not look broken from the inside. It looks like it is

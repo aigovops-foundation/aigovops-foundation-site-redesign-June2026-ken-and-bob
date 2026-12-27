@@ -5,10 +5,9 @@ author: Bob Rapp
 summary: Air Canada's website chatbot told a grieving passenger he could claim a bereavement fare after travel. The policy said the opposite. A tribunal held the airline to what its bot said. The gate is that the company stands behind every statement its AI makes, and checks policy answers against the source of truth. Level 100, the begin.
 ---
 In late 2022 a man in British Columbia needed to fly to a family funeral. He asked Air Canada's
-website chatbot about bereavement fares. The bot told him he could book at full price and apply
-for the bereavement discount afterwards, within ninety days. That was not the airline's policy,
-which required the discount to be approved before travel. He relied on the bot, flew, applied,
-and was refused.
+website chatbot about bereavement fares. The bot told him he could book at full price and apply for
+the bereavement discount afterwards, within ninety days. That was not the airline's policy, which did
+not allow claims for travel already completed. He relied on the bot, flew, applied, and was refused.
 
 He took it to the BC Civil Resolution Tribunal. Air Canada's defence was remarkable: the chatbot,
 it argued, was a separate legal entity responsible for its own statements. The tribunal rejected
@@ -30,10 +29,10 @@ sentence and a customer who would act on it with money and grief on the line.
 
 ## Level 100 is where you start
 
-You do not need a framework to see this. Level 100 asks three questions of one system you already
-run: *what is it allowed to say or do, what does it check that against, and who finds out when it is
-wrong?* For Air Canada the honest answers were: anything; nothing; the customer, three months later,
-at a tribunal.
+You do not need a framework to see this. Level 100 asks three questions of one system you already run:
+*what is it allowed to say or do, what does it check that against, and who finds out when it is
+wrong?* For Air Canada the honest answers were: anything; nothing; the customer, afterwards, at a
+tribunal.
 
 ## The hour
 

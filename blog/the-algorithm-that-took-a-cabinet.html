@@ -5,13 +5,13 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self' https:; script-src 'self' 'unsafe-inline' https://plausible.io https://www.aigovops-foundation.com https://community.aigovops-foundation.com https://wajo.ai; style-src 'self' 'unsafe-inline' https://wajo.ai; font-src 'self' https://wajo.ai; img-src 'self' data: https:; frame-src https://aigovops-foundation.github.io https://buy.stripe.com https://wajo.ai; connect-src 'self' https://plausible.io https://community.aigovops-foundation.com https://raw.githubusercontent.com https://wajo.ai; object-src 'none'; base-uri 'self'">
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>The algorithm that brought down a cabinet — the Dutch childcare-benefit scandal, and the appeal that never came | AiGovOps Foundation</title>
-  <meta name="description" content="A self-learning risk-scoring system at the Dutch tax authority treated dual nationality and low income as fraud signals, and tens of thousands of families were wrongly branded fraudsters. The gate is that protected attributes and their proxies are barred as risk features, and every adverse decision gets meaningful human review and appeal. Level 300, the hold." />
+  <meta name="description" content="A risk-scoring system at the Dutch tax authority used whether an applicant had Dutch nationality as a risk factor, and tens of thousands of parents were wrongly accused of fraud. The gate is that protected attributes and their proxies are barred as risk features, and every adverse decision gets meaningful human review and appeal. Level 300, the hold." />
   <link rel="canonical" href="https://www.aigovops-foundation.com/blog/the-algorithm-that-took-a-cabinet.html" />
   <link rel="icon" type="image/png" sizes="32x32" href="../images/favicon-32.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="../images/apple-touch-icon.png" />
   <meta property="og:type" content="article" />
   <meta property="og:title" content="The algorithm that brought down a cabinet — the Dutch childcare-benefit scandal, and the appeal that never came" />
-  <meta property="og:description" content="A self-learning risk-scoring system at the Dutch tax authority treated dual nationality and low income as fraud signals, and tens of thousands of families were wrongly branded fraudsters. The gate is that protected attributes and their proxies are barred as risk features, and every adverse decision gets meaningful human review and appeal. Level 300, the hold." />
+  <meta property="og:description" content="A risk-scoring system at the Dutch tax authority used whether an applicant had Dutch nationality as a risk factor, and tens of thousands of parents were wrongly accused of fraud. The gate is that protected attributes and their proxies are barred as risk features, and every adverse decision gets meaningful human review and appeal. Level 300, the hold." />
   <meta property="og:image" content="https://www.aigovops-foundation.com/images/story-default.png" />
   <meta property="og:url" content="https://www.aigovops-foundation.com/blog/the-algorithm-that-took-a-cabinet.html" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -27,7 +27,7 @@
     "@context": "https://schema.org",
     "@type": "BlogPosting",
     "headline": "The algorithm that brought down a cabinet — the Dutch childcare-benefit scandal, and the appeal that never came",
-    "description": "A self-learning risk-scoring system at the Dutch tax authority treated dual nationality and low income as fraud signals, and tens of thousands of families were wrongly branded fraudsters. The gate is that protected attributes and their proxies are barred as risk features, and every adverse decision gets meaningful human review and appeal. Level 300, the hold.",
+    "description": "A risk-scoring system at the Dutch tax authority used whether an applicant had Dutch nationality as a risk factor, and tens of thousands of parents were wrongly accused of fraud. The gate is that protected attributes and their proxies are barred as risk features, and every adverse decision gets meaningful human review and appeal. Level 300, the hold.",
     "datePublished": "2026-11-24",
     "dateModified": "2026-11-24",
     "author": {
@@ -110,13 +110,14 @@
 
   <div class="post-body" style="font-size:1.05rem;line-height:1.75;color:var(--text)">
 <p style="margin-bottom:20px">In the Netherlands, parents who use childcare can claim a benefit from the tax administration, the
-Belastingdienst. Starting around 2019 the agency leaned on a self-learning system to score those claims
-for fraud risk. The system treated dual or non-Dutch nationality, and low income, as signals of risk.</p>
-<p style="margin-bottom:20px">The people it flagged were not investigated and cleared. They were branded fraudsters and hit with full
-clawbacks of benefits they had been entitled to. Between 26,000 and 35,000 families were wrongly accused.
-Over two thousand children were removed into care. Reporting at the time also describes suicides and
-families pushed into debt and foreclosure. This is VH-003 in the Foundation&rsquo;s hundred verified AI harms,
-and it is among the heaviest.</p>
+Belastingdienst. From 2013 the agency used a risk model to score those claims. Whether an applicant
+had Dutch nationality was one of the risk factors.</p>
+<p style="margin-bottom:20px">Tens of thousands of parents, mostly from low-income families, were wrongly accused of fraud and faced
+hostile investigations and repayment demands that pushed families into debt. By January 2024, 33,335
+people had been officially recognised as victims. Statistics Netherlands counted 2,090 children of
+affected parents placed in care between 2015 and mid-2022, though the count does not show that the
+scandal caused each placement. This is VH-003 in the Foundation&rsquo;s hundred verified AI harms, and it is
+among the heaviest.</p>
 <h2>What happened next</h2>
 <p style="margin-bottom:20px">The Dutch data protection authority found the processing unlawful and discriminatory. On 15 January
 2021 the entire Rutte cabinet resigned over what became known as the <em>toeslagenaffaire</em>, the benefits
@@ -127,9 +128,9 @@ nothing in the process was built to listen.</p>
 <h2>The gate that would have caught it</h2>
 <p style="margin-bottom:20px">The corpus states it in two halves: <em>protected attributes and their proxies are barred as risk
 features, and every adverse benefit decision has meaningful human review and appeal.</em></p>
-<p style="margin-bottom:20px">The first half is a design rule. Nationality is protected, and income is a proxy for things the law
-cares about. A feature list is a document you can read before launch, and a feature that encodes who
-someone is does not belong on it.</p>
+<p style="margin-bottom:20px">The first half is a design rule. Nationality is protected, and other facts can quietly stand in for
+it. A feature list is a document you can read before launch, and a feature that encodes who someone is
+does not belong on it.</p>
 <p style="margin-bottom:20px">The second half is the hold. Level 300 is where a system stops being allowed to act alone on the
 people it affects. <em>Meaningful</em> is the word doing the work. A reviewer who sees only the score and
 clicks confirm is not review. A person has to be able to see why, disagree, and be believed, and the
