@@ -218,7 +218,7 @@
   if (!el || !window.fetch || !window.AiGovOpsNextMeeting) return;
   fetch('data/next-meeting.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
     var t = d && typeof d.start === 'string' ? new Date(d.start) : null;
-    if (!t || isNaN(t.getTime())) return;
+    if (!t || isNaN(t.getTime()) || t.getTime() <= Date.now()) return;
     el.textContent = 'Next: ' + window.AiGovOpsNextMeeting.when(t) + '.';
   }).catch(function () {});
 })();

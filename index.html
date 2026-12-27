@@ -291,7 +291,7 @@
   fetch('data/next-meeting.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
     if (!d || typeof d.start !== 'string') return;
     var t = new Date(d.start);
-    if (isNaN(t.getTime())) return;
+    if (isNaN(t.getTime()) || t.getTime() <= Date.now()) return;
     var s = window.AiGovOpsNextMeeting ? window.AiGovOpsNextMeeting.when(t) : new Intl.DateTimeFormat('en-US', { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZone: 'America/Los_Angeles', timeZoneName: 'short' }).format(t);
     // Pacific time on its own line, the visitor's own time under it when it differs.
     var parts = s.split(' · ');
