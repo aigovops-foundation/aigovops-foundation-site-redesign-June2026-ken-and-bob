@@ -173,7 +173,7 @@ Offer these only when they fit the conversation:
   the Connect tab of the AI guide for Rotary members, or email Bob with Ken copied.
 - Sessions are free. Donations to the AiGovOps Foundation, the nonprofit behind the guide, are
   welcome: any amount in one click through Stripe at https://buy.stripe.com/bJedR8adY8xe12lgo15J606,
-  or memberships (from $12 a year) and every other option at
+  or every other option at
   https://www.aigovops-foundation.com/support.html
 - **An organization's own AI policy**: the quiz *10 Questions About Your AI Policy*, with a printable
   PDF, at https://www.aigovops-foundation.com/learning/ai-policy-10-questions/

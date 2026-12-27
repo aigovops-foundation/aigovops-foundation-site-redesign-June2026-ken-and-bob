@@ -118,22 +118,23 @@ async function run() {
       await ctx.close();
     }
 
-    // 4. Members: free (Bob, 2026-12-26), with three optional yearly amounts; buttons go somewhere real.
+    // 4. Members: free (Bob, 2026-12-26), with optional one-time gifts on the working Stripe links.
     {
       const { ctx, page } = await withLang(browser, 'en', { width: 1280, height: 800 });
       await page.goto(new URL('members.html', BASE).href, { waitUntil: 'networkidle', timeout: 20_000 });
       const prices = await page.locator('.tier-price').allInnerTexts();
-      record(prices.length === 3 && /\$12\b/.test(prices[0]) && /\$120\b/.test(prices[1]) && /\$1,200\b/.test(prices[2]), `members: three optional amounts $12 / $120 / $1,200 (${prices.map((p) => p.replace(/\s+/g, ' ')).join(' | ')})`);
+      record(prices.length === 4 && /\$25\b/.test(prices[0]) && /\$50\b/.test(prices[1]) && /\$500\b/.test(prices[2]) && /any amount/i.test(prices[3]), `members: four optional gifts $25 / $50 / $500 / any amount (${prices.map((p) => p.replace(/\s+/g, ' ')).join(' | ')})`);
       const body = await page.locator('main').innerText();
       record(/membership is free/i.test(body), 'members: says membership is free');
-      record(/optional/i.test(body) && /does not change what you get/i.test(body), 'members: yearly support is optional and buys no extra access');
-      record(/no refunds/i.test(body) && /yearly/i.test(body), 'members: says yearly and no refunds');
+      record(/optional/i.test(body) && /does not change what you get/i.test(body), 'members: gifts are optional and buy no extra access');
+      // The Payment Links charge once, so the page must say one-time and never promise a yearly charge.
+      record(prices.slice(0, 4).every((p) => /one time/i.test(p)) && /charged once/i.test(body) && !/yearly|every year|a year|\/ ?year/i.test(body), 'members: says one-time, never yearly');
       const hrefs = await page.locator('.tier-card a.btn').evaluateAll((as) => as.map((a) => [a.getAttribute('href'), a.dataset.stripePending || '']));
       const free = await page.locator('a.btn[data-free]').evaluateAll((as) => as.map((a) => a.getAttribute('href')));
       record(free[0] === 'https://community.aigovops-foundation.com/signin.html', `members: Join free opens the free sign-in (${free[0]})`);
       record(free.length === 1 && !/buy\.stripe\.com|checkout\.stripe\.com/.test(free[0]) && (/^mailto:bob\.rapp@aigovops\.community\?/.test(free[0]) || /^https:\/\//.test(free[0])), `members: the free button is a request, never a payment link (${free[0]})`);
       record(/membership in the aigovops foundation is free/i.test(await page.locator('meta[name="description"]').getAttribute('content') || ''), 'members: the search/social description says membership is free');
-      record(hrefs.length === 3 && hrefs.every(([h]) => /^https:\/\/buy\.stripe\.com\//.test(h) || /^mailto:bob\.rapp@aigovops\.community\?/.test(h)), 'members: each button is a Stripe Payment Link or the interim mailto');
+      record(hrefs.length === 4 && hrefs.every(([h]) => /^https:\/\/buy\.stripe\.com\//.test(h)), 'members: each gift button is a Stripe Payment Link');
       for (const [h, pending] of hrefs) if (h.startsWith('https://')) { const s = await status(h, api); record(s !== null && s < 400, `members: Stripe link ${h} → ${s}`); if (pending) record(false, `members: ${h} still carries data-stripe-pending`); }
       record(!/teams/i.test(body), 'members: no mention of the private Teams call');
       await page.screenshot({ path: path.join(OUT, 'members-1280-en.png'), fullPage: true });
