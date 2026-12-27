@@ -2,15 +2,15 @@
 
 > AiGovOps Foundation is a 501(c)(3) nonprofit that builds open-source AI governance operations — policy as code, signed evidence receipts (Beacon), and tools that conform to OVERT, the open standard for runtime trust, which the Foundation co-stewards with CHAI (Coalition for Health AI). Everything is Apache-2.0.
 
-The front door leads with the ten-minute Gate Check (no account), then the next meeting on Luma, the newsletter on Substack, membership, and writing with the founders. The Library is free for members; the next meeting's date, time and join link are on the Thursday page (https://practice.aigovops-foundation.com/docs/THURSDAY.html), read from the Luma calendar (https://luma.com/aigovops).
+The front door leads with the ten-minute Gate Check (no account), then the next meeting on Luma, the newsletter on Substack, free membership, and writing with the founders. The Library is free for members; the next meeting's date, time and join link are on the Thursday page (https://practice.aigovops-foundation.com/docs/THURSDAY.html), read from the Luma calendar (https://luma.com/aigovops).
 
 ## Start here
-- [AiGovOps Foundation — Grow AI governance together](https://www.aigovops-foundation.com/): A nonprofit community building open-source AI governance. Join the monthly meeting at AI House, subscribe on Substack, become a member, or write with us. Everything else is in the AiGovOps Foundation Academy.
+- [AiGovOps Foundation — Grow AI governance together](https://www.aigovops-foundation.com/): A nonprofit that turns AI rules into checks that run. Free, open-source AI governance tools, a monthly meeting at AI House in Seattle and online, 100 verified AI-harm cases, and free membership.
   - H1: Grow AI governance together.
-  - H2: Run the ten-minute Gate Check
-  - H2: Join the next meeting
+  - H2: Next meeting
+  - H2: Read the cases
   - H2: Subscribe on Substack
-  - H2: Become a member
+  - H2: Become a member, free
   - H2: Write with us
 - [What Is AiGovOps? And Why We Built the AiGovOps Foundation to Advance It | AiGovOps Foundation](https://www.aigovops-foundation.com/blog/what-is-aigovops.html): Every AI system deployed without automated governance creates technical debt that compounds. Every compliance framework that exists only as a PDF is a...
   - H1: What Is AiGovOps? And Why We Built the AiGovOps Foundation to Advance It
@@ -32,8 +32,8 @@ The front door leads with the ten-minute Gate Check (no account), then the next 
   - H2: Ken Johnston
   - H2: Bob Rapp
   - H2: In their words
-- [Thursday | AiGovOps Foundation](https://www.aigovops-foundation.com/community.html): The meetings on Luma are where receipts are shown and marks are made. Join free, come to a meeting, give an hour. Ship safe AI — never unsafe AI.
-  - H1: Thursday.
+- [Community meetings | AiGovOps Foundation](https://www.aigovops-foundation.com/community.html): The meetings on Luma are where receipts are shown and marks are made. Join free, come to a meeting, give an hour. Ship safe AI — never unsafe AI.
+  - H1: Community meetings.
   - H2: One path, three steps
 - [AI governance for startup founders | AiGovOps Foundation](https://www.aigovops-foundation.com/for-founders.html): A practical starting path for startup founders exploring AI risk, the AiGovOps practice, and a 10-minute Gate Check.
   - H1: AI governance for startup founders

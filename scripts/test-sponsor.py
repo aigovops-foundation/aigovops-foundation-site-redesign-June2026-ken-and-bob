@@ -60,8 +60,10 @@ class SponsorPage(unittest.TestCase):
             self.assertEqual(re.findall(r"<dd>(.*?)</dd>", card), [f"{n}%" for n in percentages])
 
     def test_template_navigation_contact_and_sitemap(self):
-        self.assertIn('<a href="sponsor.html">Sponsor</a>', (ROOT / "index.html").read_text())
-        self.assertIn('href="sponsor.html" class="active" aria-current="page"', PAGE)
+        # Dec 2026: Sponsor left the front menu; the What we do page is the way in.
+        self.assertRegex((ROOT / "what-we-do.html").read_text(),
+                         r'<a class="wwd-link" href="sponsor\.html"[^>]*>Sponsor an event</a>')
+        self.assertIn('<a href="what-we-do.html">What we do</a>', PAGE)
         self.assertIn('href="mailto:bob.rapp@aigovops.community?subject=Foundation%20sponsorship"', PAGE)
         self.assertIn("Sponsor: Contact", PAGE)
         for asset in ["css/style.css", "css/garden.css", "css/wren-cafe.css", "/fonts/fonts.css", "js/main.js"]:

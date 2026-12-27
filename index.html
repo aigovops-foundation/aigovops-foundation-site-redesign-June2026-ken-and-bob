@@ -6,18 +6,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AiGovOps Foundation — Grow AI governance together</title>
 <link rel="canonical" href="https://www.aigovops-foundation.com/" />
-  <meta name="description" content="A nonprofit community building open-source AI governance. Join the monthly meeting at AI House, subscribe on Substack, become a member, or write with us. Everything else is in the AiGovOps Foundation Academy." />
+  <meta name="description" content="A nonprofit that turns AI rules into checks that run. Free, open-source AI governance tools, a monthly meeting at AI House in Seattle and online, 100 verified AI-harm cases, and free membership." />
   <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png" />
   <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png" />
   <meta property="og:title" content="AiGovOps Foundation — Grow AI governance together" />
-  <meta property="og:description" content="A nonprofit community building open-source AI governance. Join the monthly meeting at AI House, subscribe on Substack, become a member, or write with us. Everything else is in the AiGovOps Foundation Academy." />
+  <meta property="og:description" content="A nonprofit that turns AI rules into checks that run. Free, open-source AI governance tools, a monthly meeting at AI House in Seattle and online, 100 verified AI-harm cases, and free membership." />
   <meta property="og:image" content="https://www.aigovops-foundation.com/images/wren/cafe-og.jpg" />
   <meta property="og:url" content="https://www.aigovops-foundation.com/" />
   <meta property="og:type" content="website" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="AiGovOps Foundation — Grow AI governance together" />
-  <meta name="twitter:description" content="A nonprofit community building open-source AI governance. Join the monthly meeting at AI House, subscribe on Substack, become a member, or write with us. Everything else is in the AiGovOps Foundation Academy." />
+  <meta name="twitter:description" content="A nonprofit that turns AI rules into checks that run. Free, open-source AI governance tools, a monthly meeting at AI House in Seattle and online, 100 verified AI-harm cases, and free membership." />
   <meta name="twitter:image" content="https://www.aigovops-foundation.com/images/wren/cafe-og.jpg" />
   <link rel="stylesheet" href="css/style.css?v=20261119a" />
   <!-- M6 porch redesign — garden-warm skin (homepage only). Pure presentation; loads after style.css. -->
@@ -26,40 +26,44 @@
   <link rel="stylesheet" href="css/porch.css?v=20261119a" />
   <link rel="stylesheet" href="css/wren-cafe.css?v=20261119a" />
   <style>
-    /* ── simple front door (Oct 2026): the Gate Check, four tasks, then the Academy ── */
-    .home-hero { padding: 16px 0 28px; text-align: left; }
-    .home-hero h1 { font-size: clamp(1.8rem, 3vw, 2.3rem); margin: 2px 0 4px; line-height: 1.1; }
-    .home-hero .home-lede { margin: 0 0 12px; max-width: 60ch; font-size: 1rem; }
+    /* ── front door (Dec 2026): intro + next meeting, four tasks, then the Academy. Fits 1280×800. ── */
+    .logo-link { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; text-decoration: none; }
+    .logo-name { font-family: var(--garden-serif); font-weight: 700; font-size: 1.1rem; color: var(--garden-charcoal); white-space: nowrap; }
+    @media (min-width: 601px) and (max-width: 900px) { .main-nav { gap: 14px; } .logo-name { display: none; } }
+    .home-hero { padding: 24px 0 28px; text-align: left; }
+    .home-top { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 36px; align-items: center; margin-bottom: 18px; }
+    .home-hero h1 { font-size: clamp(2rem, 4.2vw, 2.9rem); margin: 0 0 8px; line-height: 1.08; max-width: none; }
+    .home-hero .home-lede { margin: 0 0 14px; max-width: 56ch; font-size: 1.1rem; line-height: 1.5; }
+    .home-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; }
+    .home-actions .btn { min-height: 44px; }
+    .home-hero .home-creed { margin: 10px 0 0; max-width: none; opacity: 1; color: var(--garden-ink-soft); font-style: italic; font-size: .95rem; }
     .task-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-    .task-card { background: #fff; border: 1px solid rgba(43,43,40,.12); border-radius: 16px; padding: 12px 16px 12px; display: flex; flex-direction: column; gap: 5px; box-shadow: var(--garden-shadow-sm, 0 1px 2px rgba(0,0,0,.05)); }
-    .task-card h2 { font-family: var(--garden-serif, Fraunces, Georgia, serif); font-size: 1.2rem; margin: 0; color: var(--garden-charcoal, #2b2b28); }
-    .task-card p { margin: 0; color: var(--garden-ink-soft, #55524a); font-size: .92rem; line-height: 1.4; }
-    /* the Gate Check leads the door: one full-width row above the four tasks (22 Oct estate review) */
-    .task-card--gate { grid-column: 1 / -1; padding: 10px 16px; flex-direction: row; align-items: center; justify-content: space-between; gap: 12px; border-color: var(--garden-green, #2E7D4F); background: var(--garden-cream, #FAF7F0); }
-    .task-card--gate .task-gate-copy { display: grid; gap: 2px; }
-    /* the estate creed (#187) rides in the Gate Check card: it already ends on the proof */
-    .task-card--gate .home-creed { margin: 0; max-width: none; opacity: 1; color: var(--garden-ink-soft, #55524a); font-style: italic; font-size: .92rem; }
-    .home-hero .hero-eyebrow { margin-bottom: 6px; }
-    .task-card--gate .task-btn { margin-top: 0; align-self: center; white-space: nowrap; }
-    @media (max-width: 700px) { .task-card--gate { flex-direction: column; align-items: flex-start; } .task-card--gate .task-btn { align-self: flex-start; } }
-    .task-card .task-when { color: var(--garden-green-ink, #1F5E3A); font-weight: 600; }
-    .task-card .task-btn { align-self: flex-start; margin-top: auto; padding: 8px 16px; }
-    .task-card .btn-primary { background: var(--garden-green, #2E7D4F); color: #fff; }
-    .task-card .btn-primary:hover { background: var(--garden-green-deep, #1F5E3A); }
-    .task-card .btn-outline { border-color: var(--garden-green, #2E7D4F); color: var(--garden-green-ink, #1F5E3A); }
-    .task-form { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
-    .task-form input { flex: 1 1 180px; min-width: 0; padding: 8px 12px; border: 1.5px solid rgba(43,43,40,.2); border-radius: 8px; font-size: .95rem; background: #fff; }
-    .task-form .task-btn { margin-top: 0; }
-    .task-msg { min-height: 0; font-size: .8rem; }
+    .task-card { background: #fff; border: 1px solid rgba(43,43,40,.14); border-radius: 14px; padding: 14px 18px; display: flex; flex-direction: column; gap: 5px; }
+    .task-card h2 { font-family: var(--garden-serif); font-size: 1.22rem; margin: 0; color: var(--garden-charcoal); }
+    .task-card p { margin: 0; color: var(--garden-ink-soft); font-size: .98rem; line-height: 1.4; }
+    .task-card .task-btn { align-self: flex-start; margin-top: auto; padding: 8px 18px; min-height: 44px; }
+    .home-hero .btn-primary { background: var(--garden-green); color: #fff; }
+    .home-hero .btn-primary:hover { background: var(--garden-green-deep); }
+    .home-hero .btn-outline { border-color: var(--garden-green); color: var(--garden-green-ink); }
+    .home-hero .btn-outline:hover { background: var(--garden-green); color: #fff; }
+    .task-card--meeting { background: var(--garden-green-deep); border-color: var(--garden-green-deep); padding: 20px 22px; gap: 8px; }
+    .task-card--meeting h2 { color: #fff; font-size: 1.35rem; }
+    .task-card--meeting p { color: var(--garden-on-dark); }
+    .task-card--meeting .task-when { color: var(--garden-gold); font-weight: 600; font-size: 1.12rem; }
+    .task-card--meeting .task-when small { display: block; font-size: .88rem; font-weight: 400; color: var(--garden-on-dark); }
+    .task-card--meeting .task-btn { background: var(--garden-gold); color: var(--garden-charcoal); }
+    .task-card--meeting .task-btn:hover { background: #F2C968; }
+    .task-form { display: flex; gap: 8px; flex-wrap: wrap; margin-top: auto; }
+    .task-form input { flex: 1 1 180px; min-width: 0; min-height: 44px; padding: 8px 16px; border: 1.5px solid #77736A; border-radius: 999px; font: inherit; font-size: 1rem; background: #fff; }
+    .task-form .task-btn { margin-top: 0; font-family: inherit; }
+    .task-msg { min-height: 0; font-size: .85rem; }
     .task-msg:empty { display: none; }
-    .tiers { display: flex; flex-wrap: wrap; gap: 6px; }
-    .tier { font: 600 .78rem/1.2 var(--garden-sans, 'Source Sans 3', sans-serif); border: 1px solid rgba(43,43,40,.18); border-radius: 999px; padding: 4px 10px; color: var(--garden-charcoal, #2b2b28); background: var(--garden-cream, #FAF7F0); }
-    .academy-bar { display: block; margin-top: 12px; background: var(--garden-charcoal, #2b2b28); color: #fff; border-radius: 16px; padding: 12px 18px; text-decoration: none; }
+    .academy-bar { display: block; margin-top: 12px; background: var(--garden-charcoal); color: #fff; border-radius: 14px; padding: 11px 18px; text-decoration: none; }
     .academy-bar:hover { background: #1d1d1b; }
-    .academy-bar b { color: var(--garden-gold, #E8B54A); }
-    .academy-bar .academy-bar-title { font-family: var(--garden-serif, Fraunces, Georgia, serif); font-size: 1.15rem; display: block; }
-    .academy-bar small { display: block; margin-top: 2px; color: rgba(255,255,255,.78); font-size: .85rem; line-height: 1.35; }
-    @media (max-width: 700px) { .task-grid { grid-template-columns: 1fr; } .home-hero { padding-top: 16px; } .home-hero h1 { font-size: 1.8rem; } }
+    .academy-bar b { color: var(--garden-gold); }
+    .academy-bar .academy-bar-title { font-family: var(--garden-serif); font-size: 1.15rem; display: block; }
+    .academy-bar small { display: block; margin-top: 2px; color: var(--garden-on-dark); font-size: .92rem; line-height: 1.35; }
+    @media (max-width: 760px) { .home-top { grid-template-columns: 1fr; gap: 20px; } .task-grid { grid-template-columns: 1fr; } .home-hero { padding-top: 18px; } }
     /* ── M14 dead-simple porch: two doors, one quiet line ── */
     /* two doors instead of four — centered pair */
     .hero .action-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 680px; margin-left: auto; margin-right: auto; }
@@ -195,65 +199,70 @@
   <div class="container nav-inner">
     <a href="index.html" class="logo-link">
       <img src="images/logo-nav-114.png" alt="AiGovOps Foundation logo" width="38" height="38" style="height:38px;width:38px;flex-shrink:0">
+      <span class="logo-name">AiGovOps Foundation</span>
     </a>
-    <nav class="main-nav">
+    <nav class="main-nav" data-menu="front">
+      <a href="what-we-do.html">What we do</a>
       <a href="library.html">Library</a>
       <a href="https://luma.com/aigovops" target="_blank" rel="noopener">Meetings</a>
       <a href="https://aigovops.substack.com" target="_blank" rel="noopener">Newsletter</a>
       <a href="support.html">Give</a>
-      <a href="sponsor.html">Sponsor</a>
       <a href="https://community.aigovops-foundation.com/signin.html" class="nav-join">Become a member</a>
     </nav>
     <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">&#9776;</button>
   </div>
 </header>
 
-<!-- HOME — the simple front door (Oct 2026): the Gate Check first, four tasks, then one link to the Academy -->
+<!-- HOME — the front door (Dec 2026): one plain sentence, the Gate Check first, the next meeting, four tasks, then the Academy -->
 <section class="hero home-hero" id="main-content">
   <div class="container">
-    <p class="hero-eyebrow">AiGovOps Foundation · Open-source AI governance</p>
-    <h1>Grow AI governance together.</h1>
-    <p class="hero-sub home-lede">A nonprofit community building open-source AI governance. Pick what you came to do.</p>
-    <ul class="task-grid" aria-label="Top tasks">
-      <li class="task-card task-card--gate" id="gate-check">
-        <div class="task-gate-copy">
-          <h2>Run the ten-minute Gate Check</h2>
-          <p class="home-creed">Ship safe AI — never unsafe AI: get to yes, stay at yes, recover to yes. Prove it in ten minutes, no account needed.</p>
-        </div>
-        <a class="btn btn-primary task-btn" href="https://community.aigovops-foundation.com/gate-check.html?src=home-hero" target="_blank" rel="noopener" onclick="if(window.plausible)plausible('Gate Check: home')">Run the Gate Check</a>
-      </li>
-      <li class="task-card" id="meeting">
-        <h2>Join the next meeting</h2>
+    <div class="home-top">
+      <div class="home-intro">
+        <h1>Grow AI governance together.</h1>
+        <p class="hero-sub home-lede">We are a nonprofit that turns AI rules into checks that run. Our tools are free and open source, and our meetings are open to everyone.</p>
+        <p class="home-actions">
+          <a class="btn btn-primary" href="https://community.aigovops-foundation.com/gate-check.html?src=home-hero" target="_blank" rel="noopener" onclick="if(window.plausible)plausible('Gate Check: home')">Run the ten-minute Gate Check</a>
+          <a class="btn btn-outline" href="what-we-do.html" onclick="if(window.plausible)plausible('Home: what we do')">New here? See what we do</a>
+        </p>
+        <p class="home-creed">Ship safe AI — never unsafe AI. No account needed.</p>
+      </div>
+      <div class="task-card task-card--meeting" id="meeting">
+        <h2>Next meeting</h2>
         <p class="task-when" id="nextMeeting">See the next date on Luma</p>
-        <p>The monthly community meeting at AI House, Seattle, and online.</p>
-        <a class="btn btn-primary task-btn" id="nextMeetingLink" href="https://luma.com/aigovops" target="_blank" rel="noopener" onclick="if(window.plausible)plausible('Home: meeting')">Register on Luma</a>
+        <p>At AI House in Seattle, and online.</p>
+        <a class="btn task-btn" id="nextMeetingLink" href="https://luma.com/aigovops" target="_blank" rel="noopener" onclick="if(window.plausible)plausible('Home: meeting')">Register on Luma</a>
+      </div>
+    </div>
+    <ul class="task-grid" aria-label="Top tasks">
+      <li class="task-card" id="cases">
+        <h2>Read the cases</h2>
+        <p>100 verified cases of AI harm, each with the check that would have caught it.</p>
+        <a class="btn btn-outline task-btn" href="library.html" onclick="if(window.plausible)plausible('Home: library')">Open the Library</a>
       </li>
       <li class="task-card" id="subscribe">
         <h2>Subscribe on Substack</h2>
-        <p>The Substack posts: stories from the practice, from Bob, Ken and volunteers.</p>
+        <p>Stories from the practice, from Bob, Ken and volunteers. No spam, and you can unsubscribe any time.</p>
         <form id="newsletterForm" class="task-form" onsubmit="handleNewsletterSubmit(event)">
           <label for="newsletterEmail" class="sr-only">Email address</label>
           <input type="email" id="newsletterEmail" placeholder="you@example.com" required autocomplete="email" />
-          <button type="submit" class="btn btn-primary task-btn">Subscribe</button>
+          <button type="submit" class="btn btn-outline task-btn">Subscribe</button>
         </form>
         <p id="newsletterMsg" class="task-msg" aria-live="polite"></p>
-        <p class="fine-print task-msg">No spam. Delivered by Substack — unsubscribe any time.</p>
       </li>
       <li class="task-card" id="member">
-        <h2>Become a member</h2>
+        <h2>Become a member, free</h2>
         <p>Meeting recordings, early Substack drafts, the case-study library and a member badge.</p>
-        <p class="tiers"><span class="tier">$12 / yr · Anyone</span><span class="tier">$120 / yr · Founder or creator</span><span class="tier">$1,200 / yr · Company</span></p>
-        <a class="btn btn-primary task-btn" href="members.html" onclick="if(window.plausible)plausible('Home: member')">Choose a membership</a>
+        <a class="btn btn-outline task-btn" href="members.html" onclick="if(window.plausible)plausible('Home: member')">See what members get</a>
       </li>
       <li class="task-card" id="write">
         <h2>Write with us</h2>
-        <p>Pick a topic, send a draft, publish with Bob and Ken.</p>
+        <p>Pick a topic, send a draft, and publish with Bob and Ken.</p>
         <a class="btn btn-outline task-btn" href="write.html" onclick="if(window.plausible)plausible('Home: write')">See open topics</a>
       </li>
     </ul>
     <a class="academy-bar" href="academy.html" onclick="if(window.plausible)plausible('Home: academy')">
-      <span class="academy-bar-title"><b>Everything else →</b> <span>The AiGovOps Foundation Academy</span></span>
-      <small>Research · Learn · Practice · Get audit-ready, plus open source, demos, the Library, the NCW camp, book time with the founders and plan an audit</small>
+      <span class="academy-bar-title"><b>Everything else is in the Academy</b></span>
+      <small>Research, courses, practice, audit preparation, open source and demos.</small>
     </a>
   </div>
 </section>
@@ -284,7 +293,10 @@
     var t = new Date(d.start);
     if (isNaN(t.getTime())) return;
     var s = window.AiGovOpsNextMeeting ? window.AiGovOpsNextMeeting.when(t) : new Intl.DateTimeFormat('en-US', { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZone: 'America/Los_Angeles', timeZoneName: 'short' }).format(t);
-    when.textContent = 'Next: ' + s + ' · AI House + online';
+    // Pacific time on its own line, the visitor's own time under it when it differs.
+    var parts = s.split(' · ');
+    when.textContent = parts[0];
+    if (parts[1]) { var own = document.createElement('small'); own.textContent = parts[1]; when.appendChild(own); }
     if (typeof d.url === 'string' && /^https:\/\/(luma\.com|lu\.ma)\//.test(d.url)) link.href = d.url;
   }).catch(function () {});
 })();

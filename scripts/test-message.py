@@ -62,8 +62,8 @@ def main():
     check("index.html carries the promise", bool(PROMISE.search(visible(home))),
           "no 'Ship safe AI — never unsafe AI' in visible text")
     check("index.html links the Gate Check (src-tagged)", bool(GATE.search(home)), "no gate-check.html?src= link")
-    grid = re.search(r'<ul class="task-grid".*?</ul>', home, re.S)
-    first = re.search(r'href="([^"]+)"', grid.group(0)) if grid else None
+    hero = re.search(r'<section class="hero home-hero".*?</section>', home, re.S)
+    first = re.search(r'href="([^"]+)"', hero.group(0)) if hero else None
     check("index.html: the first hero action is the Gate Check", bool(first and GATE.search(first.group(1))),
           f"first hero link is {first.group(1) if first else 'missing'}")
     print("\n  [Retired vocabulary stays out of visible copy]")

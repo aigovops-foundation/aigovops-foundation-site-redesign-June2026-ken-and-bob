@@ -172,7 +172,7 @@ function build(full = false) {
     '',
     '> AiGovOps Foundation is a 501(c)(3) nonprofit that builds open-source AI governance operations — policy as code, signed evidence receipts (Beacon), and tools that conform to OVERT, the open standard for runtime trust, which the Foundation co-stewards with CHAI (Coalition for Health AI). Everything is Apache-2.0.',
     '',
-    'The front door leads with the ten-minute Gate Check (no account), then the next meeting on Luma, the newsletter on Substack, membership, and writing with the founders. The Library is free for members; the next meeting\'s date, time and join link are on the Thursday page (https://practice.aigovops-foundation.com/docs/THURSDAY.html), read from the Luma calendar (https://luma.com/aigovops).',
+    'The front door leads with the ten-minute Gate Check (no account), then the next meeting on Luma, the newsletter on Substack, free membership, and writing with the founders. The Library is free for members; the next meeting\'s date, time and join link are on the Thursday page (https://practice.aigovops-foundation.com/docs/THURSDAY.html), read from the Luma calendar (https://luma.com/aigovops).',
     '',
     '## Start here',
     formatPages(START_PATHS.map(localPage), full),
