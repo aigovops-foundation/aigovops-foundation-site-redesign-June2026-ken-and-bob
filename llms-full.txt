@@ -107,9 +107,9 @@ The front door leads with the ten-minute Gate Check (no account), then the next 
   - H1: Glossary
 - [100 verified AI-harm cases, each with the gate that would have caught it | AiGovOps Foundation](https://www.aigovops-foundation.com/cases.html): 100 real AI failures from 1999 to 2025, each with primary or strong secondary sources, the frameworks that apply and the governance gate that would have caught it.
   - H1: 100 verified AI-harm cases
-  - H2: Biometrics and face recognition (17)
   - H2: Chatbots and large language models (17)
-  - H2: Content and data provenance (14)
+  - H2: Biometrics and face recognition (16)
+  - H2: Content and data provenance (13)
   - H2: Public benefits (11)
   - H2: Healthcare (9)
   - H2: Deepfakes and fraud (8)
@@ -117,9 +117,10 @@ The front door leads with the ten-minute Gate Check (no account), then the next 
   - H2: Hiring (5)
   - H2: Finance (4)
   - H2: Content moderation (3)
+  - H2: Not AI, included for the lesson (3)
   - H2: Education (2)
   - H2: Justice (2)
-  - H2: Physical safety (2)
+  - H2: Physical safety (1)
 - [What Is Beacon? | AiGovOps Foundation](https://www.aigovops-foundation.com/beacon.html): Beacon is a runtime that targets OVERT 1.1 conformance and produces signed, verifiable receipts of AI decisions.
   - H1: What is Beacon?
   - H2: Key facts
