@@ -225,17 +225,17 @@ def week_file(*rows):
     with open(os.path.join(sp.SOCIAL, "w9.week.json"), "w") as f:
         json.dump({"posts": [{"slug": s, "at": at, "networks": nets} for s, at, nets in rows]}, f)
 
-def week(approved=""):
+def week(approved="", now=NOW):
     with contextlib.redirect_stdout(io.StringIO()) as out:
         try:
-            rc = sp.schedule_week("k", WCH, "w9", approved, now=NOW)
+            rc = sp.schedule_week("k", WCH, "w9", approved, now=now)
         except SystemExit as e:
             print(e); rc = 1
     return rc, out.getvalue()
 
-def stopped(name, says, approved=""):
+def stopped(name, says, approved="", now=NOW):
     n = len(writes)
-    rc, out = week(approved)
+    rc, out = week(approved, now)
     check(name, rc == 1 and says in out and "nothing was scheduled" in out and len(writes) == n)
 
 WCH = [CH[0], {"id": "bs1", "identifier": "bluesky", "name": "Bluesky"}]
@@ -318,6 +318,29 @@ with tempfile.TemporaryDirectory() as tmp:
         rc, out = week(code)
         check("after a partial run, only the missing post is added", len(writes) == n + 1 and "1 scheduled, 2 already" in out)
 
+        # Monday is out by the time the run is repeated: it is recognised, and only Tuesday is added
+        calendar[:] = [{**p, "state": "PUBLISHED"} for p in calendar if p["publishDate"].startswith("2027-01-04")]
+        n = len(writes)
+        late = dt.datetime(2027, 1, 4, 18, tzinfo=dt.timezone.utc)
+        rc, out = week(code, now=late)
+        check("a repeat run after Monday went out still adds Tuesday", len(writes) == n + 1 and "1 scheduled, 2 already" in out)
+        calendar.clear()
+        stopped("a past post that never reached Postiz stops the week", "Postiz has no copy", approved=code, now=late)
+        week_file(MON, TUE, ("wed", "2027-01-06T08:00-08:00", ["linkedin"]))
+        with open(os.path.join(tmp, "tue.linkedin.md")) as a, open(os.path.join(tmp, "wed.linkedin.md"), "w") as b:
+            b.write(a.read())
+        stopped("the same text twice in one week is refused before anything is sent", "same text on this network")
+        week_file(MON, TUE)
+        calendar.append({"id": "far", "state": "PUBLISHED", "publishDate": "2026-12-20T16:00:00.000Z", "content":
+                         sp.load_post("tue", "linkedin")["text"], "integration": {"id": "li1"}})
+        stopped("a text that already went out on another day is refused", "already has this text", approved=code)
+        calendar[:] = [{"id": "opener", "state": "PUBLISHED", "publishDate": "2026-12-28T16:00:00.000Z",
+                        "content": "Short. [1]", "integration": {"id": "bs1"}}]
+        rc, out = week(code)
+        check("an older thread with the same opening does not block a new one", rc == 0 and "3 scheduled, 0 already" in out)
+        calendar[0]["state"] = "ERROR"; calendar[1:] = []; calendar[0]["publishDate"] = "2027-01-04T16:00:00.000Z"
+        stopped("a failed copy at the same time is reported, not sent again", "ERROR", approved=code)
+
         def daily(*rows, at="2027-01-05T18:07:00+00:00"):
             calendar[:] = [{"id": str(i), "state": st, "publishDate": d, "content": "", "integration": {"id": ch}}
                            for i, (st, d, ch) in enumerate(rows)]
@@ -355,6 +378,19 @@ with tempfile.TemporaryDirectory() as tmp:
         check("main_story ignores a story that is only on the branch", sp.main_story("branch-only") is None)
     finally:
         sp.ROOT = real_root
+
+# ---- a push makes drafts for stories, also ones that cite a `source:`, but not for approved-post files ----
+with open(os.path.join(sp.ROOT, ".github", "workflows", "social-post.yml"), encoding="utf-8") as f:
+    loop = next(line for line in f if "while read -r f" in line)
+loop = loop[loop.index("while read"):loop.index("; done") + 6]
+with tempfile.TemporaryDirectory() as tmp:
+    names = ["content/stories/2027-01-05-a-story.md", "content/social/a-story.linkedin.md", "content/social/w1-mon.linkedin.md"]
+    for name, head in zip(names, ["source: https://example.org/r", "image: /a.jpg", "source: /cases/vh-001.html"]):
+        os.makedirs(os.path.dirname(os.path.join(tmp, name)), exist_ok=True)
+        with open(os.path.join(tmp, name), "w") as f:
+            f.write(f"---\n{head}\n---\ntext\n")
+    kept = subprocess.run(["bash", "-c", loop], input="\n".join(names) + "\n", capture_output=True, text=True, cwd=tmp)
+check("a push drafts a story that cites a source, and skips an approved-post file", kept.stdout.split() == names[:2])
 
 # ---- the Tuesday story waits for approval ----
 with open(os.path.join(sp.ROOT, ".github", "workflows", "linkedin-tuesday.yml"), encoding="utf-8") as f:

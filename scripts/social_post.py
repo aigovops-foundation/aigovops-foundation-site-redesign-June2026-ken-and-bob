@@ -403,6 +403,13 @@ def same_text(p, post):
     return plain(p.get("content")) == plain(parts(post["text"])[0])
 
 
+def copies(posts, post, at):
+    """Posts on this channel that already carry this text. A thread is listed by its first part only, and two
+    threads can open alike, so a thread counts only when it is at the same time."""
+    return [p for p in posts if same_text(p, post) and p.get("state") != "DRAFT"
+            and (len(parts(post["text"])) == 1 or post_time(p) == at)]
+
+
 def on_channel(posts, channel):
     return [p for p in posts if (p.get("integration") or {}).get("id") == channel["id"]]
 
@@ -430,7 +437,7 @@ def week_code(items):
 
 def week_stops(items, now, find_story=story_by_slug, sending=False):
     """(stops, notes) for the whole week. `sending` also insists on a fresh fact check."""
-    stops, notes, slots = [], [], set()
+    stops, notes, slots, texts = [], [], set(), set()
     for post, at in items:
         name = f"{post['slug']} on {post['network']}"
         for s in problems(post, at, find_story) + week_problems(post):
@@ -441,6 +448,9 @@ def week_stops(items, now, find_story=story_by_slug, sending=False):
         if (post["network"], at) in slots:
             stops.append(f"{name}: another post in this week has the same network and time")
         slots.add((post["network"], at))
+        if (post["network"], plain(post["text"])) in texts:
+            stops.append(f"{name}: another post in this week has the same text on this network")
+        texts.add((post["network"], plain(post["text"])))
     days = sorted({at.astimezone(PACIFIC).date() for post, at in items if post["network"] == "linkedin"})
     gaps = [str(days[0] + dt.timedelta(d)) for d in range((days[-1] - days[0]).days + 1)
             if days[0] + dt.timedelta(d) not in days] if days else []
@@ -497,20 +507,24 @@ def schedule_week(key, all_channels, week, approved, now=None):
             stops.append(f"{net}: this channel can't post until it is reconnected: {show_channel(found[0])}")
         else:
             channel[net] = found[0]
-    stops += [f"{p['slug']} on {p['network']}: its time is less than ten minutes away or has passed"
-              for p, at in items if at < now + dt.timedelta(minutes=10)]
     code = week_code(items)
     if approved and approved != code:
         stops.append("the texts, pictures, networks or times are not the ones that were approved")
     todo, there = [], 0
     if not stops:
-        booked = calendar(key, now - dt.timedelta(days=60), max(at for _, at in items) + dt.timedelta(days=60))
+        booked = calendar(key, now - dt.timedelta(days=60), max(now, items[-1][1]) + dt.timedelta(days=60))
         for post, at in items:
             near = on_channel(booked, channel[post["network"]])
-            if [p for p in near if same_text(p, post) and p.get("state") != "DRAFT"]:
+            name, same = f"{post['slug']} on {post['network']}", copies(near, post, at)
+            if [p for p in same if post_time(p) == at and p.get("state") in ("QUEUE", "PUBLISHED")]:
                 there += 1
-                print(f"social_post: already in Postiz, not added again: {post['slug']} on {post['network']}. "
-                      "Only its text was compared, so look at its time and picture there")
+                print(f"social_post: already in Postiz at that time, not added again: {name}. "
+                      "Only its text was compared, so look at its picture there")
+            elif same:
+                stops.append(f"{name}: Postiz already has this text ({same[0].get('state')} for "
+                             f"{same[0].get('publishDate')})")
+            elif at < now + dt.timedelta(minutes=10):
+                stops.append(f"{name}: its time is less than ten minutes away or has passed, and Postiz has no copy")
             elif [p for p in near if p.get("state") == "QUEUE" and post_time(p) == at]:
                 stops.append(f"{post['slug']} on {post['network']}: another post already has that time")
             else:
@@ -615,7 +629,7 @@ def schedule(key, all_channels, slug, channel_id, at, approved, now=None):
         return 1
 
     near = on_channel(calendar(key, now - dt.timedelta(days=60), max(at, now) + dt.timedelta(days=60)), ch)
-    same = [p for p in near if same_text(p, post) and p.get("state") != "DRAFT"]
+    same = copies(near, post, at)
     if same:
         # Only the text can be compared. A picture or description changed since then would not show,
         # so this is never reported as the approved version being scheduled.
