@@ -32,7 +32,7 @@ CORPUS_PAGE = os.path.join(ROOT, "f-ai-friday.html")
 HUB = "cases.html"
 CASE_DIR = "cases"
 SITEMAP = os.path.join(ROOT, "sitemap.xml")
-ASSET_VERSION = "20261119a"
+ASSET_VERSION = "20261227a"
 SOCIAL_IMAGE = f"{SITE}/images/wren/cafe-og.jpg"
 ORG_ID = f"{SITE}/#organization"
 

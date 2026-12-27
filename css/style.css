@@ -1,4 +1,4 @@
-@import url("tokens.css?v=20261119a");   /* AiGovOps brand tokens — single source of truth */
+@import url("tokens.css?v=20261227a");   /* AiGovOps brand tokens — single source of truth */
 
 /* ===== SKIP LINK (accessibility) ===== */
 .skip-link {
@@ -475,8 +475,8 @@ address a:hover { color: var(--white); }
    instead. !important because the loader sets everything inline. */
 @media (max-width: 800px) {
   body:has(.site-header) > button[aria-controls="wajo-widget-frame"] {
-    top: 10px !important; bottom: auto !important; right: 72px !important;
-    width: 40px !important; height: 40px !important;
+    top: 8px !important; bottom: auto !important; right: 68px !important;
+    width: 44px !important; height: 44px !important;
   }
   body:has(.site-header) > #wajo-widget-frame {
     bottom: 12px !important; height: min(560px, calc(100dvh - 84px)) !important;
