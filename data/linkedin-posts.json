@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-28T07:05:47Z",
+  "updated": "2026-12-29T07:04:21Z",
   "feed_health": {
     "bob": {
       "ok": true,
@@ -15,6 +15,14 @@
     }
   },
   "bob": [
+    {
+      "title": "Stop asking your AI to predict cost when you mean need. A widely used health algorithm helped decide which patients got extra care...",
+      "link": "https://www.linkedin.com/posts/bobrapp_stop-asking-your-ai-to-predict-cost-when-activity-7543345101528285185-wKYk",
+      "date": "Mon, 28 Dec 2026 16:00:21 GMT",
+      "summary": "Stop asking your AI to predict cost when you mean need. A widely used health algorithm helped decide which patients got extra care. It predicted what each patient would cost, not how sick they were. Less money is spent on Black patients' care, so at the same risk score they were",
+      "image": null,
+      "author": "Bob Rapp"
+    },
     {
       "title": "AI findings do not close because a dashboard turns green. PROBLEM / SOLUTION / SUMMARY — Enterprise Roundtables: classify every fi...",
       "link": "https://www.linkedin.com/posts/bobrapp_ai-findings-do-not-close-because-a-dashboard-activity-7542711055442030592-00nH",
@@ -84,14 +92,6 @@
       "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7541986357754126336-u-kw",
       "date": "Thu, 24 Dec 2026 22:01:11 GMT",
       "summary": "Life-sustaining utilities are not a collections lever. Problem: bad arrears data can cut essentials. Solution: AI may segment, prioritize outreach and propose, not deny, plans. Before disconnection intent, verify authoritative records: medical/life-support; disability/age or vuln",
-      "image": null,
-      "author": "Bob Rapp"
-    },
-    {
-      "title": "An AI system that can identify a whistleblower is a suppression tool. Problem: text and metadata analytics used to find leaks can...",
-      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-events-events-calendar-activity-7541956284644818944-O8ZB",
-      "date": "Thu, 24 Dec 2026 20:01:41 GMT",
-      "summary": "An AI system that can identify a whistleblower is a suppression tool. Problem: text and metadata analytics used to find leaks can identify the person who raised a concern, and the same tools sit inside the agency the concern was about. Solution: prohibit using AI to identify a di",
       "image": null,
       "author": "Bob Rapp"
     }
