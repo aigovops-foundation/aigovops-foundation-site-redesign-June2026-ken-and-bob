@@ -81,7 +81,7 @@ for p in NON_STUBS:
         emit(f"nav: {p}", "main-nav missing")
     elif labels == ref:
         emit(f"nav: {p}")
-    elif p in ("sponsor.html", "what-we-do.html"):  # carry the home nav by design (scripts/test-sponsor.py)
+    elif p in ("sponsor.html", "what-we-do.html", "how-ai-works.html"):  # carry the home nav by design (scripts/test-sponsor.py)
         emit(f"nav: {p} (home nav)", "ok" if labels == home_ref else f"expected {' | '.join(home_ref)}; got {' | '.join(labels)}")
     else:
         emit(f"nav: {p}", f"labels/order differ: {' | '.join(labels)}")
