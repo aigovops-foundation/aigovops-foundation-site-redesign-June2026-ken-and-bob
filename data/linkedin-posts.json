@@ -1,10 +1,10 @@
 {
-  "updated": "2026-12-30T07:04:26Z",
+  "updated": "2026-12-31T07:04:22Z",
   "feed_health": {
     "bob": {
       "ok": true,
       "fetched": 10,
-      "published": 10,
+      "published": 9,
       "error": null
     },
     "ken": {
@@ -16,104 +16,76 @@
   },
   "bob": [
     {
-      "title": "Ellensburg WA: Center of Joy",
+      "title": "Who can switch off your AI? Not which team. Which person, by name. If the answer takes more than ten seconds, that is your first g...",
+      "link": "https://www.linkedin.com/posts/bobrapp_who-can-switch-off-your-ai-not-which-team-activity-7544069877846810624--RIq",
+      "date": "Wed, 30 Dec 2026 16:00:21 GMT",
+      "summary": "Who can switch off your AI? Not which team. Which person, by name. If the answer takes more than ten seconds, that is your first governance task. You don't need a new policy for it. You need a name, a way to stop the system, and a test. Try this today: ✅ Pick one AI system you re",
+      "image": null,
+      "author": "Bob Rapp"
+    },
+    {
+      "title": "Ellensburg wa center of joy in my universe",
       "link": "https://www.linkedin.com/posts/bobrapp_ellensburg-wa-center-of-joy-in-my-universe-activity-7543782183568609280-tkn2",
       "date": "Tue, 29 Dec 2026 20:57:09 GMT",
-      "summary": "Personal reflection on Ellensburg, Washington as a source of joy.",
+      "summary": "Ellensburg wa center of joy in my universe",
       "image": null,
-      "author": "Bob Rapp",
-      "lang": "en",
-      "content_type": "personal"
+      "author": "Bob Rapp"
     },
     {
-      "title": "AI Tools for Job Seekers After Layoffs",
+      "title": "legendary research Ken and to all our friends who have been laid-off or downsized or replaced by gpu we have a set of tools for Yo...",
       "link": "https://www.linkedin.com/posts/bobrapp_legendary-research-ken-and-to-all-our-friends-activity-7543736898041712640-btk_",
       "date": "Tue, 29 Dec 2026 17:57:12 GMT",
-      "summary": "New tools and resources available for professionals affected by layoffs or AI automation, presented at upcoming meetup event.",
+      "summary": "legendary research Ken and to all our friends who have been laid-off or downsized or replaced by gpu we have a set of tools for You at our next meetup Luma.com/aigovops come get your next job with ai for free",
       "image": null,
-      "author": "Bob Rapp",
-      "lang": "en",
-      "content_type": "announcement"
+      "author": "Bob Rapp"
     },
     {
-      "title": "Brief endorsement of content value.",
-      "link": "https://www.linkedin.com/posts/bobrapp_very-useful-activity-7543734123626954752-ldOu",
-      "date": "Tue, 29 Dec 2026 17:46:11 GMT",
-      "summary": "Brief endorsement of content value.",
-      "image": null,
-      "author": "Bob Rapp",
-      "lang": "en",
-      "content_type": "personal"
-    },
-    {
-      "title": "Knight Capital Trading System Failure",
+      "title": "97 emails pointed to the problem before the market opened. Nobody acted on them. On August 1, 2012, Knight Capital's trading syste...",
       "link": "https://www.linkedin.com/posts/bobrapp_97-emails-pointed-to-the-problem-before-the-activity-7543707489595465728-MT17",
       "date": "Tue, 29 Dec 2026 16:00:21 GMT",
-      "summary": "Analysis of Knight Capital's 2012 trading system failure where 97 warning emails were ignored before the system sent millions of errant orders.",
+      "summary": "97 emails pointed to the problem before the market opened. Nobody acted on them. On August 1, 2012, Knight Capital's trading system sent more than 4 million orders in 45 minutes while trying to fill just 212 customer orders. The loss was more than $460 million. [1] The firm's own",
       "image": null,
-      "author": "Bob Rapp",
-      "lang": "en",
-      "content_type": "thought_leadership"
+      "author": "Bob Rapp"
     },
     {
-      "title": "AI Model Design: Cost vs. Clinical Need",
+      "title": "Stop asking your AI to predict cost when you mean need. A widely used health algorithm helped decide which patients got extra care...",
       "link": "https://www.linkedin.com/posts/bobrapp_stop-asking-your-ai-to-predict-cost-when-activity-7543345101528285185-wKYk",
       "date": "Mon, 28 Dec 2026 16:00:21 GMT",
-      "summary": "Healthcare algorithms often predict patient cost rather than actual illness severity, leading to misallocation of care resources.",
+      "summary": "Stop asking your AI to predict cost when you mean need. A widely used health algorithm helped decide which patients got extra care. It predicted what each patient would cost, not how sick they were. Less money is spent on Black patients' care, so at the same risk score they were",
       "image": null,
-      "author": "Bob Rapp",
-      "lang": "en",
-      "content_type": "thought_leadership"
+      "author": "Bob Rapp"
     },
     {
-      "title": "AI Findings Require Human Action, Not Dashboard Green",
+      "title": "AI findings do not close because a dashboard turns green. PROBLEM / SOLUTION / SUMMARY — Enterprise Roundtables: classify every fi...",
       "link": "https://www.linkedin.com/posts/bobrapp_ai-findings-do-not-close-because-a-dashboard-activity-7542711055442030592-00nH",
       "date": "Sat, 26 Dec 2026 22:00:52 GMT",
-      "summary": "Dashboard indicators alone cannot close security findings; human assignment and time-based SLAs are essential for enterprise AI governance.",
+      "summary": "AI findings do not close because a dashboard turns green. PROBLEM / SOLUTION / SUMMARY — Enterprise Roundtables: classify every finding: Critical ≤24h, High ≤7d, Medium ≤30d, Low ≤60d. Assign a human owner and SLA. An immutable, cryptographically auditable ledger records finding",
       "image": null,
-      "author": "Bob Rapp",
-      "lang": "en",
-      "content_type": "thought_leadership"
+      "author": "Bob Rapp"
     },
     {
-      "title": "Automated Penalties Remove Human Discretion",
+      "title": "A penalty notice generated by a model has taken discretion out of the law. Problem: automated detection issues infringement notice...",
       "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-events-events-calendar-activity-7542681190256775169-OuLP",
       "date": "Sat, 26 Dec 2026 20:02:12 GMT",
-      "summary": "AI-generated penalty notices eliminate the discretionary judgment officers would normally exercise in law enforcement.",
+      "summary": "A penalty notice generated by a model has taken discretion out of the law. Problem: automated detection issues infringement notices at scale, and the discretion an officer would have exercised never enters the record. Solution: require a documented discretion checkpoint for every",
       "image": null,
-      "author": "Bob Rapp",
-      "lang": "en",
-      "content_type": "thought_leadership"
+      "author": "Bob Rapp"
     },
     {
-      "title": "Counterfeit Parts in AI-Predicted Maintenance",
+      "title": "A counterfeit brake part does not announce itself. Problem: maintenance models predict replacement, and parts are bought through c...",
       "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-events-events-calendar-activity-7542499976640278528-no3j",
       "date": "Sat, 26 Dec 2026 08:02:07 GMT",
-      "summary": "Maintenance prediction models can trigger purchase of counterfeit parts through supply channels lacking proper provenance verification.",
+      "summary": "A counterfeit brake part does not announce itself. Problem: maintenance models predict replacement, and parts are bought through channels where provenance stops at an invoice, so a safety-critical component enters a fleet with no chain. Solution: require a verified provenance rec",
       "image": null,
-      "author": "Bob Rapp",
-      "lang": "en",
-      "content_type": "thought_leadership"
+      "author": "Bob Rapp"
     },
     {
-      "title": "Jurisdictional Conflicts in Deployed AI Systems",
+      "title": "Problem: Conflicting permissions, prohibitions, thresholds and duties can govern one deployed AI; mapping/localization cannot deci...",
       "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7542484709818265600-TgHc",
       "date": "Sat, 26 Dec 2026 07:01:27 GMT",
-      "summary": "Multiple conflicting permissions and duties can govern one AI deployment; JCRAC framework encodes jurisdiction rules to resolve conflicts.",
+      "summary": "Problem: Conflicting permissions, prohibitions, thresholds and duties can govern one deployed AI; mapping/localization cannot decide. Solution: JCRAC is new. Encode jurisdiction set, conflict rule, protective default, scoped owner, effective date and boundary, no silent selection",
       "image": null,
-      "author": "Bob Rapp",
-      "lang": "en",
-      "content_type": "thought_leadership"
-    },
-    {
-      "title": "Risk Threshold Stability in AI Systems",
-      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7542349148407136256-hhA3",
-      "date": "Fri, 25 Dec 2026 22:02:47 GMT",
-      "summary": "AI systems near decision boundaries can rapidly flip between states; solution requires hysteresis parameters to maintain stable control.",
-      "image": null,
-      "author": "Bob Rapp",
-      "lang": "en",
-      "content_type": "thought_leadership"
+      "author": "Bob Rapp"
     }
   ],
   "ken": [
