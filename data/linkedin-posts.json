@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-31T07:04:22Z",
+  "updated": "2027-01-01T07:04:16Z",
   "feed_health": {
     "bob": {
       "ok": true,
@@ -15,6 +15,14 @@
     }
   },
   "bob": [
+    {
+      "title": "\"Our face recognition is accurate.\" For whom? In 2019 the US standards agency NIST tested 189 face recognition algorithms from 99...",
+      "link": "https://www.linkedin.com/posts/bobrapp_our-face-recognition-is-accurate-for-whom-activity-7544432266060435456-k1Kv",
+      "date": "Thu, 31 Dec 2026 16:00:21 GMT",
+      "summary": "\"Our face recognition is accurate.\" For whom? In 2019 the US standards agency NIST tested 189 face recognition algorithms from 99 developers. In one-to-one matching, the kind that checks you are who you say you are, Asian and African American faces were falsely matched more often",
+      "image": null,
+      "author": "Bob Rapp"
+    },
     {
       "title": "Who can switch off your AI? Not which team. Which person, by name. If the answer takes more than ten seconds, that is your first g...",
       "link": "https://www.linkedin.com/posts/bobrapp_who-can-switch-off-your-ai-not-which-team-activity-7544069877846810624--RIq",
@@ -76,14 +84,6 @@
       "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-events-events-calendar-activity-7542499976640278528-no3j",
       "date": "Sat, 26 Dec 2026 08:02:07 GMT",
       "summary": "A counterfeit brake part does not announce itself. Problem: maintenance models predict replacement, and parts are bought through channels where provenance stops at an invoice, so a safety-critical component enters a fleet with no chain. Solution: require a verified provenance rec",
-      "image": null,
-      "author": "Bob Rapp"
-    },
-    {
-      "title": "Problem: Conflicting permissions, prohibitions, thresholds and duties can govern one deployed AI; mapping/localization cannot deci...",
-      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-grow-ai-governance-activity-7542484709818265600-TgHc",
-      "date": "Sat, 26 Dec 2026 07:01:27 GMT",
-      "summary": "Problem: Conflicting permissions, prohibitions, thresholds and duties can govern one deployed AI; mapping/localization cannot decide. Solution: JCRAC is new. Encode jurisdiction set, conflict rule, protective default, scoped owner, effective date and boundary, no silent selection",
       "image": null,
       "author": "Bob Rapp"
     }
