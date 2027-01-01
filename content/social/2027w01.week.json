@@ -1,0 +1,67 @@
+{
+  "posts": [
+    {
+      "slug": "2027w01-mon",
+      "at": "2027-01-04T08:00-08:00",
+      "networks": [
+        "linkedin",
+        "bluesky",
+        "mastodon"
+      ]
+    },
+    {
+      "slug": "2027w01-tue",
+      "at": "2027-01-05T08:00-08:00",
+      "networks": [
+        "linkedin",
+        "bluesky",
+        "mastodon"
+      ]
+    },
+    {
+      "slug": "2027w01-wed",
+      "at": "2027-01-06T08:00-08:00",
+      "networks": [
+        "linkedin",
+        "bluesky",
+        "mastodon"
+      ]
+    },
+    {
+      "slug": "2027w01-thu",
+      "at": "2027-01-07T08:00-08:00",
+      "networks": [
+        "linkedin",
+        "bluesky",
+        "mastodon"
+      ]
+    },
+    {
+      "slug": "2027w01-fri",
+      "at": "2027-01-08T08:00-08:00",
+      "networks": [
+        "linkedin",
+        "bluesky",
+        "mastodon"
+      ]
+    },
+    {
+      "slug": "2027w01-sat",
+      "at": "2027-01-09T08:00-08:00",
+      "networks": [
+        "linkedin",
+        "bluesky",
+        "mastodon"
+      ]
+    },
+    {
+      "slug": "2027w01-sun",
+      "at": "2027-01-10T08:00-08:00",
+      "networks": [
+        "linkedin",
+        "bluesky",
+        "mastodon"
+      ]
+    }
+  ]
+}
