@@ -1,6 +1,6 @@
 # AiGovOps Foundation
 
-> AiGovOps Foundation is a 501(c)(3) nonprofit that builds open-source AI governance operations — policy as code, signed evidence receipts (Beacon), and tools that conform to OVERT, the open standard for runtime trust, which the Foundation co-stewards with CHAI (Coalition for Health AI). Everything is Apache-2.0.
+> AiGovOps Foundation is a 501(c)(3) nonprofit that builds open-source AI governance operations — policy as code, and signed evidence receipts. Beacon targets OVERT 1.1 conformance; its profile registration is pending. The Foundation and CHAI (Coalition for Health AI) are incoming OVERT co-stewards; the transition has not yet taken effect. Everything is Apache-2.0.
 
 The front door leads with the ten-minute Gate Check (no account), then the next meeting on Luma, the newsletter on Substack, free membership, and writing with the founders. The Library is free for members; the next meeting's date, time and join link are on the Thursday page (https://practice.aigovops-foundation.com/docs/THURSDAY.html), read from the Luma calendar (https://luma.com/aigovops).
 
@@ -17,7 +17,7 @@ The front door leads with the ten-minute Gate Check (no account), then the next 
 - [AI Governance Frameworks Explorer | AiGovOps Foundation](https://www.aigovops-foundation.com/frameworks.html): Find which AI governance frameworks apply to your organization — EU AI Act, NIST AI RMF, ISO/IEC 42001, GDPR, HIPAA, and 35+ more. Filter by region, industry, and risk level.
   - H1: Find your frameworks.
   - H2: Turn frameworks into executable controls
-- [Open source | AiGovOps Foundation](https://www.aigovops-foundation.com/open-source.html): The open source — one practice (four levels, one hour each) and three engines: Beacon signs, Umbrella declares, Lantern reads. Apache-2.0, conforming to OVERT. Ship safe AI — never unsafe AI.
+- [Open source | AiGovOps Foundation](https://www.aigovops-foundation.com/open-source.html): The open source — one practice (four levels, one hour each) and three engines: Beacon signs, Umbrella declares, Lantern reads. Apache-2.0. Beacon targets OVERT 1.1 conformance; its profile registration is pending. Ship safe AI — never unsafe AI.
   - H1: Open source.
   - H2: One path, three steps
 - [The Library | AiGovOps Foundation](https://www.aigovops-foundation.com/library.html): The Library — one hundred verified AI harms, each with the gate that would have caught it; the practitioner test; the gates, live; forty frameworks. Free to read: join with an email, nothing more. Ship safe AI — never unsafe AI.
@@ -97,7 +97,7 @@ The front door leads with the ten-minute Gate Check (no account), then the next 
   - H2: Related topics
   - H2: Frequently asked questions
   - H2: Take the next step
-- [What Is OVERT? | AiGovOps Foundation](https://www.aigovops-foundation.com/overt.html): OVERT is an open runtime-trust standard for independently verifiable evidence; the Foundation is co-steward with CHAI.
+- [What Is OVERT? | AiGovOps Foundation](https://www.aigovops-foundation.com/overt.html): OVERT is an open runtime-trust standard for independently verifiable evidence; shared stewardship is not yet in effect.
   - H1: What is OVERT?
   - H2: Key facts
   - H2: Related resources
