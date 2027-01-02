@@ -211,7 +211,7 @@ overt = by_id("overt.html", f"{SITE}/overt.html#standard")
 check("overt.html names OVERT as a CreativeWork at overt.is, maintained by the organization its page names",
       overt is not None and overt.get("url") == "https://overt.is/"
       and overt.get("maintainer", {}).get("name", "") in visible_text(read("overt.html")))
-check("OVERT is not claimed as the Foundation's own work (it is Glacis's standard, co-stewarded)",
+check("OVERT is not claimed as the Foundation's own work (it is Glacis's standard)",
       overt is not None and not {"publisher", "author", "creator"} & set(overt))
 for rel, about in (("one-receipt.html", "#software"), ("beacon.html", "#software"), ("overt.html", "#standard")):
     text = read(rel)
