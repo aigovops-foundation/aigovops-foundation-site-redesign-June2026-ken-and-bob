@@ -52,8 +52,8 @@ the open source, the community, the blog — and each room is one path of three 
 we had built and kept building on top of itself moved to a single resources page. Fewer things,
 said once.
 
-The engines did not change. Beacon signs, Umbrella declares, Lantern reads, all Apache-2.0, all
-conforming to OVERT, the open standard from Glacis that this whole practice is built on. What changed
+The engines did not change. Beacon signs, Umbrella declares, Lantern reads, all Apache-2.0, and
+Beacon targets OVERT, the open standard from Glacis that this whole practice is built on. What changed
 is that you no longer have to know any of that to start.
 
 ## Thursday
