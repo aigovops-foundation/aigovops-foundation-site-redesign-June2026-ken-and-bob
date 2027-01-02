@@ -1,10 +1,10 @@
 {
-  "updated": "2027-01-01T07:04:16Z",
+  "updated": "2027-01-02T07:03:51Z",
   "feed_health": {
     "bob": {
       "ok": true,
       "fetched": 10,
-      "published": 9,
+      "published": 10,
       "error": null
     },
     "ken": {
@@ -16,76 +16,104 @@
   },
   "bob": [
     {
-      "title": "\"Our face recognition is accurate.\" For whom? In 2019 the US standards agency NIST tested 189 face recognition algorithms from 99...",
+      "title": "Stop asking if your AI is fair. Ask who measured it.",
+      "link": "https://www.linkedin.com/posts/bobrapp_stop-asking-if-your-ai-is-fair-ask-who-activity-7544794653305278464-rlPK",
+      "date": "Fri, 01 Jan 2027 16:00:21 GMT",
+      "summary": "True AI fairness requires transparency about measurement methods. Twitter's algorithm for photo cropping showed significant disparities when independently tested.",
+      "image": null,
+      "author": "Bob Rapp",
+      "lang": "en",
+      "content_type": "thought_leadership"
+    },
+    {
+      "title": "Face recognition accuracy: For whom?",
       "link": "https://www.linkedin.com/posts/bobrapp_our-face-recognition-is-accurate-for-whom-activity-7544432266060435456-k1Kv",
       "date": "Thu, 31 Dec 2026 16:00:21 GMT",
-      "summary": "\"Our face recognition is accurate.\" For whom? In 2019 the US standards agency NIST tested 189 face recognition algorithms from 99 developers. In one-to-one matching, the kind that checks you are who you say you are, Asian and African American faces were falsely matched more often",
+      "summary": "NIST testing of 189 face recognition algorithms revealed significant performance gaps across demographic groups, challenging industry claims of universal accuracy.",
       "image": null,
-      "author": "Bob Rapp"
+      "author": "Bob Rapp",
+      "lang": "en",
+      "content_type": "thought_leadership"
     },
     {
-      "title": "Who can switch off your AI? Not which team. Which person, by name. If the answer takes more than ten seconds, that is your first g...",
+      "title": "Who can switch off your AI? Name them.",
       "link": "https://www.linkedin.com/posts/bobrapp_who-can-switch-off-your-ai-not-which-team-activity-7544069877846810624--RIq",
       "date": "Wed, 30 Dec 2026 16:00:21 GMT",
-      "summary": "Who can switch off your AI? Not which team. Which person, by name. If the answer takes more than ten seconds, that is your first governance task. You don't need a new policy for it. You need a name, a way to stop the system, and a test. Try this today: ✅ Pick one AI system you re",
+      "summary": "Effective AI governance requires identifying a specific person accountable for AI system control, not just assigning responsibility to teams.",
       "image": null,
-      "author": "Bob Rapp"
+      "author": "Bob Rapp",
+      "lang": "en",
+      "content_type": "thought_leadership"
     },
     {
-      "title": "Ellensburg wa center of joy in my universe",
+      "title": "Ellensburg WA center of joy in my universe",
       "link": "https://www.linkedin.com/posts/bobrapp_ellensburg-wa-center-of-joy-in-my-universe-activity-7543782183568609280-tkn2",
       "date": "Tue, 29 Dec 2026 20:57:09 GMT",
-      "summary": "Ellensburg wa center of joy in my universe",
+      "summary": "Personal reflection on Ellensburg, Washington as a meaningful place.",
       "image": null,
-      "author": "Bob Rapp"
+      "author": "Bob Rapp",
+      "lang": "en",
+      "content_type": "personal"
     },
     {
-      "title": "legendary research Ken and to all our friends who have been laid-off or downsized or replaced by gpu we have a set of tools for Yo...",
+      "title": "Tools and community for displaced workers",
       "link": "https://www.linkedin.com/posts/bobrapp_legendary-research-ken-and-to-all-our-friends-activity-7543736898041712640-btk_",
       "date": "Tue, 29 Dec 2026 17:57:12 GMT",
-      "summary": "legendary research Ken and to all our friends who have been laid-off or downsized or replaced by gpu we have a set of tools for You at our next meetup Luma.com/aigovops come get your next job with ai for free",
+      "summary": "Supporting professionals affected by AI and automation through community resources and job opportunities at upcoming meetups.",
       "image": null,
-      "author": "Bob Rapp"
+      "author": "Bob Rapp",
+      "lang": "en",
+      "content_type": "announcement"
     },
     {
-      "title": "97 emails pointed to the problem before the market opened. Nobody acted on them. On August 1, 2012, Knight Capital's trading syste...",
+      "title": "Brief endorsement of content or resource.",
+      "link": "https://www.linkedin.com/posts/bobrapp_very-useful-activity-7543734123626954752-ldOu",
+      "date": "Tue, 29 Dec 2026 17:46:11 GMT",
+      "summary": "Brief endorsement of content or resource.",
+      "image": null,
+      "author": "Bob Rapp",
+      "lang": "en",
+      "content_type": "personal"
+    },
+    {
+      "title": "97 emails and nobody acted: Knight Capital's $440M failure",
       "link": "https://www.linkedin.com/posts/bobrapp_97-emails-pointed-to-the-problem-before-the-activity-7543707489595465728-MT17",
       "date": "Tue, 29 Dec 2026 16:00:21 GMT",
-      "summary": "97 emails pointed to the problem before the market opened. Nobody acted on them. On August 1, 2012, Knight Capital's trading system sent more than 4 million orders in 45 minutes while trying to fill just 212 customer orders. The loss was more than $460 million. [1] The firm's own",
+      "summary": "Warning signals to Knight Capital's trading system were ignored before market open, resulting in millions of errant orders and massive financial loss.",
       "image": null,
-      "author": "Bob Rapp"
+      "author": "Bob Rapp",
+      "lang": "en",
+      "content_type": "thought_leadership"
     },
     {
-      "title": "Stop asking your AI to predict cost when you mean need. A widely used health algorithm helped decide which patients got extra care...",
+      "title": "Stop asking AI to predict cost when you mean need",
       "link": "https://www.linkedin.com/posts/bobrapp_stop-asking-your-ai-to-predict-cost-when-activity-7543345101528285185-wKYk",
       "date": "Mon, 28 Dec 2026 16:00:21 GMT",
-      "summary": "Stop asking your AI to predict cost when you mean need. A widely used health algorithm helped decide which patients got extra care. It predicted what each patient would cost, not how sick they were. Less money is spent on Black patients' care, so at the same risk score they were",
+      "summary": "A widely used health algorithm optimized for cost prediction rather than patient severity, leading to misallocation of care resources.",
       "image": null,
-      "author": "Bob Rapp"
+      "author": "Bob Rapp",
+      "lang": "en",
+      "content_type": "thought_leadership"
     },
     {
-      "title": "AI findings do not close because a dashboard turns green. PROBLEM / SOLUTION / SUMMARY — Enterprise Roundtables: classify every fi...",
+      "title": "AI findings require human accountability, not just dashboards",
       "link": "https://www.linkedin.com/posts/bobrapp_ai-findings-do-not-close-because-a-dashboard-activity-7542711055442030592-00nH",
       "date": "Sat, 26 Dec 2026 22:00:52 GMT",
-      "summary": "AI findings do not close because a dashboard turns green. PROBLEM / SOLUTION / SUMMARY — Enterprise Roundtables: classify every finding: Critical ≤24h, High ≤7d, Medium ≤30d, Low ≤60d. Assign a human owner and SLA. An immutable, cryptographically auditable ledger records finding",
+      "summary": "Effective AI governance requires assigning named individuals accountable for critical findings with specific timeframes for resolution.",
       "image": null,
-      "author": "Bob Rapp"
+      "author": "Bob Rapp",
+      "lang": "en",
+      "content_type": "thought_leadership"
     },
     {
-      "title": "A penalty notice generated by a model has taken discretion out of the law. Problem: automated detection issues infringement notice...",
+      "title": "Automated penalties remove human discretion from law",
       "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-events-events-calendar-activity-7542681190256775169-OuLP",
       "date": "Sat, 26 Dec 2026 20:02:12 GMT",
-      "summary": "A penalty notice generated by a model has taken discretion out of the law. Problem: automated detection issues infringement notices at scale, and the discretion an officer would have exercised never enters the record. Solution: require a documented discretion checkpoint for every",
+      "summary": "Automated detection systems issuing infringement notices eliminate the discretionary judgment that human officers would normally exercise.",
       "image": null,
-      "author": "Bob Rapp"
-    },
-    {
-      "title": "A counterfeit brake part does not announce itself. Problem: maintenance models predict replacement, and parts are bought through c...",
-      "link": "https://www.linkedin.com/posts/bobrapp_aigovops-foundation-events-events-calendar-activity-7542499976640278528-no3j",
-      "date": "Sat, 26 Dec 2026 08:02:07 GMT",
-      "summary": "A counterfeit brake part does not announce itself. Problem: maintenance models predict replacement, and parts are bought through channels where provenance stops at an invoice, so a safety-critical component enters a fleet with no chain. Solution: require a verified provenance rec",
-      "image": null,
-      "author": "Bob Rapp"
+      "author": "Bob Rapp",
+      "lang": "en",
+      "content_type": "thought_leadership"
     }
   ],
   "ken": [
